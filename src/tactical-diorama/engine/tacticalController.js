@@ -17,6 +17,7 @@ import {
   getSpellDamageTheme,
 } from './spellTemplates.js';
 import { MOCK_ENCOUNTER } from './mockEncounter.js';
+import { getScenePresetById } from './scenePresets.js';
 
 const STEP_HOP_MS = 180;
 export const FEATURE_COOLDOWN_ROUNDS = 4;
@@ -799,6 +800,9 @@ export function createInitialBattleState(initialEncounter = MOCK_ENCOUNTER) {
     initialEncounter?.encounter?.terrainFeature ||
     '';
   const encounterId = getStableEncounterId(initialEncounter);
+  const scenePresetId = initialEncounter?.preset || null;
+  const sceneTheme =
+    initialEncounter?.sceneTheme || getScenePresetById(scenePresetId)?.theme || null;
   const seed = initialEncounter?.id || encounterTitle || 'default_encounter';
 
   const hasExplicitGrid = Boolean(initialEncounter?.grid);
@@ -845,6 +849,8 @@ export function createInitialBattleState(initialEncounter = MOCK_ENCOUNTER) {
     environment,
     encounterTitle,
     terrainFeature,
+    scenePresetId,
+    sceneTheme,
     grid,
     units,
     unitPositions: positions,
@@ -1965,6 +1971,8 @@ export function useTacticalBattle(
     environment,
     encounterTitle,
     terrainFeature,
+    scenePresetId,
+    sceneTheme,
     grid,
     units,
     unitPositions,
@@ -3133,6 +3141,8 @@ export function useTacticalBattle(
     environment,
     encounterTitle,
     terrainFeature,
+    scenePresetId,
+    sceneTheme,
     grid,
     units,
     unitPositions,

@@ -12,12 +12,19 @@ const DevBestiaryShowcase = import.meta.env.DEV
     ? lazy(() => import('./tactical-diorama/dev/BestiaryShowcase'))
     : null;
 
-const isDevBestiaryMode = () =>
+const DevSceneInspector = import.meta.env.DEV
+    ? lazy(() => import('./tactical-diorama/dev/SceneInspector'))
+    : null;
+
+const hasDevFlag = (name) =>
     Boolean(
         import.meta.env.DEV &&
             typeof window !== 'undefined' &&
-            new URLSearchParams(window.location.search).get('bestiary') === '1'
+            new URLSearchParams(window.location.search).get(name) === '1'
     );
+
+const isDevBestiaryMode = () => hasDevFlag('bestiary');
+const isDevSceneInspectorMode = () => hasDevFlag('scenes');
 
 const normalizeBasePath = (value) => {
     if (!value || value === '/') return '';
@@ -63,6 +70,22 @@ function GameRoute() {
 }
 
 function App() {
+    if (DevSceneInspector && isDevSceneInspectorMode()) {
+        return (
+            <ErrorBoundary>
+                <Suspense
+                    fallback={
+                        <div className="h-screen w-screen bg-[#06070a] text-amber-200 flex items-center justify-center font-mono text-sm">
+                            Loading 3D Scene Inspector…
+                        </div>
+                    }
+                >
+                    <DevSceneInspector />
+                </Suspense>
+            </ErrorBoundary>
+        );
+    }
+
     if (DevBestiaryShowcase && isDevBestiaryMode()) {
         return (
             <ErrorBoundary>

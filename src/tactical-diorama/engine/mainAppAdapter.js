@@ -40,6 +40,7 @@ import {
 } from '../../services/combatNarrative.js';
 import { resolveBiomeId } from './biomeRegistry.js';
 import { resolveMonsterVisualSpec } from './monsterBestiary.js';
+import { getScenePreset, NODE_SCENE_PRESET_IDS } from './scenePresets.js';
 import {
   parseSpellTacticalProfile,
   canCastSpellAtTile,
@@ -61,9 +62,7 @@ export const COOLDOWN_ROUNDS = 4;
  * Nodes not listed here automatically generate a deterministic seeded map via
  * `generateEncounterMap({ seed: nodeId, environment, terrainFeature })`.
  */
-export const NODE_SCENE_PRESETS = {
-  ambush_trail: 'triboar_ambush',
-};
+export const NODE_SCENE_PRESETS = NODE_SCENE_PRESET_IDS;
 
 /**
  * Resolves any portrait or scene image path through `resolveAssetUrl()` / `import.meta.env.BASE_URL`
@@ -504,8 +503,12 @@ export function buildTacticalEncounterFromGameState({
   const nodeId = currentNode?.id || currentNodeId || 'chamber_encounter';
   const rawEnvironment =
     currentNode?.environment || state?.adventure?.ambientTrack || 'forest';
-  const environment = resolveBiomeId(rawEnvironment);
-  const preset = NODE_SCENE_PRESETS[nodeId] || null;
+  const scenePreset = getScenePreset(nodeId);
+  const environment = scenePreset?.biome || resolveBiomeId(rawEnvironment);
+  const preset = scenePreset?.id || null;
+  const partySlots = scenePreset?.partySpawns || ALLY_SPAWN_COORDS;
+  const enemySlots = scenePreset?.enemySpawns || ENEMY_SPAWN_COORDS;
+  const bossSlot = scenePreset?.bossSpawn || null;
   const terrainFeature =
     combat?.terrainFeature || currentNode?.encounter?.terrainFeature || '';
 
@@ -567,7 +570,7 @@ export function buildTacticalEncounterFromGameState({
       classFeatures,
       canDivineSmite,
       conditions: character.conditions || [],
-      position: ALLY_SPAWN_COORDS[0],
+      position: partySlots[0],
     },
   ];
 
@@ -595,7 +598,7 @@ export function buildTacticalEncounterFromGameState({
       syntheticCharacter: syntheticChar,
       weapons,
       conditions: comp.conditions || [],
-      position: ALLY_SPAWN_COORDS[(idx + 1) % ALLY_SPAWN_COORDS.length],
+      position: partySlots[(idx + 1) % partySlots.length],
     });
   });
 
@@ -637,7 +640,10 @@ export function buildTacticalEncounterFromGameState({
       weapons: mappedActions,
       actions: mappedActions,
       conditions: enemy.conditions || [],
-      position: ENEMY_SPAWN_COORDS[idx % ENEMY_SPAWN_COORDS.length],
+      position:
+        bossSlot && idx === 0
+          ? bossSlot
+          : enemySlots[(bossSlot ? idx - 1 : idx) % enemySlots.length],
     });
   });
 
@@ -658,6 +664,8 @@ export function buildTacticalEncounterFromGameState({
     rawEnvironment,
     terrainFeature,
     preset,
+    sceneTheme: scenePreset?.theme || null,
+    sceneLabel: scenePreset?.label || null,
     sceneArtUrl,
     difficulty:
       combat?.difficulty || currentNode?.encounter?.difficulty || 'Moderate',

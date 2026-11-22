@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { getBiomeConfig, getTerrainTraits } from '../engine/biomeRegistry.js';
+import { applySceneTheme, getSurfaceColors } from '../engine/scenePresets.js';
 
 /**
  * Fast deterministic 2D hash & smooth value noise / FBM for pure DataTexture synthesis.
@@ -83,8 +84,47 @@ function sampleCellMask(grid, gx, gz, predicate) {
  * - Recessed water / bioluminescent pool / dark chasm / bubbling molten lava hazards
  * - Crisp, thin dark-charcoal 12x12 grid lines inked directly onto the texture
  */
-export function createBattleMatDataTexture(grid, size = 1024, environment = 'forest') {
-  const biome = getBiomeConfig(environment);
+export function createBattleMatDataTexture(
+  grid,
+  size = 1024,
+  environment = 'forest',
+  theme = null
+) {
+  const biome = applySceneTheme(getBiomeConfig(environment), theme);
+  const surf = getSurfaceColors(theme);
+  // Bespoke scene presets opt in to the legacy back-right waterfall pool via `theme.corner`.
+  const showCorner = theme ? theme.corner === true : true;
+  const isHazardAt = (c) => Boolean(c && getTerrainTraits(c.terrain).blocksMovement);
+
+  // Ritual circle geometry: painted as concentric rings + spokes around the centroid of all 'o' cells
+  let ritual = null;
+  {
+    let sx = 0;
+    let sz = 0;
+    let n = 0;
+    for (let z = 0; z < 12; z++) {
+      for (let x = 0; x < 12; x++) {
+        if (grid?.[z]?.[x]?.terrain === 'ritual_circle') {
+          sx += x + 0.5;
+          sz += z + 0.5;
+          n += 1;
+        }
+      }
+    }
+    if (n > 0) {
+      const cx = sx / n;
+      const cz = sz / n;
+      let maxR = 0.5;
+      for (let z = 0; z < 12; z++) {
+        for (let x = 0; x < 12; x++) {
+          if (grid?.[z]?.[x]?.terrain === 'ritual_circle') {
+            maxR = Math.max(maxR, Math.hypot(x + 0.5 - cx, z + 0.5 - cz) + 0.35);
+          }
+        }
+      }
+      ritual = { cx, cz, maxR };
+    }
+  }
   const pal = biome.palette;
   const roadTerrain = biome.terrains.road;
   const data = new Uint8Array(size * size * 4);
@@ -182,9 +222,78 @@ export function createBattleMatDataTexture(grid, size = 1024, environment = 'for
         }
       }
 
+      // 2b. Phase 6C scene surfaces (bridges, dais, marble, webs, ritual circles)
+      if (cell) {
+        const lx = gx - cellX;
+        const lz = 1 - (gz - cellZ);
+        const t = cell.terrain;
+        if (t === 'plank_bridge') {
+          const spansX =
+            isHazardAt(grid?.[cellZ]?.[cellX - 1]) || isHazardAt(grid?.[cellZ]?.[cellX + 1]);
+          const along = (spansX ? gx : gz) * 7.5;
+          const plank = Math.floor(along);
+          const f = along - plank;
+          const seam = 1 - smoothstep(0.04, 0.1, Math.min(f, 1 - f));
+          let col = mix3(surf.plank, [surf.plank[0] * 0.7, surf.plank[1] * 0.7, surf.plank[2] * 0.7], hash2(plank + 3, cellX + cellZ * 7));
+          col = mix3(col, [18, 12, 8], seam * 0.7);
+          rgb = mix3(rgb, col, 0.96);
+        } else if (t === 'stone_bridge') {
+          const colI = Math.floor(gx * 3);
+          const rowI = Math.floor(gz * 3 + (colI % 2) * 0.5);
+          const fx = gx * 3 - colI;
+          const fz = gz * 3 + (colI % 2) * 0.5 - rowI;
+          const edge = 1 - smoothstep(0.05, 0.12, Math.min(fx, 1 - fx, fz, 1 - fz));
+          let col = mix3(surf.stoneBridge, [surf.stoneBridge[0] * 1.35, surf.stoneBridge[1] * 1.35, surf.stoneBridge[2] * 1.35], hash2(colI + 5, rowI + 11) * 0.6);
+          col = mix3(col, pal.mortar, edge * 0.6);
+          rgb = mix3(rgb, col, 0.97);
+        } else if (t === 'dais') {
+          const slab = hash2(Math.floor(gx * 2) + 9, Math.floor(gz * 2) + 4) * 0.22;
+          let col = mix3(surf.dais, [surf.dais[0] * 1.25, surf.dais[1] * 1.25, surf.dais[2] * 1.25], slab);
+          const sameE = (nx, nz) => {
+            const n = grid?.[nz]?.[nx];
+            return n && n.terrain === 'dais' && n.elevation === cell.elevation;
+          };
+          const stepEdge = Math.max(
+            sameE(cellX - 1, cellZ) ? 0 : 1 - smoothstep(0.0, 0.1, lx),
+            sameE(cellX + 1, cellZ) ? 0 : 1 - smoothstep(0.0, 0.1, 1 - lx),
+            sameE(cellX, cellZ + 1) ? 0 : 1 - smoothstep(0.0, 0.1, lz),
+            sameE(cellX, cellZ - 1) ? 0 : 1 - smoothstep(0.0, 0.1, 1 - lz)
+          );
+          col = mix3(col, [Math.min(255, col[0] * 1.5), Math.min(255, col[1] * 1.5), Math.min(255, col[2] * 1.5)], stepEdge * 0.55);
+          rgb = mix3(rgb, col, 0.96);
+        } else if (t === 'marble') {
+          const checker = (cellX + cellZ) % 2 === 0;
+          const base = checker ? surf.marbleA : surf.marbleB;
+          const vein = smoothstep(0.62, 0.72, Math.abs(fbm(gx * 3.1 + 2.0, gz * 3.1 + 6.0) - 0.5) * 2.0);
+          let col = mix3(base, [base[0] * 0.78, base[1] * 0.78, base[2] * 0.82], vein * 0.55);
+          col = mix3(col, base, 0.35);
+          rgb = mix3(rgb, col, 0.97);
+        } else if (t === 'web') {
+          const wx = lx - 0.5;
+          const wz = lz - 0.5;
+          const r = Math.hypot(wx, wz);
+          const a = Math.atan2(wz, wx);
+          const spoke = 1 - smoothstep(0.0, 0.07, Math.abs(Math.sin(a * 4.0)) * Math.min(1, r * 3.2));
+          const ring = 1 - smoothstep(0.0, 0.05, Math.abs(((r * 5.0) % 1) - 0.5) - 0.38);
+          const strands = Math.max(spoke * 0.65, Math.max(0, ring) * 0.55);
+          rgb = mix3(rgb, mix3(rgb, surf.web, 0.35), 0.55);
+          rgb = mix3(rgb, surf.web, Math.min(1, strands) * 0.75);
+        } else if (t === 'ritual_circle' && ritual) {
+          const dr = Math.hypot(gx - ritual.cx, gz - ritual.cz);
+          const nr = dr / ritual.maxR;
+          const ringLine = (rad, w) => 1 - smoothstep(0.0, w, Math.abs(nr - rad));
+          const rings = Math.max(ringLine(0.95, 0.045), ringLine(0.62, 0.035), ringLine(0.3, 0.03));
+          const ang = Math.atan2(gz - ritual.cz, gx - ritual.cx);
+          const spokes = (1 - smoothstep(0.0, 0.05, Math.abs(Math.sin(ang * 4.0)) * 0.9)) * smoothstep(0.1, 0.35, nr) * (1 - smoothstep(0.9, 1.0, nr));
+          const glow = 0.28 + 0.5 * Math.max(rings, spokes * 0.8);
+          rgb = mix3(rgb, [surf.ritual[0] * 0.5, surf.ritual[1] * 0.5, surf.ritual[2] * 0.5], 0.4);
+          rgb = mix3(rgb, surf.ritual, Math.min(1, glow));
+        }
+      }
+
       // 3. Craggy corner rock apron around (x >= 8, z <= 2.6)
       const cliffDist = Math.hypot(Math.max(0, 8.3 - gx), Math.max(0, gz - 2.7));
-      const rockFloorBlend = 1 - smoothstep(0.0, 0.85, cliffDist);
+      const rockFloorBlend = showCorner ? 1 - smoothstep(0.0, 0.85, cliffDist) : 0;
       if (rockFloorBlend > 0.01) {
         const cragCol = mix3(pal.cragA, pal.cragB, nDetail);
         rgb = mix3(rgb, cragCol, rockFloorBlend * 0.85);
@@ -194,7 +303,7 @@ export function createBattleMatDataTexture(grid, size = 1024, environment = 'for
       const poolDx = (gx - 10.05) / 1.15;
       const poolDz = (gz - 1.95) / 1.08;
       const poolRad = Math.hypot(poolDx, poolDz) + (nDetail - 0.5) * 0.18;
-      const cornerPoolMask = 1 - smoothstep(0.72, 1.05, poolRad);
+      const cornerPoolMask = showCorner ? 1 - smoothstep(0.72, 1.05, poolRad) : 0;
       const cellHazardMask = smoothstep(
         0.28,
         0.72,

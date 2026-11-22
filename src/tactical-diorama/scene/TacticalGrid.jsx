@@ -8,6 +8,7 @@ import {
 } from '../engine/biomeRegistry.js';
 import { gridToWorld, ELEVATION_WORLD_SCALE } from './sceneCoords.js';
 import { createBattleMatDataTexture } from './proceduralTextures.js';
+import { applySceneTheme } from '../engine/scenePresets.js';
 
 const NO_RAYCAST = () => null;
 
@@ -112,6 +113,7 @@ function TileCornerBrackets({
  */
 export function TacticalGrid({
   environment = 'forest',
+  theme = null,
   grid,
   units = [],
   unitPositions = {},
@@ -131,12 +133,16 @@ export function TacticalGrid({
   consumeItem,
   activateFeature,
 }) {
-  const biome = useMemo(() => getBiomeConfig(environment), [environment]);
+  const biome = useMemo(
+    () => applySceneTheme(getBiomeConfig(environment), theme),
+    [environment, theme]
+  );
+  const showCornerPool = theme ? theme.corner === true : true;
 
   // High-res 1024x1024 seamless painted battle-mat DataTexture for active biome
   const battleMatTex = useMemo(
-    () => createBattleMatDataTexture(grid, 1024, biome.id),
-    [grid, biome.id]
+    () => createBattleMatDataTexture(grid, 1024, biome.id, theme),
+    [grid, biome.id, theme]
   );
 
   // Continuous 12x12 sculpted PlaneGeometry (96x96 segments, zero tile gaps)
@@ -282,6 +288,7 @@ export function TacticalGrid({
       </mesh>
 
       {/* Recessed Hazard Surface (Teal Water / Bioluminescent Pool / Spectral Chasm / Molten Lava) */}
+      {showCornerPool && (
       <mesh
         position={[poolWorldX, biome.id === 'crypt' ? -0.14 : -0.055, poolWorldZ]}
         rotation={[-Math.PI / 2, 0, 0]}
@@ -299,7 +306,8 @@ export function TacticalGrid({
           opacity={pal.liquidOpacity}
         />
       </mesh>
-      {biome.id === 'volcano' && (
+      )}
+      {showCornerPool && biome.id === 'volcano' && (
         <pointLight
           position={[poolWorldX, 0.45, poolWorldZ]}
           color="#ff5a1f"

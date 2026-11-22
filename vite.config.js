@@ -11,9 +11,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined
-          if (id.includes('/three/') || id.includes('@react-three')) return 'vendor-three'
-          if (id.includes('react-router') || id.includes('/react-dom/') || id.includes('/react/') || id.includes('/scheduler/')) return 'vendor-react'
-          return 'vendor'
+          if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|react-reconciler|its-fine)\//.test(id)) return 'vendor-react'
+          if (/node_modules\/(three|three-stdlib|@react-three|zustand|maath|meshline|troika-[a-z-]+|@use-gesture|tunnel-rat|suspend-react|camera-controls|stats-gl|detect-gpu|@monogrid|hls\.js|bidi-js|webgl-sdf-generator|potpack)\//.test(id)) return 'vendor-three'
+          return undefined
         },
       },
     },
