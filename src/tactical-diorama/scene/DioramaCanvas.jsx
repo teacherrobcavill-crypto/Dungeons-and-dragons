@@ -135,11 +135,15 @@ export function DioramaCanvas({ battle, children, overlay }) {
               setHoveredTile={battle.setHoveredTile}
               reachableTiles={battle.reachableTiles}
               hoveredPath={battle.hoveredPath}
+              aoePreview={battle.aoePreview}
               validTargetIds={battle.validTargetIds}
               isAnimating={battle.isAnimating}
               selectAlly={battle.selectAlly}
               moveUnit={battle.moveUnit}
               attackTarget={battle.attackTarget}
+              castSpell={battle.castSpell}
+              consumeItem={battle.consumeItem}
+              activateFeature={battle.activateFeature}
             />
 
             {/* Dynamic 3D Biome Props, Corner Landmark & Walnut Rim Dressing */}
@@ -161,10 +165,17 @@ export function DioramaCanvas({ battle, children, overlay }) {
               selectAlly={battle.selectAlly}
               setHoveredTile={battle.setHoveredTile}
               attackTarget={battle.attackTarget}
+              castSpell={battle.castSpell}
+              consumeItem={battle.consumeItem}
+              activateFeature={battle.activateFeature}
             />
 
-            {/* Ranged Amber Arrow Streaks, Melee Metallic Sparks & Floating Roll Callouts */}
-            <CombatEffects grid={battle.grid} lastAttack={battle.lastAttack} />
+            {/* Weapon Streaks, Elemental Spell Bursts, Heal Shimmers & Floating Callouts */}
+            <CombatEffects
+              grid={battle.grid}
+              lastAttack={battle.lastAttack}
+              lastBoardEffect={battle.lastBoardEffect}
+            />
           </>
         )}
 

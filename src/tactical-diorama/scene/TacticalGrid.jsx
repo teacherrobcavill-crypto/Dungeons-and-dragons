@@ -121,11 +121,15 @@ export function TacticalGrid({
   setHoveredTile,
   reachableTiles = [],
   hoveredPath = [],
+  aoePreview = null,
   validTargetIds = [],
   isAnimating = false,
   selectAlly,
   moveUnit,
   attackTarget,
+  castSpell,
+  consumeItem,
+  activateFeature,
 }) {
   const biome = useMemo(() => getBiomeConfig(environment), [environment]);
 
@@ -177,9 +181,12 @@ export function TacticalGrid({
   const unitByCoord = useMemo(() => {
     const map = new Map();
     for (const u of units) {
-      if (u.hp > 0 && unitPositions[u.id]) {
+      if ((u.hp > 0 || !u.isEnemy) && unitPositions[u.id]) {
         const pos = unitPositions[u.id];
-        map.set(coordKey(pos.x, pos.z), u);
+        const key = coordKey(pos.x, pos.z);
+        if (!map.has(key) || u.hp > 0) {
+          map.set(key, u);
+        }
       }
     }
     return map;
@@ -210,7 +217,30 @@ export function TacticalGrid({
     const key = coordKey(x, z);
     const occupant = unitByCoord.get(key);
 
-    if (occupant && !occupant.isEnemy) {
+    if (selectedMode === 'spell') {
+      if (occupant && validTargetSet.has(occupant.id)) {
+        castSpell?.(occupant.id);
+      } else {
+        castSpell?.({ x, z });
+      }
+      return;
+    }
+
+    if (selectedMode === 'item') {
+      if (occupant && validTargetSet.has(occupant.id)) {
+        consumeItem?.(occupant.id);
+        return;
+      }
+    }
+
+    if (selectedMode === 'skill') {
+      if (occupant && validTargetSet.has(occupant.id)) {
+        activateFeature?.(null, occupant.id);
+        return;
+      }
+    }
+
+    if (occupant && !occupant.isEnemy && occupant.hp > 0) {
       selectAlly?.(occupant.id);
       return;
     }
@@ -220,7 +250,12 @@ export function TacticalGrid({
       return;
     }
 
-    if (occupant && validTargetSet.has(occupant.id) && selectedMode !== 'move') {
+    if (
+      occupant &&
+      occupant.hp > 0 &&
+      validTargetSet.has(occupant.id) &&
+      (selectedMode === 'melee' || selectedMode === 'ranged')
+    ) {
       attackTarget?.(occupant.id);
     }
   };
@@ -322,6 +357,43 @@ export function TacticalGrid({
           </group>
         );
       })()}
+
+      {/* Spell / AoE Hover Template Highlights (Color-matched to damageType) */}
+      {aoePreview &&
+        Array.isArray(aoePreview.tiles) &&
+        aoePreview.tiles.map((t) => {
+          const [wx, , wz] = gridToWorld(t.x, t.z, 0);
+          const groundY = sampleContinuousGroundY(grid, wx, wz);
+          return (
+            <group
+              key={`aoe-${t.x}-${t.z}`}
+              position={[wx, groundY, wz]}
+              raycast={NO_RAYCAST}
+            >
+              <mesh
+                position={[0, 0.018, 0]}
+                rotation={[-Math.PI / 2, 0, 0]}
+                raycast={NO_RAYCAST}
+              >
+                <planeGeometry args={[0.9, 0.9]} />
+                <meshBasicMaterial
+                  color={aoePreview.themeHex || '#f97316'}
+                  transparent
+                  opacity={0.26}
+                  depthWrite={false}
+                />
+              </mesh>
+              <TileCornerBrackets
+                y={0.024}
+                color={aoePreview.glowHex || '#fde047'}
+                size={0.92}
+                armLength={0.23}
+                thickness={0.032}
+                opacity={0.9}
+              />
+            </group>
+          );
+        })}
 
       {/* A* Hovered Movement Path Dots */}
       {showMoveHighlights &&

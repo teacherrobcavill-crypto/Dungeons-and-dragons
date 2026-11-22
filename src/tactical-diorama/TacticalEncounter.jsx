@@ -12,13 +12,19 @@ import { TacticalHud, BattleOutcomeModal } from './ui/TacticalHud.jsx';
 /**
  * Side-by-side split-layout 3D Tactical Tabletop Diorama Encounter:
  * - Supports `'forest' | 'cavern' | 'crypt' | 'volcano'` (plus story environment aliases)
+ * - Supports full D&D 5e Action Economy (`Move | Attack | Spells | Items | Skills` + Death Saves)
  * - Left / Main Area (`flex-1 relative min-w-0`): Unobstructed 3D WebGL diorama canvas
- * - Right-Hand Tactical Panel (`w-72 sm:w-80 shrink-0`): Party Roster, Actions & Enemy Health Bars
+ * - Right-Hand Tactical Panel (`w-72 sm:w-80 shrink-0`): Party Roster, 5-Tab Actions & Enemy Health Bars
  */
 export function TacticalEncounter({
   encounter = MOCK_ENCOUNTER,
   environment,
   onResolveAttack,
+  onResolveSpell,
+  onResolveConsumable,
+  onResolveFeature,
+  onResolveDeathSave,
+  onRoundStart,
   onBattleComplete,
   viewportOverlay,
   allowReplay = true,
@@ -31,6 +37,11 @@ export function TacticalEncounter({
 
   const battle = useTacticalBattle(effectiveEncounter, {
     onResolveAttack,
+    onResolveSpell,
+    onResolveConsumable,
+    onResolveFeature,
+    onResolveDeathSave,
+    onRoundStart,
     onBattleComplete,
   });
 

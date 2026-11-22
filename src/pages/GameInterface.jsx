@@ -19,6 +19,11 @@ import TacticalEncounter from '../tactical-diorama/TacticalEncounter';
 import {
     buildTacticalEncounterFromGameState,
     resolveTacticalAttackWithEngine,
+    resolveTacticalSpellWithEngine,
+    resolveTacticalConsumableWithEngine,
+    resolveTacticalFeatureWithEngine,
+    resolveTacticalDeathSaveWithEngine,
+    handleTacticalRoundStart,
     dispatchTacticalBattleComplete
 } from '../tactical-diorama/engine/mainAppAdapter';
 import { getAdventureEpilogue } from '../data/adventureEpilogues';
@@ -1787,8 +1792,14 @@ export default function GameInterface() {
     liveCombatMirrorRef.current = {
         character: state.character,
         playerHp: state.character?.hp ?? 0,
+        spellSlots: state.character?.spellSlots || {},
+        deathSaves: state.character?.deathSaves || { successes: 0, failures: 0 },
+        inventory: state.inventory || [],
         companions: state.companions || [],
         enemies: state.combat?.enemies || [],
+        featureCooldowns: state.combat?.featureCooldowns || {},
+        actionUsed: Boolean(state.combat?.actionUsed),
+        bonusActionUsed: Boolean(state.combat?.bonusActionUsed),
         rollingFeed: state.combat?.rollingFeed || [],
         combatLog: state.combat?.combatLog || []
     };
@@ -1804,25 +1815,157 @@ export default function GameInterface() {
     }, [isCombatActive, state, currentNode, currentNodeId, derivedStats]);
 
     const handleTacticalResolveAttack = useCallback(
-        ({ attacker, defender, weapon, cover, distance }) =>
+        ({ attacker, defender, weapon, cover, distance, useDivineSmite }) =>
             resolveTacticalAttackWithEngine({
                 attacker,
                 defender,
                 weapon,
                 cover,
                 distance,
+                useDivineSmite,
                 liveMirror: liveCombatMirrorRef.current,
                 derivedStats,
                 callbacks: {
                     updateHp,
                     setCompanions,
                     updateCombat,
+                    consumeSpellSlot,
                     addCondition,
+                    removeCondition,
+                    setDeathSaves,
                     addChatMessage,
                     soundService
                 }
             }),
-        [derivedStats, updateHp, setCompanions, updateCombat, addCondition, addChatMessage]
+        [
+            derivedStats,
+            updateHp,
+            setCompanions,
+            updateCombat,
+            consumeSpellSlot,
+            addCondition,
+            removeCondition,
+            setDeathSaves,
+            addChatMessage
+        ]
+    );
+
+    const handleTacticalResolveSpell = useCallback(
+        ({ caster, spell, targetTile, aoeTiles, affectedUnits, coverByUnitId }) =>
+            resolveTacticalSpellWithEngine({
+                caster,
+                spell,
+                targetTile,
+                aoeTiles,
+                affectedUnits,
+                coverByUnitId,
+                liveMirror: liveCombatMirrorRef.current,
+                classData: cls,
+                callbacks: {
+                    updateHp,
+                    setCompanions,
+                    updateCombat,
+                    consumeSpellSlot,
+                    addCondition,
+                    removeCondition,
+                    setDeathSaves,
+                    addChatMessage,
+                    soundService
+                }
+            }),
+        [
+            cls,
+            updateHp,
+            setCompanions,
+            updateCombat,
+            consumeSpellSlot,
+            addCondition,
+            removeCondition,
+            setDeathSaves,
+            addChatMessage
+        ]
+    );
+
+    const handleTacticalResolveConsumable = useCallback(
+        ({ actor, targetUnit, item }) =>
+            resolveTacticalConsumableWithEngine({
+                actor,
+                targetUnit,
+                item,
+                liveMirror: liveCombatMirrorRef.current,
+                callbacks: {
+                    updateHp,
+                    setCompanions,
+                    removeInventoryItem,
+                    addInventoryItem,
+                    removeCondition,
+                    setDeathSaves,
+                    updateCombat,
+                    addChatMessage,
+                    soundService
+                }
+            }),
+        [
+            updateHp,
+            setCompanions,
+            removeInventoryItem,
+            addInventoryItem,
+            removeCondition,
+            setDeathSaves,
+            updateCombat,
+            addChatMessage
+        ]
+    );
+
+    const handleTacticalResolveFeature = useCallback(
+        ({ actor, feature, targetUnit, affectedUnits, roundNumber }) =>
+            resolveTacticalFeatureWithEngine({
+                actor,
+                feature,
+                targetUnit,
+                affectedUnits,
+                roundNumber,
+                liveMirror: liveCombatMirrorRef.current,
+                callbacks: {
+                    updateHp,
+                    setCompanions,
+                    addCondition,
+                    updateCombat,
+                    addChatMessage,
+                    soundService
+                }
+            }),
+        [updateHp, setCompanions, addCondition, updateCombat, addChatMessage]
+    );
+
+    const handleTacticalResolveDeathSave = useCallback(
+        ({ rollOverride }) =>
+            resolveTacticalDeathSaveWithEngine({
+                liveMirror: liveCombatMirrorRef.current,
+                rollOverride,
+                callbacks: {
+                    updateHp,
+                    setDeathSaves,
+                    removeCondition,
+                    updateCombat,
+                    addChatMessage,
+                    soundService
+                }
+            }),
+        [updateHp, setDeathSaves, removeCondition, updateCombat, addChatMessage]
+    );
+
+    const handleTacticalNextRound = useCallback(
+        ({ nextRound }) =>
+            handleTacticalRoundStart({
+                nextRound,
+                liveMirror: liveCombatMirrorRef.current,
+                callbacks: {
+                    removeCondition,
+                    updateCombat
+                }
+            }),
+        [removeCondition, updateCombat]
     );
 
     const handleTacticalBattleComplete = useCallback(
@@ -2263,6 +2406,11 @@ export default function GameInterface() {
                                     <TacticalEncounter
                                         encounter={tacticalEncounterData}
                                         onResolveAttack={handleTacticalResolveAttack}
+                                        onResolveSpell={handleTacticalResolveSpell}
+                                        onResolveConsumable={handleTacticalResolveConsumable}
+                                        onResolveFeature={handleTacticalResolveFeature}
+                                        onResolveDeathSave={handleTacticalResolveDeathSave}
+                                        onRoundStart={handleTacticalNextRound}
                                         onBattleComplete={handleTacticalBattleComplete}
                                         allowReplay={false}
                                         autoCompleteOnDefeat={true}

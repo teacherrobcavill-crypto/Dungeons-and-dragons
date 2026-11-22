@@ -452,6 +452,9 @@ export function TokenPiece({
   onSelectAlly,
   onHoverTile,
   onAttackTarget,
+  onCastSpell,
+  onConsumeItem,
+  onActivateFeature,
 }) {
   const groupRef = useRef(null);
   const tiltRef = useRef(null);
@@ -559,8 +562,21 @@ export function TokenPiece({
       initializedRef.current = true;
     }
 
-    // 1. Defeated 0 HP Miniature Topple & Sink-Out
+    // 1. Defeated 0 HP Miniature Topple & Sink-Out (Downed allies rest visibly on tabletop for revival)
     if (unit.hp <= 0) {
+      if (!unit.isEnemy) {
+        defeatProgressRef.current = Math.min(1, defeatProgressRef.current + delta * 2.2);
+        const p = defeatProgressRef.current;
+        if (tiltRef.current) {
+          tiltRef.current.rotation.z = Math.min(Math.PI * 0.44, p * 1.4);
+          tiltRef.current.rotation.x = p * 0.15;
+        }
+        groupRef.current.visible = true;
+        groupRef.current.position.set(targetX, targetY + 0.04, targetZ);
+        groupRef.current.scale.setScalar(0.95);
+        return;
+      }
+
       if (defeatProgressRef.current < 1) {
         defeatProgressRef.current = Math.min(1, defeatProgressRef.current + delta * 1.15);
         const p = defeatProgressRef.current;
@@ -640,31 +656,37 @@ export function TokenPiece({
   });
 
   const isDefeated = unit.hp <= 0;
+  const isDownedAlly = isDefeated && !unit.isEnemy;
   const isDamaged = !isDefeated && unit.hp < unit.maxHp;
   const hasAllyReadyResources =
     !unit.isEnemy &&
+    !isDefeated &&
     turnPhase === 'party' &&
     (!unitTurn?.hasActed || (unitTurn?.remainingMovePoints ?? 0) > 0);
+  const canInteractDeadAlly =
+    isDownedAlly &&
+    turnPhase === 'party' &&
+    (isValidTarget || unit.id === 'player');
 
   return (
     <group
       ref={groupRef}
-      raycast={isDefeated ? NO_RAYCAST : undefined}
+      raycast={isDefeated && !canInteractDeadAlly ? NO_RAYCAST : undefined}
       onPointerOver={(e) => {
-        if (isDefeated) return;
+        if (isDefeated && !canInteractDeadAlly) return;
         e.stopPropagation();
         onHoverTile?.({ x: position.x, z: position.z });
         if (
           typeof document !== 'undefined' &&
           !isAnimating &&
           ((!unit.isEnemy && turnPhase === 'party') ||
-            (unit.isEnemy && isValidTarget && selectedMode !== 'move'))
+            (isValidTarget && selectedMode !== 'move'))
         ) {
           document.body.style.cursor = 'pointer';
         }
       }}
       onPointerOut={(e) => {
-        if (isDefeated) return;
+        if (isDefeated && !canInteractDeadAlly) return;
         e.stopPropagation();
         if (typeof document !== 'undefined') {
           document.body.style.cursor = 'auto';
@@ -674,13 +696,39 @@ export function TokenPiece({
         );
       }}
       onClick={(e) => {
-        if (isDefeated || isAnimating) return;
+        if ((isDefeated && !canInteractDeadAlly) || isAnimating) return;
         e.stopPropagation();
+
+        if (isPlayerControlledTurn && selectedMode === 'spell') {
+          if (isValidTarget) {
+            onCastSpell?.(unit.id);
+          } else {
+            onCastSpell?.({ x: position.x, z: position.z });
+          }
+          return;
+        }
+
+        if (isPlayerControlledTurn && selectedMode === 'item' && isValidTarget) {
+          onConsumeItem?.(unit.id);
+          return;
+        }
+
+        if (isPlayerControlledTurn && selectedMode === 'skill' && isValidTarget) {
+          onActivateFeature?.(null, unit.id);
+          return;
+        }
+
         if (!unit.isEnemy && turnPhase === 'party') {
           onSelectAlly?.(unit.id);
           return;
         }
-        if (isPlayerControlledTurn && isValidTarget && selectedMode !== 'move') {
+
+        if (
+          !isDefeated &&
+          isPlayerControlledTurn &&
+          isValidTarget &&
+          (selectedMode === 'melee' || selectedMode === 'ranged')
+        ) {
           onAttackTarget?.(unit.id);
         }
       }}
@@ -689,9 +737,10 @@ export function TokenPiece({
       {!isDefeated && !isActive && hasAllyReadyResources && (
         <AllyReadyRing isHero={unit.id === 'player'} />
       )}
-      {!isDefeated && !isAnimating && isValidTarget && selectedMode !== 'move' && (
-        <PulsingCrimsonRing />
-      )}
+      {(!isDefeated || isDownedAlly) &&
+        !isAnimating &&
+        isValidTarget &&
+        selectedMode !== 'move' && <PulsingCrimsonRing />}
 
       <group ref={tiltRef}>
         {unit.isEnemy && !unit.isBossMedallion && !unit.portrait ? (
@@ -726,6 +775,9 @@ export function TokenLayer({
   selectAlly,
   setHoveredTile,
   attackTarget,
+  castSpell,
+  consumeItem,
+  activateFeature,
 }) {
   const validTargetSet = useMemo(() => new Set(validTargetIds), [validTargetIds]);
   const isPlayerControlledTurn = turnPhase === 'party';
@@ -752,6 +804,9 @@ export function TokenLayer({
             onSelectAlly={selectAlly}
             onHoverTile={setHoveredTile}
             onAttackTarget={attackTarget}
+            onCastSpell={castSpell}
+            onConsumeItem={consumeItem}
+            onActivateFeature={activateFeature}
           />
         ))}
     </group>
