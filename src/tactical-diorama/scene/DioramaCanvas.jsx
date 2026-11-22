@@ -162,6 +162,7 @@ export function DioramaCanvas({ battle, children, overlay }) {
               isAnimating={battle.isAnimating}
               lastMoveEvent={battle.lastMoveEvent}
               lastAttack={battle.lastAttack}
+              lastBoardEffect={battle.lastBoardEffect}
               selectAlly={battle.selectAlly}
               setHoveredTile={battle.setHoveredTile}
               attackTarget={battle.attackTarget}
@@ -173,6 +174,7 @@ export function DioramaCanvas({ battle, children, overlay }) {
             {/* Weapon Streaks, Elemental Spell Bursts, Heal Shimmers & Floating Callouts */}
             <CombatEffects
               grid={battle.grid}
+              units={battle.units}
               lastAttack={battle.lastAttack}
               lastBoardEffect={battle.lastBoardEffect}
             />

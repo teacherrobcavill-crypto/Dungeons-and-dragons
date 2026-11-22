@@ -39,6 +39,7 @@ import {
   SPELL_CONDITION_EFFECTS,
 } from '../../services/combatNarrative.js';
 import { resolveBiomeId } from './biomeRegistry.js';
+import { resolveMonsterVisualSpec } from './monsterBestiary.js';
 import {
   parseSpellTacticalProfile,
   canCastSpellAtTile,
@@ -602,6 +603,14 @@ export function buildTacticalEncounterFromGameState({
   enemies.forEach((enemy, idx) => {
     const bossPortrait = resolveBossMedallionPortrait(enemy);
     const mappedActions = buildMonsterTacticalActions(enemy);
+    const bestiarySpec = resolveMonsterVisualSpec({
+      ...enemy,
+      monsterId: enemy.monsterId || enemy.id,
+    });
+    const isBossUnit =
+      Boolean(enemy.isBoss) ||
+      bestiarySpec.isBoss ||
+      (combat?.difficulty === 'Boss' && idx === 0);
     const hasRanged = mappedActions.some((a) => a.type === 'ranged');
     const prefersRanged =
       hasRanged && (idx >= 2 || mappedActions[0]?.type === 'ranged');
@@ -618,8 +627,11 @@ export function buildTacticalEncounterFromGameState({
       maxHp: Math.max(1, enemy.maxHp ?? enemy.hp ?? 10),
       ac: enemy.ac ?? 13,
       speed: enemy.speed || 30,
+      isBoss: isBossUnit,
       isBossMedallion: Boolean(bossPortrait),
       portrait: bossPortrait,
+      monsterArchetype: bestiarySpec.archetype,
+      labelHeight: bestiarySpec.labelHeight,
       visualProfile: getMonsterVisualProfile(enemy),
       prefersRanged,
       weapons: mappedActions,

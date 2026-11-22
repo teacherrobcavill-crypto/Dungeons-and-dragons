@@ -4,6 +4,8 @@ import { useFrame } from '@react-three/fiber';
 import { gridToWorld } from './sceneCoords.js';
 import { sampleContinuousGroundY } from './TacticalGrid.jsx';
 import { createPortraitFallbackDataTexture } from './proceduralTextures.js';
+import { resolveMonsterVisualSpec } from '../engine/monsterBestiary.js';
+import { MonsterMiniature } from './MonsterMiniatures.jsx';
 
 const NO_RAYCAST = () => null;
 
@@ -279,126 +281,33 @@ function PortraitMedallionPawn({ unit }) {
   );
 }
 
-/**
- * Painted 3D Monster Miniature (~1.06 units tall), tinted dynamically per monster archetype.
- */
-function GoblinMiniature({ unit, isDefeated }) {
-  const bodyRef = useRef(null);
-  const profile = unit.visualProfile || null;
-  const skinColor = profile?.bodyColor || '#558b2f';
-  const cloakColor = profile?.accentColor || '#3c2d25';
-  const eyeColor = profile?.eyeColor || '#fde047';
-  const creatureScale = 1.58 * Math.min(1.22, Math.max(0.88, profile?.scale || 1));
+const specCache = new Map();
 
-  const useBow =
-    Boolean(unit.prefersRanged) ||
-    unit.id === 'goblin_3' ||
-    unit.id === 'goblin_4';
+/** Stable-identity monster visual spec per distinct unit descriptor (keeps `React.memo` hits across HP updates). */
+function getCachedMonsterSpec(unit) {
+  const first = unit.weapons?.[0] || unit.actions?.[0] || null;
+  const key = [
+    unit.monsterId || '',
+    unit.id || '',
+    unit.name || '',
+    unit.type || '',
+    unit.isBoss ? 1 : 0,
+    unit.isBossMedallion ? 1 : 0,
+    unit.prefersRanged ? 1 : 0,
+    first?.type || '',
+    first?.range ?? '',
+  ].join('|');
+  let spec = specCache.get(key);
+  if (!spec) {
+    spec = resolveMonsterVisualSpec(unit);
+    specCache.set(key, spec);
+  }
+  return spec;
+}
 
-  const phaseOffset = useMemo(
-    () => (unit.id ? unit.id.charCodeAt(unit.id.length - 1) * 0.9 : 0),
-    [unit.id]
-  );
-
-  useFrame(({ clock }) => {
-    if (!bodyRef.current || isDefeated) return;
-    const t = clock.getElapsedTime() + phaseOffset;
-    bodyRef.current.position.y = 0.03 + Math.sin(t * 2.6) * 0.015;
-  });
-
-  return (
-    <group>
-      {/* Crimson Bevelled Tabletop Base */}
-      <mesh position={[0, 0.055, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.35, 0.41, 0.11, 28]} />
-        <meshStandardMaterial color="#8c1d1d" roughness={0.46} metalness={0.24} />
-      </mesh>
-      <mesh position={[0, 0.115, 0]} receiveShadow>
-        <cylinderGeometry args={[0.31, 0.33, 0.02, 24]} />
-        <meshStandardMaterial color="#262322" roughness={0.88} />
-      </mesh>
-
-      <group ref={bodyRef} position={[0, 0.03, 0]} scale={creatureScale}>
-        <mesh position={[-0.085, 0.16, 0.02]} rotation={[0.15, 0, -0.08]} castShadow>
-          <cylinderGeometry args={[0.044, 0.038, 0.19, 8]} />
-          <meshStandardMaterial color="#3d2f24" roughness={0.85} />
-        </mesh>
-        <mesh position={[0.085, 0.16, -0.02]} rotation={[-0.12, 0, 0.08]} castShadow>
-          <cylinderGeometry args={[0.044, 0.038, 0.19, 8]} />
-          <meshStandardMaterial color="#3d2f24" roughness={0.85} />
-        </mesh>
-
-        <mesh position={[0, 0.32, 0.02]} rotation={[0.34, 0, 0]} castShadow receiveShadow>
-          <dodecahedronGeometry args={[0.16, 0]} />
-          <meshStandardMaterial color={cloakColor} roughness={0.85} />
-        </mesh>
-        <mesh position={[0, 0.31, -0.065]} rotation={[0.42, 0, 0]} castShadow receiveShadow>
-          <coneGeometry args={[0.19, 0.38, 7]} />
-          <meshStandardMaterial color="#251c18" roughness={0.9} />
-        </mesh>
-
-        <group position={[0, 0.48, 0.085]} rotation={[0.15, 0, 0]}>
-          <mesh castShadow>
-            <dodecahedronGeometry args={[0.11, 1]} />
-            <meshStandardMaterial color={skinColor} roughness={0.68} />
-          </mesh>
-          <mesh position={[0, 0.036, -0.03]} rotation={[-0.35, 0, 0]} castShadow>
-            <coneGeometry args={[0.132, 0.2, 7]} />
-            <meshStandardMaterial color="#2d211c" roughness={0.88} />
-          </mesh>
-          <mesh position={[-0.145, 0.018, -0.01]} rotation={[0, 0, 1.18]} castShadow>
-            <coneGeometry args={[0.036, 0.165, 5]} />
-            <meshStandardMaterial color={skinColor} roughness={0.68} />
-          </mesh>
-          <mesh position={[0.145, 0.018, -0.01]} rotation={[0, 0, -1.18]} castShadow>
-            <coneGeometry args={[0.036, 0.165, 5]} />
-            <meshStandardMaterial color={skinColor} roughness={0.68} />
-          </mesh>
-          <mesh position={[-0.04, 0.012, 0.098]}>
-            <sphereGeometry args={[0.019, 8, 8]} />
-            <meshBasicMaterial color={eyeColor} />
-          </mesh>
-          <mesh position={[0.04, 0.012, 0.098]}>
-            <sphereGeometry args={[0.019, 8, 8]} />
-            <meshBasicMaterial color={eyeColor} />
-          </mesh>
-        </group>
-
-        <mesh position={[-0.155, 0.35, 0.06]} rotation={[0.6, 0, 0.35]} castShadow>
-          <cylinderGeometry args={[0.034, 0.03, 0.19, 7]} />
-          <meshStandardMaterial color={skinColor} roughness={0.72} />
-        </mesh>
-        <mesh position={[0.155, 0.35, 0.07]} rotation={[0.75, 0, -0.35]} castShadow>
-          <cylinderGeometry args={[0.034, 0.03, 0.19, 7]} />
-          <meshStandardMaterial color={skinColor} roughness={0.72} />
-        </mesh>
-
-        {!useBow ? (
-          <group position={[0.21, 0.36, 0.17]} rotation={[0.45, 0.2, -0.25]}>
-            <mesh position={[0, -0.05, 0]} castShadow>
-              <cylinderGeometry args={[0.018, 0.018, 0.1, 6]} />
-              <meshStandardMaterial color="#4e3420" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 0.1, 0.02]} rotation={[-0.18, 0, 0]} castShadow>
-              <boxGeometry args={[0.025, 0.27, 0.058]} />
-              <meshStandardMaterial color="#dce4ee" roughness={0.26} metalness={0.85} />
-            </mesh>
-          </group>
-        ) : (
-          <group position={[-0.21, 0.37, 0.16]} rotation={[0.15, 0.35, 0.2]}>
-            <mesh rotation={[0, Math.PI / 2, -Math.PI / 2]} castShadow>
-              <torusGeometry args={[0.18, 0.02, 8, 16, Math.PI * 0.92]} />
-              <meshStandardMaterial color="#734926" roughness={0.78} />
-            </mesh>
-            <mesh position={[0, 0, -0.015]}>
-              <cylinderGeometry args={[0.005, 0.005, 0.35, 4]} />
-              <meshBasicMaterial color="#e2e8f0" />
-            </mesh>
-          </group>
-        )}
-      </group>
-    </group>
-  );
+/** Shortest-arc yaw (radians) for a world-space direction on the XZ plane (model front = +Z). */
+function yawFromDelta(dx, dz) {
+  return Math.atan2(dx, dz);
 }
 
 /**
@@ -449,6 +358,7 @@ export function TokenPiece({
   isAnimating = false,
   lastMoveEvent = null,
   lastAttack = null,
+  lastBoardEffect = null,
   onSelectAlly,
   onHoverTile,
   onAttackTarget,
@@ -458,6 +368,11 @@ export function TokenPiece({
 }) {
   const groupRef = useRef(null);
   const tiltRef = useRef(null);
+  const facingRef = useRef(null);
+  const facingTargetRef = useRef(null);
+  const flashRef = useRef(null);
+  const flashMatRef = useRef(null);
+  const flashStateRef = useRef({ id: null, elapsed: 0, duration: 0.42, active: false });
   const initializedRef = useRef(false);
 
   // Mutable animation state inside useFrame (zero React re-renders per frame)
@@ -484,6 +399,14 @@ export function TokenPiece({
   const [targetX, , targetZ] = gridToWorld(position.x, position.z, 0);
   const targetY = sampleContinuousGroundY(grid, targetX, targetZ);
   const defaultFacingY = unit.isEnemy ? -Math.PI * 0.35 : Math.PI * 0.35;
+  const monsterSpec = unit.isEnemy ? getCachedMonsterSpec(unit) : null;
+  const hitRadius = monsterSpec?.hitbox.radius ?? 0.42;
+  const hitHeight = monsterSpec?.hitbox.height ?? 1.0;
+  const labelHeight = monsterSpec?.labelHeight ?? 1.34;
+  const bobPhase = useMemo(
+    () => (unit.id ? unit.id.charCodeAt(unit.id.length - 1) * 0.9 : 0),
+    [unit.id]
+  );
 
   // Trigger step-by-step tabletop hop sequence when this unit moves
   useEffect(() => {
@@ -519,6 +442,13 @@ export function TokenPiece({
       lastAttack.attackerId === unit.id &&
       lastAttack.id !== lungeStateRef.current.attackId
     ) {
+      if (lastAttack.fromPos && lastAttack.toPos) {
+        const [ffx, , ffz] = gridToWorld(lastAttack.fromPos.x, lastAttack.fromPos.z, 0);
+        const [ttx, , ttz] = gridToWorld(lastAttack.toPos.x, lastAttack.toPos.z, 0);
+        if (Math.hypot(ttx - ffx, ttz - ffz) > 0.01) {
+          facingTargetRef.current = yawFromDelta(ttx - ffx, ttz - ffz);
+        }
+      }
       const isMelee =
         lastAttack.weapon?.type === 'melee' || (lastAttack.weapon?.range ?? 5) <= 10;
       if (isMelee && lastAttack.fromPos && lastAttack.toPos) {
@@ -538,6 +468,28 @@ export function TokenPiece({
       }
     }
   }, [lastAttack, unit.id]);
+
+  // Damage flash + recoil when this unit is struck by a weapon or damaging spell
+  useEffect(() => {
+    if (
+      lastAttack &&
+      lastAttack.defenderId === unit.id &&
+      lastAttack.id !== flashStateRef.current.id &&
+      lastAttack.result?.hit
+    ) {
+      flashStateRef.current = { id: lastAttack.id, elapsed: 0, duration: 0.42, active: true };
+    }
+  }, [lastAttack, unit.id]);
+
+  useEffect(() => {
+    if (!lastBoardEffect || lastBoardEffect.id === flashStateRef.current.id) return;
+    const struck = (lastBoardEffect.impacts || []).some(
+      (imp) => imp.unitId === unit.id && !imp.isHeal && imp.hit !== false && (imp.amount ?? 1) > 0
+    );
+    if (struck && lastBoardEffect.kind === 'spell') {
+      flashStateRef.current = { id: lastBoardEffect.id, elapsed: 0, duration: 0.42, active: true };
+    }
+  }, [lastBoardEffect, unit.id]);
 
   // Reset defeat sink when battle resets
   useEffect(() => {
@@ -591,6 +543,25 @@ export function TokenPiece({
         groupRef.current.visible = false;
       }
       return;
+    }
+
+    // 1b. Smooth facing lerp toward movement direction / attacked target (miniatures only)
+    if (facingRef.current) {
+      if (facingTargetRef.current === null) {
+        facingRef.current.rotation.y = defaultFacingY;
+        facingTargetRef.current = defaultFacingY;
+      }
+      const curHop = hopStateRef.current;
+      if (curHop.active && curHop.worldWaypoints.length >= 2) {
+        const sa = curHop.worldWaypoints[Math.min(curHop.segIndex, curHop.worldWaypoints.length - 2)];
+        const sb = curHop.worldWaypoints[Math.min(curHop.segIndex + 1, curHop.worldWaypoints.length - 1)];
+        if (Math.hypot(sb.wx - sa.wx, sb.wz - sa.wz) > 0.01) {
+          facingTargetRef.current = yawFromDelta(sb.wx - sa.wx, sb.wz - sa.wz);
+        }
+      }
+      let diff = facingTargetRef.current - facingRef.current.rotation.y;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      facingRef.current.rotation.y += diff * Math.min(1, delta * 11);
     }
 
     // 2. Step-by-Step Parabolic Tabletop Hop Movement (0.35-unit peak hop per square)
@@ -650,8 +621,26 @@ export function TokenPiece({
     }
 
     groupRef.current.position.set(baseX + lungeX, baseY + hopArcY + lungeY, baseZ + lungeZ);
+
+    // 4. Damage flash overlay + brief recoil shake
+    let recoilX = 0;
+    const flash = flashStateRef.current;
+    if (flash.active) {
+      flash.elapsed += delta;
+      const fp = flash.elapsed / flash.duration;
+      if (fp >= 1) {
+        flash.active = false;
+        if (flashRef.current) flashRef.current.visible = false;
+      } else {
+        const pulse = Math.sin(fp * Math.PI);
+        if (flashRef.current) flashRef.current.visible = true;
+        if (flashMatRef.current) flashMatRef.current.opacity = pulse * 0.55;
+        recoilX = Math.sin(fp * 46) * 0.035 * (1 - fp);
+      }
+    }
     if (tiltRef.current) {
       tiltRef.current.rotation.z = hopPitchZ;
+      tiltRef.current.position.x = recoilX;
     }
   });
 
@@ -743,16 +732,38 @@ export function TokenPiece({
         selectedMode !== 'move' && <PulsingCrimsonRing />}
 
       <group ref={tiltRef}>
-        {unit.isEnemy && !unit.isBossMedallion && !unit.portrait ? (
-          <group rotation={[0, defaultFacingY, 0]}>
-            <GoblinMiniature unit={unit} isDefeated={isDefeated} />
+        {monsterSpec ? (
+          <group ref={facingRef}>
+            <MonsterMiniature spec={monsterSpec} isDefeated={isDefeated} phase={bobPhase} />
           </group>
         ) : (
           <PortraitMedallionPawn unit={unit} />
         )}
+
+        {/* Damage flash overlay (additive red), sized to the unit's uniform hit-cylinder */}
+        <mesh
+          ref={flashRef}
+          visible={false}
+          position={[0, hitHeight / 2 + 0.04, 0]}
+          raycast={NO_RAYCAST}
+          renderOrder={5}
+        >
+          <cylinderGeometry args={[hitRadius * 0.92, hitRadius * 0.92, hitHeight, 16]} />
+          <meshBasicMaterial
+            ref={flashMatRef}
+            color="#ff3b30"
+            transparent
+            opacity={0}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+            toneMapped={false}
+          />
+        </mesh>
       </group>
 
-      {isDamaged && <FloatingHealthBar hp={unit.hp} maxHp={unit.maxHp} y={1.26} />}
+      {isDamaged && (
+        <FloatingHealthBar hp={unit.hp} maxHp={unit.maxHp} y={labelHeight - 0.08} />
+      )}
     </group>
   );
 }
@@ -772,6 +783,7 @@ export function TokenLayer({
   isAnimating = false,
   lastMoveEvent = null,
   lastAttack = null,
+  lastBoardEffect = null,
   selectAlly,
   setHoveredTile,
   attackTarget,
@@ -801,6 +813,7 @@ export function TokenLayer({
             isAnimating={isAnimating}
             lastMoveEvent={lastMoveEvent}
             lastAttack={lastAttack}
+            lastBoardEffect={lastBoardEffect}
             onSelectAlly={selectAlly}
             onHoverTile={setHoveredTile}
             onAttackTarget={attackTarget}
