@@ -6,6 +6,7 @@ import {
 import { BIOME_REGISTRY, BIOME_IDS } from './engine/biomeRegistry.js';
 import { generateEncounterMap } from './engine/mapGenerator.js';
 import { useTacticalBattle } from './engine/tacticalController.js';
+import { useTacticalCombatSfx } from './audio/useTacticalCombatSfx.js';
 import { DioramaCanvas } from './scene/DioramaCanvas.jsx';
 import { TacticalHud, BattleOutcomeModal } from './ui/TacticalHud.jsx';
 
@@ -47,6 +48,8 @@ export function TacticalEncounter({
     onRoundStart,
     onBattleComplete,
   });
+
+  useTacticalCombatSfx(battle);
 
   const defeatDispatchedRef = useRef(false);
   useEffect(() => {

@@ -1,5 +1,6 @@
-import { useMemo, useEffect } from 'react';
+import { useMemo, useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
 import { getCell, coordKey } from '../engine/gridEngine.js';
 import {
   getBiomeConfig,
@@ -9,6 +10,8 @@ import {
 import { gridToWorld, ELEVATION_WORLD_SCALE } from './sceneCoords.js';
 import { createBattleMatDataTexture } from './proceduralTextures.js';
 import { applySceneTheme } from '../engine/scenePresets.js';
+import { isTouchPointerEvent } from '../engine/touchInteraction.js';
+import { canCastSpellAtTile, parseSpellTacticalProfile } from '../engine/spellTemplates.js';
 
 const NO_RAYCAST = () => null;
 
@@ -107,6 +110,52 @@ function TileCornerBrackets({
 }
 
 /**
+ * Pulsing golden confirmation ring shown on a touch-previewed tile or target (`pendingTouchAction`).
+ */
+function TouchConfirmationRing({ grid, tile }) {
+  const ringRef = useRef(null);
+  const matRef = useRef(null);
+  const [wx, , wz] = gridToWorld(tile.x, tile.z, 0);
+  const wy = sampleContinuousGroundY(grid, wx, wz);
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    const s = 1 + Math.sin(t * 6.2) * 0.11;
+    if (ringRef.current) ringRef.current.scale.set(s, s, 1);
+    if (matRef.current) matRef.current.opacity = 0.78 + Math.sin(t * 6.2) * 0.22;
+  });
+
+  return (
+    <group position={[wx, wy, wz]} raycast={NO_RAYCAST}>
+      <mesh
+        ref={ringRef}
+        position={[0, 0.032, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        raycast={NO_RAYCAST}
+      >
+        <ringGeometry args={[0.37, 0.51, 36]} />
+        <meshBasicMaterial
+          ref={matRef}
+          color="#fbbf24"
+          transparent
+          opacity={0.92}
+          side={THREE.DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      <TileCornerBrackets
+        y={0.03}
+        color="#fde047"
+        size={0.96}
+        armLength={0.28}
+        thickness={0.042}
+        opacity={1}
+      />
+    </group>
+  );
+}
+
+/**
  * Renders ONE seamless 12x12 sculpted ground mesh with a 1024x1024 procedural
  * battle-mat DataTexture (inked 12x12 charcoal grid lines, mossy grass, organic dirt,
  * worn stone road, and recessed plunge pool) plus subtle 0.14 emerald move overlays.
@@ -119,8 +168,14 @@ export function TacticalGrid({
   unitPositions = {},
   activeUnitId,
   selectedMode = 'move',
+  selectedSpell = null,
+  selectedItem = null,
+  selectedFeature = null,
   hoveredTile,
   setHoveredTile,
+  pendingTouchAction = null,
+  handleBoardPointerAction,
+  gestureTracker = null,
   reachableTiles = [],
   hoveredPath = [],
   aoePreview = null,
@@ -206,20 +261,133 @@ export function TacticalGrid({
 
   const handlePointerMove = (e) => {
     e.stopPropagation();
+    if (isTouchPointerEvent(e)) return;
     const { x, z } = pointToCellCoords(e.point);
     setHoveredTile?.((prev) => (prev && prev.x === x && prev.z === z ? prev : { x, z }));
   };
 
   const handlePointerOut = (e) => {
     e.stopPropagation();
+    if (isTouchPointerEvent(e) || pendingTouchAction?.tile) return;
     setHoveredTile?.(null);
+  };
+
+  const buildTileCandidate = ({ x, z }) => {
+    const key = coordKey(x, z);
+    const occupant = unitByCoord.get(key);
+    const actorPos = activeUnit ? unitPositions[activeUnit.id] : null;
+
+    if (selectedMode === 'spell') {
+      if (occupant && validTargetSet.has(occupant.id)) {
+        return {
+          kind: 'spell',
+          mode: 'spell',
+          spellId: selectedSpell?.id || null,
+          targetUnitId: occupant.id,
+          tile: { x, z },
+        };
+      }
+      if (selectedSpell && actorPos) {
+        const prof = selectedSpell.tactical || parseSpellTacticalProfile(selectedSpell);
+        if (prof.isAoE && canCastSpellAtTile(grid, actorPos, { x, z }, prof)) {
+          return {
+            kind: 'spell',
+            mode: 'spell',
+            spellId: selectedSpell.id || null,
+            targetUnitId: null,
+            tile: { x, z },
+          };
+        }
+      }
+      return null;
+    }
+
+    if (selectedMode === 'item') {
+      if (occupant && validTargetSet.has(occupant.id)) {
+        return {
+          kind: 'item',
+          mode: 'item',
+          itemId: selectedItem?.id || null,
+          targetUnitId: occupant.id,
+          tile: { x, z },
+        };
+      }
+    }
+
+    if (selectedMode === 'skill') {
+      if (occupant && validTargetSet.has(occupant.id)) {
+        return {
+          kind: 'skill',
+          mode: 'skill',
+          featureId: selectedFeature?.id || null,
+          targetUnitId: occupant.id,
+          tile: { x, z },
+        };
+      }
+    }
+
+    if (occupant && !occupant.isEnemy && occupant.hp > 0) {
+      return {
+        kind: 'select_ally',
+        mode: selectedMode,
+        targetUnitId: occupant.id,
+        tile: { x, z },
+      };
+    }
+
+    if (selectedMode === 'move' && reachableKeySet.has(key)) {
+      return {
+        kind: 'move',
+        mode: 'move',
+        targetUnitId: null,
+        tile: { x, z },
+      };
+    }
+
+    if (
+      occupant &&
+      occupant.hp > 0 &&
+      validTargetSet.has(occupant.id) &&
+      (selectedMode === 'melee' || selectedMode === 'ranged')
+    ) {
+      return {
+        kind: 'attack',
+        mode: selectedMode,
+        targetUnitId: occupant.id,
+        tile: { x, z },
+      };
+    }
+
+    return null;
   };
 
   const handleClick = (e) => {
     e.stopPropagation();
     if (!isAllyTurn || isAnimating) return;
 
+    const gesture = gestureTracker
+      ? gestureTracker.inspectClick(e)
+      : {
+          pointerType: isTouchPointerEvent(e) ? 'touch' : 'mouse',
+          dragDeltaPx: 0,
+          multiTouch: false,
+          suppressed: false,
+        };
+    if (gesture.suppressed) return;
+
     const { x, z } = pointToCellCoords(e.point);
+
+    if (handleBoardPointerAction) {
+      const candidate = buildTileCandidate({ x, z });
+      handleBoardPointerAction({
+        pointerType: gesture.pointerType,
+        dragDeltaPx: gesture.dragDeltaPx,
+        multiTouch: gesture.multiTouch,
+        candidate,
+      });
+      return;
+    }
+
     const key = coordKey(x, z);
     const occupant = unitByCoord.get(key);
 
@@ -365,6 +533,11 @@ export function TacticalGrid({
           </group>
         );
       })()}
+
+      {/* Pulsing Gold Confirmation Ring for Touch Preview (`pendingTouchAction`) */}
+      {pendingTouchAction?.tile && (
+        <TouchConfirmationRing grid={grid} tile={pendingTouchAction.tile} />
+      )}
 
       {/* Spell / AoE Hover Template Highlights (Color-matched to damageType) */}
       {aoePreview &&

@@ -5,6 +5,8 @@ import { gridToWorld } from './sceneCoords.js';
 import { sampleContinuousGroundY } from './TacticalGrid.jsx';
 import { createPortraitFallbackDataTexture } from './proceduralTextures.js';
 import { resolveMonsterVisualSpec } from '../engine/monsterBestiary.js';
+import { isTouchPointerEvent } from '../engine/touchInteraction.js';
+import { canCastSpellAtTile, parseSpellTacticalProfile } from '../engine/spellTemplates.js';
 import { MonsterMiniature } from './MonsterMiniatures.jsx';
 
 const NO_RAYCAST = () => null;
@@ -349,16 +351,23 @@ export function TokenPiece({
   grid,
   unit,
   position,
+  actorPos = null,
   turnPhase = 'party',
   unitTurn = null,
   isActive = false,
   isValidTarget = false,
   selectedMode = 'move',
+  selectedSpell = null,
+  selectedItem = null,
+  selectedFeature = null,
   isPlayerControlledTurn = true,
   isAnimating = false,
   lastMoveEvent = null,
   lastAttack = null,
   lastBoardEffect = null,
+  pendingTouchAction = null,
+  handleBoardPointerAction,
+  gestureTracker = null,
   onSelectAlly,
   onHoverTile,
   onAttackTarget,
@@ -664,6 +673,7 @@ export function TokenPiece({
       onPointerOver={(e) => {
         if (isDefeated && !canInteractDeadAlly) return;
         e.stopPropagation();
+        if (isTouchPointerEvent(e)) return;
         onHoverTile?.({ x: position.x, z: position.z });
         if (
           typeof document !== 'undefined' &&
@@ -680,6 +690,7 @@ export function TokenPiece({
         if (typeof document !== 'undefined') {
           document.body.style.cursor = 'auto';
         }
+        if (isTouchPointerEvent(e) || pendingTouchAction?.tile) return;
         onHoverTile?.((prev) =>
           prev && prev.x === position.x && prev.z === position.z ? null : prev
         );
@@ -687,6 +698,87 @@ export function TokenPiece({
       onClick={(e) => {
         if ((isDefeated && !canInteractDeadAlly) || isAnimating) return;
         e.stopPropagation();
+
+        const gesture = gestureTracker
+          ? gestureTracker.inspectClick(e)
+          : {
+              pointerType: isTouchPointerEvent(e) ? 'touch' : 'mouse',
+              dragDeltaPx: 0,
+              multiTouch: false,
+              suppressed: false,
+            };
+        if (gesture.suppressed) return;
+
+        if (handleBoardPointerAction) {
+          const tile = { x: position.x, z: position.z };
+          let candidate = null;
+
+          if (isPlayerControlledTurn && selectedMode === 'spell') {
+            if (isValidTarget) {
+              candidate = {
+                kind: 'spell',
+                mode: 'spell',
+                spellId: selectedSpell?.id || null,
+                targetUnitId: unit.id,
+                tile,
+              };
+            } else if (selectedSpell && actorPos) {
+              const prof = selectedSpell.tactical || parseSpellTacticalProfile(selectedSpell);
+              if (prof.isAoE && canCastSpellAtTile(grid, actorPos, tile, prof)) {
+                candidate = {
+                  kind: 'spell',
+                  mode: 'spell',
+                  spellId: selectedSpell.id || null,
+                  targetUnitId: null,
+                  tile,
+                };
+              }
+            }
+          } else if (isPlayerControlledTurn && selectedMode === 'item' && isValidTarget) {
+            candidate = {
+              kind: 'item',
+              mode: 'item',
+              itemId: selectedItem?.id || null,
+              targetUnitId: unit.id,
+              tile,
+            };
+          } else if (isPlayerControlledTurn && selectedMode === 'skill' && isValidTarget) {
+            candidate = {
+              kind: 'skill',
+              mode: 'skill',
+              featureId: selectedFeature?.id || null,
+              targetUnitId: unit.id,
+              tile,
+            };
+          } else if (!unit.isEnemy && turnPhase === 'party') {
+            candidate = {
+              kind: 'select_ally',
+              mode: selectedMode,
+              targetUnitId: unit.id,
+              tile,
+            };
+          } else if (
+            !isDefeated &&
+            isPlayerControlledTurn &&
+            isValidTarget &&
+            (selectedMode === 'melee' || selectedMode === 'ranged')
+          ) {
+            candidate = {
+              kind: 'attack',
+              mode: selectedMode,
+              targetUnitId: unit.id,
+              tile,
+            };
+          }
+
+          handleBoardPointerAction({
+            pointerType: gesture.pointerType,
+            dragDeltaPx: gesture.dragDeltaPx,
+            multiTouch: gesture.multiTouch,
+            candidate,
+          });
+          return;
+        }
 
         if (isPlayerControlledTurn && selectedMode === 'spell') {
           if (isValidTarget) {
@@ -780,10 +872,16 @@ export function TokenLayer({
   activeUnitId,
   validTargetIds = [],
   selectedMode = 'move',
+  selectedSpell = null,
+  selectedItem = null,
+  selectedFeature = null,
   isAnimating = false,
   lastMoveEvent = null,
   lastAttack = null,
   lastBoardEffect = null,
+  pendingTouchAction = null,
+  handleBoardPointerAction,
+  gestureTracker = null,
   selectAlly,
   setHoveredTile,
   attackTarget,
@@ -793,6 +891,7 @@ export function TokenLayer({
 }) {
   const validTargetSet = useMemo(() => new Set(validTargetIds), [validTargetIds]);
   const isPlayerControlledTurn = turnPhase === 'party';
+  const actorPos = activeUnitId ? unitPositions[activeUnitId] || null : null;
 
   return (
     <group name="tabletop-tokens">
@@ -804,16 +903,23 @@ export function TokenLayer({
             grid={grid}
             unit={unit}
             position={unitPositions[unit.id]}
+            actorPos={actorPos}
             turnPhase={turnPhase}
             unitTurn={unitTurnState[unit.id]}
             isActive={unit.id === activeUnitId}
             isValidTarget={validTargetSet.has(unit.id)}
             selectedMode={selectedMode}
+            selectedSpell={selectedSpell}
+            selectedItem={selectedItem}
+            selectedFeature={selectedFeature}
             isPlayerControlledTurn={isPlayerControlledTurn}
             isAnimating={isAnimating}
             lastMoveEvent={lastMoveEvent}
             lastAttack={lastAttack}
             lastBoardEffect={lastBoardEffect}
+            pendingTouchAction={pendingTouchAction}
+            handleBoardPointerAction={handleBoardPointerAction}
+            gestureTracker={gestureTracker}
             onSelectAlly={selectAlly}
             onHoverTile={setHoveredTile}
             onAttackTarget={attackTarget}
