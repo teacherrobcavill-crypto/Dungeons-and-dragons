@@ -2,6 +2,8 @@ import { useMemo, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { getBiomeConfig } from '../engine/biomeRegistry.js';
+import { applySceneTheme } from '../engine/scenePresets.js';
+import { ScenePointLights } from './SetPieces.jsx';
 import { gridToWorld } from './sceneCoords.js';
 
 const NO_RAYCAST = () => null;
@@ -361,8 +363,13 @@ function BiomeParticles({ weather = 'rain', color = '#a8cbff' }) {
 /**
  * Dynamic Biome Diorama Lighting, Fixtures, Wisps & Weather (`forest`, `cavern`, `crypt`, `volcano`).
  */
-export function Atmosphere({ environment = 'forest' }) {
-  const biome = useMemo(() => getBiomeConfig(environment), [environment]);
+export function Atmosphere({ environment = 'forest', theme = null }) {
+  const biome = useMemo(
+    () => applySceneTheme(getBiomeConfig(environment), theme),
+    [environment, theme]
+  );
+  // Bespoke scene presets replace the two default thoroughfare fixtures with themed point lights.
+  const showFixtures = !theme || theme.fixtures === true;
   const L = biome.lighting;
 
   const [l1x, , l1z] = gridToWorld(5.35, 4.45, 0);
@@ -405,20 +412,27 @@ export function Atmosphere({ environment = 'forest' }) {
       <directionalLight position={[12, 13, 12]} intensity={L.fillIntensity} color={L.fillColor} />
 
       {/* Two Biome-Specific Thoroughfare Light Fixtures */}
-      <BiomeLightFixture
-        fixtureType={L.fixtureType}
-        color={L.fixtureColor}
-        position={[l1x, 0.02, l1z]}
-        armRotationY={0}
-        flickerSeed={1.1}
-      />
-      <BiomeLightFixture
-        fixtureType={L.fixtureType}
-        color={L.fixtureColor}
-        position={[l2x, 0.02, l2z]}
-        armRotationY={Math.PI}
-        flickerSeed={4.3}
-      />
+      {showFixtures && (
+        <>
+          <BiomeLightFixture
+            fixtureType={L.fixtureType}
+            color={L.fixtureColor}
+            position={[l1x, 0.02, l1z]}
+            armRotationY={0}
+            flickerSeed={1.1}
+          />
+          <BiomeLightFixture
+            fixtureType={L.fixtureType}
+            color={L.fixtureColor}
+            position={[l2x, 0.02, l2z]}
+            armRotationY={Math.PI}
+            flickerSeed={4.3}
+          />
+        </>
+      )}
+
+      {/* Scene-preset torches, braziers, arcane glow & magma point lights */}
+      <ScenePointLights theme={theme} />
 
       {/* 5 Floating Biome Wisps / Bioluminescent Spores / Magma Sparks */}
       {wispAnchors.map((anchor, idx) => (

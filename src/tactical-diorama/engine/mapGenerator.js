@@ -8,6 +8,7 @@ import {
 } from './gridEngine.js';
 import { getBiomeConfig, resolveBiomeId } from './biomeRegistry.js';
 import { buildForestAmbushMap } from './mockEncounter.js';
+import { getScenePresetById, buildPresetGrid } from './scenePresets.js';
 
 /**
  * Deterministic 32-bit FNV-1a string hash for seeding battlefield generation.
@@ -116,6 +117,11 @@ export function generateEncounterMap({
   terrainFeature = '',
   preset = null,
 } = {}) {
+  // Phase 6C: bespoke scene-matched battlefields (falls through to the procedural generator otherwise)
+  const registeredPreset = getScenePresetById(preset);
+  if (registeredPreset) {
+    return buildPresetGrid(registeredPreset);
+  }
   if (preset === 'triboar_ambush' || seed === 'triboar_goblin_ambush') {
     return buildForestAmbushMap();
   }

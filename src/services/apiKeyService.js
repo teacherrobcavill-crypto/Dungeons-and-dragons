@@ -1,6 +1,8 @@
 // API Key Management Service
 // Stores user-provided Gemini API key in localStorage
 
+import { GoogleGenerativeAI } from '@google/generative-ai';
+
 const STORAGE_KEY = 'mythicbot_gemini_api_key';
 
 const hasLocalStorage = () => typeof window !== 'undefined' && typeof localStorage !== 'undefined';
@@ -74,9 +76,6 @@ export const validateApiKey = async (key) => {
     }
 
     try {
-        // Import the Gemini library dynamically
-        const { GoogleGenerativeAI } = await import('@google/generative-ai');
-
         const genAI = new GoogleGenerativeAI(key);
         const geminiModel = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 

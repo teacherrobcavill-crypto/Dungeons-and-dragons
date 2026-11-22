@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import { getBiomeConfig } from '../engine/biomeRegistry.js';
+import { applySceneTheme } from '../engine/scenePresets.js';
 import { TavernTable } from './TavernTable.jsx';
 import { TacticalGrid } from './TacticalGrid.jsx';
 import { TokenLayer } from './TokenPiece.jsx';
@@ -55,7 +56,11 @@ function canUseWebGL() {
 export function DioramaCanvas({ battle, children, overlay }) {
   const controlsRef = useRef(null);
   const environment = battle?.environment || 'forest';
-  const biome = useMemo(() => getBiomeConfig(environment), [environment]);
+  const sceneTheme = battle?.sceneTheme || null;
+  const biome = useMemo(
+    () => applySceneTheme(getBiomeConfig(environment), sceneTheme),
+    [environment, sceneTheme]
+  );
   const webglAvailable = useMemo(() => canUseWebGL(), []);
 
   const handleZoom = (factor) => {
@@ -116,7 +121,7 @@ export function DioramaCanvas({ battle, children, overlay }) {
         />
 
         {/* Dynamic Biome Lighting, Fixtures, Wisps & Weather */}
-        <Atmosphere environment={environment} />
+        <Atmosphere environment={environment} theme={sceneTheme} />
 
         {/* Warm Varnished Walnut Tavern Table */}
         <TavernTable />
@@ -126,6 +131,7 @@ export function DioramaCanvas({ battle, children, overlay }) {
             {/* Seamless 12x12 Sculpted Ground Mesh + 1024x1024 Biome Battle Mat */}
             <TacticalGrid
               environment={environment}
+              theme={sceneTheme}
               grid={battle.grid}
               units={battle.units}
               unitPositions={battle.unitPositions}
@@ -147,7 +153,7 @@ export function DioramaCanvas({ battle, children, overlay }) {
             />
 
             {/* Dynamic 3D Biome Props, Corner Landmark & Walnut Rim Dressing */}
-            <EnvironmentProps grid={battle.grid} environment={environment} />
+            <EnvironmentProps grid={battle.grid} environment={environment} theme={sceneTheme} />
 
             {/* Clickable Ally Medallion Pawns & Painted 3D Goblin Miniatures */}
             <TokenLayer

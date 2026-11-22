@@ -2,6 +2,8 @@ import { useMemo, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { getBiomeConfig } from '../engine/biomeRegistry.js';
+import { applySceneTheme } from '../engine/scenePresets.js';
+import { SceneSetPieces } from './SetPieces.jsx';
 import { gridToWorld } from './sceneCoords.js';
 import { sampleContinuousGroundY } from './TacticalGrid.jsx';
 import {
@@ -1098,7 +1100,12 @@ function TavernRimProps({ environment = 'forest' }) {
  * 7. MAIN `<EnvironmentProps />` ORCHESTRATOR
  * ============================================================================ */
 
-export function EnvironmentProps({ grid, environment = 'forest' }) {
+export function EnvironmentProps({ grid, environment = 'forest', theme = null }) {
+  const themedBiome = useMemo(
+    () => applySceneTheme(getBiomeConfig(environment), theme),
+    [environment, theme]
+  );
+  const showCorner = theme ? theme.corner === true : true;
   const categorized = useMemo(() => {
     const trees = [];
     const stalagmites = [];
@@ -1193,7 +1200,7 @@ export function EnvironmentProps({ grid, environment = 'forest' }) {
       ))}
 
       {/* Back-Right Corner Landmark (Waterfall / Cave Cascade / Crypt Arch / Lava Fall) */}
-      <BiomeCornerLandmark environment={environment} />
+      {showCorner && <BiomeCornerLandmark environment={environment} />}
 
       {/* Centerpiece Half-Cover Props */}
       <CoveredSupplyWagon grid={grid} cells={categorized.wagons} />
@@ -1210,6 +1217,9 @@ export function EnvironmentProps({ grid, environment = 'forest' }) {
       {categorized.difficult.map((c) => (
         <DifficultTerrainProp key={`diff-${c.x}-${c.z}`} grid={grid} cell={c} />
       ))}
+
+      {/* Phase 6C scene set pieces: bridges, daises, landmark props, hoards, webs, torches */}
+      {theme && <SceneSetPieces grid={grid} theme={theme} biome={themedBiome} />}
 
       {/* Biome-Themed Walnut Ledge Props */}
       <TavernRimProps environment={environment} />
