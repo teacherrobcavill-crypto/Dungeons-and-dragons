@@ -733,6 +733,7 @@ export default function DungeonViewport3D({
     lootedNodes = [],
     searchedNodes = [],
     completedChoices = [],
+    latestMessage = null,
     cameraMode = 'firstPerson',
     onToggleCameraMode,
     onSelectNode,
@@ -783,6 +784,23 @@ export default function DungeonViewport3D({
         });
     }, [activeChamber]);
 
+    const handlePortalActivate = useCallback(
+        (targetNodeId) => {
+            if (!targetNodeId || combat?.active) return;
+            const choices = currentNode?.choices || [];
+            const freeExit = choices.find((c) => c.targetNodeId === targetNodeId && !c.dc);
+            if (!freeExit) {
+                const gatedChoice = choices.find((c) => c.targetNodeId === targetNodeId && c.dc);
+                if (gatedChoice && onSelectChoice) {
+                    onSelectChoice(gatedChoice);
+                    return;
+                }
+            }
+            onSelectNode?.(targetNodeId);
+        },
+        [combat?.active, currentNode, onSelectChoice, onSelectNode]
+    );
+
     const handleStepMove = useCallback(
         (direction) => {
             if (!activeChamber) return;
@@ -820,7 +838,7 @@ export default function DungeonViewport3D({
 
                 if (matchingExit && !combat?.active) {
                     soundService.play('portal');
-                    setTimeout(() => onSelectNode?.(matchingExit.targetNodeId), 20);
+                    setTimeout(() => handlePortalActivate(matchingExit.targetNodeId), 20);
                     return prev;
                 }
 
@@ -842,7 +860,7 @@ export default function DungeonViewport3D({
                 };
             });
         },
-        [activeChamber, searchedNodes, combat?.active, onSelectNode]
+        [activeChamber, searchedNodes, combat?.active, handlePortalActivate]
     );
 
     const handleStepRotate = useCallback((deltaYaw) => {
@@ -1558,7 +1576,7 @@ export default function DungeonViewport3D({
                 const data = hits[0].object.userData;
                 if (data?.type === 'portal' && data.targetNodeId && !combat?.active) {
                     soundService.play('portal');
-                    onSelectNode?.(data.targetNodeId);
+                    handlePortalActivate(data.targetNodeId);
                 } else if (data?.type === 'enemy' && data.enemy) {
                     if (combat?.active) {
                         if (onSelectEnemy) {
@@ -1686,7 +1704,7 @@ export default function DungeonViewport3D({
         isBattleArena,
         selectedEnemyId,
         onSelectEnemy,
-        onSelectNode,
+        handlePortalActivate,
         onTriggerEncounter,
         onWeaponAttack
     ]);
@@ -1798,6 +1816,7 @@ export default function DungeonViewport3D({
                     lootedNodes={lootedNodes}
                     searchedNodes={searchedNodes}
                     completedChoices={completedChoices}
+                    latestMessage={latestMessage}
                     inCombat={Boolean(combat?.active)}
                     cameraMode={cameraMode}
                     onToggleCameraMode={onToggleCameraMode}
@@ -1805,6 +1824,7 @@ export default function DungeonViewport3D({
                     onStepMove={handleStepMove}
                     onStepRotate={handleStepRotate}
                     onSelectNode={onSelectNode}
+                    onActivatePortal={handlePortalActivate}
                     onSelectChoice={onSelectChoice}
                     onTriggerEncounter={onTriggerEncounter}
                     onLootRoom={onLootRoom}

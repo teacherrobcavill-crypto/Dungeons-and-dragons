@@ -225,6 +225,8 @@ export function gameReducer(state, action) {
                 lootedNodes: [],
                 defeatedNodes: [],
                 disarmedNodes: [],
+                completedChoices: [],
+                pendingRoll: null,
                 combat: null
             };
         }

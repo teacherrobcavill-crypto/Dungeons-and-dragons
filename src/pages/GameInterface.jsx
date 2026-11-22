@@ -409,7 +409,6 @@ export default function GameInterface() {
         soundService.play('click');
 
         const choiceKey = `${currentNodeId || currentNode?.id || 'node'}:${choice.id || choice.label}`;
-        markChoiceCompleted(choiceKey);
 
         addChatMessage({
             type: 'user',
@@ -417,13 +416,13 @@ export default function GameInterface() {
             timestamp: new Date().toISOString()
         });
 
-        // 1. Direct Room Movement (no check required)
+        // 1. Direct Room Movement (no check required — always repeatable)
         if (choice.type === 'move' || (choice.targetNodeId && !choice.dc)) {
             handleSelectNode(choice.targetNodeId);
             return;
         }
 
-        // 2. Rest Choice
+        // 2. Rest Choice (always repeatable)
         if (choice.type === 'rest') {
             handleShortRest();
             return;
@@ -472,6 +471,11 @@ export default function GameInterface() {
         });
 
         const succeeded = roll.isCrit || (!roll.isFumble && roll.total >= dc);
+        // Mark one-time skill/search/puzzle/social choices completed; allow retrying failed skill-gated exits
+        if (!choice.targetNodeId || succeeded) {
+            markChoiceCompleted(choiceKey);
+        }
+
         if (succeeded) {
             soundService.play('critical');
         } else {
@@ -1051,7 +1055,9 @@ export default function GameInterface() {
 
         let workingEnemies = [...state.combat.enemies];
         let currentCompanions = [...(state.companions || [])];
-        const newFeedEntries = [];
+        let runningFeed = [...(state.combat.rollingFeed || [])];
+        let runningPlayerHp = character.hp;
+        let runningDeathFailures = character.deathSaves?.failures || 0;
 
         // 1. Party Companions take their combat turns sequentially
         for (const comp of currentCompanions) {
@@ -1063,11 +1069,12 @@ export default function GameInterface() {
             const livingTargets = workingEnemies.filter((e) => e.hp > 0);
             if (livingTargets.length === 0) break;
 
-            const compTurn = resolveCompanionTurn(comp, workingEnemies, character);
+            const compTurn = resolveCompanionTurn(comp, workingEnemies, { ...character, hp: runningPlayerHp });
             if (!compTurn) continue;
 
             if (compTurn.type === 'heal') {
                 updateHp(compTurn.healAmount);
+                runningPlayerHp = Math.min(character.maxHp || 10, Math.max(0, runningPlayerHp) + compTurn.healAmount);
                 const feedItem = {
                     id: `comp-heal-${Date.now()}-${Math.random()}`,
                     type: 'companion_heal',
@@ -1076,7 +1083,8 @@ export default function GameInterface() {
                     rollText: `+${compTurn.healAmount} HP`,
                     timestamp: Date.now()
                 };
-                newFeedEntries.push(feedItem);
+                runningFeed = [...runningFeed, feedItem].slice(-30);
+                updateCombat({ rollingFeed: runningFeed });
                 addChatMessage({
                     type: 'combat',
                     subtype: 'companion_heal',
@@ -1102,7 +1110,6 @@ export default function GameInterface() {
                             ? { ...e, hp: Math.max(0, e.hp - compTurn.damage) }
                             : e
                     );
-                    updateCombat({ enemies: workingEnemies });
                 }
 
                 const compNarrative = describeCompanionCombatAction({
@@ -1134,7 +1141,8 @@ export default function GameInterface() {
                     damage: compTurn.damage,
                     timestamp: Date.now()
                 };
-                newFeedEntries.push(feedItem);
+                runningFeed = [...runningFeed, feedItem].slice(-30);
+                updateCombat({ enemies: workingEnemies, rollingFeed: runningFeed });
 
                 addChatMessage({
                     type: 'combat',
@@ -1168,7 +1176,6 @@ export default function GameInterface() {
         }
 
         // 2. Living Monsters take their 2024 MM turns sequentially
-        let totalPlayerDamageTaken = 0;
         let anyCompanionDamaged = false;
 
         const livingEnemiesAtRoundStart = workingEnemies.filter((e) => e.hp > 0);
@@ -1178,7 +1185,12 @@ export default function GameInterface() {
             const currentEnemyState = workingEnemies.find((e) => e.instanceId === enemy.instanceId);
             if (!currentEnemyState || currentEnemyState.hp <= 0) continue;
 
-            const mTurn = resolveMonsterTurn(currentEnemyState, character, derivedStats, currentCompanions);
+            const mTurn = resolveMonsterTurn(
+                currentEnemyState,
+                { ...character, hp: runningPlayerHp },
+                derivedStats,
+                currentCompanions
+            );
             if (!mTurn) continue;
 
             let narrativeResult;
@@ -1226,7 +1238,8 @@ export default function GameInterface() {
                 rollText: narrativeResult.rollText,
                 timestamp: Date.now()
             };
-            newFeedEntries.push(feedItem);
+            runningFeed = [...runningFeed, feedItem].slice(-30);
+            updateCombat({ rollingFeed: runningFeed });
 
             addChatMessage({
                 type: 'combat',
@@ -1245,39 +1258,40 @@ export default function GameInterface() {
 
             if (mTurn.isTargetPlayer) {
                 if (mTurn.damageToPlayer > 0) {
-                    const wasAlreadyDown = character.hp <= 0;
-                    totalPlayerDamageTaken += mTurn.damageToPlayer;
-                    if (character.hp - totalPlayerDamageTaken <= 0 && character.race === 'half-orc' && character.hp > 1) {
-                        updateHp(-(character.hp - 1));
+                    const wasAlreadyDown = runningPlayerHp <= 0;
+                    if (runningPlayerHp - mTurn.damageToPlayer <= 0 && character.race === 'half-orc' && runningPlayerHp > 1) {
+                        const appliedDmg = runningPlayerHp - 1;
+                        updateHp(-appliedDmg);
+                        runningPlayerHp = 1;
                     } else {
                         updateHp(-mTurn.damageToPlayer);
+                        runningPlayerHp = Math.max(0, runningPlayerHp - mTurn.damageToPlayer);
                         if (wasAlreadyDown) {
                             // Damage while at 0 HP = Death Save failure (2 failures if critical hit)
                             const failCount = mTurn.isCrit ? 2 : 1;
-                            const prevFailures = character.deathSaves?.failures || 0;
-                            const nextFailures = Math.min(3, prevFailures + failCount);
+                            runningDeathFailures = Math.min(3, runningDeathFailures + failCount);
                             const updatedSaves = {
                                 successes: character.deathSaves?.successes || 0,
-                                failures: nextFailures
+                                failures: runningDeathFailures
                             };
                             setDeathSaves(updatedSaves);
                             addChatMessage({
                                 type: 'combat',
                                 subtype: 'fatal_blow',
                                 title: `💀 COUP-DE-GRÂCE: ${currentEnemyState.name} strikes you while unconscious!`,
-                                text: `The blow inflicts ${failCount} Death Saving Throw failure${failCount > 1 ? 's' : ''}! (${nextFailures}/3 Failures)`,
+                                text: `The blow inflicts ${failCount} Death Saving Throw failure${failCount > 1 ? 's' : ''}! (${runningDeathFailures}/3 Failures)`,
                                 rollText: `${failCount} Death Failure${failCount > 1 ? 's' : ''}`,
                                 isNew: true,
                                 timestamp: new Date().toISOString()
                             });
-                            if (nextFailures >= 3) {
+                            if (runningDeathFailures >= 3) {
                                 soundService.playVoice('game-over', null, true);
                                 setIsDefeatModalOpen(true);
                                 setDefeatCause(`${currentEnemyState.name}'s coup-de-grâce struck you down while unconscious.`);
                                 setIsCombatResolving(false);
                                 return;
                             }
-                        } else if (character.hp - totalPlayerDamageTaken <= 0) {
+                        } else if (runningPlayerHp <= 0) {
                             soundService.playVoice('game-over', null, true);
                             addChatMessage({
                                 type: 'combat',
@@ -1350,7 +1364,7 @@ export default function GameInterface() {
 
         // Check if entire party is wiped out (player down + all companions down)
         const livingComps = currentCompanions.filter((c) => (c.hp !== undefined ? c.hp : (c.maxHp || 18)) > 0 && !c.isDead);
-        if (character.hp <= 0 && livingComps.length === 0) {
+        if (runningPlayerHp <= 0 && livingComps.length === 0) {
             soundService.playVoice('game-over', null, true);
             setIsDefeatModalOpen(true);
             setDefeatCause('Total Party Defeat: All heroes and party companions have fallen in battle.');
@@ -1358,15 +1372,13 @@ export default function GameInterface() {
             return;
         }
 
-        const updatedFeed = [...(state.combat.rollingFeed || []), ...newFeedEntries].slice(-30);
-
         updateCombat({
             enemies: workingEnemies,
             round: (state.combat.round || 1) + 1,
             actionUsed: false,
             bonusActionUsed: false,
             reactionUsed: false,
-            rollingFeed: updatedFeed
+            rollingFeed: runningFeed
         });
 
         setIsCombatResolving(false);
@@ -2198,6 +2210,7 @@ export default function GameInterface() {
                                 lootedNodes={state.lootedNodes}
                                 searchedNodes={state.searchedNodes}
                                 completedChoices={state.completedChoices || []}
+                                latestMessage={state.chatHistory.length > 0 ? state.chatHistory[state.chatHistory.length - 1] : null}
                                 cameraMode={cameraMode}
                                 onToggleCameraMode={() =>
                                     setCameraMode(cameraMode === 'firstPerson' ? 'isometric' : 'firstPerson')

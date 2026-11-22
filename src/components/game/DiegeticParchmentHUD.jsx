@@ -26,6 +26,7 @@ export default function DiegeticParchmentHUD({
     lootedNodes = [],
     searchedNodes = [],
     completedChoices = [],
+    latestMessage = null,
     inCombat = false,
     cameraMode = 'firstPerson',
     onToggleCameraMode,
@@ -33,6 +34,7 @@ export default function DiegeticParchmentHUD({
     onStepMove,
     onStepRotate,
     onSelectNode,
+    onActivatePortal,
     onSelectChoice,
     onTriggerEncounter,
     onLootRoom,
@@ -44,6 +46,9 @@ export default function DiegeticParchmentHUD({
     const [showMinimap, setShowMinimap] = useState(isDesktopDefault);
     const [showMobileStepper, setShowMobileStepper] = useState(false);
     const [ambientActive, setAmbientActive] = useState(Boolean(soundService.ambientEnabled));
+    const [dismissedMsgKey, setDismissedMsgKey] = useState(
+        latestMessage ? `${latestMessage.timestamp || ''}:${latestMessage.text || ''}` : null
+    );
 
     useEffect(() => {
         const unsub = soundService.subscribeAmbientState?.((st) => {
@@ -52,11 +57,25 @@ export default function DiegeticParchmentHUD({
         return () => unsub?.();
     }, []);
 
+    const isNodeSearched = searchedNodes.includes(currentNode?.id);
     const exits = currentChamber?.exits || [];
     const visibleExits = exits.filter(
-        (ex) => !ex.hiddenUntilSearched || searchedNodes.includes(currentNode?.id)
+        (ex) => !ex.hiddenUntilSearched || isNodeSearched
     );
-    const actionChoices = (currentNode?.choices || []).filter((c) => c.type !== 'move');
+    const actionChoices = (currentNode?.choices || []).filter(
+        (c) =>
+            c.type !== 'move' &&
+            (!c.targetNodeId || Boolean(c.dc)) &&
+            (!c.hiddenUntilSearched || isNodeSearched)
+    );
+
+    const latestMsgKey = latestMessage ? `${latestMessage.timestamp || ''}:${latestMessage.text || ''}` : null;
+    const showOutcomeToast = Boolean(
+        latestMessage &&
+        latestMessage.type !== 'user' &&
+        latestMsgKey &&
+        latestMsgKey !== dismissedMsgKey
+    );
 
     const hasUndefeatedEncounter =
         Boolean(currentNode?.encounter) &&
@@ -251,99 +270,133 @@ export default function DiegeticParchmentHUD({
                 </div>
             </div>
 
-            {/* Bottom Row: Compact Scene Actions + Stepper Pad */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-2 pb-[env(safe-area-inset-bottom)]">
-                {/* Bottom-Left: Contextual Scene Actions & Exits */}
-                <div className="pointer-events-auto flex-1 max-w-xl rounded-xl border border-amber-600/60 bg-slate-950/85 px-2.5 py-2 shadow-2xl backdrop-blur-md">
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap">
-                        {hasUndefeatedEncounter && (
-                            <button
-                                type="button"
-                                data-testid="hud-engage-encounter"
-                                onClick={() => onTriggerEncounter?.(currentNode.encounter)}
-                                className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-[11px] border border-red-300 shadow-md flex items-center gap-1 shrink-0 animate-pulse"
-                            >
-                                <span>⚔️</span>
-                                <span>Battle: {currentNode.encounter.title}</span>
-                            </button>
-                        )}
-
-                        {hasUnlootedTreasure && (
-                            <button
-                                type="button"
-                                data-testid="hud-loot-chamber"
-                                onClick={() => onLootRoom?.(currentNode)}
-                                className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-slate-950 font-extrabold text-[11px] border border-amber-200 shadow-md flex items-center gap-1 shrink-0"
-                            >
-                                <span>💰</span>
-                                <span>Loot ({currentNode.loot.gold || 0} gp)</span>
-                            </button>
-                        )}
-
-                        {actionChoices.slice(0, 3).map((choice) => {
-                            const choiceKey = `${currentNode?.id}:${choice.id}`;
-                            const isDone = completedChoices.includes(choiceKey);
-                            return (
-                                <button
-                                    key={choice.id}
-                                    type="button"
-                                    disabled={inCombat || (isDone && choice.type !== 'rest')}
-                                    data-testid={`hud-action-${choice.id}`}
-                                    onClick={() => onSelectChoice?.(choice)}
-                                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all flex items-center gap-1 shrink-0 ${
-                                        isDone && choice.type !== 'rest'
-                                            ? 'bg-stone-800/60 text-stone-400 border-stone-700 cursor-not-allowed'
-                                            : 'bg-amber-950/90 hover:bg-amber-800 text-amber-100 border-amber-500/60 active:scale-95'
-                                    }`}
-                                >
-                                    <span>
-                                        {choice.type === 'rest'
-                                            ? '⛺'
-                                            : choice.type === 'puzzle'
-                                                ? '🧩'
-                                                : choice.type === 'search'
-                                                    ? '🔍'
-                                                    : '🎲'}
-                                    </span>
-                                    <span className="truncate max-w-[155px]">
-                                        {choice.label.replace(/\s*\(.*?\)\s*$/, '')}
-                                    </span>
-                                </button>
-                            );
-                        })}
-
-                        {visibleExits.map((ex) => {
-                            const isVisited = visitedNodes.includes(ex.targetNodeId);
-                            return (
-                                <button
-                                    key={ex.targetNodeId}
-                                    type="button"
-                                    disabled={inCombat}
-                                    data-testid={`hud-portal-${ex.targetNodeId}`}
-                                    onClick={() => {
-                                        soundService.play('portal');
-                                        onSelectNode?.(ex.targetNodeId);
-                                    }}
-                                    className="px-2.5 py-1.5 rounded-lg bg-indigo-950/90 hover:bg-indigo-800 text-amber-200 border border-amber-400/70 text-[11px] font-extrabold shadow-md flex items-center gap-1 shrink-0 active:scale-95 transition-all"
-                                >
-                                    <span>🚪</span>
-                                    <span>{ex.targetTitle.replace(/^\d+\.\s*/, '')}</span>
-                                    <span className="text-[10px] text-amber-300/80">
-                                        {isVisited ? '✓' : '→'}
-                                    </span>
-                                </button>
-                            );
-                        })}
+            {/* Bottom Row: Outcome Toast + Compact Scene Actions + Stepper Pad */}
+            <div className="flex flex-col gap-1.5 pb-[env(safe-area-inset-bottom)]">
+                {showOutcomeToast && (
+                    <div
+                        data-testid="hud-outcome-toast"
+                        className="pointer-events-auto max-w-xl rounded-xl border border-amber-400/70 bg-slate-950/92 px-3 py-2 shadow-2xl backdrop-blur-md text-amber-50 flex items-start justify-between gap-2 animate-fade-in"
+                    >
+                        <p className="text-xs leading-snug line-clamp-3 whitespace-pre-line">
+                            {(latestMessage.text || '').replace(/\*\*/g, '')}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setDismissedMsgKey(latestMsgKey)}
+                            className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-200 text-[10px] font-bold shrink-0"
+                            title="Dismiss outcome"
+                        >
+                            ✕
+                        </button>
                     </div>
-                </div>
+                )}
 
-                {/* Bottom-Right: Grid-Stepper & Rotation Pad (Desktop always visible; Mobile toggleable via 🕹️) */}
-                <div
-                    data-testid="grid-stepper-controls"
-                    className={`pointer-events-auto rounded-xl border border-amber-700/80 bg-slate-950/90 p-1.5 shadow-2xl backdrop-blur-md flex-col items-center gap-1 self-end ${
-                        showMobileStepper ? 'flex' : 'hidden sm:flex'
-                    }`}
-                >
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-2">
+                    {/* Bottom-Left: Contextual Scene Actions & Exits */}
+                    <div className="pointer-events-auto flex-1 max-w-xl rounded-xl border border-amber-600/60 bg-slate-950/85 px-2.5 py-2 shadow-2xl backdrop-blur-md">
+                        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap">
+                            {hasUndefeatedEncounter && (
+                                <button
+                                    type="button"
+                                    data-testid="hud-engage-encounter"
+                                    onClick={() => onTriggerEncounter?.(currentNode.encounter)}
+                                    className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-[11px] border border-red-300 shadow-md flex items-center gap-1 shrink-0 animate-pulse"
+                                >
+                                    <span>⚔️</span>
+                                    <span>Battle: {currentNode.encounter.title}</span>
+                                </button>
+                            )}
+
+                            {hasUnlootedTreasure && (
+                                <button
+                                    type="button"
+                                    data-testid="hud-loot-chamber"
+                                    onClick={() => onLootRoom?.(currentNode)}
+                                    className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-slate-950 font-extrabold text-[11px] border border-amber-200 shadow-md flex items-center gap-1 shrink-0"
+                                >
+                                    <span>💰</span>
+                                    <span>Loot ({currentNode.loot.gold || 0} gp)</span>
+                                </button>
+                            )}
+
+                            {actionChoices.slice(0, 3).map((choice) => {
+                                const choiceKey = `${currentNode?.id || 'node'}:${choice.id || choice.label}`;
+                                const isRepeatable = choice.type === 'rest' || choice.type === 'combat';
+                                const isDone = !isRepeatable && completedChoices.includes(choiceKey);
+                                return (
+                                    <button
+                                        key={choice.id || choice.label}
+                                        type="button"
+                                        disabled={inCombat || isDone}
+                                        data-testid={`hud-action-${choice.id}`}
+                                        onClick={() => onSelectChoice?.(choice)}
+                                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all flex items-center gap-1 shrink-0 ${
+                                            isDone
+                                                ? 'bg-stone-800/60 text-stone-400 border-stone-700 cursor-not-allowed'
+                                                : 'bg-amber-950/90 hover:bg-amber-800 text-amber-100 border-amber-500/60 active:scale-95'
+                                        }`}
+                                    >
+                                        <span>
+                                            {choice.type === 'rest'
+                                                ? '⛺'
+                                                : choice.type === 'puzzle'
+                                                    ? '🧩'
+                                                    : choice.type === 'search'
+                                                        ? '🔍'
+                                                        : '🎲'}
+                                        </span>
+                                        <span className="truncate max-w-[155px]">
+                                            {choice.label.replace(/\s*\(.*?\)\s*$/, '')}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+
+                            {visibleExits.map((ex) => {
+                                const isVisited = visitedNodes.includes(ex.targetNodeId);
+                                const gatedChoice = (currentNode?.choices || []).find(
+                                    (c) => c.targetNodeId === ex.targetNodeId && c.dc
+                                );
+                                const hasFreeExit = (currentNode?.choices || []).some(
+                                    (c) => c.targetNodeId === ex.targetNodeId && !c.dc
+                                );
+                                const isSkillGated = Boolean(gatedChoice && !hasFreeExit);
+                                return (
+                                    <button
+                                        key={ex.targetNodeId}
+                                        type="button"
+                                        disabled={inCombat}
+                                        data-testid={`hud-portal-${ex.targetNodeId}`}
+                                        onClick={() => {
+                                            soundService.play('portal');
+                                            if (onActivatePortal) {
+                                                onActivatePortal(ex.targetNodeId);
+                                            } else if (isSkillGated && onSelectChoice) {
+                                                onSelectChoice(gatedChoice);
+                                            } else {
+                                                onSelectNode?.(ex.targetNodeId);
+                                            }
+                                        }}
+                                        className="px-2.5 py-1.5 rounded-lg bg-indigo-950/90 hover:bg-indigo-800 text-amber-200 border border-amber-400/70 text-[11px] font-extrabold shadow-md flex items-center gap-1 shrink-0 active:scale-95 transition-all"
+                                    >
+                                        <span>{isSkillGated ? '🎲' : '🚪'}</span>
+                                        <span>{ex.targetTitle.replace(/^\d+\.\s*/, '')}</span>
+                                        <span className="text-[10px] text-amber-300/80">
+                                            {isSkillGated ? `DC ${gatedChoice.dc}` : isVisited ? '✓' : '→'}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* Bottom-Right: Grid-Stepper & Rotation Pad (Desktop always visible; Mobile toggleable via 🕹️) */}
+                    <div
+                        data-testid="grid-stepper-controls"
+                        className={`pointer-events-auto rounded-xl border border-amber-700/80 bg-slate-950/90 p-1.5 shadow-2xl backdrop-blur-md flex-col items-center gap-1 self-end ${
+                            showMobileStepper ? 'flex' : 'hidden sm:flex'
+                        }`}
+                    >
                     <div className="grid grid-cols-3 gap-1">
                         <button
                             type="button"
@@ -400,6 +453,7 @@ export default function DiegeticParchmentHUD({
                             ▶
                         </button>
                     </div>
+                </div>
                 </div>
             </div>
         </div>

@@ -238,4 +238,47 @@ describe('GameInterface Integration', () => {
 
         expect(screen.getByTestId('combat-encounter-hud')).toBeInTheDocument();
     });
+
+    it('keeps movement exits available when backtracking between rooms', async () => {
+        const activeState = {
+            schemaVersion: 2,
+            state: {
+                gameStarted: true,
+                adventure: { id: 'lost-mine', name: 'The Lost Mine of Phandelver', setting: 'The Sword Coast' },
+                currentNodeId: 'ambush_trail',
+                visitedNodes: ['ambush_trail'],
+                completedChoices: [],
+                character: {
+                    name: 'Kaelen',
+                    race: 'human',
+                    class: 'fighter',
+                    hp: 14,
+                    maxHp: 14,
+                    level: 1,
+                    stats: { strength: 16, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 12, charisma: 10 }
+                },
+                chatHistory: [{ type: 'ai', text: 'Opening narrative', timestamp: new Date().toISOString() }],
+                inventory: [],
+                companions: [],
+                settings: { soundEnabled: true, animationsEnabled: false }
+            }
+        };
+
+        localStorage.setItem('mythicbot_game_state', JSON.stringify(activeState));
+
+        const { fireEvent } = await import('@testing-library/react');
+        renderWithProviders(<GameInterface />);
+
+        // Move from ambush_trail -> goblin_trail
+        const goNorthBtn = await screen.findByRole('button', { name: /stalk north up the goblin footpath/i });
+        fireEvent.click(goNorthBtn);
+
+        // Move back from goblin_trail -> ambush_trail
+        const returnBtn = await screen.findByRole('button', { name: /Retrace your steps south to the wagon/i });
+        fireEvent.click(returnBtn);
+
+        // Original exit button from ambush_trail must still be available!
+        expect(await screen.findByRole('button', { name: /stalk north up the goblin footpath/i })).toBeInTheDocument();
+    });
 });
+

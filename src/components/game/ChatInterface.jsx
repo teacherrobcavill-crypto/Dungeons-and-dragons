@@ -96,6 +96,7 @@ export default function ChatInterface({
     );
     const [speakingId, setSpeakingId] = useState(null);
     const messagesEndRef = useRef(null);
+    const mountedMessageCountRef = useRef(messages.length);
     const { rollDie, formatRollMessage } = useDice();
 
     useEffect(() => {
@@ -173,7 +174,14 @@ export default function ChatInterface({
     );
     const isBossDefeated = isBossChamber && (isNodeDefeated || !currentNode?.encounter);
 
+    const isChoiceRepeatable = (choice) =>
+        choice.type === 'move' ||
+        choice.type === 'rest' ||
+        choice.type === 'combat' ||
+        Boolean(choice.targetNodeId && !choice.dc);
+
     const isChoiceCompleted = (choice) => {
+        if (isChoiceRepeatable(choice)) return false;
         const key = `${currentNode?.id || 'node'}:${choice.id || choice.label}`;
         return (completedChoices || []).includes(key);
     };
@@ -382,9 +390,9 @@ export default function ChatInterface({
                                     <div className={`whitespace-pre-line ${getReaderFontClass()} font-normal leading-relaxed text-gray-100 pt-0.5`}>
                                         <MagicalRevealText
                                             text={message.text}
-                                            isNew={message.isNew !== false}
+                                            isNew={isLatest && index >= mountedMessageCountRef.current && message.isNew !== false}
                                             speed={200}
-                                            autoScroll={true}
+                                            autoScroll={isLatest}
                                             className="leading-relaxed"
                                         />
                                     </div>

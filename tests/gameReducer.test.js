@@ -181,3 +181,19 @@ test('SET_VIEW_MODE toggles between book, 3d, and split without mutating gamepla
     assert.equal(isoCam.cameraMode, 'isometric');
 });
 
+test('SET_ADVENTURE resets completedChoices and pendingRoll for new or replayed campaigns', () => {
+    const previousRun = {
+        ...initialState,
+        completedChoices: ['ambush_trail:inspect_horses', 'goblin_trail:disarm_forest_snare'],
+        pendingRoll: { ability: 'perception', dc: 12, action: 'look around' }
+    };
+
+    const nextRun = gameReducer(previousRun, {
+        type: ActionTypes.SET_ADVENTURE,
+        adventure: { id: 'lost-mine', startNodeId: 'ambush_trail', nodes: { ambush_trail: { id: 'ambush_trail' } } }
+    });
+
+    assert.deepEqual(nextRun.completedChoices, []);
+    assert.equal(nextRun.pendingRoll, null);
+    assert.equal(nextRun.currentNodeId, 'ambush_trail');
+});
