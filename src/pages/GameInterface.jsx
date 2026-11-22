@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
 import { generateDMResponse, generateOpeningNarrative, resolveDiceRoll, getAbilityModifier } from '../services/aiService';
@@ -15,6 +15,12 @@ import SettingsModal from '../components/game/SettingsModal';
 import DefeatModal from '../components/game/DefeatModal';
 import VictoryModal from '../components/game/VictoryModal';
 import DungeonViewport3D from '../components/game/DungeonViewport3D';
+import TacticalEncounter from '../tactical-diorama/TacticalEncounter';
+import {
+    buildTacticalEncounterFromGameState,
+    resolveTacticalAttackWithEngine,
+    dispatchTacticalBattleComplete
+} from '../tactical-diorama/engine/mainAppAdapter';
 import { getAdventureEpilogue } from '../data/adventureEpilogues';
 import { logError } from '../services/telemetry';
 import { getClassById } from '../data/classes';
@@ -99,6 +105,7 @@ export default function GameInterface() {
     const [isCombatResolving, setIsCombatResolving] = useState(false);
     const [battleTargetId, setBattleTargetId] = useState(null);
     const [showBattleLogDrawer, setShowBattleLogDrawer] = useState(false);
+    const [combatUiMode, setCombatUiMode] = useState('tabletop'); // 'tabletop' | 'classic'
     const initializationRef = useRef(false);
 
     const isGameStarted = state.gameStarted;
@@ -338,6 +345,7 @@ export default function GameInterface() {
         setCombat(combatState);
         setBattleTargetId(combatState.enemies?.[0]?.instanceId || null);
         setShowBattleLogDrawer(false);
+        setCombatUiMode('tabletop');
 
         const initProse = combatState.combatLog?.[0] ? cleanProse(combatState.combatLog[0]) : 'Battle Joined';
         const startProse = cleanProse(
@@ -1772,6 +1780,94 @@ export default function GameInterface() {
         setIsLoading(false);
     };
 
+    const isCombatActive = Boolean(state.combat?.active);
+
+    // Live mutable mirror so sequential multi-enemy tactical AI turns never read stale closures
+    const liveCombatMirrorRef = useRef(null);
+    liveCombatMirrorRef.current = {
+        character: state.character,
+        playerHp: state.character?.hp ?? 0,
+        companions: state.companions || [],
+        enemies: state.combat?.enemies || [],
+        rollingFeed: state.combat?.rollingFeed || [],
+        combatLog: state.combat?.combatLog || []
+    };
+
+    const tacticalEncounterData = useMemo(() => {
+        if (!isCombatActive || !state.gameStarted || !state.adventure) return null;
+        return buildTacticalEncounterFromGameState({
+            state,
+            currentNode,
+            currentNodeId,
+            derivedStats
+        });
+    }, [isCombatActive, state, currentNode, currentNodeId, derivedStats]);
+
+    const handleTacticalResolveAttack = useCallback(
+        ({ attacker, defender, weapon, cover, distance }) =>
+            resolveTacticalAttackWithEngine({
+                attacker,
+                defender,
+                weapon,
+                cover,
+                distance,
+                liveMirror: liveCombatMirrorRef.current,
+                derivedStats,
+                callbacks: {
+                    updateHp,
+                    setCompanions,
+                    updateCombat,
+                    addCondition,
+                    addChatMessage,
+                    soundService
+                }
+            }),
+        [derivedStats, updateHp, setCompanions, updateCombat, addCondition, addChatMessage]
+    );
+
+    const handleTacticalBattleComplete = useCallback(
+        ({ outcome, remainingPlayerHp, units }) =>
+            dispatchTacticalBattleComplete({
+                outcome,
+                remainingPlayerHp,
+                units,
+                state,
+                activeAdventure,
+                currentNode,
+                callbacks: {
+                    gainXp,
+                    updateGold,
+                    updateHp,
+                    removeCondition,
+                    setDeathSaves,
+                    addInventoryItem,
+                    markNodeDefeated,
+                    completeAdventure,
+                    endCombat,
+                    addChatMessage,
+                    setIsVictoryModalOpen,
+                    setIsDefeatModalOpen,
+                    setDefeatCause,
+                    soundService
+                }
+            }),
+        [
+            state,
+            activeAdventure,
+            currentNode,
+            gainXp,
+            updateGold,
+            updateHp,
+            removeCondition,
+            setDeathSaves,
+            addInventoryItem,
+            markNodeDefeated,
+            completeAdventure,
+            endCombat,
+            addChatMessage
+        ]
+    );
+
     if (!state.gameStarted || !state.adventure) {
         return null;
     }
@@ -1786,7 +1882,6 @@ export default function GameInterface() {
     ];
 
     const heroAvatar = getCharacterAvatar(character);
-    const isCombatActive = Boolean(state.combat?.active);
     const latestCombatFeed = state.combat?.rollingFeed?.length
         ? state.combat.rollingFeed[state.combat.rollingFeed.length - 1]
         : null;
@@ -2000,43 +2095,51 @@ export default function GameInterface() {
                             data-testid="fullscreen-battle-arena"
                             className="fixed inset-0 z-30 flex flex-col h-[100dvh] w-screen bg-slate-950 overflow-hidden"
                         >
-                            {/* Full-Bleed 3D Scenery & Monster Diorama */}
-                            <div className="absolute inset-0 z-0">
-                                <DungeonViewport3D
-                                    adventure={activeAdventure}
-                                    currentNodeId={currentNodeId}
-                                    currentNode={currentNode}
-                                    character={character}
-                                    companions={state.companions || []}
-                                    derivedStats={derivedStats}
-                                    combat={state.combat}
-                                    visitedNodes={state.visitedNodes}
-                                    defeatedNodes={state.defeatedNodes}
-                                    lootedNodes={state.lootedNodes}
-                                    searchedNodes={state.searchedNodes}
-                                    completedChoices={state.completedChoices || []}
-                                    cameraMode={cameraMode}
-                                    onToggleCameraMode={() =>
-                                        setCameraMode(cameraMode === 'firstPerson' ? 'isometric' : 'firstPerson')
-                                    }
-                                    onSelectNode={handleSelectNode}
-                                    onSelectChoice={handleSelectChoice}
-                                    onTriggerEncounter={handleTriggerEncounter}
-                                    onLootRoom={handleLootRoom}
-                                    onManualRoll={handleViewportManualRoll}
-                                    onWeaponAttack={handleWeaponAttack}
-                                    isBattleArena={true}
-                                    selectedEnemyId={battleTargetId}
-                                    onSelectEnemy={setBattleTargetId}
-                                />
-                            </div>
+                            {/* Classic Full-Bleed 3D Scenery Background (when swapped to Classic Combat) */}
+                            {combatUiMode === 'classic' && (
+                                <div className="absolute inset-0 z-0">
+                                    <DungeonViewport3D
+                                        adventure={activeAdventure}
+                                        currentNodeId={currentNodeId}
+                                        currentNode={currentNode}
+                                        character={character}
+                                        companions={state.companions || []}
+                                        derivedStats={derivedStats}
+                                        combat={state.combat}
+                                        visitedNodes={state.visitedNodes}
+                                        defeatedNodes={state.defeatedNodes}
+                                        lootedNodes={state.lootedNodes}
+                                        searchedNodes={state.searchedNodes}
+                                        completedChoices={state.completedChoices || []}
+                                        cameraMode={cameraMode}
+                                        onToggleCameraMode={() =>
+                                            setCameraMode(cameraMode === 'firstPerson' ? 'isometric' : 'firstPerson')
+                                        }
+                                        onSelectNode={handleSelectNode}
+                                        onSelectChoice={handleSelectChoice}
+                                        onTriggerEncounter={handleTriggerEncounter}
+                                        onLootRoom={handleLootRoom}
+                                        onManualRoll={handleViewportManualRoll}
+                                        onWeaponAttack={handleWeaponAttack}
+                                        isBattleArena={true}
+                                        selectedEnemyId={battleTargetId}
+                                        onSelectEnemy={setBattleTargetId}
+                                    />
+                                </div>
+                            )}
 
-                            {/* Slim Top Party Vitals & Battle Controls Bar */}
-                            <div className="relative z-20 flex items-center justify-between gap-2 px-2.5 sm:px-4 py-2 bg-gradient-to-b from-slate-950/95 via-slate-950/80 to-transparent pointer-events-auto">
+                            {/* Slim Top Combat Header Bar with Discreet 3D Tabletop / Classic Combat Toggle */}
+                            <div
+                                className={`relative z-20 flex-shrink-0 flex items-center justify-between gap-2 px-2.5 sm:px-4 py-1.5 pointer-events-auto ${
+                                    combatUiMode === 'tabletop'
+                                        ? 'bg-[#12100e] border-b border-amber-900/45'
+                                        : 'bg-gradient-to-b from-slate-950/95 via-slate-950/80 to-transparent py-2'
+                                }`}
+                            >
                                 <div className="flex items-center gap-2 min-w-0 overflow-x-auto no-scrollbar">
                                     <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-rose-950/85 border border-rose-500/45 text-rose-100 text-[11px] sm:text-xs font-bold flex-shrink-0 shadow-md">
                                         <span>⚔️</span>
-                                        <span className="truncate max-w-[68px] sm:max-w-[220px]">
+                                        <span className="truncate max-w-[96px] sm:max-w-[220px]">
                                             {state.combat.title || currentNode?.title || 'Battle'}
                                         </span>
                                         <span className="text-[10px] px-1 py-0.5 rounded bg-rose-500/30 text-amber-200 font-extrabold">
@@ -2059,34 +2162,67 @@ export default function GameInterface() {
                                                 ❤️ {character.hp}/{character.maxHp}
                                             </span>
                                         </div>
-                                        {(state.companions || []).map((comp) => {
-                                            const compHp = comp.hp !== undefined ? comp.hp : (comp.maxHp || 18);
-                                            const compMax = comp.maxHp || 18;
-                                            const compAvatar = getCompanionAvatar(comp);
-                                            return (
-                                                <div
-                                                    key={comp.id || comp.name}
-                                                    className={`hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-[11px] font-semibold ${
-                                                        comp.isDead || compHp <= 0 ? 'opacity-50 text-rose-300' : 'text-slate-200'
-                                                    }`}
-                                                >
-                                                    {compAvatar && (
-                                                        <img
-                                                            src={compAvatar}
-                                                            alt={comp.name}
-                                                            className="w-4 h-4 rounded-full object-cover object-top"
-                                                        />
-                                                    )}
-                                                    <span className="truncate max-w-[65px]">{comp.name}</span>
-                                                    <span className="text-emerald-300">{compHp}/{compMax}</span>
-                                                </div>
-                                            );
-                                        })}
+                                        {combatUiMode === 'classic' &&
+                                            (state.companions || []).map((comp) => {
+                                                const compHp = comp.hp !== undefined ? comp.hp : (comp.maxHp || 18);
+                                                const compMax = comp.maxHp || 18;
+                                                const compAvatar = getCompanionAvatar(comp);
+                                                return (
+                                                    <div
+                                                        key={comp.id || comp.name}
+                                                        className={`hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-[11px] font-semibold ${
+                                                            comp.isDead || compHp <= 0 ? 'opacity-50 text-rose-300' : 'text-slate-200'
+                                                        }`}
+                                                    >
+                                                        {compAvatar && (
+                                                            <img
+                                                                src={compAvatar}
+                                                                alt={comp.name}
+                                                                className="w-4 h-4 rounded-full object-cover object-top"
+                                                            />
+                                                        )}
+                                                        <span className="truncate max-w-[65px]">{comp.name}</span>
+                                                        <span className="text-emerald-300">{compHp}/{compMax}</span>
+                                                    </div>
+                                                );
+                                            })}
                                     </div>
                                 </div>
 
-                                {/* Right Arena Controls */}
+                                {/* Right Combat Controls & Discreet 3D Tabletop / Classic Combat Toggle */}
                                 <div className="flex items-center gap-1.5 flex-shrink-0">
+                                    <div
+                                        data-testid="combat-mode-switcher"
+                                        className="flex items-center rounded-lg bg-slate-900/90 p-0.5 border border-amber-800/45"
+                                    >
+                                        <button
+                                            type="button"
+                                            data-testid="combat-mode-tabletop"
+                                            onClick={() => setCombatUiMode('tabletop')}
+                                            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all ${
+                                                combatUiMode === 'tabletop'
+                                                    ? 'bg-amber-600 text-slate-950 font-bold shadow-xs'
+                                                    : 'text-slate-300 hover:text-white'
+                                            }`}
+                                            title="3D Tactical Tabletop Diorama"
+                                        >
+                                            3D Tabletop
+                                        </button>
+                                        <button
+                                            type="button"
+                                            data-testid="combat-mode-classic"
+                                            onClick={() => setCombatUiMode('classic')}
+                                            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all ${
+                                                combatUiMode === 'classic'
+                                                    ? 'bg-amber-600 text-slate-950 font-bold shadow-xs'
+                                                    : 'text-slate-300 hover:text-white'
+                                            }`}
+                                            title="Classic Combat (Spells, Potions & Class Features HUD)"
+                                        >
+                                            Classic Combat
+                                        </button>
+                                    </div>
+
                                     <button
                                         type="button"
                                         data-testid="toggle-battle-log"
@@ -2100,15 +2236,17 @@ export default function GameInterface() {
                                     >
                                         📜 <span className="hidden sm:inline">Log</span>
                                     </button>
-                                    <button
-                                        type="button"
-                                        data-testid="arena-toggle-camera"
-                                        onClick={() => setCameraMode(cameraMode === 'firstPerson' ? 'isometric' : 'firstPerson')}
-                                        className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900/85 text-sky-200 border border-sky-500/35 hover:bg-slate-800 transition-all"
-                                        title="Switch 3D Arena Camera Angle"
-                                    >
-                                        🎥 <span className="hidden sm:inline">{cameraMode === 'firstPerson' ? 'Hero Cam' : 'Tactical'}</span>
-                                    </button>
+                                    {combatUiMode === 'classic' && (
+                                        <button
+                                            type="button"
+                                            data-testid="arena-toggle-camera"
+                                            onClick={() => setCameraMode(cameraMode === 'firstPerson' ? 'isometric' : 'firstPerson')}
+                                            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900/85 text-sky-200 border border-sky-500/35 hover:bg-slate-800 transition-all"
+                                            title="Switch 3D Arena Camera Angle"
+                                        >
+                                            🎥 <span className="hidden sm:inline">{cameraMode === 'firstPerson' ? 'Hero Cam' : 'Tactical'}</span>
+                                        </button>
+                                    )}
                                     <button
                                         type="button"
                                         onClick={() => setIsSidebarOpen(true)}
@@ -2120,80 +2258,125 @@ export default function GameInterface() {
                                 </div>
                             </div>
 
-                            {/* Live Floating Combat Ticker (Latest Turn Narration) */}
-                            {latestCombatFeed && !showBattleLogDrawer && (
-                                <div className="relative z-10 mx-auto mt-0.5 px-3 w-full max-w-lg pointer-events-none">
-                                    <div className="rounded-xl bg-slate-950/75 backdrop-blur-md border border-amber-500/30 px-3 py-1.5 shadow-lg">
-                                        <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-amber-300">
-                                            <span className="truncate">{latestCombatFeed.title}</span>
-                                            {latestCombatFeed.rollText && (
-                                                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-mono text-[10px] flex-shrink-0">
-                                                    {latestCombatFeed.rollText}
-                                                </span>
-                                            )}
-                                        </div>
-                                        {latestCombatFeed.text && (
-                                            <p className="text-[11px] text-slate-200 line-clamp-2 leading-snug mt-0.5">
-                                                {latestCombatFeed.text}
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
-                            )}
+                            {combatUiMode === 'tabletop' ? (
+                                <div className="flex-1 min-h-0 w-full relative overflow-hidden">
+                                    <TacticalEncounter
+                                        encounter={tacticalEncounterData}
+                                        onResolveAttack={handleTacticalResolveAttack}
+                                        onBattleComplete={handleTacticalBattleComplete}
+                                        allowReplay={false}
+                                        autoCompleteOnDefeat={true}
+                                    />
 
-                            {/* Optional Battle Chronicle Log Drawer */}
-                            {showBattleLogDrawer && (
-                                <div className="relative z-20 mx-2.5 sm:mx-auto mt-1 max-h-[40dvh] sm:w-full sm:max-w-xl overflow-y-auto rounded-2xl bg-slate-950/92 backdrop-blur-md border border-amber-500/40 p-3 shadow-2xl pointer-events-auto">
-                                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-                                        <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                                            📜 Battle Chronicle ({state.combat.rollingFeed?.length || 0} events)
-                                        </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowBattleLogDrawer(false)}
-                                            className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold hover:text-white"
-                                        >
-                                            ✕ Close
-                                        </button>
-                                    </div>
-                                    <div className="space-y-2">
-                                        {(state.combat.rollingFeed || []).slice().reverse().map((entry) => (
-                                            <div key={entry.id} className="rounded-lg bg-slate-900/90 border border-slate-800 p-2">
-                                                <div className="flex items-center justify-between gap-2 text-xs font-bold text-amber-200">
-                                                    <span>{entry.title}</span>
-                                                    {entry.rollText && (
-                                                        <span className="text-[10px] font-mono text-amber-300">{entry.rollText}</span>
+                                    {/* Floating Battle Chronicle Drawer when toggled open in 3D Tabletop mode */}
+                                    {showBattleLogDrawer && (
+                                        <div className="absolute top-2 left-2.5 right-2.5 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-xl z-30 max-h-[45dvh] overflow-y-auto rounded-2xl bg-slate-950/95 backdrop-blur-md border border-amber-500/45 p-3 shadow-2xl pointer-events-auto">
+                                            <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                                                    📜 Battle Chronicle ({state.combat.rollingFeed?.length || 0} events)
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowBattleLogDrawer(false)}
+                                                    className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold hover:text-white"
+                                                >
+                                                    ✕ Close
+                                                </button>
+                                            </div>
+                                            <div className="space-y-2">
+                                                {(state.combat.rollingFeed || []).slice().reverse().map((entry) => (
+                                                    <div key={entry.id} className="rounded-lg bg-slate-900/90 border border-slate-800 p-2">
+                                                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-amber-200">
+                                                            <span>{entry.title}</span>
+                                                            {entry.rollText && (
+                                                                <span className="text-[10px] font-mono text-amber-300">{entry.rollText}</span>
+                                                            )}
+                                                        </div>
+                                                        <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{entry.text}</p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            ) : (
+                                <>
+                                    {/* Live Floating Combat Ticker (Latest Turn Narration) */}
+                                    {latestCombatFeed && !showBattleLogDrawer && (
+                                        <div className="relative z-10 mx-auto mt-0.5 px-3 w-full max-w-lg pointer-events-none">
+                                            <div className="rounded-xl bg-slate-950/75 backdrop-blur-md border border-amber-500/30 px-3 py-1.5 shadow-lg">
+                                                <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-amber-300">
+                                                    <span className="truncate">{latestCombatFeed.title}</span>
+                                                    {latestCombatFeed.rollText && (
+                                                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-mono text-[10px] flex-shrink-0">
+                                                            {latestCombatFeed.rollText}
+                                                        </span>
                                                     )}
                                                 </div>
-                                                <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{entry.text}</p>
+                                                {latestCombatFeed.text && (
+                                                    <p className="text-[11px] text-slate-200 line-clamp-2 leading-snug mt-0.5">
+                                                        {latestCombatFeed.text}
+                                                    </p>
+                                                )}
                                             </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+                                        </div>
+                                    )}
 
-                            {/* Bottom Tactical Dock */}
-                            <div className="mt-auto relative z-20 max-h-[50dvh] overflow-y-auto pointer-events-auto">
-                                <CombatEncounterHUD
-                                    combat={state.combat}
-                                    character={character}
-                                    companions={state.companions || []}
-                                    equippedItems={state.equippedItems}
-                                    inventory={state.inventory}
-                                    isCombatResolving={isCombatResolving}
-                                    onWeaponAttack={handleWeaponAttack}
-                                    onCastCombatSpell={handleCastCombatSpell}
-                                    onUseClassFeature={handleUseClassFeature}
-                                    onDrinkPotion={handleDrinkPotion}
-                                    onDodgeAction={handleDodgeAction}
-                                    onEndTurn={handleEndTurn}
-                                    onRollDeathSave={handleRollDeathSave}
-                                    onCallCompanionHelp={handleCallCompanionHelp}
-                                    arenaOverlay={true}
-                                    selectedEnemyId={battleTargetId}
-                                    onSelectEnemy={setBattleTargetId}
-                                />
-                            </div>
+                                    {/* Optional Battle Chronicle Log Drawer */}
+                                    {showBattleLogDrawer && (
+                                        <div className="relative z-20 mx-2.5 sm:mx-auto mt-1 max-h-[40dvh] sm:w-full sm:max-w-xl overflow-y-auto rounded-2xl bg-slate-950/92 backdrop-blur-md border border-amber-500/40 p-3 shadow-2xl pointer-events-auto">
+                                            <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                                                    📜 Battle Chronicle ({state.combat.rollingFeed?.length || 0} events)
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowBattleLogDrawer(false)}
+                                                    className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold hover:text-white"
+                                                >
+                                                    ✕ Close
+                                                </button>
+                                            </div>
+                                            <div className="space-y-2">
+                                                {(state.combat.rollingFeed || []).slice().reverse().map((entry) => (
+                                                    <div key={entry.id} className="rounded-lg bg-slate-900/90 border border-slate-800 p-2">
+                                                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-amber-200">
+                                                            <span>{entry.title}</span>
+                                                            {entry.rollText && (
+                                                                <span className="text-[10px] font-mono text-amber-300">{entry.rollText}</span>
+                                                            )}
+                                                        </div>
+                                                        <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{entry.text}</p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* Bottom Tactical Dock */}
+                                    <div className="mt-auto relative z-20 max-h-[50dvh] overflow-y-auto pointer-events-auto">
+                                        <CombatEncounterHUD
+                                            combat={state.combat}
+                                            character={character}
+                                            companions={state.companions || []}
+                                            equippedItems={state.equippedItems}
+                                            inventory={state.inventory}
+                                            isCombatResolving={isCombatResolving}
+                                            onWeaponAttack={handleWeaponAttack}
+                                            onCastCombatSpell={handleCastCombatSpell}
+                                            onUseClassFeature={handleUseClassFeature}
+                                            onDrinkPotion={handleDrinkPotion}
+                                            onDodgeAction={handleDodgeAction}
+                                            onEndTurn={handleEndTurn}
+                                            onRollDeathSave={handleRollDeathSave}
+                                            onCallCompanionHelp={handleCallCompanionHelp}
+                                            arenaOverlay={true}
+                                            selectedEnemyId={battleTargetId}
+                                            onSelectEnemy={setBattleTargetId}
+                                        />
+                                    </div>
+                                </>
+                            )}
                         </div>
                     ) : !isReaderMode && viewMode === '3d' ? (
                         <div className="flex-1 h-full relative overflow-hidden">

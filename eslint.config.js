@@ -37,6 +37,12 @@ export default [
         }
     },
     {
+        files: ['src/tactical-diorama/**/*.{js,jsx}'],
+        rules: {
+            'react/no-unknown-property': 'off'
+        }
+    },
+    {
         files: ['*.config.js'],
         languageOptions: {
             globals: globals.node

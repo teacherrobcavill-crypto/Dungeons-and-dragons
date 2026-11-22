@@ -176,7 +176,7 @@ describe('GameInterface Integration', () => {
         expect(screen.queryByTestId('dungeon-viewport-3d')).not.toBeInTheDocument();
     });
 
-    it('enters Full-Screen 3D Battle Arena automatically when combat is active', async () => {
+    it('enters 3D Tabletop Diorama automatically when combat is active and toggles cleanly to Classic Combat', async () => {
         const activeBattleState = {
             schemaVersion: 2,
             state: {
@@ -227,16 +227,26 @@ describe('GameInterface Integration', () => {
 
         localStorage.setItem('mythicbot_game_state', JSON.stringify(activeBattleState));
 
+        const { fireEvent } = await import('@testing-library/react');
         renderWithProviders(<GameInterface />);
 
         const battleArena = await screen.findByTestId('fullscreen-battle-arena');
         expect(battleArena).toBeInTheDocument();
 
+        // Primary Combat View: 3D Tactical Tabletop Diorama
+        expect(screen.getByTestId('tactical-diorama-encounter')).toBeInTheDocument();
+
+        // Discreet header toggle swaps cleanly to Classic Combat fallback (DungeonViewport3D + CombatEncounterHUD)
+        fireEvent.click(screen.getByTestId('combat-mode-classic'));
+
         const viewport = screen.getByTestId('dungeon-viewport-3d');
         expect(viewport).toBeInTheDocument();
         expect(viewport.getAttribute('data-battle-arena')).toBe('true');
-
         expect(screen.getByTestId('combat-encounter-hud')).toBeInTheDocument();
+
+        // Swap back to 3D Tabletop
+        fireEvent.click(screen.getByTestId('combat-mode-tabletop'));
+        expect(screen.getByTestId('tactical-diorama-encounter')).toBeInTheDocument();
     });
 
     it('keeps movement exits available when backtracking between rooms', async () => {
