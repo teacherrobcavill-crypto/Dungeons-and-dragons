@@ -18,6 +18,10 @@ import {
 } from './spellTemplates.js';
 import { MOCK_ENCOUNTER } from './mockEncounter.js';
 import { getScenePresetById } from './scenePresets.js';
+import {
+  describePendingTouchAction,
+  resolveBoardPointerInteraction,
+} from './touchInteraction.js';
 
 const STEP_HOP_MS = 180;
 export const FEATURE_COOLDOWN_ROUNDS = 4;
@@ -879,6 +883,7 @@ export function createInitialBattleState(initialEncounter = MOCK_ENCOUNTER) {
     spellSaveDc: initialEncounter?.spellSaveDc ?? null,
     spellAttackBonus: initialEncounter?.spellAttackBonus ?? null,
     hoveredTile: null,
+    pendingTouchAction: null,
     isAnimating: false,
     lastMovePath: [],
     lastMoveEvent: null,
@@ -962,6 +967,7 @@ export function tacticalBattleReducer(state, action) {
         activeUnitId: unitId,
         lastSelectedAllyId: targetAlly.hp > 0 ? unitId : state.lastSelectedAllyId,
         selectedMode: nextMode,
+        pendingTouchAction: null,
       };
     }
 
@@ -980,6 +986,7 @@ export function tacticalBattleReducer(state, action) {
       return {
         ...state,
         selectedMode: action.mode,
+        pendingTouchAction: null,
       };
     }
 
@@ -1011,6 +1018,7 @@ export function tacticalBattleReducer(state, action) {
         activeUnitId: casterId,
         selectedSpellId: action.spellId,
         selectedMode: 'spell',
+        pendingTouchAction: null,
       };
     }
 
@@ -1020,6 +1028,7 @@ export function tacticalBattleReducer(state, action) {
         ...state,
         selectedItemId: action.itemId,
         selectedMode: 'item',
+        pendingTouchAction: null,
       };
     }
 
@@ -1029,6 +1038,21 @@ export function tacticalBattleReducer(state, action) {
         ...state,
         selectedFeatureId: action.featureId,
         selectedMode: 'skill',
+        pendingTouchAction: null,
+      };
+    }
+
+    case 'SET_PENDING_TOUCH_ACTION': {
+      const nextPending = action.pending || null;
+      const nextHover = nextPending?.tile
+        ? { x: nextPending.tile.x, z: nextPending.tile.z }
+        : action.clearHover
+          ? null
+          : state.hoveredTile;
+      return {
+        ...state,
+        pendingTouchAction: nextPending,
+        hoveredTile: nextHover,
       };
     }
 
@@ -1083,6 +1107,7 @@ export function tacticalBattleReducer(state, action) {
           ),
         },
         lastMovePath: waypoints,
+        pendingTouchAction: null,
         lastMoveEvent: {
           id: `mv_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           unitId,
@@ -1169,6 +1194,7 @@ export function tacticalBattleReducer(state, action) {
           state.turnPhase === 'party' && attackerId === state.activeUnitId
             ? 'move'
             : state.selectedMode,
+        pendingTouchAction: null,
         unitTurnState: {
           ...state.unitTurnState,
           [attackerId]: makeUnitTurnEntry(
@@ -1287,6 +1313,7 @@ export function tacticalBattleReducer(state, action) {
         battleStatus: nextStatus,
         isAnimating: nextStatus !== 'ongoing' ? false : state.isAnimating,
         selectedMode: 'move',
+        pendingTouchAction: null,
         lastBoardEffect: {
           id: `vfx_spl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           kind: result?.kind === 'heal' ? 'heal' : result?.kind === 'buff' ? 'buff' : 'spell',
@@ -1383,6 +1410,7 @@ export function tacticalBattleReducer(state, action) {
         unitTurnState: nextTurnState,
         bonusUsedByUnit: nextBonusUsed,
         deathSaves: nextDeathSaves,
+        pendingTouchAction: null,
         playerConditions:
           targetId === heroId && healAmount > 0
             ? state.playerConditions.filter((c) => c !== 'unconscious')
@@ -1484,6 +1512,7 @@ export function tacticalBattleReducer(state, action) {
         playerConditions: nextConditions,
         selectedFeatureId: null,
         selectedMode: bonusMove > 0 || actionType === 'action' ? 'move' : state.selectedMode,
+        pendingTouchAction: null,
         battleStatus: nextStatus,
         isAnimating: nextStatus !== 'ongoing' ? false : state.isAnimating,
         lastBoardEffect: {
@@ -1816,6 +1845,7 @@ export function tacticalBattleReducer(state, action) {
         canDivineSmite: nextCanDivineSmite,
         featureCooldowns: enc.featureCooldowns || state.featureCooldowns,
         deathSaves: nextDeathSaves,
+        pendingTouchAction: null,
         playerConditions: nextConditions,
         spellSaveDc: nextSpellSaveDc,
         spellAttackBonus: nextSpellAttackBonus,
@@ -1834,6 +1864,7 @@ export function tacticalBattleReducer(state, action) {
         turnPhase: 'enemy',
         activeUnitId: firstEnemy.id,
         hoveredTile: null,
+        pendingTouchAction: null,
         selectedMode: 'move',
         isAnimating: true,
       };
@@ -1874,6 +1905,7 @@ export function tacticalBattleReducer(state, action) {
           (c) => !['dodging', 'shielded', 'hidden'].includes(c)
         ),
         selectedMode: 'move',
+        pendingTouchAction: null,
         isAnimating: false,
         combatLog: [
           ...state.combatLog,
@@ -2000,6 +2032,7 @@ export function useTacticalBattle(
     spellSaveDc,
     spellAttackBonus,
     hoveredTile,
+    pendingTouchAction: rawPendingTouchAction,
     isAnimating,
     lastMovePath,
     lastMoveEvent,
@@ -3136,6 +3169,94 @@ export function useTacticalBattle(
     dispatch({ type: 'RESET_BATTLE', encounter: initialEncounter });
   }, [initialEncounter, dispatch, clearEnemyTimers]);
 
+  const executeTouchCandidate = useCallback(
+    (cand) => {
+      if (!cand) return null;
+      if (cand.kind === 'select_ally' && cand.targetUnitId) {
+        selectAlly(cand.targetUnitId);
+        return true;
+      }
+      if (cand.kind === 'move' && cand.tile) {
+        return moveUnit(cand.tile);
+      }
+      if (cand.kind === 'attack' && cand.targetUnitId) {
+        return attackTarget(cand.targetUnitId);
+      }
+      if (cand.kind === 'spell') {
+        return castSpell(cand.targetUnitId || cand.tile);
+      }
+      if (cand.kind === 'item' && cand.targetUnitId) {
+        return consumeItem(cand.targetUnitId);
+      }
+      if (cand.kind === 'skill') {
+        return activateFeature(null, cand.targetUnitId || null);
+      }
+      return null;
+    },
+    [selectAlly, moveUnit, attackTarget, castSpell, consumeItem, activateFeature]
+  );
+
+  const setPendingTouchAction = useCallback(
+    (pending, clearHover = false) => {
+      dispatch({ type: 'SET_PENDING_TOUCH_ACTION', pending, clearHover });
+    },
+    [dispatch]
+  );
+
+  const cancelTouchAction = useCallback(() => {
+    dispatch({ type: 'SET_PENDING_TOUCH_ACTION', pending: null, clearHover: true });
+  }, [dispatch]);
+
+  const confirmTouchAction = useCallback(() => {
+    const pending = stateRef.current.pendingTouchAction;
+    if (!pending) return null;
+    dispatch({ type: 'SET_PENDING_TOUCH_ACTION', pending: null, clearHover: false });
+    return executeTouchCandidate(pending);
+  }, [dispatch, executeTouchCandidate]);
+
+  const handleBoardPointerAction = useCallback(
+    ({ pointerType = 'mouse', dragDeltaPx = 0, multiTouch = false, candidate = null }) =>
+      resolveBoardPointerInteraction({
+        pointerType,
+        dragDeltaPx,
+        multiTouch,
+        currentPending: stateRef.current.pendingTouchAction,
+        candidate,
+        executeAction: executeTouchCandidate,
+        setPendingAction: (next) =>
+          dispatch({
+            type: 'SET_PENDING_TOUCH_ACTION',
+            pending: next,
+            clearHover: !next,
+          }),
+        setHoveredTile,
+      }),
+    [dispatch, executeTouchCandidate, setHoveredTile]
+  );
+
+  const pendingTouchAction = useMemo(
+    () =>
+      describePendingTouchAction(rawPendingTouchAction, {
+        grid,
+        units,
+        unitPositions,
+        activeUnitId,
+        selectedSpell,
+        selectedItem,
+        selectedFeature,
+      }),
+    [
+      rawPendingTouchAction,
+      grid,
+      units,
+      unitPositions,
+      activeUnitId,
+      selectedSpell,
+      selectedItem,
+      selectedFeature,
+    ]
+  );
+
   return {
     encounterId,
     environment,
@@ -3190,6 +3311,11 @@ export function useTacticalBattle(
     selectAlly,
     hoveredTile,
     setHoveredTile,
+    pendingTouchAction,
+    setPendingTouchAction,
+    confirmTouchAction,
+    cancelTouchAction,
+    handleBoardPointerAction,
     reachableTiles,
     hoveredPath,
     aoePreview,

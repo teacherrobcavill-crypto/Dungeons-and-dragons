@@ -18,6 +18,7 @@ import {
   describeCellCoverLabel,
   getTerrainTraits,
 } from '../engine/biomeRegistry.js';
+import { useCombatAudioMute, unlockAudioContext } from '../audio/combatAudio.js';
 
 function Footprints({ className = 'w-3.5 h-3.5' }) {
   return (
@@ -190,6 +191,9 @@ export function TacticalHud({ battle }) {
     selectAlly,
     hoveredTile,
     setHoveredTile,
+    pendingTouchAction = null,
+    confirmTouchAction,
+    cancelTouchAction,
     validTargetIds = [],
     battleStatus = 'ongoing',
     attackTarget,
@@ -199,6 +203,8 @@ export function TacticalHud({ battle }) {
     rollPlayerDeathSave,
     endPartyTurn,
   } = battle || {};
+
+  const { isMuted: sfxMuted, toggleMute: toggleSfxMute } = useCombatAudioMute();
 
   const allies = useMemo(() => units.filter((u) => !u.isEnemy), [units]);
   const enemies = useMemo(() => units.filter((u) => u.isEnemy), [units]);
@@ -340,6 +346,7 @@ export function TacticalHud({ battle }) {
 
   const switchTab = (tabId) => {
     if (controlsLocked) return;
+    cancelTouchAction?.();
     setHudTab(tabId);
     if (tabId === 'move') {
       setSelectedMode?.('move');
@@ -395,7 +402,38 @@ export function TacticalHud({ battle }) {
             Round {roundNumber} ·{' '}
             {isPartyTurn ? 'Party Turn' : `Enemy (${livingEnemies.length})`}
           </span>
-          <span className="text-[#a89880]">Party</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[#a89880]">Party</span>
+            <button
+              type="button"
+              data-testid="tactical-hud-mute-toggle"
+              aria-label={sfxMuted ? 'Unmute combat SFX' : 'Mute combat SFX'}
+              aria-pressed={sfxMuted}
+              title={sfxMuted ? 'Unmute combat SFX' : 'Mute combat SFX'}
+              onClick={() => {
+                unlockAudioContext();
+                toggleSfxMute();
+              }}
+              className={`w-6 h-6 [@media(pointer:coarse)]:min-w-[40px] [@media(pointer:coarse)]:min-h-[40px] rounded border inline-flex items-center justify-center transition ${
+                sfxMuted
+                  ? 'bg-[#1a1412] border-rose-900/60 text-rose-300/80 hover:text-rose-200'
+                  : 'bg-[#191511] border-[#3d2e1e] text-[#d8a756] hover:border-[#7c5d38]'
+              }`}
+            >
+              {sfxMuted ? (
+                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              ) : (
+                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="space-y-1.5">
@@ -654,7 +692,7 @@ export function TacticalHud({ battle }) {
                 data-testid={`tactical-tab-${tab.id}`}
                 disabled={controlsLocked}
                 onClick={() => switchTab(tab.id)}
-                className={`py-1 px-1 rounded text-[10px] font-bold transition truncate ${
+                className={`py-1 px-1 [@media(pointer:coarse)]:min-h-[40px] flex items-center justify-center rounded text-[10px] font-bold transition truncate ${
                   active && isPartyTurn
                     ? 'bg-[#b88228] text-[#140e08] shadow-xs'
                     : 'text-[#cbbba0] hover:bg-[#241d16] hover:text-[#f7ebd2]'
@@ -665,6 +703,43 @@ export function TacticalHud({ battle }) {
             );
           })}
         </div>
+
+        {/* Touch Preview Confirmation Pill (`pendingTouchAction`) */}
+        {pendingTouchAction && isPartyTurn && !controlsLocked && (
+          <div
+            data-testid="tactical-touch-confirm-bar"
+            className="rounded-md border border-amber-400/80 bg-[#261c10] px-2.5 py-2 space-y-1.5 shadow-md shadow-amber-950/40"
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold text-amber-200 truncate">
+                {pendingTouchAction.label}
+              </div>
+              {pendingTouchAction.detail && (
+                <div className="font-mono text-[10px] text-amber-300/90 truncate">
+                  {pendingTouchAction.detail}
+                </div>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                data-testid="tactical-touch-confirm"
+                onClick={() => confirmTouchAction?.()}
+                className="min-h-[34px] [@media(pointer:coarse)]:min-h-[40px] px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-[#140e08] font-mono text-[11px] font-bold uppercase tracking-wide transition"
+              >
+                Confirm
+              </button>
+              <button
+                type="button"
+                data-testid="tactical-touch-cancel"
+                onClick={() => cancelTouchAction?.()}
+                className="min-h-[34px] [@media(pointer:coarse)]:min-h-[40px] px-2.5 py-1 rounded border border-[#5c452c] bg-[#191410] hover:bg-[#241d16] text-[#cbbba0] font-mono text-[11px] font-semibold uppercase tracking-wide transition"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* ---- TAB: MOVE ---- */}
         {activeTab === 'move' && (
@@ -1300,8 +1375,11 @@ export function TacticalHud({ battle }) {
         <button
           type="button"
           disabled={controlsLocked}
-          onClick={() => endPartyTurn?.()}
-          className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-md border border-[#e2b055] bg-[#b88228] hover:bg-[#ca9132] text-[#140e08] text-xs font-bold uppercase tracking-wider shadow-md transition disabled:opacity-45 disabled:cursor-not-allowed"
+          onClick={() => {
+            cancelTouchAction?.();
+            endPartyTurn?.();
+          }}
+          className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 py-2 px-3 rounded-md border border-[#e2b055] bg-[#b88228] hover:bg-[#ca9132] text-[#140e08] text-xs font-bold uppercase tracking-wider shadow-md transition disabled:opacity-45 disabled:cursor-not-allowed"
         >
           <SkipForward className="w-4 h-4" />
           {isPartyTurn ? 'End Party Turn' : 'Enemy Turn Running...'}
