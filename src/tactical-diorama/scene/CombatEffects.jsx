@@ -4,6 +4,16 @@ import { useFrame } from '@react-three/fiber';
 import { gridToWorld } from './sceneCoords.js';
 import { sampleContinuousGroundY } from './TacticalGrid.jsx';
 import { createCalloutDataTexture } from './proceduralTextures.js';
+import { getUnitLabelHeight } from '../engine/monsterBestiary.js';
+
+/** Default callout apex above ground is ~1.5; lift it clear of tall brutes and dragon wings. */
+const DEFAULT_CALLOUT_CLEARANCE = 1.5;
+
+function getCalloutLift(units, unitId) {
+  const target = Array.isArray(units) ? units.find((u) => u.id === unitId) : null;
+  if (!target || !target.isEnemy) return 0;
+  return Math.max(0, getUnitLabelHeight(target) + 0.1 - DEFAULT_CALLOUT_CLEARANCE);
+}
 
 const NO_RAYCAST = () => null;
 
@@ -103,7 +113,7 @@ function AttackEffectInstance({ effect, onExpire }) {
         const rise = (1 - Math.pow(1 - ct, 2.1)) * 0.95;
         calloutRef.current.position.set(
           effect.to.x,
-          effect.to.y + 0.92 + effect.stackOffsetY + rise,
+          effect.to.y + 0.92 + (effect.labelLift || 0) + effect.stackOffsetY + rise,
           effect.to.z
         );
         calloutRef.current.quaternion.copy(camera.quaternion);
@@ -453,7 +463,7 @@ function SpellAndHealEffectInstance({ effect, onExpire }) {
  * melee spark bursts, arcane/elemental spell bursts, emerald/gold heal shimmers,
  * and floating board callouts directly above impacted characters.
  */
-export function CombatEffects({ grid, lastAttack, lastBoardEffect }) {
+export function CombatEffects({ grid, units = [], lastAttack, lastBoardEffect }) {
   const [attackEffects, setAttackEffects] = useState([]);
   const [boardEffects, setBoardEffects] = useState([]);
   const seenAttackIdRef = useRef(null);
@@ -506,6 +516,7 @@ export function CombatEffects({ grid, lastAttack, lastBoardEffect }) {
           ? [125, 211, 252]
           : [214, 199, 176];
     const calloutTex = createCalloutDataTexture(primaryText, subText, primaryRGB, subRGB);
+    const labelLift = getCalloutLift(units, lastAttack.defenderId);
 
     setAttackEffects((prev) => {
       const sameTargetCount = prev.filter(
@@ -519,13 +530,14 @@ export function CombatEffects({ grid, lastAttack, lastBoardEffect }) {
           hit,
           isCrit,
           stackOffsetY: sameTargetCount * 0.42,
+          labelLift,
           from: { x: fx, y: fy, z: fz },
           to: { x: tx, y: ty, z: tz },
           calloutTex,
         },
       ];
     });
-  }, [lastAttack, grid]);
+  }, [lastAttack, grid, units]);
 
   useEffect(() => {
     if (!lastBoardEffect || lastBoardEffect.id === seenBoardIdRef.current) return;
@@ -578,7 +590,8 @@ export function CombatEffects({ grid, lastAttack, lastBoardEffect }) {
     const callouts = calloutSource.slice(0, 6).map((imp) => {
       const gPos = imp.pos || destGrid;
       const [ux, , uz] = gridToWorld(gPos.x, gPos.z, 0);
-      const uy = sampleContinuousGroundY(grid, ux, uz) + 0.58;
+      const uy =
+        sampleContinuousGroundY(grid, ux, uz) + 0.58 + getCalloutLift(units, imp.unitId);
       const rgb = imp.isHeal
         ? [74, 222, 128]
         : imp.hit === false
@@ -612,7 +625,7 @@ export function CombatEffects({ grid, lastAttack, lastBoardEffect }) {
         callouts,
       },
     ]);
-  }, [lastBoardEffect, grid]);
+  }, [lastBoardEffect, grid, units]);
 
   const handleExpireAttack = (id) => {
     setAttackEffects((prev) => prev.filter((item) => item.id !== id));

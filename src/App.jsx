@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { GameProvider, useGame } from './context/GameContext';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import LandingPage from './pages/LandingPage';
@@ -7,6 +7,17 @@ import CharacterCreator from './pages/CharacterCreator';
 import AdventureSelection from './pages/AdventureSelection';
 import GameInterface from './pages/GameInterface';
 import NotFound from './pages/NotFound';
+
+const DevBestiaryShowcase = import.meta.env.DEV
+    ? lazy(() => import('./tactical-diorama/dev/BestiaryShowcase'))
+    : null;
+
+const isDevBestiaryMode = () =>
+    Boolean(
+        import.meta.env.DEV &&
+            typeof window !== 'undefined' &&
+            new URLSearchParams(window.location.search).get('bestiary') === '1'
+    );
 
 const normalizeBasePath = (value) => {
     if (!value || value === '/') return '';
@@ -52,6 +63,22 @@ function GameRoute() {
 }
 
 function App() {
+    if (DevBestiaryShowcase && isDevBestiaryMode()) {
+        return (
+            <ErrorBoundary>
+                <Suspense
+                    fallback={
+                        <div className="h-screen w-screen bg-[#06070a] text-amber-200 flex items-center justify-center font-mono text-sm">
+                            Loading 3D Monster Bestiary…
+                        </div>
+                    }
+                >
+                    <DevBestiaryShowcase />
+                </Suspense>
+            </ErrorBoundary>
+        );
+    }
+
     return (
         <ErrorBoundary>
             <GameProvider>

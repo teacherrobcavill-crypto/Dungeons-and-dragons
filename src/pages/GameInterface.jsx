@@ -1816,23 +1816,42 @@ export default function GameInterface() {
         combatLog: state.combat?.combatLog || []
     };
 
+    const {
+        gameStarted: tacticalGameStarted,
+        adventure: tacticalAdventure,
+        character: tacticalCharacter,
+        companions: tacticalCompanions,
+        equippedItems: tacticalEquippedItems,
+        inventory: tacticalInventory,
+        combat: tacticalCombat
+    } = state;
+
     const tacticalEncounterData = useMemo(() => {
-        if (!isCombatActive || !state.gameStarted || !state.adventure) return null;
+        if (!isCombatActive || !tacticalGameStarted || !tacticalAdventure) return null;
+        // Narrowed snapshot: excludes chatHistory etc. so chat streaming never rebuilds the encounter
         return buildTacticalEncounterFromGameState({
-            state,
+            state: {
+                gameStarted: tacticalGameStarted,
+                adventure: tacticalAdventure,
+                character: tacticalCharacter,
+                companions: tacticalCompanions,
+                equippedItems: tacticalEquippedItems,
+                inventory: tacticalInventory,
+                combat: tacticalCombat
+            },
             currentNode,
             currentNodeId,
             derivedStats
         });
     }, [
         isCombatActive,
-        state.gameStarted,
-        state.adventure,
-        state.character,
-        state.companions,
-        state.equippedItems,
-        state.inventory,
-        state.combat,
+        tacticalGameStarted,
+        tacticalAdventure,
+        tacticalCharacter,
+        tacticalCompanions,
+        tacticalEquippedItems,
+        tacticalInventory,
+        tacticalCombat,
         currentNode,
         currentNodeId,
         derivedStats
