@@ -514,13 +514,15 @@ export function buildTacticalEncounterFromGameState({
     getSceneImage(nodeId, rawEnvironment);
   const sceneArtUrl = rawSceneArt ? resolveTacticalAssetUrl(rawSceneArt) : null;
 
-  // Stable key per active combat session so HP/gear/slot updates sync without resetting positions
+  // Stable encounter ID per active combat session (never keyed off sliding rollingFeed)
   const sessionAnchor =
-    combat?.rollingFeed?.[0]?.id ||
+    combat?.encounterId ||
+    combat?.id ||
     combat?.enemies?.[0]?.instanceId ||
     combat?.title ||
     'session';
-  const encounterKey = `${nodeId}::${sessionAnchor}`;
+  const encounterId = `${nodeId}::${sessionAnchor}`;
+  const encounterKey = encounterId;
 
   const classData = getClassById(character.class || 'fighter');
   const raceData = getRaceById(character.race || 'human');
@@ -629,8 +631,12 @@ export function buildTacticalEncounterFromGameState({
 
   return {
     id: nodeId,
+    encounterId,
     encounterKey,
     nodeId,
+    combatRound: combat?.round || 1,
+    actionUsed: Boolean(combat?.actionUsed),
+    bonusActionUsed: Boolean(combat?.bonusActionUsed),
     title:
       combat?.title ||
       currentNode?.encounter?.title ||
@@ -839,12 +845,15 @@ export function resolveTacticalAttackWithEngine({
       timestamp: Date.now(),
     };
 
+    if (isHero) {
+      liveMirror.actionUsed = true;
+    }
     liveMirror.rollingFeed = [...(liveMirror.rollingFeed || []), feedEntry].slice(-30);
     liveMirror.combatLog = [...(liveMirror.combatLog || []), conciseSummary].slice(-40);
 
     updateCombat?.({
       enemies: nextEnemies,
-      actionUsed: isHero ? true : liveMirror.actionUsed,
+      actionUsed: Boolean(liveMirror.actionUsed),
       rollingFeed: liveMirror.rollingFeed,
       combatLog: liveMirror.combatLog,
     });
@@ -1216,20 +1225,32 @@ export function resolveTacticalSpellWithEngine({
   if (spellLvl > 0) {
     const slotKey = `level${spellLvl}`;
     const curSlots = liveMirror.spellSlots || liveCharacter.spellSlots || {};
-    if (!curSlots[slotKey] || (curSlots[slotKey].current ?? 0) <= 0) {
+    const rawSlot = curSlots[slotKey] ?? curSlots[spellLvl];
+    const availableCount =
+      typeof rawSlot === 'number' ? rawSlot : (rawSlot?.current ?? 0);
+    if (rawSlot === undefined || availableCount <= 0) {
       return null;
     }
     consumeSpellSlot?.(spellLvl);
+    const keyToUpdate = curSlots[slotKey] !== undefined ? slotKey : String(spellLvl);
     liveMirror.spellSlots = {
       ...curSlots,
-      [slotKey]: {
-        ...curSlots[slotKey],
-        current: Math.max(0, curSlots[slotKey].current - 1),
-      },
+      [keyToUpdate]:
+        typeof rawSlot === 'number'
+          ? Math.max(0, rawSlot - 1)
+          : {
+              ...rawSlot,
+              current: Math.max(0, availableCount - 1),
+            },
     };
   }
 
   const isBonus = profile.castingTime === 'bonus';
+  if (isBonus) {
+    liveMirror.bonusActionUsed = true;
+  } else {
+    liveMirror.actionUsed = true;
+  }
 
   // 2. HEALING SPELLS (Cure Wounds, Healing Word, Mass Healing Word, Revivify)
   if (spell.type === 'heal') {
@@ -1325,8 +1346,8 @@ export function resolveTacticalSpellWithEngine({
     liveMirror.rollingFeed = [...(liveMirror.rollingFeed || []), feedEntry].slice(-30);
     liveMirror.combatLog = [...(liveMirror.combatLog || []), summary].slice(-40);
     updateCombat?.({
-      actionUsed: isBonus ? liveMirror.actionUsed : true,
-      bonusActionUsed: isBonus ? true : liveMirror.bonusActionUsed,
+      actionUsed: Boolean(liveMirror.actionUsed),
+      bonusActionUsed: Boolean(liveMirror.bonusActionUsed),
       rollingFeed: liveMirror.rollingFeed,
       combatLog: liveMirror.combatLog,
     });
@@ -1451,8 +1472,8 @@ export function resolveTacticalSpellWithEngine({
     liveMirror.rollingFeed = [...(liveMirror.rollingFeed || []), feedEntry].slice(-30);
     liveMirror.combatLog = [...(liveMirror.combatLog || []), summary].slice(-40);
     updateCombat?.({
-      actionUsed: isBonus ? liveMirror.actionUsed : true,
-      bonusActionUsed: isBonus ? true : liveMirror.bonusActionUsed,
+      actionUsed: Boolean(liveMirror.actionUsed),
+      bonusActionUsed: Boolean(liveMirror.bonusActionUsed),
       rollingFeed: liveMirror.rollingFeed,
       combatLog: liveMirror.combatLog,
     });
@@ -1641,8 +1662,8 @@ export function resolveTacticalSpellWithEngine({
   liveMirror.combatLog = [...(liveMirror.combatLog || []), summary].slice(-40);
   updateCombat?.({
     enemies: nextEnemies,
-    actionUsed: isBonus ? liveMirror.actionUsed : true,
-    bonusActionUsed: isBonus ? true : liveMirror.bonusActionUsed,
+    actionUsed: Boolean(liveMirror.actionUsed),
+    bonusActionUsed: Boolean(liveMirror.bonusActionUsed),
     rollingFeed: liveMirror.rollingFeed,
     combatLog: liveMirror.combatLog,
   });
@@ -1788,10 +1809,13 @@ export function resolveTacticalConsumableWithEngine({
     timestamp: Date.now(),
   };
 
+  if (actor.id === 'player') {
+    liveMirror.bonusActionUsed = true;
+  }
   liveMirror.rollingFeed = [...(liveMirror.rollingFeed || []), feedEntry].slice(-30);
   liveMirror.combatLog = [...(liveMirror.combatLog || []), summary].slice(-40);
   updateCombat?.({
-    bonusActionUsed: actor.id === 'player' ? true : liveMirror.bonusActionUsed,
+    bonusActionUsed: Boolean(liveMirror.bonusActionUsed),
     rollingFeed: liveMirror.rollingFeed,
     combatLog: liveMirror.combatLog,
   });
@@ -1878,10 +1902,13 @@ export function resolveTacticalFeatureWithEngine({
       rollText: 'Disadvantage to Hit',
       timestamp: Date.now(),
     };
+    if (actor.id === 'player') {
+      liveMirror.actionUsed = true;
+    }
     liveMirror.rollingFeed = [...(liveMirror.rollingFeed || []), feedEntry].slice(-30);
     liveMirror.combatLog = [...(liveMirror.combatLog || []), summary].slice(-40);
     updateCombat?.({
-      actionUsed: actor.id === 'player' ? true : liveMirror.actionUsed,
+      actionUsed: Boolean(liveMirror.actionUsed),
       rollingFeed: liveMirror.rollingFeed,
       combatLog: liveMirror.combatLog,
     });
@@ -2233,13 +2260,20 @@ export function resolveTacticalFeatureWithEngine({
     timestamp: Date.now(),
   };
 
+  if (actionType === 'action') {
+    liveMirror.actionUsed = true;
+  } else if (refreshAction) {
+    liveMirror.actionUsed = false;
+  }
+  if (actionType === 'bonus') {
+    liveMirror.bonusActionUsed = true;
+  }
   liveMirror.rollingFeed = [...(liveMirror.rollingFeed || []), feedEntry].slice(-30);
   liveMirror.combatLog = [...(liveMirror.combatLog || []), summary].slice(-40);
   updateCombat?.({
     enemies: nextEnemies,
-    actionUsed:
-      actionType === 'action' ? true : refreshAction ? false : liveMirror.actionUsed,
-    bonusActionUsed: actionType === 'bonus' ? true : liveMirror.bonusActionUsed,
+    actionUsed: Boolean(liveMirror.actionUsed),
+    bonusActionUsed: Boolean(liveMirror.bonusActionUsed),
     featureCooldowns: nextCooldowns,
     rollingFeed: liveMirror.rollingFeed,
     combatLog: liveMirror.combatLog,
@@ -2378,13 +2412,17 @@ export function resolveTacticalDeathSaveWithEngine({
 export function handleTacticalRoundStart({ nextRound, liveMirror, callbacks = {} }) {
   const { removeCondition, updateCombat } = callbacks;
   ['dodging', 'shielded', 'hidden'].forEach((cond) => removeCondition?.(cond));
-  if (liveMirror?.character?.conditions) {
-    liveMirror.character = {
-      ...liveMirror.character,
-      conditions: liveMirror.character.conditions.filter(
-        (c) => !['dodging', 'shielded', 'hidden'].includes(c)
-      ),
-    };
+  if (liveMirror) {
+    liveMirror.actionUsed = false;
+    liveMirror.bonusActionUsed = false;
+    if (liveMirror.character?.conditions) {
+      liveMirror.character = {
+        ...liveMirror.character,
+        conditions: liveMirror.character.conditions.filter(
+          (c) => !['dodging', 'shielded', 'hidden'].includes(c)
+        ),
+      };
+    }
   }
   updateCombat?.({
     round: nextRound,

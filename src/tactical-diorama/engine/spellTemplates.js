@@ -96,7 +96,8 @@ export function parseSpellTacticalProfile(spell = {}) {
   const lowerRange = rawRange.toLowerCase();
   const spellId = String(spell.id || '').toLowerCase();
   const spellType = String(spell.type || 'attack').toLowerCase();
-  const castingTime = spell.castingTime === 'bonus' ? 'bonus' : 'action';
+  const rawCastingTime = String(spell.castingTime || 'action').toLowerCase();
+  const castingTime = rawCastingTime.includes('bonus') ? 'bonus' : 'action';
 
   const isSelfRange = lowerRange.startsWith('self');
   const isTouchRange = lowerRange.startsWith('touch');

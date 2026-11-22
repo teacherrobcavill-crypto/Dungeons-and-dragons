@@ -484,17 +484,93 @@ export function normalizeEncounterUnits(encounter = MOCK_ENCOUNTER) {
   return { units, positions };
 }
 
+export function makeUnitTurnEntry(remainingMovePoints, hasActed, bonusUsed = false) {
+  const entry = {
+    remainingMovePoints: Math.max(0, Number(remainingMovePoints) || 0),
+    hasActed: Boolean(hasActed),
+  };
+  Object.defineProperty(entry, 'bonusUsed', {
+    value: Boolean(bonusUsed),
+    enumerable: false,
+    configurable: true,
+    writable: true,
+  });
+  return entry;
+}
+
+export function findHeroUnit(units = []) {
+  return units.find((u) => u.id === 'player') || units.find((u) => !u.isEnemy) || null;
+}
+
+export function getStableEncounterId(encounter) {
+  if (!encounter) return 'default_encounter';
+  return String(
+    encounter.encounterId ||
+      encounter.encounterKey ||
+      encounter.id ||
+      encounter.nodeId ||
+      encounter.title ||
+      encounter.name ||
+      'default_encounter'
+  );
+}
+
+export function getSpellSlotCount(spellSlots, level) {
+  const lvl = Number(level) || 0;
+  if (lvl <= 0) return Infinity;
+  if (!spellSlots) return 0;
+  const raw = spellSlots[`level${lvl}`] ?? spellSlots[lvl];
+  if (typeof raw === 'number') return Math.max(0, raw);
+  if (raw && typeof raw === 'object') return Math.max(0, Number(raw.current) || 0);
+  return 0;
+}
+
+export function hasSpellSlotInState(spellSlots, spell) {
+  const lvl = Number(spell?.level) || 0;
+  if (lvl <= 0) return true;
+  return getSpellSlotCount(spellSlots, lvl) > 0;
+}
+
+export function decrementSpellSlotInState(spellSlots, level) {
+  const lvl = Number(level) || 0;
+  if (lvl <= 0 || !spellSlots) return spellSlots;
+  const key =
+    spellSlots[`level${lvl}`] !== undefined
+      ? `level${lvl}`
+      : spellSlots[lvl] !== undefined
+        ? String(lvl)
+        : `level${lvl}`;
+  const raw = spellSlots[key];
+  if (raw === undefined) return spellSlots;
+  if (typeof raw === 'number') {
+    return {
+      ...spellSlots,
+      [key]: Math.max(0, raw - 1),
+    };
+  }
+  return {
+    ...spellSlots,
+    [key]: {
+      ...raw,
+      current: Math.max(0, (Number(raw?.current) || 0) - 1),
+    },
+  };
+}
+
 /**
  * Builds fresh per-unit turn resources (`remainingMovePoints` and `hasActed`) for a new round.
- * Shape strictly preserved (`{ remainingMovePoints, hasActed }`) for test contracts.
+ * Shape strictly preserved (`{ remainingMovePoints, hasActed }`) for test contracts,
+ * with non-enumerable `bonusUsed` mirrored on each entry.
  */
 export function buildRoundUnitTurnState(units = []) {
   const map = {};
   for (const u of units) {
-    map[u.id] = {
-      remainingMovePoints: u.hp > 0 ? parseSpeedToMovePoints(u.speed ?? 30) : 0,
-      hasActed: u.hp <= 0,
-    };
+    const down = u.hp <= 0;
+    map[u.id] = makeUnitTurnEntry(
+      !down ? parseSpeedToMovePoints(u.speed ?? 30) : 0,
+      down,
+      down
+    );
   }
   return map;
 }
@@ -722,6 +798,7 @@ export function createInitialBattleState(initialEncounter = MOCK_ENCOUNTER) {
     initialEncounter?.terrainFeature ||
     initialEncounter?.encounter?.terrainFeature ||
     '';
+  const encounterId = getStableEncounterId(initialEncounter);
   const seed = initialEncounter?.id || encounterTitle || 'default_encounter';
 
   const hasExplicitGrid = Boolean(initialEncounter?.grid);
@@ -743,7 +820,7 @@ export function createInitialBattleState(initialEncounter = MOCK_ENCOUNTER) {
     }
   }
 
-  const playerUnit = units.find((u) => u.id === 'player');
+  const playerUnit = findHeroUnit(units);
   const availableSpells = hydrateSpellList(
     initialEncounter?.availableSpells || playerUnit?.spells || []
   );
@@ -764,6 +841,7 @@ export function createInitialBattleState(initialEncounter = MOCK_ENCOUNTER) {
   const firstAlly = units.find((u) => !u.isEnemy && u.hp > 0) || units[0];
 
   return {
+    encounterId,
     environment,
     encounterTitle,
     terrainFeature,
@@ -846,11 +924,13 @@ export function tacticalBattleReducer(state, action) {
       if (state.battleStatus !== 'ongoing' || state.turnPhase !== 'party' || state.isAnimating) {
         return state;
       }
+      const heroUnit = findHeroUnit(state.units);
+      const heroId = heroUnit?.id || 'player';
       const targetAlly = state.units.find(
         (u) =>
           u.id === unitId &&
           !u.isEnemy &&
-          (u.hp > 0 || (u.id === 'player' && state.enableDeathSaves))
+          (u.hp > 0 || (u.id === heroId && state.enableDeathSaves))
       );
       if (!targetAlly) return state;
 
@@ -863,7 +943,11 @@ export function tacticalBattleReducer(state, action) {
       let nextMode = state.selectedMode;
       if (nextTurnInfo.hasActed && isWeaponMode) {
         nextMode = 'move';
-      } else if (unitId !== 'player' && isPlayerOnlyMode) {
+      } else if (
+        unitId !== heroId &&
+        isPlayerOnlyMode &&
+        !(state.selectedMode === 'spell' && targetAlly.spells?.length > 0)
+      ) {
         nextMode = 'move';
       }
 
@@ -878,7 +962,13 @@ export function tacticalBattleReducer(state, action) {
     case 'SET_SELECTED_MODE': {
       if (state.battleStatus !== 'ongoing' || state.turnPhase !== 'party') return state;
       const curState = state.unitTurnState[state.activeUnitId];
+      const curBonus = Boolean(
+        state.bonusUsedByUnit[state.activeUnitId] || curState?.bonusUsed
+      );
       if ((action.mode === 'melee' || action.mode === 'ranged') && curState?.hasActed) {
+        return state;
+      }
+      if (action.mode === 'item' && curBonus) {
         return state;
       }
       return {
@@ -889,8 +979,30 @@ export function tacticalBattleReducer(state, action) {
 
     case 'SELECT_SPELL': {
       if (state.battleStatus !== 'ongoing' || state.turnPhase !== 'party') return state;
+      const targetSpell = state.availableSpells.find((s) => s.id === action.spellId);
+      if (!targetSpell) return state;
+      const profile = targetSpell.tactical || parseSpellTacticalProfile(targetSpell);
+      const heroUnit = findHeroUnit(state.units);
+      const curActive = state.units.find((u) => u.id === state.activeUnitId);
+      const casterUnit =
+        curActive &&
+        !curActive.isEnemy &&
+        (curActive.id === heroUnit?.id ||
+          (Array.isArray(curActive.spells) && curActive.spells.length > 0))
+          ? curActive
+          : heroUnit;
+      if (!casterUnit || casterUnit.hp <= 0) return state;
+      const casterId = casterUnit.id;
+      const casterTurn = state.unitTurnState[casterId] || { hasActed: false };
+      const casterBonus = Boolean(
+        state.bonusUsedByUnit[casterId] || casterTurn.bonusUsed
+      );
+      if (profile.castingTime === 'bonus' && casterBonus) return state;
+      if (profile.castingTime !== 'bonus' && casterTurn.hasActed) return state;
+      if (!hasSpellSlotInState(state.spellSlots, targetSpell)) return state;
       return {
         ...state,
+        activeUnitId: casterId,
         selectedSpellId: action.spellId,
         selectedMode: 'spell',
       };
@@ -944,6 +1056,9 @@ export function tacticalBattleReducer(state, action) {
         remainingMovePoints: 6,
         hasActed: false,
       };
+      const prevBonus = Boolean(
+        state.bonusUsedByUnit[unitId] || prevUnitTurn.bonusUsed
+      );
       const startPos = state.unitPositions[unitId];
       const waypoints = [startPos, ...path];
 
@@ -955,10 +1070,11 @@ export function tacticalBattleReducer(state, action) {
         },
         unitTurnState: {
           ...state.unitTurnState,
-          [unitId]: {
-            ...prevUnitTurn,
-            remainingMovePoints: Math.max(0, prevUnitTurn.remainingMovePoints - spentCost),
-          },
+          [unitId]: makeUnitTurnEntry(
+            Math.max(0, prevUnitTurn.remainingMovePoints - spentCost),
+            prevUnitTurn.hasActed,
+            prevBonus
+          ),
         },
         lastMovePath: waypoints,
         lastMoveEvent: {
@@ -975,6 +1091,9 @@ export function tacticalBattleReducer(state, action) {
 
     case 'APPLY_ATTACK': {
       const { attackerId, defenderId, weapon, fromPos, toPos, cover, result } = action;
+      if (state.turnPhase === 'party' && state.unitTurnState[attackerId]?.hasActed) {
+        return state;
+      }
       const damage = result?.damage ?? 0;
       const hit = Boolean(result?.hit);
 
@@ -989,6 +1108,9 @@ export function tacticalBattleReducer(state, action) {
         remainingMovePoints: 0,
         hasActed: false,
       };
+      const prevBonus = Boolean(
+        state.bonusUsedByUnit[attackerId] || prevAttackerState.bonusUsed
+      );
 
       const nextDeathSaves = result?.deathSaves || state.deathSaves;
       const nextStatus = evaluateOutcome(updatedUnits, nextDeathSaves, state.enableDeathSaves);
@@ -1013,16 +1135,10 @@ export function tacticalBattleReducer(state, action) {
       // Deduct spell slot locally if Divine Smite fired in standalone mode
       let nextSpellSlots = result?.spellSlots || state.spellSlots;
       if (!result?.spellSlots && result?.smiteConsumedSlot > 0) {
-        const sk = `level${result.smiteConsumedSlot}`;
-        if (nextSpellSlots?.[sk]) {
-          nextSpellSlots = {
-            ...nextSpellSlots,
-            [sk]: {
-              ...nextSpellSlots[sk],
-              current: Math.max(0, (nextSpellSlots[sk].current ?? 1) - 1),
-            },
-          };
-        }
+        nextSpellSlots = decrementSpellSlotInState(
+          nextSpellSlots,
+          result.smiteConsumedSlot
+        );
       }
 
       let nextSelectedAlly = state.lastSelectedAllyId;
@@ -1049,10 +1165,11 @@ export function tacticalBattleReducer(state, action) {
             : state.selectedMode,
         unitTurnState: {
           ...state.unitTurnState,
-          [attackerId]: {
-            ...prevAttackerState,
-            hasActed: true,
-          },
+          [attackerId]: makeUnitTurnEntry(
+            prevAttackerState.remainingMovePoints,
+            true,
+            prevBonus
+          ),
         },
         lastAttack: {
           id: `atk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -1072,6 +1189,24 @@ export function tacticalBattleReducer(state, action) {
       const { casterId, spell, fromPos, targetPos, aoeTiles, result } = action;
       const profile = spell?.tactical || parseSpellTacticalProfile(spell);
       const isBonus = profile.castingTime === 'bonus';
+      const prevTurn = state.unitTurnState[casterId] || {
+        remainingMovePoints: 0,
+        hasActed: false,
+      };
+      const prevBonus = Boolean(
+        state.bonusUsedByUnit[casterId] || prevTurn.bonusUsed
+      );
+
+      if (state.turnPhase === 'party') {
+        if (isBonus && prevBonus) return state;
+        if (!isBonus && prevTurn.hasActed) return state;
+        if ((spell?.level || 0) > 0 && !hasSpellSlotInState(state.spellSlots, spell)) {
+          return state;
+        }
+      }
+
+      const heroUnit = findHeroUnit(state.units);
+      const heroId = heroUnit?.id || 'player';
       const impacts = result?.impacts || [];
 
       const impactMap = new Map(impacts.map((imp) => [imp.unitId, imp]));
@@ -1080,7 +1215,7 @@ export function tacticalBattleReducer(state, action) {
         const imp = impactMap.get(u.id);
         if (!imp) return u;
         if (imp.isHeal && imp.amount > 0) {
-          if (u.id === 'player' && u.hp <= 0) revivedPlayer = true;
+          if (u.id === heroId && u.hp <= 0) revivedPlayer = true;
           return { ...u, hp: Math.min(u.maxHp, u.hp + imp.amount) };
         }
         if (!imp.isHeal && imp.amount > 0) {
@@ -1091,43 +1226,35 @@ export function tacticalBattleReducer(state, action) {
 
       let nextSpellSlots = result?.spellSlots || state.spellSlots;
       if (!result?.spellSlots && (spell?.level || 0) > 0) {
-        const sk = `level${spell.level}`;
-        if (nextSpellSlots?.[sk]) {
-          nextSpellSlots = {
-            ...nextSpellSlots,
-            [sk]: {
-              ...nextSpellSlots[sk],
-              current: Math.max(0, (nextSpellSlots[sk].current ?? 1) - 1),
-            },
-          };
-        }
+        nextSpellSlots = decrementSpellSlotInState(nextSpellSlots, spell.level);
       }
 
-      const prevTurn = state.unitTurnState[casterId] || {
-        remainingMovePoints: 0,
-        hasActed: false,
-      };
       const bonusMove = result?.bonusMovePoints || 0;
+      const nextCasterBonus = isBonus ? true : prevBonus;
+      const nextCasterHasActed = isBonus ? prevTurn.hasActed : true;
+
       const nextTurnState = {
         ...state.unitTurnState,
-        [casterId]: {
-          remainingMovePoints: prevTurn.remainingMovePoints + bonusMove,
-          hasActed: isBonus ? prevTurn.hasActed : true,
-        },
+        [casterId]: makeUnitTurnEntry(
+          prevTurn.remainingMovePoints + bonusMove,
+          nextCasterHasActed,
+          nextCasterBonus
+        ),
       };
-      if (revivedPlayer && casterId !== 'player') {
-        nextTurnState.player = {
-          remainingMovePoints: parseSpeedToMovePoints(
-            updatedUnits.find((u) => u.id === 'player')?.speed ?? 30
+      if (revivedPlayer && casterId !== heroId) {
+        nextTurnState[heroId] = makeUnitTurnEntry(
+          parseSpeedToMovePoints(
+            updatedUnits.find((u) => u.id === heroId)?.speed ?? 30
           ),
-          hasActed: false,
-        };
+          false,
+          false
+        );
       }
 
       const nextBonusUsed = {
         ...state.bonusUsedByUnit,
-        [casterId]: isBonus ? true : Boolean(state.bonusUsedByUnit[casterId]),
-        ...(revivedPlayer && casterId !== 'player' ? { player: false } : {}),
+        [casterId]: nextCasterBonus,
+        ...(revivedPlayer && casterId !== heroId ? { [heroId]: false } : {}),
       };
 
       const nextConditions = result?.conditionAdded
@@ -1144,6 +1271,7 @@ export function tacticalBattleReducer(state, action) {
 
       return {
         ...state,
+        activeUnitId: casterId,
         units: updatedUnits,
         spellSlots: nextSpellSlots,
         unitTurnState: nextTurnState,
@@ -1152,7 +1280,7 @@ export function tacticalBattleReducer(state, action) {
         deathSaves: nextDeathSaves,
         battleStatus: nextStatus,
         isAnimating: nextStatus !== 'ongoing' ? false : state.isAnimating,
-        selectedMode: bonusMove > 0 ? 'move' : state.selectedMode,
+        selectedMode: 'move',
         lastBoardEffect: {
           id: `vfx_spl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           kind: result?.kind === 'heal' ? 'heal' : result?.kind === 'buff' ? 'buff' : 'spell',
@@ -1178,6 +1306,19 @@ export function tacticalBattleReducer(state, action) {
 
     case 'APPLY_CONSUMABLE': {
       const { actorId, targetId, item, result } = action;
+      const prevActorTurn = state.unitTurnState[actorId] || {
+        remainingMovePoints: 0,
+        hasActed: false,
+      };
+      if (
+        state.turnPhase === 'party' &&
+        (state.bonusUsedByUnit[actorId] || prevActorTurn.bonusUsed)
+      ) {
+        return state;
+      }
+
+      const heroUnit = findHeroUnit(state.units);
+      const heroId = heroUnit?.id || 'player';
       const healAmount = result?.totalHeal ?? 0;
       const revivedAlly =
         (state.units.find((u) => u.id === targetId)?.hp ?? 0) <= 0 && healAmount > 0;
@@ -1195,7 +1336,14 @@ export function tacticalBattleReducer(state, action) {
           .filter((c) => (c.quantity ?? 0) > 0);
       }
 
-      const nextTurnState = { ...state.unitTurnState };
+      const nextTurnState = {
+        ...state.unitTurnState,
+        [actorId]: makeUnitTurnEntry(
+          prevActorTurn.remainingMovePoints,
+          prevActorTurn.hasActed,
+          true
+        ),
+      };
       const nextBonusUsed = {
         ...state.bonusUsedByUnit,
         [actorId]: true,
@@ -1203,15 +1351,18 @@ export function tacticalBattleReducer(state, action) {
 
       if (revivedAlly) {
         const revivedUnit = updatedUnits.find((u) => u.id === targetId);
-        nextTurnState[targetId] = {
-          remainingMovePoints: parseSpeedToMovePoints(revivedUnit?.speed ?? 30),
-          hasActed: false,
-        };
-        nextBonusUsed[targetId] = false;
+        nextTurnState[targetId] = makeUnitTurnEntry(
+          parseSpeedToMovePoints(revivedUnit?.speed ?? 30),
+          false,
+          targetId === actorId
+        );
+        if (targetId !== actorId) {
+          nextBonusUsed[targetId] = false;
+        }
       }
 
       const nextDeathSaves =
-        targetId === 'player' && healAmount > 0
+        targetId === heroId && healAmount > 0
           ? { successes: 0, failures: 0 }
           : state.deathSaves;
       const targetPos = state.unitPositions[targetId] || state.unitPositions[actorId];
@@ -1227,7 +1378,7 @@ export function tacticalBattleReducer(state, action) {
         bonusUsedByUnit: nextBonusUsed,
         deathSaves: nextDeathSaves,
         playerConditions:
-          targetId === 'player' && healAmount > 0
+          targetId === heroId && healAmount > 0
             ? state.playerConditions.filter((c) => c !== 'unconscious')
             : state.playerConditions,
         lastBoardEffect: {
@@ -1255,6 +1406,19 @@ export function tacticalBattleReducer(state, action) {
 
     case 'APPLY_FEATURE': {
       const { actorId, feature, result } = action;
+      const actionType = result?.actionType || feature?.actionType || 'action';
+      const prevTurn = state.unitTurnState[actorId] || {
+        remainingMovePoints: 0,
+        hasActed: false,
+      };
+      const prevBonus = Boolean(
+        state.bonusUsedByUnit[actorId] || prevTurn.bonusUsed
+      );
+      if (state.turnPhase === 'party') {
+        if (actionType === 'action' && prevTurn.hasActed) return state;
+        if (actionType === 'bonus' && prevBonus) return state;
+      }
+
       const impacts = result?.impacts || [];
       const impactMap = new Map(impacts.map((imp) => [imp.unitId, imp]));
 
@@ -1270,22 +1434,17 @@ export function tacticalBattleReducer(state, action) {
         return u;
       });
 
-      const actionType = result?.actionType || feature?.actionType || 'action';
-      const prevTurn = state.unitTurnState[actorId] || {
-        remainingMovePoints: 0,
-        hasActed: false,
-      };
       const bonusMove = result?.bonusMovePoints || 0;
       const nextHasActed = result?.refreshAction
         ? false
         : actionType === 'action'
           ? true
           : prevTurn.hasActed;
+      const nextActorBonus = actionType === 'bonus' ? true : prevBonus;
 
       const nextBonusUsed = {
         ...state.bonusUsedByUnit,
-        [actorId]:
-          actionType === 'bonus' ? true : Boolean(state.bonusUsedByUnit[actorId]),
+        [actorId]: nextActorBonus,
       };
 
       const nextConditions = result?.conditionAdded
@@ -1308,16 +1467,17 @@ export function tacticalBattleReducer(state, action) {
         units: updatedUnits,
         unitTurnState: {
           ...state.unitTurnState,
-          [actorId]: {
-            remainingMovePoints: prevTurn.remainingMovePoints + bonusMove,
-            hasActed: nextHasActed,
-          },
+          [actorId]: makeUnitTurnEntry(
+            prevTurn.remainingMovePoints + bonusMove,
+            nextHasActed,
+            nextActorBonus
+          ),
         },
         bonusUsedByUnit: nextBonusUsed,
         featureCooldowns: result?.featureCooldowns || state.featureCooldowns,
         playerConditions: nextConditions,
         selectedFeatureId: null,
-        selectedMode: bonusMove > 0 ? 'move' : state.selectedMode,
+        selectedMode: bonusMove > 0 || actionType === 'action' ? 'move' : state.selectedMode,
         battleStatus: nextStatus,
         isAnimating: nextStatus !== 'ongoing' ? false : state.isAnimating,
         lastBoardEffect: {
@@ -1347,10 +1507,12 @@ export function tacticalBattleReducer(state, action) {
       const { result } = action;
       const revived = Boolean(result?.revived);
       const dead = Boolean(result?.dead);
+      const heroUnit = findHeroUnit(state.units);
+      const heroId = heroUnit?.id || 'player';
 
       const updatedUnits = revived
         ? state.units.map((u) =>
-            u.id === 'player' ? { ...u, hp: Math.max(1, result?.regainedHp || 1) } : u
+            u.id === heroId ? { ...u, hp: Math.max(1, result?.regainedHp || 1) } : u
           )
         : state.units;
 
@@ -1358,22 +1520,23 @@ export function tacticalBattleReducer(state, action) {
       const nextStatus = dead
         ? 'defeat'
         : evaluateOutcome(updatedUnits, nextDeathSaves, state.enableDeathSaves);
-      const playerPos = state.unitPositions.player;
+      const playerPos = state.unitPositions[heroId];
 
       const nextTurnState = revived
         ? {
             ...state.unitTurnState,
-            player: {
-              remainingMovePoints: parseSpeedToMovePoints(
-                updatedUnits.find((u) => u.id === 'player')?.speed ?? 30
+            [heroId]: makeUnitTurnEntry(
+              parseSpeedToMovePoints(
+                updatedUnits.find((u) => u.id === heroId)?.speed ?? 30
               ),
-              hasActed: false,
-            },
+              false,
+              false
+            ),
           }
         : state.unitTurnState;
 
       const nextBonusUsed = revived
-        ? { ...state.bonusUsedByUnit, player: false }
+        ? { ...state.bonusUsedByUnit, [heroId]: false }
         : state.bonusUsedByUnit;
 
       return {
@@ -1405,8 +1568,8 @@ export function tacticalBattleReducer(state, action) {
               aoeTiles: [],
               impacts: [
                 {
-                  unitId: 'player',
-                  unitName: 'Hero',
+                  unitId: heroId,
+                  unitName: heroUnit?.name || 'Hero',
                   isHeal: revived,
                   isBuff: !revived,
                   hit: true,
@@ -1434,66 +1597,224 @@ export function tacticalBattleReducer(state, action) {
     case 'SYNC_UNIT_VITALS': {
       if (!action.encounter) return state;
       const enc = action.encounter;
+      const prevEnc = action.prevEncounter || null;
       const { units: incomingUnits } = normalizeEncounterUnits(enc);
       if (!incomingUnits.length) return state;
 
+      const prevUnits = prevEnc ? normalizeEncounterUnits(prevEnc).units : [];
+      const prevUnitsById = new Map(prevUnits.map((u) => [u.id, u]));
       const incomingById = new Map(incomingUnits.map((u) => [u.id, u]));
+
+      let unitsChanged = false;
       const mergedUnits = state.units.map((u) => {
         const inc = incomingById.get(u.id);
         if (!inc) return u;
+        const prevInc = prevUnitsById.get(u.id);
+        const hpChangedExternally = !prevInc || inc.hp !== prevInc.hp;
+        // Never revive dead enemies mid-combat; only apply external HP deltas
+        const nextHp =
+          u.isEnemy && u.hp <= 0
+            ? 0
+            : hpChangedExternally
+              ? inc.hp
+              : u.hp;
+        const nextMaxHp = inc.maxHp ?? u.maxHp;
+        const nextAc = inc.ac ?? u.ac;
+        const nextPortrait = inc.portrait !== undefined ? inc.portrait : u.portrait;
+        const nextConds = inc.conditions || u.conditions;
+        const condsChanged =
+          (nextConds || []).join('|') !== (u.conditions || []).join('|');
+        if (
+          nextHp === u.hp &&
+          nextMaxHp === u.maxHp &&
+          nextAc === u.ac &&
+          nextPortrait === u.portrait &&
+          !condsChanged
+        ) {
+          return u;
+        }
+        unitsChanged = true;
         return {
           ...u,
-          hp: inc.hp,
-          maxHp: inc.maxHp,
-          ac: inc.ac,
-          portrait: inc.portrait,
-          weapons: inc.weapons,
-          actions: inc.actions,
-          conditions: inc.conditions || u.conditions,
+          hp: nextHp,
+          maxHp: nextMaxHp,
+          ac: nextAc,
+          portrait: nextPortrait,
+          weapons: inc.weapons?.length ? inc.weapons : u.weapons,
+          actions: inc.actions?.length ? inc.actions : u.actions,
+          conditions: nextConds,
         };
       });
 
-      const nextDeathSaves = enc.deathSaves || state.deathSaves;
+      const finalUnits = unitsChanged ? mergedUnits : state.units;
+      const heroUnit = findHeroUnit(finalUnits);
+      const heroId = heroUnit?.id || 'player';
+
+      // Delta-sync spellSlots so untouched static props never overwrite spent slots
+      let mergedSpellSlots = state.spellSlots;
+      let slotsChanged = false;
+      if (enc.spellSlots) {
+        const candidateSlots = { ...(state.spellSlots || {}) };
+        for (const [slotKey, incSlot] of Object.entries(enc.spellSlots)) {
+          const prevSlot = prevEnc?.spellSlots?.[slotKey];
+          const prevCur =
+            typeof prevSlot === 'number' ? prevSlot : prevSlot?.current;
+          const incCur =
+            typeof incSlot === 'number' ? incSlot : incSlot?.current;
+          const curStateSlot = candidateSlots[slotKey];
+          const curStateVal =
+            typeof curStateSlot === 'number' ? curStateSlot : curStateSlot?.current;
+          const slotChangedExternally = prevCur === undefined || incCur !== prevCur;
+          if (slotChangedExternally) {
+            if (curStateVal !== incCur) {
+              candidateSlots[slotKey] = incSlot;
+              slotsChanged = true;
+            }
+          } else if (curStateSlot === undefined) {
+            candidateSlots[slotKey] = incSlot;
+            slotsChanged = true;
+          }
+        }
+        if (slotsChanged) {
+          mergedSpellSlots = candidateSlots;
+        }
+      }
+
+      // Delta-sync consumables so spending a potion locally isn't clobbered by stale props
+      let nextConsumables = state.consumables;
+      let consumablesChanged = false;
+      if (enc.consumables) {
+        const sig = (list) =>
+          (list || []).map((c) => `${c.id}:${c.quantity ?? 1}`).join('|');
+        const nextSig = sig(enc.consumables);
+        if (
+          (!prevEnc?.consumables || nextSig !== sig(prevEnc.consumables)) &&
+          nextSig !== sig(state.consumables)
+        ) {
+          nextConsumables = enc.consumables;
+          consumablesChanged = true;
+        }
+      }
+
+      // Strictly preserve current-round unitTurnState & bonusUsedByUnit (only one-way lock if sidebar spent an action in same round)
+      let nextTurnState = state.unitTurnState;
+      let nextBonusUsed = state.bonusUsedByUnit;
+      const sameCombatRound =
+        enc.combatRound === undefined || enc.combatRound === state.roundNumber;
+      if (sameCombatRound && state.turnPhase === 'party') {
+        const externalActionSpent =
+          enc.actionUsed === true && Boolean(prevEnc && !prevEnc.actionUsed);
+        const externalBonusSpent =
+          enc.bonusActionUsed === true &&
+          Boolean(prevEnc && !prevEnc.bonusActionUsed);
+        if (externalActionSpent || externalBonusSpent) {
+          const curHeroTurn = state.unitTurnState[heroId] || {
+            remainingMovePoints: parseSpeedToMovePoints(heroUnit?.speed ?? 30),
+            hasActed: false,
+          };
+          const nextHeroBonus =
+            externalBonusSpent ||
+            Boolean(state.bonusUsedByUnit[heroId] || curHeroTurn.bonusUsed);
+          const nextHeroActed = externalActionSpent || curHeroTurn.hasActed;
+          nextTurnState = {
+            ...state.unitTurnState,
+            [heroId]: makeUnitTurnEntry(
+              curHeroTurn.remainingMovePoints,
+              nextHeroActed,
+              nextHeroBonus
+            ),
+          };
+          nextBonusUsed = {
+            ...state.bonusUsedByUnit,
+            [heroId]: nextHeroBonus,
+          };
+        }
+      }
+
+      const incDeathSaves = enc.deathSaves;
+      const deathSavesChanged =
+        Boolean(incDeathSaves) &&
+        (incDeathSaves.successes !== state.deathSaves?.successes ||
+          incDeathSaves.failures !== state.deathSaves?.failures);
+      const nextDeathSaves = deathSavesChanged ? incDeathSaves : state.deathSaves;
+
       const nextStatus = evaluateOutcome(
-        mergedUnits,
+        finalUnits,
         nextDeathSaves,
         state.enableDeathSaves
       );
       let nextActiveId = state.activeUnitId;
       if (state.turnPhase === 'party') {
-        const curActive = mergedUnits.find((u) => u.id === nextActiveId);
+        const curActive = finalUnits.find((u) => u.id === nextActiveId);
         if (
           !curActive ||
           curActive.isEnemy ||
-          (curActive.hp <= 0 && !(curActive.id === 'player' && state.enableDeathSaves))
+          (curActive.hp <= 0 && !(curActive.id === heroId && state.enableDeathSaves))
         ) {
           nextActiveId =
-            mergedUnits.find((u) => !u.isEnemy && u.hp > 0)?.id || 'player';
+            finalUnits.find((u) => !u.isEnemy && u.hp > 0)?.id || heroId;
         }
       }
 
-      const nextSpells = enc.availableSpells
+      const spellSig = (list) => (list || []).map((s) => s?.id || s).join('|');
+      const spellsChanged =
+        Boolean(enc.availableSpells) &&
+        spellSig(enc.availableSpells) !== spellSig(state.availableSpells);
+      const nextSpells = spellsChanged
         ? hydrateSpellList(enc.availableSpells)
         : state.availableSpells;
-      const nextConsumables = enc.consumables || state.consumables;
+
+      const nextConditions =
+        enc.conditions &&
+        enc.conditions.join('|') !== (state.playerConditions || []).join('|')
+          ? enc.conditions
+          : state.playerConditions;
+      const nextCanDivineSmite =
+        enc.canDivineSmite !== undefined ? enc.canDivineSmite : state.canDivineSmite;
+      const nextSpellSaveDc = enc.spellSaveDc ?? state.spellSaveDc;
+      const nextSpellAttackBonus = enc.spellAttackBonus ?? state.spellAttackBonus;
+      const nextAnimating = nextStatus !== 'ongoing' ? false : state.isAnimating;
+
+      if (
+        !unitsChanged &&
+        !slotsChanged &&
+        !consumablesChanged &&
+        nextTurnState === state.unitTurnState &&
+        nextBonusUsed === state.bonusUsedByUnit &&
+        !spellsChanged &&
+        !deathSavesChanged &&
+        nextConditions === state.playerConditions &&
+        nextActiveId === state.activeUnitId &&
+        nextStatus === state.battleStatus &&
+        nextCanDivineSmite === state.canDivineSmite &&
+        nextSpellSaveDc === state.spellSaveDc &&
+        nextSpellAttackBonus === state.spellAttackBonus &&
+        nextAnimating === state.isAnimating
+      ) {
+        return state;
+      }
 
       return {
         ...state,
-        units: mergedUnits,
+        units: finalUnits,
         activeUnitId: nextActiveId,
+        unitTurnState: nextTurnState,
+        bonusUsedByUnit: nextBonusUsed,
         availableSpells: nextSpells,
-        spellSlots: enc.spellSlots || state.spellSlots,
+        spellSlots: mergedSpellSlots,
         consumables: nextConsumables,
+        selectedItemId: nextConsumables.some((c) => c.id === state.selectedItemId)
+          ? state.selectedItemId
+          : nextConsumables[0]?.id || null,
         classFeatures: enc.classFeatures || state.classFeatures,
-        canDivineSmite:
-          enc.canDivineSmite !== undefined ? enc.canDivineSmite : state.canDivineSmite,
+        canDivineSmite: nextCanDivineSmite,
         featureCooldowns: enc.featureCooldowns || state.featureCooldowns,
         deathSaves: nextDeathSaves,
-        playerConditions: enc.conditions || state.playerConditions,
-        spellSaveDc: enc.spellSaveDc ?? state.spellSaveDc,
-        spellAttackBonus: enc.spellAttackBonus ?? state.spellAttackBonus,
+        playerConditions: nextConditions,
+        spellSaveDc: nextSpellSaveDc,
+        spellAttackBonus: nextSpellAttackBonus,
         battleStatus: nextStatus,
-        isAnimating: nextStatus !== 'ongoing' ? false : state.isAnimating,
+        isAnimating: nextAnimating,
       };
     }
 
@@ -1522,16 +1843,17 @@ export function tacticalBattleReducer(state, action) {
     case 'START_PARTY_PHASE': {
       if (state.battleStatus !== 'ongoing') return state;
       const nextRound = state.roundNumber + 1;
-      const playerUnit = state.units.find((u) => u.id === 'player');
+      const heroUnit = findHeroUnit(state.units);
+      const heroId = heroUnit?.id || 'player';
       const livingAlly =
         state.units.find(
           (u) => u.id === state.lastSelectedAllyId && !u.isEnemy && u.hp > 0
         ) || state.units.find((u) => !u.isEnemy && u.hp > 0);
 
       const nextActiveId =
-        playerUnit && playerUnit.hp <= 0 && !livingAlly
-          ? 'player'
-          : livingAlly?.id || 'player';
+        heroUnit && heroUnit.hp <= 0 && !livingAlly
+          ? heroId
+          : livingAlly?.id || heroId;
 
       return {
         ...state,
@@ -1578,16 +1900,68 @@ export function useTacticalBattle(
     onRoundStart,
     onBattleComplete,
     autoRunEnemyTurns = true,
-    enemyTurnDelayMs = 300,
+    enemyTurnDelayMs = 500,
   } = {}
 ) {
-  const [state, dispatch] = useReducer(
+  const [state, rawDispatch] = useReducer(
     tacticalBattleReducer,
     initialEncounter,
     createInitialBattleState
   );
 
+  // Live synchronous stateRef so rapid same-tick actions & async AI timers always read fresh state
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  const dispatch = useCallback((action) => {
+    stateRef.current = tacticalBattleReducer(stateRef.current, action);
+    rawDispatch(action);
+  }, []);
+
+  const callbacksRef = useRef({
+    onResolveAttack,
+    onResolveSpell,
+    onResolveConsumable,
+    onResolveFeature,
+    onResolveDeathSave,
+    onRoundStart,
+    onBattleComplete,
+  });
+  callbacksRef.current = {
+    onResolveAttack,
+    onResolveSpell,
+    onResolveConsumable,
+    onResolveFeature,
+    onResolveDeathSave,
+    onRoundStart,
+    onBattleComplete,
+  };
+
+  const enemyTurnDelayMsRef = useRef(enemyTurnDelayMs);
+  enemyTurnDelayMsRef.current = enemyTurnDelayMs;
+
+  // Strict per-round lock ensuring parent re-renders NEVER re-trigger runEnemyPhase in the same round
+  const enemyPhaseLockRef = useRef(null);
+  const enemyTimersRef = useRef([]);
+  const unmountedRef = useRef(false);
+  const resetEpochRef = useRef(0);
+
+  const clearEnemyTimers = useCallback(() => {
+    enemyTimersRef.current.forEach((id) => clearTimeout(id));
+    enemyTimersRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    unmountedRef.current = false;
+    return () => {
+      unmountedRef.current = true;
+      clearEnemyTimers();
+      enemyPhaseLockRef.current = null;
+    };
+  }, [clearEnemyTimers]);
+
   const {
+    encounterId,
     environment,
     encounterTitle,
     terrainFeature,
@@ -1627,45 +2001,36 @@ export function useTacticalBattle(
     combatLog,
   } = state;
 
-  const prevEncounterRef = useRef(initialEncounter);
-  useEffect(() => {
-    const prev = prevEncounterRef.current;
-    if (prev === initialEncounter) return;
-    prevEncounterRef.current = initialEncounter;
+  const prevEncounterPropRef = useRef(initialEncounter);
+  const prevEncounterIdRef = useRef(getStableEncounterId(initialEncounter));
 
-    const prevKey = prev?.encounterKey;
-    const nextKey = initialEncounter?.encounterKey;
-    if (prevKey && nextKey && prevKey === nextKey) {
-      dispatch({ type: 'SYNC_UNIT_VITALS', encounter: initialEncounter });
+  useEffect(() => {
+    const prevProp = prevEncounterPropRef.current;
+    if (prevProp === initialEncounter) return;
+    prevEncounterPropRef.current = initialEncounter;
+
+    const nextEncounterId = getStableEncounterId(initialEncounter);
+    if (nextEncounterId === prevEncounterIdRef.current) {
+      dispatch({
+        type: 'SYNC_UNIT_VITALS',
+        encounter: initialEncounter,
+        prevEncounter: prevProp,
+      });
     } else {
+      prevEncounterIdRef.current = nextEncounterId;
+      resetEpochRef.current += 1;
+      clearEnemyTimers();
+      enemyPhaseLockRef.current = null;
       dispatch({ type: 'RESET_BATTLE', encounter: initialEncounter });
     }
-  }, [initialEncounter]);
-
-  const animTimerRef = useRef(null);
-  const lockAnimation = useCallback((durationMs) => {
-    if (animTimerRef.current) clearTimeout(animTimerRef.current);
-    dispatch({ type: 'SET_ANIMATING', value: true });
-    animTimerRef.current = setTimeout(() => {
-      dispatch({ type: 'SET_ANIMATING', value: false });
-      animTimerRef.current = null;
-    }, durationMs);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (animTimerRef.current) clearTimeout(animTimerRef.current);
-    };
-  }, []);
+  }, [initialEncounter, dispatch, clearEnemyTimers]);
 
   const activeUnit = useMemo(
     () => units.find((u) => u.id === activeUnitId) || units[0],
     [units, activeUnitId]
   );
-  const playerUnit = useMemo(
-    () => units.find((u) => u.id === 'player') || units.find((u) => !u.isEnemy),
-    [units]
-  );
+  const playerUnit = useMemo(() => findHeroUnit(units), [units]);
+  const heroId = playerUnit?.id || 'player';
 
   const activeUnitPos = unitPositions[activeUnitId];
   const currentUnitTurn = unitTurnState[activeUnitId] || {
@@ -1673,8 +2038,10 @@ export function useTacticalBattle(
     hasActed: false,
   };
   const remainingMovePoints = currentUnitTurn.remainingMovePoints;
-  const hasActed = currentUnitTurn.hasActed;
-  const hasBonusActed = Boolean(bonusUsedByUnit[activeUnitId]);
+  const hasActed = Boolean(currentUnitTurn.hasActed);
+  const hasBonusActed = Boolean(
+    bonusUsedByUnit[activeUnitId] || currentUnitTurn.bonusUsed
+  );
 
   const selectedSpell = useMemo(
     () =>
@@ -1711,27 +2078,26 @@ export function useTacticalBattle(
   }, [selectedFeatureId, classFeatures, dodgeSkill]);
 
   const hasAvailableSlotForSpell = useCallback(
-    (spell) => {
-      const lvl = Number(spell?.level) || 0;
-      if (lvl <= 0) return true;
-      const sk = `level${lvl}`;
-      return (spellSlots?.[sk]?.current ?? 0) > 0;
-    },
+    (spell) => hasSpellSlotInState(spellSlots, spell),
     [spellSlots]
   );
 
   const canCastSelectedSpellNow = useMemo(() => {
-    if (!selectedSpell || activeUnitId !== 'player' || !playerUnit || playerUnit.hp <= 0) {
+    if (!selectedSpell || !activeUnit || activeUnit.isEnemy || activeUnit.hp <= 0) {
       return false;
     }
+    const isSpellCaster =
+      activeUnit.id === heroId ||
+      (Array.isArray(activeUnit.spells) && activeUnit.spells.length > 0);
+    if (!isSpellCaster) return false;
     const profile = selectedSpell.tactical || parseSpellTacticalProfile(selectedSpell);
     if (!hasAvailableSlotForSpell(selectedSpell)) return false;
     if (profile.castingTime === 'bonus') return !hasBonusActed;
     return !hasActed;
   }, [
     selectedSpell,
-    activeUnitId,
-    playerUnit,
+    activeUnit,
+    heroId,
     hasAvailableSlotForSpell,
     hasBonusActed,
     hasActed,
@@ -1844,12 +2210,11 @@ export function useTacticalBattle(
     if (selectedMode === 'spell') {
       if (!canCastSelectedSpellNow || !selectedSpell) return [];
       const profile = selectedSpell.tactical || parseSpellTacticalProfile(selectedSpell);
-      if (profile.targetTeam === 'self') return ['player'];
+      if (profile.targetTeam === 'self') return [activeUnit.id];
       if (profile.targetTeam === 'ally') {
         return units
           .filter((u) => {
             if (u.isEnemy) return false;
-            // Healing spells can target 0 HP downed allies; non-heal buffs target living allies
             if (selectedSpell.type !== 'heal' && u.hp <= 0) return false;
             const tPos = unitPositions[u.id];
             if (!tPos) return false;
@@ -1880,7 +2245,7 @@ export function useTacticalBattle(
     }
 
     if (selectedMode === 'skill') {
-      if (!selectedFeature || activeUnitId !== 'player') return [];
+      if (!selectedFeature || activeUnitId !== heroId) return [];
       const aType = selectedFeature.actionType || 'action';
       if (aType === 'action' && hasActed) return [];
       if (aType === 'bonus' && hasBonusActed) return [];
@@ -1908,7 +2273,7 @@ export function useTacticalBattle(
           })
           .map((u) => u.id);
       }
-      return ['player'];
+      return [heroId];
     }
 
     if (hasActed) return [];
@@ -1933,6 +2298,7 @@ export function useTacticalBattle(
     activeUnit,
     activeUnitId,
     activeUnitPos,
+    heroId,
     hasActed,
     hasBonusActed,
     battleStatus,
@@ -1946,134 +2312,173 @@ export function useTacticalBattle(
     grid,
   ]);
 
-  const selectAlly = useCallback((unitId) => {
-    dispatch({ type: 'SELECT_ALLY', unitId });
-  }, []);
+  const selectAlly = useCallback(
+    (unitId) => {
+      dispatch({ type: 'SELECT_ALLY', unitId });
+    },
+    [dispatch]
+  );
 
-  const setSelectedMode = useCallback((mode) => {
-    dispatch({ type: 'SET_SELECTED_MODE', mode });
-  }, []);
+  const setSelectedMode = useCallback(
+    (mode) => {
+      dispatch({ type: 'SET_SELECTED_MODE', mode });
+    },
+    [dispatch]
+  );
 
-  const selectSpell = useCallback((spellId) => {
-    dispatch({ type: 'SELECT_SPELL', spellId });
-  }, []);
+  const selectSpell = useCallback(
+    (spellId) => {
+      dispatch({ type: 'SELECT_SPELL', spellId });
+    },
+    [dispatch]
+  );
 
-  const selectItem = useCallback((itemId) => {
-    dispatch({ type: 'SELECT_ITEM', itemId });
-  }, []);
+  const selectItem = useCallback(
+    (itemId) => {
+      dispatch({ type: 'SELECT_ITEM', itemId });
+    },
+    [dispatch]
+  );
 
-  const selectFeature = useCallback((featureId) => {
-    dispatch({ type: 'SELECT_FEATURE', featureId });
-  }, []);
+  const selectFeature = useCallback(
+    (featureId) => {
+      dispatch({ type: 'SELECT_FEATURE', featureId });
+    },
+    [dispatch]
+  );
 
-  const toggleDivineSmite = useCallback((value) => {
-    dispatch({ type: 'TOGGLE_DIVINE_SMITE', value });
-  }, []);
+  const toggleDivineSmite = useCallback(
+    (value) => {
+      dispatch({ type: 'TOGGLE_DIVINE_SMITE', value });
+    },
+    [dispatch]
+  );
 
-  const setHoveredTile = useCallback((tile) => {
-    dispatch({ type: 'SET_HOVERED_TILE', tile });
-  }, []);
+  const setHoveredTile = useCallback(
+    (tile) => {
+      dispatch({ type: 'SET_HOVERED_TILE', tile });
+    },
+    [dispatch]
+  );
 
   const moveUnit = useCallback(
     (targetTile) => {
+      const cur = stateRef.current;
+      const curActive = cur.units.find((u) => u.id === cur.activeUnitId);
+      const curPos = cur.unitPositions[cur.activeUnitId];
       if (
-        turnPhase !== 'party' ||
-        isAnimating ||
+        cur.turnPhase !== 'party' ||
+        cur.isAnimating ||
         !targetTile ||
-        !activeUnit ||
-        activeUnit.isEnemy ||
-        activeUnit.hp <= 0 ||
-        !activeUnitPos ||
-        battleStatus !== 'ongoing'
+        !curActive ||
+        curActive.isEnemy ||
+        curActive.hp <= 0 ||
+        !curPos ||
+        cur.battleStatus !== 'ongoing'
       ) {
         return false;
       }
 
-      const isReachable = reachableTiles.some(
+      const curTurn = cur.unitTurnState[curActive.id] || {
+        remainingMovePoints: 0,
+        hasActed: false,
+      };
+      if (curTurn.remainingMovePoints <= 0) return false;
+
+      const curOccupied = new Set();
+      for (const u of cur.units) {
+        if (u.hp > 0 && u.id !== curActive.id && cur.unitPositions[u.id]) {
+          curOccupied.add(coordKey(cur.unitPositions[u.id].x, cur.unitPositions[u.id].z));
+        }
+      }
+
+      const curReachable = getReachableTiles(
+        cur.grid,
+        curPos,
+        curTurn.remainingMovePoints,
+        curOccupied
+      );
+      const isReachable = curReachable.some(
         (t) => t.x === targetTile.x && t.z === targetTile.z
       );
       if (!isReachable) return false;
 
-      const path = findPath(grid, activeUnitPos, targetTile, occupiedSet);
+      const path = findPath(cur.grid, curPos, targetTile, curOccupied);
       if (path.length === 0) return false;
 
       const spentCost = path.reduce((acc, step) => {
-        const cell = getCell(grid, step.x, step.z);
+        const cell = getCell(cur.grid, step.x, step.z);
         return acc + (cell?.movementCost ?? 1);
       }, 0);
-      if (spentCost > remainingMovePoints) return false;
+      if (spentCost > curTurn.remainingMovePoints) return false;
 
-      const destCell = getCell(grid, targetTile.x, targetTile.z);
+      const destCell = getCell(cur.grid, targetTile.x, targetTile.z);
       const terrainTag =
         getTerrainTraits(destCell?.terrain).cover === 'half' ? ' (+2 AC cover)' : '';
 
       dispatch({
         type: 'MOVE_UNIT',
-        unitId: activeUnit.id,
+        unitId: curActive.id,
         targetTile,
         path,
         spentCost,
-        logText: `${activeUnit.name} moves to (${targetTile.x}, ${targetTile.z})${terrainTag}.`,
+        logText: `${curActive.name} moves to (${targetTile.x}, ${targetTile.z})${terrainTag}.`,
       });
-      lockAnimation(path.length * STEP_HOP_MS + 70);
       return true;
     },
-    [
-      turnPhase,
-      isAnimating,
-      activeUnit,
-      activeUnitPos,
-      battleStatus,
-      reachableTiles,
-      grid,
-      occupiedSet,
-      remainingMovePoints,
-      lockAnimation,
-    ]
+    [dispatch]
   );
 
   const attackTarget = useCallback(
     (targetUnitId, explicitWeapon = null) => {
+      const cur = stateRef.current;
+      const curActive = cur.units.find((u) => u.id === cur.activeUnitId);
+      const curHero = findHeroUnit(cur.units);
+      const curTurn = curActive ? cur.unitTurnState[curActive.id] : null;
+
       if (
-        turnPhase !== 'party' ||
-        isAnimating ||
-        !activeUnit ||
-        activeUnit.isEnemy ||
-        activeUnit.hp <= 0 ||
-        hasActed ||
-        battleStatus !== 'ongoing'
+        cur.turnPhase !== 'party' ||
+        cur.isAnimating ||
+        !curActive ||
+        curActive.isEnemy ||
+        curActive.hp <= 0 ||
+        curTurn?.hasActed ||
+        cur.battleStatus !== 'ongoing'
       ) {
         return null;
       }
 
-      const defender = units.find((u) => u.id === targetUnitId && u.hp > 0);
+      const defender = cur.units.find((u) => u.id === targetUnitId && u.hp > 0);
       if (!defender) return null;
 
-      const fromPos = unitPositions[activeUnit.id];
-      const toPos = unitPositions[defender.id];
+      const fromPos = cur.unitPositions[curActive.id];
+      const toPos = cur.unitPositions[defender.id];
       if (!fromPos || !toPos) return null;
 
-      const attackMode = selectedMode === 'ranged' ? 'ranged' : 'melee';
-      const weapon = explicitWeapon || getUnitWeaponForMode(activeUnit, attackMode);
+      const attackMode = cur.selectedMode === 'ranged' ? 'ranged' : 'melee';
+      const weapon = explicitWeapon || getUnitWeaponForMode(curActive, attackMode);
       const distance = getDistanceFeet(fromPos, toPos);
       if (distance > (weapon?.range || 5)) return null;
 
-      const { hasLOS, cover } = getLineOfSightAndCover(grid, fromPos, toPos);
+      const { hasLOS, cover } = getLineOfSightAndCover(cur.grid, fromPos, toPos);
       if (!hasLOS) return null;
 
-      const resolver = onResolveAttack || defaultResolveAttack;
+      const resolver = callbacksRef.current.onResolveAttack || defaultResolveAttack;
       const result = resolver({
-        attacker: activeUnit,
+        attacker: curActive,
         defender,
         weapon,
         cover,
         distance,
-        useDivineSmite: activeUnit.id === 'player' && attackMode === 'melee' && useDivineSmite,
+        useDivineSmite:
+          curActive.id === (curHero?.id || 'player') &&
+          attackMode === 'melee' &&
+          cur.useDivineSmite,
       });
 
       dispatch({
         type: 'APPLY_ATTACK',
-        attackerId: activeUnit.id,
+        attackerId: curActive.id,
         defenderId: defender.id,
         weapon,
         fromPos,
@@ -2081,87 +2486,148 @@ export function useTacticalBattle(
         cover,
         result,
       });
-      lockAnimation(440);
       return result;
     },
-    [
-      turnPhase,
-      isAnimating,
-      activeUnit,
-      hasActed,
-      battleStatus,
-      units,
-      unitPositions,
-      selectedMode,
-      useDivineSmite,
-      grid,
-      onResolveAttack,
-      lockAnimation,
-    ]
+    [dispatch]
   );
 
   // Cast a D&D 5e spell at a specific grid tile or unit ID
   const castSpell = useCallback(
     (targetTileOrUnitId = null, explicitSpell = null) => {
+      const cur = stateRef.current;
       if (
-        turnPhase !== 'party' ||
-        isAnimating ||
-        battleStatus !== 'ongoing' ||
-        !playerUnit ||
-        playerUnit.hp <= 0
+        cur.turnPhase !== 'party' ||
+        cur.isAnimating ||
+        cur.battleStatus !== 'ongoing'
       ) {
         return null;
       }
 
-      const spell = explicitSpell || selectedSpell;
-      if (!spell) return null;
-      const profile = spell.tactical || parseSpellTacticalProfile(spell);
-      if (!hasAvailableSlotForSpell(spell)) return null;
+      // Support both castSpell(target, spell) and castSpell(spell, target)
+      let resolvedArgTarget = targetTileOrUnitId;
+      let resolvedArgSpell = explicitSpell;
+      if (
+        targetTileOrUnitId &&
+        typeof targetTileOrUnitId === 'object' &&
+        typeof targetTileOrUnitId.x !== 'number' &&
+        (targetTileOrUnitId.name ||
+          targetTileOrUnitId.level !== undefined ||
+          targetTileOrUnitId.castingTime ||
+          targetTileOrUnitId.damageDice ||
+          targetTileOrUnitId.healDice ||
+          targetTileOrUnitId.type)
+      ) {
+        resolvedArgSpell = targetTileOrUnitId;
+        resolvedArgTarget = explicitSpell;
+      }
 
-      const playerTurn = unitTurnState.player || { remainingMovePoints: 0, hasActed: false };
-      const playerBonusUsed = Boolean(bonusUsedByUnit.player);
-      if (profile.castingTime === 'bonus' && playerBonusUsed) return null;
-      if (profile.castingTime !== 'bonus' && playerTurn.hasActed) return null;
+      const curHero = findHeroUnit(cur.units);
+      const curActive = cur.units.find((u) => u.id === cur.activeUnitId);
+      const casterUnit =
+        curActive &&
+        !curActive.isEnemy &&
+        (resolvedArgSpell ||
+          curActive.id === curHero?.id ||
+          (Array.isArray(curActive.spells) && curActive.spells.length > 0))
+          ? curActive
+          : curHero;
 
-      const casterPos = unitPositions.player;
+      if (!casterUnit || casterUnit.hp <= 0) return null;
+      const casterId = casterUnit.id;
+
+      const curSelectedSpell =
+        cur.availableSpells.find((s) => s.id === cur.selectedSpellId) ||
+        cur.availableSpells[0] ||
+        null;
+      const rawSpell =
+        typeof resolvedArgSpell === 'string'
+          ? cur.availableSpells.find((s) => s.id === resolvedArgSpell)
+          : resolvedArgSpell || curSelectedSpell;
+      if (!rawSpell) return null;
+
+      const spell = rawSpell.tactical
+        ? rawSpell
+        : { ...rawSpell, tactical: parseSpellTacticalProfile(rawSpell) };
+      const profile = spell.tactical;
+
+      // Hard-block when leveled spell slot count is 0
+      if (!hasSpellSlotInState(cur.spellSlots, spell)) return null;
+
+      // Hard-block once Action (`hasActed`) or Bonus Action (`bonusUsed`) is already spent
+      const casterTurn = cur.unitTurnState[casterId] || {
+        remainingMovePoints: 0,
+        hasActed: false,
+      };
+      const casterBonusUsed = Boolean(
+        cur.bonusUsedByUnit[casterId] || casterTurn.bonusUsed
+      );
+      if (profile.castingTime === 'bonus' && casterBonusUsed) return null;
+      if (profile.castingTime !== 'bonus' && casterTurn.hasActed) return null;
+
+      const casterPos = cur.unitPositions[casterId];
       if (!casterPos) return null;
 
       let resolvedTile = casterPos;
       let directUnit = null;
 
-      if (typeof targetTileOrUnitId === 'string') {
-        directUnit = units.find((u) => u.id === targetTileOrUnitId) || null;
-        if (directUnit && unitPositions[directUnit.id]) {
-          resolvedTile = unitPositions[directUnit.id];
-        }
+      if (typeof resolvedArgTarget === 'string') {
+        directUnit = cur.units.find((u) => u.id === resolvedArgTarget) || null;
+        if (!directUnit || !cur.unitPositions[directUnit.id]) return null;
+        resolvedTile = cur.unitPositions[directUnit.id];
       } else if (
-        targetTileOrUnitId &&
-        typeof targetTileOrUnitId.x === 'number' &&
-        typeof targetTileOrUnitId.z === 'number'
+        resolvedArgTarget &&
+        typeof resolvedArgTarget.x === 'number' &&
+        typeof resolvedArgTarget.z === 'number'
       ) {
-        resolvedTile = targetTileOrUnitId;
+        resolvedTile = resolvedArgTarget;
         directUnit =
-          units.find(
+          cur.units.find(
             (u) =>
-              unitPositions[u.id]?.x === resolvedTile.x &&
-              unitPositions[u.id]?.z === resolvedTile.z &&
+              cur.unitPositions[u.id]?.x === resolvedTile.x &&
+              cur.unitPositions[u.id]?.z === resolvedTile.z &&
               (profile.targetTeam === 'ally' ? !u.isEnemy : u.isEnemy && u.hp > 0)
           ) || null;
+      } else if (resolvedArgTarget == null) {
+        if (profile.targetTeam === 'self' || profile.selfCenteredAoE) {
+          directUnit = casterUnit;
+          resolvedTile = casterPos;
+        } else if (profile.targetTeam === 'ally') {
+          directUnit =
+            cur.units.find(
+              (u) =>
+                !u.isEnemy &&
+                (spell.type === 'heal' ? u.hp < u.maxHp : u.hp > 0) &&
+                cur.unitPositions[u.id] &&
+                canCastSpellAtTile(cur.grid, casterPos, cur.unitPositions[u.id], profile)
+            ) || casterUnit;
+          resolvedTile = cur.unitPositions[directUnit.id] || casterPos;
+        } else {
+          directUnit =
+            cur.units.find(
+              (u) =>
+                u.isEnemy &&
+                u.hp > 0 &&
+                cur.unitPositions[u.id] &&
+                canCastSpellAtTile(cur.grid, casterPos, cur.unitPositions[u.id], profile)
+            ) || null;
+          if (!directUnit) return null;
+          resolvedTile = cur.unitPositions[directUnit.id];
+        }
       }
 
-      if (!canCastSpellAtTile(grid, casterPos, resolvedTile, profile)) {
+      if (!canCastSpellAtTile(cur.grid, casterPos, resolvedTile, profile)) {
         return null;
       }
 
-      const aoeTiles = getAffectedSpellTiles(grid, casterPos, resolvedTile, profile);
+      const aoeTiles = getAffectedSpellTiles(cur.grid, casterPos, resolvedTile, profile);
       const aoeSet = new Set(aoeTiles.map((t) => coordKey(t.x, t.z)));
 
       let affectedUnits = [];
       if (profile.targetTeam === 'self' && !profile.isAoE) {
-        affectedUnits = [playerUnit];
+        affectedUnits = [casterUnit];
       } else if (profile.isAoE) {
-        affectedUnits = units.filter((u) => {
-          const pos = unitPositions[u.id];
+        affectedUnits = cur.units.filter((u) => {
+          const pos = cur.unitPositions[u.id];
           if (!pos || !aoeSet.has(coordKey(pos.x, pos.z))) return false;
           if (profile.targetTeam === 'ally') {
             return !u.isEnemy && (spell.type === 'heal' || u.hp > 0);
@@ -2169,6 +2635,9 @@ export function useTacticalBattle(
           return u.isEnemy && u.hp > 0;
         });
       } else if (directUnit) {
+        if (profile.targetTeam === 'enemy' && (!directUnit.isEnemy || directUnit.hp <= 0)) {
+          return null;
+        }
         affectedUnits = [directUnit];
       } else {
         return null;
@@ -2180,15 +2649,15 @@ export function useTacticalBattle(
 
       const coverByUnitId = {};
       for (const u of affectedUnits) {
-        const uPos = unitPositions[u.id];
+        const uPos = cur.unitPositions[u.id];
         if (uPos && (uPos.x !== casterPos.x || uPos.z !== casterPos.z)) {
-          coverByUnitId[u.id] = getLineOfSightAndCover(grid, casterPos, uPos).cover;
+          coverByUnitId[u.id] = getLineOfSightAndCover(cur.grid, casterPos, uPos).cover;
         }
       }
 
-      const resolver = onResolveSpell || defaultResolveSpellFallback;
+      const resolver = callbacksRef.current.onResolveSpell || defaultResolveSpellFallback;
       const result = resolver({
-        caster: playerUnit,
+        caster: casterUnit,
         spell,
         targetTile: resolvedTile,
         aoeTiles,
@@ -2199,63 +2668,60 @@ export function useTacticalBattle(
 
       dispatch({
         type: 'APPLY_SPELL',
-        casterId: 'player',
+        casterId,
         spell,
         fromPos: casterPos,
         targetPos: resolvedTile,
         aoeTiles,
         result,
       });
-      lockAnimation(460);
       return result;
     },
-    [
-      turnPhase,
-      isAnimating,
-      battleStatus,
-      playerUnit,
-      selectedSpell,
-      hasAvailableSlotForSpell,
-      unitTurnState,
-      bonusUsedByUnit,
-      unitPositions,
-      units,
-      grid,
-      onResolveSpell,
-      lockAnimation,
-    ]
+    [dispatch]
   );
 
   // Drink or administer a Bonus Action Potion / Consumable (self or <= 5 ft adjacent ally)
   const consumeItem = useCallback(
     (targetUnitId = null, explicitItem = null) => {
+      const cur = stateRef.current;
+      const curActive = cur.units.find((u) => u.id === cur.activeUnitId);
+      const curTurn = curActive ? cur.unitTurnState[curActive.id] : null;
+      const curBonusUsed = Boolean(
+        curActive && (cur.bonusUsedByUnit[curActive.id] || curTurn?.bonusUsed)
+      );
+
       if (
-        turnPhase !== 'party' ||
-        isAnimating ||
-        battleStatus !== 'ongoing' ||
-        !activeUnit ||
-        activeUnit.isEnemy ||
-        activeUnit.hp <= 0 ||
-        hasBonusActed
+        cur.turnPhase !== 'party' ||
+        cur.isAnimating ||
+        cur.battleStatus !== 'ongoing' ||
+        !curActive ||
+        curActive.isEnemy ||
+        curActive.hp <= 0 ||
+        curBonusUsed
       ) {
         return null;
       }
 
-      const item = explicitItem || selectedItem;
+      const curSelectedItem =
+        cur.consumables.find((i) => i.id === cur.selectedItemId) ||
+        cur.consumables[0] ||
+        null;
+      const item = explicitItem || curSelectedItem;
       if (!item || (item.quantity ?? 1) <= 0) return null;
 
-      const recipientId = targetUnitId || activeUnit.id;
-      const recipient = units.find((u) => u.id === recipientId && !u.isEnemy);
+      const recipientId = targetUnitId || curActive.id;
+      const recipient = cur.units.find((u) => u.id === recipientId && !u.isEnemy);
       if (!recipient) return null;
 
-      const actorPos = unitPositions[activeUnit.id];
-      const recPos = unitPositions[recipient.id];
+      const actorPos = cur.unitPositions[curActive.id];
+      const recPos = cur.unitPositions[recipient.id];
       if (!actorPos || !recPos) return null;
       if (getDistanceFeet(actorPos, recPos) > 5) return null;
 
-      const resolver = onResolveConsumable || defaultResolveConsumableFallback;
+      const resolver =
+        callbacksRef.current.onResolveConsumable || defaultResolveConsumableFallback;
       const result = resolver({
-        actor: activeUnit,
+        actor: curActive,
         targetUnit: recipient,
         item,
       });
@@ -2263,55 +2729,57 @@ export function useTacticalBattle(
 
       dispatch({
         type: 'APPLY_CONSUMABLE',
-        actorId: activeUnit.id,
+        actorId: curActive.id,
         targetId: recipient.id,
         item,
         result,
       });
-      lockAnimation(420);
       return result;
     },
-    [
-      turnPhase,
-      isAnimating,
-      battleStatus,
-      activeUnit,
-      hasBonusActed,
-      selectedItem,
-      units,
-      unitPositions,
-      onResolveConsumable,
-      lockAnimation,
-    ]
+    [dispatch]
   );
 
   // Activate Dodge or a Class/Racial Feature
   const activateFeature = useCallback(
     (explicitFeature = null, targetUnitId = null) => {
+      const cur = stateRef.current;
+      const curActive = cur.units.find((u) => u.id === cur.activeUnitId);
+      const curHero = findHeroUnit(cur.units);
+      const curHeroId = curHero?.id || 'player';
+
       if (
-        turnPhase !== 'party' ||
-        isAnimating ||
-        battleStatus !== 'ongoing' ||
-        !activeUnit ||
-        activeUnit.isEnemy ||
-        activeUnit.hp <= 0
+        cur.turnPhase !== 'party' ||
+        cur.isAnimating ||
+        cur.battleStatus !== 'ongoing' ||
+        !curActive ||
+        curActive.isEnemy ||
+        curActive.hp <= 0
       ) {
         return null;
       }
+
+      const curSelectedFeature =
+        cur.selectedFeatureId === 'dodge'
+          ? dodgeSkill
+          : cur.classFeatures.find((f) => f.id === cur.selectedFeatureId) || null;
 
       const feature =
         typeof explicitFeature === 'string'
           ? explicitFeature === 'dodge'
             ? dodgeSkill
-            : classFeatures.find((f) => f.id === explicitFeature)
-          : explicitFeature || selectedFeature;
+            : cur.classFeatures.find((f) => f.id === explicitFeature)
+          : explicitFeature || curSelectedFeature;
       if (!feature) return null;
 
-      if (feature.id !== 'dodge' && activeUnit.id !== 'player') return null;
+      if (feature.id !== 'dodge' && curActive.id !== curHeroId) return null;
 
+      const curTurn = cur.unitTurnState[curActive.id] || { hasActed: false };
+      const curBonus = Boolean(
+        cur.bonusUsedByUnit[curActive.id] || curTurn.bonusUsed
+      );
       const aType = feature.actionType || 'action';
-      if (aType === 'action' && hasActed) return null;
-      if (aType === 'bonus' && hasBonusActed) return null;
+      if (aType === 'action' && curTurn.hasActed) return null;
+      if (aType === 'bonus' && curBonus) return null;
 
       if (feature.id !== 'dodge') {
         const featKey =
@@ -2319,13 +2787,16 @@ export function useTacticalBattle(
           String(feature.id || feature.name || '')
             .toLowerCase()
             .replace(/[^a-z0-9]/g, '_');
-        const lastUsed = featureCooldowns[featKey];
-        if (lastUsed !== undefined && roundNumber - lastUsed < FEATURE_COOLDOWN_ROUNDS) {
+        const lastUsed = cur.featureCooldowns[featKey];
+        if (
+          lastUsed !== undefined &&
+          cur.roundNumber - lastUsed < FEATURE_COOLDOWN_ROUNDS
+        ) {
           return null;
         }
       }
 
-      const actorPos = unitPositions[activeUnit.id];
+      const actorPos = cur.unitPositions[curActive.id];
       if (!actorPos) return null;
 
       let targetUnit = null;
@@ -2333,98 +2804,90 @@ export function useTacticalBattle(
 
       if (feature.targetMode === 'enemy') {
         targetUnit = targetUnitId
-          ? units.find((u) => u.id === targetUnitId && u.isEnemy && u.hp > 0)
-          : units.find(
+          ? cur.units.find((u) => u.id === targetUnitId && u.isEnemy && u.hp > 0)
+          : cur.units.find(
               (u) =>
                 u.isEnemy &&
                 u.hp > 0 &&
-                unitPositions[u.id] &&
-                getDistanceFeet(actorPos, unitPositions[u.id]) <= (feature.rangeFeet || 5)
+                cur.unitPositions[u.id] &&
+                getDistanceFeet(actorPos, cur.unitPositions[u.id]) <=
+                  (feature.rangeFeet || 5)
             );
         if (!targetUnit) return null;
-        if (getDistanceFeet(actorPos, unitPositions[targetUnit.id]) > (feature.rangeFeet || 5)) {
+        if (
+          getDistanceFeet(actorPos, cur.unitPositions[targetUnit.id]) >
+          (feature.rangeFeet || 5)
+        ) {
           return null;
         }
         affectedUnits = [targetUnit];
       } else if (feature.targetMode === 'ally') {
         targetUnit = targetUnitId
-          ? units.find((u) => u.id === targetUnitId && !u.isEnemy)
-          : activeUnit;
+          ? cur.units.find((u) => u.id === targetUnitId && !u.isEnemy)
+          : curActive;
         if (
           targetUnit &&
-          unitPositions[targetUnit.id] &&
-          getDistanceFeet(actorPos, unitPositions[targetUnit.id]) > (feature.rangeFeet || 5)
+          cur.unitPositions[targetUnit.id] &&
+          getDistanceFeet(actorPos, cur.unitPositions[targetUnit.id]) >
+            (feature.rangeFeet || 5)
         ) {
           return null;
         }
-        affectedUnits = [targetUnit || activeUnit];
+        affectedUnits = [targetUnit || curActive];
       } else if (feature.targetMode === 'aoe_enemy') {
         const maxRange = feature.rangeFeet || 15;
-        affectedUnits = units.filter(
+        affectedUnits = cur.units.filter(
           (u) =>
             u.isEnemy &&
             u.hp > 0 &&
-            unitPositions[u.id] &&
-            getDistanceFeet(actorPos, unitPositions[u.id]) <= maxRange
+            cur.unitPositions[u.id] &&
+            getDistanceFeet(actorPos, cur.unitPositions[u.id]) <= maxRange
         );
       }
 
-      const resolver = onResolveFeature || defaultResolveFeatureFallback;
+      const resolver =
+        callbacksRef.current.onResolveFeature || defaultResolveFeatureFallback;
       const result = resolver({
-        actor: activeUnit,
+        actor: curActive,
         feature,
         targetUnit,
         affectedUnits,
-        roundNumber,
-        featureCooldowns,
+        roundNumber: cur.roundNumber,
+        featureCooldowns: cur.featureCooldowns,
       });
       if (!result) return null;
 
       dispatch({
         type: 'APPLY_FEATURE',
-        actorId: activeUnit.id,
+        actorId: curActive.id,
         feature,
         result,
       });
-      lockAnimation(400);
       return result;
     },
-    [
-      turnPhase,
-      isAnimating,
-      battleStatus,
-      activeUnit,
-      dodgeSkill,
-      classFeatures,
-      selectedFeature,
-      hasActed,
-      hasBonusActed,
-      featureCooldowns,
-      roundNumber,
-      unitPositions,
-      units,
-      onResolveFeature,
-      lockAnimation,
-    ]
+    [dispatch, dodgeSkill]
   );
 
   // Roll DC 10 Death Save when Hero is at 0 HP
   const rollPlayerDeathSave = useCallback(
     (rollOverride = null) => {
+      const cur = stateRef.current;
+      const curHero = findHeroUnit(cur.units);
       if (
-        turnPhase !== 'party' ||
-        isAnimating ||
-        battleStatus !== 'ongoing' ||
-        !playerUnit ||
-        playerUnit.hp > 0 ||
-        deathSaveRolledThisRound
+        cur.turnPhase !== 'party' ||
+        cur.isAnimating ||
+        cur.battleStatus !== 'ongoing' ||
+        !curHero ||
+        curHero.hp > 0 ||
+        cur.deathSaveRolledThisRound
       ) {
         return null;
       }
 
-      const resolver = onResolveDeathSave || defaultResolveDeathSaveFallback;
+      const resolver =
+        callbacksRef.current.onResolveDeathSave || defaultResolveDeathSaveFallback;
       const result = resolver({
-        deathSaves,
+        deathSaves: cur.deathSaves,
         rollOverride,
       });
       if (!result) return null;
@@ -2434,101 +2897,119 @@ export function useTacticalBattle(
         result,
       });
 
-      // If still unconscious (not revived and not dead) and no living companions remain, advance to next round cleanly
-      const livingCompanions = units.filter(
-        (u) => !u.isEnemy && u.id !== 'player' && u.hp > 0
+      const livingCompanions = stateRef.current.units.filter(
+        (u) => !u.isEnemy && u.id !== curHero.id && u.hp > 0
       );
       if (!result.revived && !result.dead && livingCompanions.length === 0) {
-        setTimeout(() => {
-          dispatch({ type: 'START_ENEMY_PHASE' });
+        const timerId = setTimeout(() => {
+          enemyTimersRef.current = enemyTimersRef.current.filter((t) => t !== timerId);
+          if (!unmountedRef.current) {
+            dispatch({ type: 'START_ENEMY_PHASE' });
+          }
         }, 420);
-      } else {
-        lockAnimation(380);
+        enemyTimersRef.current.push(timerId);
       }
 
       return result;
     },
-    [
-      turnPhase,
-      isAnimating,
-      battleStatus,
-      playerUnit,
-      deathSaveRolledThisRound,
-      deathSaves,
-      units,
-      onResolveDeathSave,
-      lockAnimation,
-    ]
+    [dispatch]
   );
 
   const endPartyTurn = useCallback(() => {
-    if (turnPhase !== 'party' || isAnimating || battleStatus !== 'ongoing') return;
-    dispatch({ type: 'START_ENEMY_PHASE' });
-  }, [turnPhase, isAnimating, battleStatus]);
-
-  const latestRef = useRef(state);
-  latestRef.current = state;
-
-  useEffect(() => {
-    if (
-      !autoRunEnemyTurns ||
-      turnPhase !== 'enemy' ||
-      battleStatus !== 'ongoing'
-    ) {
-      return undefined;
+    const cur = stateRef.current;
+    if (cur.turnPhase !== 'party' || cur.isAnimating || cur.battleStatus !== 'ongoing') {
+      return;
     }
+    dispatch({ type: 'START_ENEMY_PHASE' });
+  }, [dispatch]);
 
-    let cancelled = false;
-    const timers = [];
-    const wait = (ms) =>
-      new Promise((resolve) => {
-        const id = setTimeout(resolve, ms);
-        timers.push(id);
-      });
+  // Sequential Enemy Phase runner guarded by enemyPhaseLockRef (keyed by roundNumber)
+  const runEnemyPhase = useCallback(
+    async (lockedRound) => {
+      const epoch = resetEpochRef.current;
 
-    (async () => {
-      await wait(enemyTurnDelayMs);
-      if (cancelled) return;
+      const isAborted = () => {
+        const cur = stateRef.current;
+        return (
+          unmountedRef.current ||
+          epoch !== resetEpochRef.current ||
+          cur.battleStatus !== 'ongoing' ||
+          cur.turnPhase !== 'enemy' ||
+          cur.roundNumber !== lockedRound
+        );
+      };
 
-      const enemyIds = latestRef.current.units
+      const wait = (ms) => {
+        const delay = Math.max(0, Number(ms) || 0);
+        if (delay <= 0) return Promise.resolve();
+        return new Promise((resolve) => {
+          const id = setTimeout(() => {
+            enemyTimersRef.current = enemyTimersRef.current.filter((t) => t !== id);
+            resolve();
+          }, delay);
+          enemyTimersRef.current.push(id);
+        });
+      };
+
+      const stepDelay = Math.max(0, Number(enemyTurnDelayMsRef.current) || 0);
+      await wait(Math.min(180, stepDelay));
+      if (isAborted()) return;
+
+      const enemyQueue = stateRef.current.units
         .filter((u) => u.isEnemy && u.hp > 0)
         .map((u) => u.id);
+      const actedEnemies = new Set();
 
-      for (const enemyId of enemyIds) {
-        if (cancelled) return;
-        const cur = latestRef.current;
-        if (cur.battleStatus !== 'ongoing') return;
+      for (const enemyId of enemyQueue) {
+        if (actedEnemies.has(enemyId)) continue;
+        if (isAborted()) return;
 
-        // If no conscious allies are standing (solo unconscious Hero), hold position so Hero rolls next Death Save
+        const cur = stateRef.current;
+        // Stop immediately if no conscious allies (hp > 0) remain — never repeatedly strike 0 HP downed allies
         const anyConsciousAlly = cur.units.some((u) => !u.isEnemy && u.hp > 0);
         if (!anyConsciousAlly) break;
 
-        const goblin = cur.units.find((u) => u.id === enemyId && u.hp > 0);
-        if (!goblin) continue;
+        // Re-verify enemy is still alive in live stateRef
+        const liveEnemy = cur.units.find(
+          (u) => u.id === enemyId && u.isEnemy && u.hp > 0
+        );
+        if (!liveEnemy) continue;
 
-        dispatch({ type: 'SET_ACTIVE_ENEMY', enemyId: goblin.id });
-        await wait(160);
-        if (cancelled) return;
+        actedEnemies.add(enemyId);
+        dispatch({ type: 'SET_ACTIVE_ENEMY', enemyId: liveEnemy.id });
 
-        const freshBeforePlan = latestRef.current;
-        const startPos = freshBeforePlan.unitPositions[goblin.id];
-        const maxMp = parseSpeedToMovePoints(goblin.speed ?? 30);
+        const planSnapshot = stateRef.current;
+        const startPos = planSnapshot.unitPositions[liveEnemy.id];
+        if (!startPos) continue;
+
+        const maxMp = parseSpeedToMovePoints(liveEnemy.speed ?? 30);
         const plan = planGoblinAiTurn({
-          goblin,
-          units: freshBeforePlan.units,
-          unitPositions: freshBeforePlan.unitPositions,
-          grid: freshBeforePlan.grid,
+          goblin: liveEnemy,
+          units: planSnapshot.units,
+          unitPositions: planSnapshot.unitPositions,
+          grid: planSnapshot.grid,
           maxMovePoints: maxMp,
         });
 
-        const runEnemyMove = () => {
-          if (!plan.movePath || plan.movePath.length === 0 || !plan.finalPos) return 0;
+        let hasMovedThisTurn = false;
+        let hasAttackedThisTurn = false;
+
+        const executeSingleMove = () => {
+          if (hasMovedThisTurn) return;
+          if (!plan.movePath || plan.movePath.length === 0 || !plan.finalPos) return;
+          const nowState = stateRef.current;
+          const stillAlive = nowState.units.find(
+            (u) => u.id === liveEnemy.id && u.isEnemy && u.hp > 0
+          );
+          if (!stillAlive) return;
+          hasMovedThisTurn = true;
+
           const spentCost = plan.movePath.reduce((acc, step) => {
-            const cell = getCell(freshBeforePlan.grid, step.x, step.z);
+            const cell = getCell(nowState.grid, step.x, step.z);
             return acc + (cell?.movementCost ?? 1);
           }, 0);
           const destCell = getCell(
-            freshBeforePlan.grid,
+            nowState.grid,
             plan.finalPos.x,
             plan.finalPos.z
           );
@@ -2538,103 +3019,117 @@ export function useTacticalBattle(
               : '';
           dispatch({
             type: 'MOVE_UNIT',
-            unitId: goblin.id,
+            unitId: liveEnemy.id,
             targetTile: plan.finalPos,
             path: plan.movePath,
             spentCost,
-            logText: `${goblin.name} moves to (${plan.finalPos.x}, ${plan.finalPos.z})${coverNote}.`,
+            logText: `${liveEnemy.name} moves to (${plan.finalPos.x}, ${plan.finalPos.z})${coverNote}.`,
           });
-          return plan.movePath.length * STEP_HOP_MS + 140;
         };
 
-        const runEnemyAttack = (fromOverride) => {
-          if (!plan.targetId || !plan.weapon) return 0;
-          const nowState = latestRef.current;
-          const defender = nowState.units.find(
-            (u) => u.id === plan.targetId && u.hp > 0
+        const executeSingleAttack = (fromOverride) => {
+          if (hasAttackedThisTurn) return;
+          if (!plan.targetId || !plan.weapon) return;
+          const nowState = stateRef.current;
+          const liveAttacker = nowState.units.find(
+            (u) => u.id === liveEnemy.id && u.isEnemy && u.hp > 0
           );
-          if (!defender) return 0;
-          const fPos = fromOverride || nowState.unitPositions[goblin.id];
-          const tPos = nowState.unitPositions[defender.id];
+          const liveDefender = nowState.units.find(
+            (u) => u.id === plan.targetId && !u.isEnemy && u.hp > 0
+          );
+          if (!liveAttacker || !liveDefender) return;
+
+          const fPos = fromOverride || nowState.unitPositions[liveAttacker.id];
+          const tPos = nowState.unitPositions[liveDefender.id];
+          if (!fPos || !tPos) return;
+
           const { hasLOS, cover } = getLineOfSightAndCover(
             nowState.grid,
             fPos,
             tPos
           );
-          if (!hasLOS) return 0;
+          if (!hasLOS) return;
 
-          const resolver = onResolveAttack || defaultResolveAttack;
+          hasAttackedThisTurn = true;
+          const resolver =
+            callbacksRef.current.onResolveAttack || defaultResolveAttack;
           const result = resolver({
-            attacker: goblin,
-            defender,
+            attacker: liveAttacker,
+            defender: liveDefender,
             weapon: plan.weapon,
             cover,
             distance: getDistanceFeet(fPos, tPos),
           });
           dispatch({
             type: 'APPLY_ATTACK',
-            attackerId: goblin.id,
-            defenderId: defender.id,
+            attackerId: liveAttacker.id,
+            defenderId: liveDefender.id,
             weapon: plan.weapon,
             fromPos: fPos,
             toPos: tPos,
             cover,
             result,
           });
-          return 520;
         };
 
         if (plan.attackFirst && plan.targetId && plan.weapon) {
-          const atkWait = runEnemyAttack(startPos);
-          if (atkWait > 0) await wait(atkWait);
-          if (cancelled || latestRef.current.battleStatus !== 'ongoing') return;
-          const mvWait = runEnemyMove();
-          if (mvWait > 0) await wait(mvWait);
+          executeSingleAttack(startPos);
+          if (isAborted()) return;
+          executeSingleMove();
         } else {
-          const mvWait = runEnemyMove();
-          if (mvWait > 0) await wait(mvWait);
-          if (cancelled || latestRef.current.battleStatus !== 'ongoing') return;
-          const atkWait = runEnemyAttack(plan.finalPos || startPos);
-          if (atkWait > 0) await wait(atkWait);
+          executeSingleMove();
+          if (isAborted()) return;
+          executeSingleAttack(plan.finalPos || startPos);
         }
 
-        await wait(140);
+        if (isAborted()) return;
+        await wait(stepDelay);
       }
 
-      if (!cancelled && latestRef.current.battleStatus === 'ongoing') {
-        const nextRound = latestRef.current.roundNumber + 1;
-        onRoundStart?.({ nextRound });
+      if (!isAborted() && stateRef.current.battleStatus === 'ongoing') {
+        const nextRound = lockedRound + 1;
+        callbacksRef.current.onRoundStart?.({ nextRound });
         dispatch({ type: 'START_PARTY_PHASE' });
       }
-    })();
+    },
+    [dispatch]
+  );
 
-    return () => {
-      cancelled = true;
-      timers.forEach((id) => clearTimeout(id));
-    };
-  }, [
-    autoRunEnemyTurns,
-    turnPhase,
-    battleStatus,
-    enemyTurnDelayMs,
-    onResolveAttack,
-    onRoundStart,
-  ]);
+  useEffect(() => {
+    if (
+      !autoRunEnemyTurns ||
+      turnPhase !== 'enemy' ||
+      stateRef.current.battleStatus !== 'ongoing'
+    ) {
+      return;
+    }
+    if (enemyPhaseLockRef.current === roundNumber) {
+      return;
+    }
+    enemyPhaseLockRef.current = roundNumber;
+    runEnemyPhase(roundNumber);
+  }, [autoRunEnemyTurns, turnPhase, roundNumber, runEnemyPhase]);
 
   const completeBattle = useCallback(() => {
-    const remainingPlayerHp = playerUnit?.hp ?? 0;
-    onBattleComplete?.({
-      outcome: battleStatus === 'defeat' ? 'defeat' : 'victory',
-      units,
+    const cur = stateRef.current;
+    const curHero = findHeroUnit(cur.units);
+    const remainingPlayerHp = curHero?.hp ?? 0;
+    callbacksRef.current.onBattleComplete?.({
+      outcome: cur.battleStatus === 'defeat' ? 'defeat' : 'victory',
+      units: cur.units,
       remainingPlayerHp,
     });
-  }, [battleStatus, units, playerUnit, onBattleComplete]);
+  }, []);
 
   const resetBattle = useCallback(() => {
+    resetEpochRef.current += 1;
+    clearEnemyTimers();
+    enemyPhaseLockRef.current = null;
     dispatch({ type: 'RESET_BATTLE', encounter: initialEncounter });
-  }, [initialEncounter]);
+  }, [initialEncounter, dispatch, clearEnemyTimers]);
 
   return {
+    encounterId,
     environment,
     encounterTitle,
     terrainFeature,
@@ -2652,6 +3147,7 @@ export function useTacticalBattle(
     remainingMovePoints,
     hasActed,
     hasBonusActed,
+    bonusUsed: hasBonusActed,
     isAnimating,
     selectedMode,
     setSelectedMode,
@@ -2696,6 +3192,7 @@ export function useTacticalBattle(
     battleStatus,
     moveUnit,
     attackTarget,
+    resolveAttack: attackTarget,
     castSpell,
     consumeItem,
     activateFeature,

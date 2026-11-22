@@ -520,7 +520,21 @@ export function gameReducer(state, action) {
             const slotKey = `level${action.level}`;
             const currentSlots = state.character.spellSlots || initialState.character.spellSlots;
             const slotObj = currentSlots[slotKey];
-            if (!slotObj || slotObj.current <= 0) return state;
+            if (slotObj === undefined || slotObj === null) return state;
+            if (typeof slotObj === 'number') {
+                if (slotObj <= 0) return state;
+                return {
+                    ...state,
+                    character: {
+                        ...state.character,
+                        spellSlots: {
+                            ...currentSlots,
+                            [slotKey]: slotObj - 1
+                        }
+                    }
+                };
+            }
+            if (slotObj.current <= 0) return state;
             return {
                 ...state,
                 character: {

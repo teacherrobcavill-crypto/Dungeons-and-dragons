@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import {
   getCell,
   getDistanceFeet,
@@ -7,8 +7,13 @@ import {
 } from '../engine/gridEngine.js';
 import {
   getUnitWeaponForMode,
+  getSpellSlotCount,
   FEATURE_COOLDOWN_ROUNDS,
 } from '../engine/tacticalController.js';
+import {
+  canCastSpellAtTile,
+  parseSpellTacticalProfile,
+} from '../engine/spellTemplates.js';
 import {
   describeCellCoverLabel,
   getTerrainTraits,
@@ -207,18 +212,31 @@ export function TacticalHud({ battle }) {
     return allies.find((a) => a.hp > 0) || allies[0];
   }, [activeUnit, allies]);
 
+  const heroId = playerUnit?.id || 'player';
   const isPartyTurn = turnPhase === 'party';
   const controlsLocked = !isPartyTurn || isAnimating || battleStatus !== 'ongoing';
-  const isPlayerSelected = selectedAlly?.id === 'player';
+  const isPlayerSelected = selectedAlly?.id === heroId;
   const isHeroUnconscious = Boolean(playerUnit && playerUnit.hp <= 0);
 
-  const activeTab = useMemo(() => {
-    if (selectedMode === 'melee' || selectedMode === 'ranged') return 'attack';
-    if (selectedMode === 'spell') return 'spells';
-    if (selectedMode === 'item') return 'items';
-    if (selectedMode === 'skill') return 'skills';
-    return 'move';
-  }, [selectedMode]);
+  const [hudTab, setHudTab] = useState('move');
+
+  useEffect(() => {
+    if (!isPartyTurn) {
+      setHudTab('move');
+      return;
+    }
+    if (selectedMode === 'melee' || selectedMode === 'ranged') {
+      setHudTab('attack');
+    } else if (selectedMode === 'spell') {
+      setHudTab('spells');
+    } else if (selectedMode === 'item') {
+      setHudTab('items');
+    } else if (selectedMode === 'skill') {
+      setHudTab('skills');
+    }
+  }, [selectedMode, isPartyTurn]);
+
+  const activeTab = hudTab;
 
   const meleeWeapon = useMemo(
     () => getUnitWeaponForMode(selectedAlly, 'melee'),
@@ -231,9 +249,9 @@ export function TacticalHud({ battle }) {
 
   const anySpellSlotRemaining = useMemo(
     () =>
-      (spellSlots?.level1?.current ?? 0) > 0 ||
-      (spellSlots?.level2?.current ?? 0) > 0 ||
-      (spellSlots?.level3?.current ?? 0) > 0,
+      getSpellSlotCount(spellSlots, 1) > 0 ||
+      getSpellSlotCount(spellSlots, 2) > 0 ||
+      getSpellSlotCount(spellSlots, 3) > 0,
     [spellSlots]
   );
 
@@ -311,26 +329,48 @@ export function TacticalHud({ battle }) {
     validTargetIds,
   ]);
 
+  const heroTurnInfo = unitTurnState[heroId] || {
+    remainingMovePoints: 0,
+    hasActed: false,
+  };
+  const heroHasActed = Boolean(heroTurnInfo.hasActed);
+  const heroBonusUsed = Boolean(
+    bonusUsedByUnit[heroId] || heroTurnInfo.bonusUsed
+  );
+
   const switchTab = (tabId) => {
     if (controlsLocked) return;
+    setHudTab(tabId);
     if (tabId === 'move') {
       setSelectedMode?.('move');
     } else if (tabId === 'attack') {
       setSelectedMode?.(hasActed ? 'move' : 'melee');
     } else if (tabId === 'spells') {
-      if (!isPlayerSelected && playerUnit?.hp > 0) {
-        selectAlly?.('player');
+      if (!isPlayerSelected && (playerUnit?.hp ?? 0) > 0) {
+        selectAlly?.(heroId);
       }
-      if (availableSpells.length > 0) {
-        selectSpell?.(selectedSpell?.id || availableSpells[0].id);
+      const canUseSpell = (sp) => {
+        if (!sp) return false;
+        const prof = sp.tactical || parseSpellTacticalProfile(sp);
+        const slotOk = hasAvailableSlotForSpell
+          ? hasAvailableSlotForSpell(sp)
+          : getSpellSlotCount(spellSlots, sp.level) > 0;
+        if (!slotOk) return false;
+        return prof.castingTime === 'bonus' ? !heroBonusUsed : !heroHasActed;
+      };
+      const preferredSpell = canUseSpell(selectedSpell)
+        ? selectedSpell
+        : availableSpells.find(canUseSpell) || null;
+      if (preferredSpell) {
+        selectSpell?.(preferredSpell.id);
       } else {
-        setSelectedMode?.('spell');
+        setSelectedMode?.('move');
       }
     } else if (tabId === 'items') {
-      if (consumables.length > 0) {
+      if (!hasBonusActed && consumables.length > 0) {
         selectItem?.(selectedItem?.id || consumables[0].id);
       } else {
-        setSelectedMode?.('item');
+        setSelectedMode?.('move');
       }
     } else if (tabId === 'skills') {
       setSelectedMode?.('skill');
@@ -360,7 +400,7 @@ export function TacticalHud({ battle }) {
 
         <div className="space-y-1.5">
           {allies.map((ally) => {
-            const isHero = ally.id === 'player';
+            const isHero = ally.id === heroId;
             const dead = ally.hp <= 0;
             const isSelected =
               isPartyTurn &&
@@ -372,13 +412,14 @@ export function TacticalHud({ battle }) {
             };
             const moveFt = (tInfo.remainingMovePoints ?? 0) * 5;
             const actionReady = !dead && !tInfo.hasActed;
-            const bonusReady = !dead && !bonusUsedByUnit[ally.id];
+            const bonusReady = !dead && !bonusUsedByUnit[ally.id] && !tInfo.bonusUsed;
             const canTargetAllyCard =
               isPartyTurn &&
               !controlsLocked &&
               validTargetIds.includes(ally.id) &&
-              (selectedMode === 'item' ||
+              ((selectedMode === 'item' && !hasBonusActed) ||
                 (selectedMode === 'spell' &&
+                  canCastSelectedSpellNow &&
                   selectedSpell?.tactical?.targetTeam === 'ally') ||
                 (selectedMode === 'skill' &&
                   selectedFeature?.targetMode === 'ally'));
@@ -693,7 +734,7 @@ export function TacticalHud({ battle }) {
               <button
                 type="button"
                 data-testid="tactical-divine-smite-toggle"
-                disabled={controlsLocked || !anySpellSlotRemaining}
+                disabled={controlsLocked || hasActed || !anySpellSlotRemaining}
                 onClick={() => toggleDivineSmite?.()}
                 className={`w-full flex items-center justify-between px-2.5 py-1 rounded border font-mono text-[10px] transition ${
                   useDivineSmite && anySpellSlotRemaining
@@ -714,8 +755,9 @@ export function TacticalHud({ battle }) {
                     {targetBreakdown.canStrike && !controlsLocked && !hasActed && (
                       <button
                         type="button"
+                        disabled={controlsLocked || hasActed}
                         onClick={() => attackTarget?.(targetBreakdown.enemy.id)}
-                        className="shrink-0 px-2 py-0.5 rounded bg-[#9a3412] hover:bg-[#b43d15] text-[10px] font-bold text-[#ffedd5]"
+                        className="shrink-0 px-2 py-0.5 rounded bg-[#9a3412] hover:bg-[#b43d15] text-[10px] font-bold text-[#ffedd5] disabled:opacity-40"
                       >
                         Strike
                       </button>
@@ -747,16 +789,21 @@ export function TacticalHud({ battle }) {
             <div className="flex items-center justify-between gap-1 px-1 font-mono text-[10px] text-[#cbbba0]">
               <div className="flex items-center gap-2">
                 {[1, 2, 3].map((lvl) => {
-                  const slot = spellSlots?.[`level${lvl}`];
-                  if (!slot || (slot.max ?? 0) <= 0) return null;
+                  const rawSlot = spellSlots?.[`level${lvl}`] ?? spellSlots?.[lvl];
+                  const curCount = getSpellSlotCount(spellSlots, lvl);
+                  const maxCount =
+                    typeof rawSlot === 'number'
+                      ? Math.max(curCount, rawSlot)
+                      : rawSlot?.max ?? 0;
+                  if (maxCount <= 0) return null;
                   return (
                     <span key={`sl-${lvl}`} className="inline-flex items-center gap-0.5">
                       <span className="text-[#a89880]">L{lvl}</span>
-                      {Array.from({ length: slot.max }).map((_, idx) => (
+                      {Array.from({ length: maxCount }).map((_, idx) => (
                         <span
                           key={idx}
                           className={`w-2 h-2 rounded-full ${
-                            idx < (slot.current ?? 0)
+                            idx < curCount
                               ? 'bg-violet-400'
                               : 'bg-[#2a221b] border border-[#4a3b2c]'
                           }`}
@@ -779,15 +826,13 @@ export function TacticalHud({ battle }) {
             ) : (
               <div className="max-h-36 overflow-y-auto space-y-1 pr-0.5">
                 {availableSpells.map((sp) => {
-                  const prof = sp.tactical || {};
+                  const prof = sp.tactical || parseSpellTacticalProfile(sp);
                   const isSelected = selectedSpell?.id === sp.id;
                   const isBonus = prof.castingTime === 'bonus';
                   const slotOk = hasAvailableSlotForSpell
                     ? hasAvailableSlotForSpell(sp)
-                    : true;
-                  const economyOk = isBonus
-                    ? !bonusUsedByUnit.player
-                    : !unitTurnState.player?.hasActed;
+                    : getSpellSlotCount(spellSlots, sp.level) > 0;
+                  const economyOk = isBonus ? !heroBonusUsed : !heroHasActed;
                   const usable =
                     !controlsLocked &&
                     (playerUnit?.hp ?? 0) > 0 &&
@@ -795,20 +840,51 @@ export function TacticalHud({ battle }) {
                     economyOk;
                   const isInstantSelfOrParty =
                     prof.targetTeam === 'self' || prof.selfCenteredAoE;
+                  const casterPos = unitPositions[heroId];
+
+                  let quickTargetId = null;
+                  if (usable && casterPos) {
+                    if (isInstantSelfOrParty) {
+                      quickTargetId = heroId;
+                    } else if (prof.targetTeam === 'ally') {
+                      const validAllies = allies
+                        .filter((a) => {
+                          if (sp.type !== 'heal' && a.hp <= 0) return false;
+                          const aPos = unitPositions[a.id];
+                          return aPos && canCastSpellAtTile(grid, casterPos, aPos, prof);
+                        })
+                        .sort((a, b) => a.hp / Math.max(1, a.maxHp) - b.hp / Math.max(1, b.maxHp));
+                      quickTargetId = validAllies[0]?.id || null;
+                    } else {
+                      const validEnemiesForSpell = livingEnemies.filter((e) => {
+                        const ePos = unitPositions[e.id];
+                        return ePos && canCastSpellAtTile(grid, casterPos, ePos, prof);
+                      });
+                      quickTargetId = validEnemiesForSpell[0]?.id || null;
+                    }
+                  }
+                  const canQuickCast = usable && Boolean(quickTargetId);
 
                   return (
                     <div
                       key={sp.id}
-                      onClick={() => {
-                        if (!controlsLocked) selectSpell?.(sp.id);
-                      }}
-                      className={`flex items-center justify-between gap-1.5 rounded border px-2 py-1 text-left transition cursor-pointer ${
-                        isSelected
+                      className={`flex items-center justify-between gap-1.5 rounded border px-2 py-1 text-left transition ${
+                        isSelected && usable
                           ? 'bg-[#281c2d] border-violet-400/80 text-[#f5ebff]'
                           : 'bg-[#191410] border-[#3d2e1e] text-[#d6c7b0] hover:border-violet-700/60'
                       } ${!usable ? 'opacity-50' : ''}`}
                     >
-                      <div className="min-w-0 flex-1">
+                      <button
+                        type="button"
+                        data-testid={`select-spell-${sp.id}`}
+                        disabled={!usable}
+                        onClick={() => {
+                          if (!usable) return;
+                          selectAlly?.(heroId);
+                          selectSpell?.(sp.id);
+                        }}
+                        className="min-w-0 flex-1 text-left cursor-pointer disabled:cursor-not-allowed"
+                      >
                         <div className="flex items-center gap-1 text-[11px] font-semibold">
                           <span className="truncate">{sp.name}</span>
                           <span className="shrink-0 font-mono text-[9px] px-1 rounded bg-[#120e16] text-violet-300">
@@ -829,22 +905,22 @@ export function TacticalHud({ battle }) {
                           {sp.damageDice ? ` · ${sp.damageDice}` : ''}
                           {sp.healDice ? ` · +${sp.healDice}` : ''}
                         </div>
-                      </div>
+                      </button>
 
-                      {isInstantSelfOrParty && usable && (
-                        <button
-                          type="button"
-                          data-testid={`cast-spell-${sp.id}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            selectAlly?.('player');
-                            castSpell?.('player', sp);
-                          }}
-                          className="shrink-0 px-2 py-0.5 rounded bg-violet-700 hover:bg-violet-600 text-[10px] font-bold text-white"
-                        >
-                          Cast
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        data-testid={`cast-spell-${sp.id}`}
+                        disabled={!canQuickCast}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (!canQuickCast || !quickTargetId) return;
+                          selectAlly?.(heroId);
+                          castSpell?.(quickTargetId, sp);
+                        }}
+                        className="shrink-0 px-2 py-0.5 rounded bg-violet-700 hover:bg-violet-600 text-[10px] font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        Cast
+                      </button>
                     </div>
                   );
                 })}
@@ -987,8 +1063,8 @@ export function TacticalHud({ battle }) {
                   aType === 'free'
                     ? true
                     : aType === 'bonus'
-                      ? !bonusUsedByUnit.player
-                      : !unitTurnState.player?.hasActed;
+                      ? !heroBonusUsed
+                      : !heroHasActed;
                 const canUse =
                   !controlsLocked &&
                   (playerUnit?.hp ?? 0) > 0 &&
@@ -1034,7 +1110,8 @@ export function TacticalHud({ battle }) {
                         data-testid={`tactical-skill-${feat.id}`}
                         disabled={!canUse}
                         onClick={() => {
-                          selectAlly?.('player');
+                          if (!canUse) return;
+                          selectAlly?.(heroId);
                           if (feat.targetMode === 'enemy') {
                             const res = activateFeature?.(feat);
                             if (!res) selectFeature?.(feat.id);
@@ -1087,6 +1164,7 @@ export function TacticalHud({ battle }) {
               !dead &&
               isPartyTurn &&
               !controlsLocked &&
+              canCastSelectedSpellNow &&
               selectedMode === 'spell' &&
               validTargetIds.includes(enemy.id);
 
@@ -1126,11 +1204,11 @@ export function TacticalHud({ battle }) {
                 }}
                 onClick={() => {
                   if (dead) return;
-                  if (canSpellCastCard) {
+                  if (canSpellCastCard && canCastSelectedSpellNow) {
                     castSpell?.(enemy.id);
                   } else if (canSkillStrikeCard) {
                     activateFeature?.(null, enemy.id);
-                  } else if (canWeaponStrike) {
+                  } else if (canWeaponStrike && !hasActed) {
                     attackTarget?.(enemy.id);
                   } else if (pos) {
                     setHoveredTile?.({ x: pos.x, z: pos.z });

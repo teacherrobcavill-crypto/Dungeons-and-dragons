@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   MOCK_ENCOUNTER,
   createEncounterForBiome,
@@ -30,10 +30,13 @@ export function TacticalEncounter({
   allowReplay = true,
   autoCompleteOnDefeat = false,
 }) {
-  const effectiveEncounter =
-    environment && environment !== encounter?.environment
-      ? { ...encounter, environment }
-      : encounter;
+  const effectiveEncounter = useMemo(
+    () =>
+      environment && environment !== encounter?.environment
+        ? { ...encounter, environment }
+        : encounter,
+    [encounter, environment]
+  );
 
   const battle = useTacticalBattle(effectiveEncounter, {
     onResolveAttack,

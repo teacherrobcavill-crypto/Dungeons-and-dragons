@@ -126,8 +126,11 @@ export default function GameInterface() {
 
     const currentNodeId = state.currentNodeId || activeAdventure?.startNodeId || (activeAdventure?.nodes ? Object.keys(activeAdventure.nodes)[0] : null);
     const currentNode = (activeAdventure?.nodes && currentNodeId) ? activeAdventure.nodes[currentNodeId] : null;
-    const cls = getClassById(character.class || 'fighter');
-    const derivedStats = calculateCharacterDerivedStats(character, cls, null, state.equippedItems || []);
+    const cls = useMemo(() => getClassById(character.class || 'fighter'), [character.class]);
+    const derivedStats = useMemo(
+        () => calculateCharacterDerivedStats(character, cls, null, state.equippedItems || []),
+        [character, cls, state.equippedItems]
+    );
 
     useEffect(() => {
         soundService.init();
@@ -347,6 +350,9 @@ export default function GameInterface() {
             state.companions,
             getMonsterById
         );
+        combatState.encounterId =
+            encounterDef.id ||
+            `${currentNodeId || 'node'}::${combatState.enemies?.[0]?.instanceId || Date.now()}`;
         setCombat(combatState);
         setBattleTargetId(combatState.enemies?.[0]?.instanceId || null);
         setShowBattleLogDrawer(false);
@@ -742,7 +748,8 @@ export default function GameInterface() {
         }
         if (spell.level > 0) {
             const slotKey = `level${spell.level}`;
-            const availableSlots = state.character.spellSlots?.[slotKey]?.current ?? 0;
+            const rawSlot = state.character.spellSlots?.[slotKey];
+            const availableSlots = typeof rawSlot === 'number' ? rawSlot : (rawSlot?.current ?? 0);
             if (availableSlots <= 0) {
                 pushDmMessage(`⚠️ You have no Level ${spell.level} spell slots remaining!`);
                 return;
@@ -1790,6 +1797,11 @@ export default function GameInterface() {
     // Live mutable mirror so sequential multi-enemy tactical AI turns never read stale closures
     const liveCombatMirrorRef = useRef(null);
     liveCombatMirrorRef.current = {
+        state,
+        activeAdventure,
+        currentNode,
+        cls,
+        derivedStats,
         character: state.character,
         playerHp: state.character?.hp ?? 0,
         spellSlots: state.character?.spellSlots || {},
@@ -1812,7 +1824,19 @@ export default function GameInterface() {
             currentNodeId,
             derivedStats
         });
-    }, [isCombatActive, state, currentNode, currentNodeId, derivedStats]);
+    }, [
+        isCombatActive,
+        state.gameStarted,
+        state.adventure,
+        state.character,
+        state.companions,
+        state.equippedItems,
+        state.inventory,
+        state.combat,
+        currentNode,
+        currentNodeId,
+        derivedStats
+    ]);
 
     const handleTacticalResolveAttack = useCallback(
         ({ attacker, defender, weapon, cover, distance, useDivineSmite }) =>
@@ -1824,7 +1848,7 @@ export default function GameInterface() {
                 distance,
                 useDivineSmite,
                 liveMirror: liveCombatMirrorRef.current,
-                derivedStats,
+                derivedStats: liveCombatMirrorRef.current?.derivedStats,
                 callbacks: {
                     updateHp,
                     setCompanions,
@@ -1838,7 +1862,6 @@ export default function GameInterface() {
                 }
             }),
         [
-            derivedStats,
             updateHp,
             setCompanions,
             updateCombat,
@@ -1860,7 +1883,7 @@ export default function GameInterface() {
                 affectedUnits,
                 coverByUnitId,
                 liveMirror: liveCombatMirrorRef.current,
-                classData: cls,
+                classData: liveCombatMirrorRef.current?.cls,
                 callbacks: {
                     updateHp,
                     setCompanions,
@@ -1874,7 +1897,6 @@ export default function GameInterface() {
                 }
             }),
         [
-            cls,
             updateHp,
             setCompanions,
             updateCombat,
@@ -1974,9 +1996,9 @@ export default function GameInterface() {
                 outcome,
                 remainingPlayerHp,
                 units,
-                state,
-                activeAdventure,
-                currentNode,
+                state: liveCombatMirrorRef.current?.state,
+                activeAdventure: liveCombatMirrorRef.current?.activeAdventure,
+                currentNode: liveCombatMirrorRef.current?.currentNode,
                 callbacks: {
                     gainXp,
                     updateGold,
@@ -1995,9 +2017,6 @@ export default function GameInterface() {
                 }
             }),
         [
-            state,
-            activeAdventure,
-            currentNode,
             gainXp,
             updateGold,
             updateHp,
