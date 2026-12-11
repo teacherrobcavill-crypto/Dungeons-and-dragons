@@ -3,6 +3,8 @@
  * Uses resolveAssetUrl() so all assets load seamlessly both locally ('/') and on GitHub Pages ('/Dungeons-and-dragons/').
  */
 
+import { CAMPAIGN_VOICE_TRACKS } from './voiceCatalog.generated.js';
+
 export function resolveAssetUrl(rawPath) {
     if (!rawPath || typeof rawPath !== 'string') return null;
     const trimmed = rawPath.trim();
@@ -101,7 +103,97 @@ export const MONSTER_IMAGES = {
     'bandit-captain': 'images/vespara_assassin.png',
     wight: 'images/lord_malakor_ravencrest.png',
     malakor: 'images/lord_malakor_ravencrest.png',
-    'lord-malakor': 'images/lord_malakor_ravencrest.png'
+    'lord-malakor': 'images/lord_malakor_ravencrest.png',
+    ssethra: 'images/npcs/high_priestess_ssethra.png',
+    'high-priestess-ssethra': 'images/npcs/high_priestess_ssethra.png',
+    'yuan-ti-malison': 'images/npcs/high_priestess_ssethra.png',
+    'yuan-ti': 'images/npcs/high_priestess_ssethra.png',
+    goblin: 'images/monsters/goblin.png',
+    'goblin-boss': 'images/monsters/goblin.png',
+    wolf: 'images/monsters/wolf.png',
+    'dire-wolf': 'images/monsters/wolf.png',
+    bugbear: 'images/monsters/bugbear.png',
+    klarg: 'images/monsters/bugbear.png',
+    bandit: 'images/monsters/bandit.png',
+    'giant-spider': 'images/monsters/giant_spider.png',
+    'phase-spider': 'images/monsters/giant_spider.png',
+    doppelganger: 'images/monsters/doppelganger.png',
+    kobold: 'images/monsters/kobold.png',
+    cultist: 'images/monsters/cultist.png',
+    'hell-hound': 'images/monsters/hell_hound.png',
+    skeleton: 'images/monsters/skeleton.png',
+    zombie: 'images/monsters/zombie.png',
+    ghoul: 'images/monsters/ghoul.png',
+    ghast: 'images/monsters/ghoul.png',
+    banshee: 'images/monsters/banshee.png',
+    ghost: 'images/monsters/banshee.png',
+    specter: 'images/monsters/banshee.png',
+    'animated-armor': 'images/monsters/animated_armor.png',
+    mimic: 'images/monsters/mimic.png',
+    gargoyle: 'images/monsters/gargoyle.png',
+    'gelatinous-cube': 'images/monsters/gelatinous_cube.png',
+    'helmed-horror': 'images/monsters/helmed_horror.png',
+    'yuan-ti-abomination': 'images/monsters/yuan_ti_abomination.png',
+    venomfang: 'images/monsters/venomfang.png',
+    nothic: 'images/npcs/tresendar_nothic.png',
+    'giant-rat': 'images/monsters/giant_rat.png',
+    guard: 'images/monsters/guard.png',
+    stirge: 'images/monsters/stirge.png',
+    orc: 'images/monsters/orc.png',
+    hobgoblin: 'images/monsters/hobgoblin.png',
+    harpy: 'images/monsters/harpy.png',
+    ogre: 'images/monsters/ogre.png',
+    owlbear: 'images/monsters/owlbear.png',
+    'displacer-beast': 'images/monsters/displacer_beast.png',
+    'green-hag': 'images/monsters/green_hag.png',
+    mummy: 'images/monsters/mummy.png',
+    basilisk: 'images/monsters/basilisk.png',
+    troll: 'images/monsters/troll.png',
+    wraith: 'images/monsters/wraith.png',
+    'mind-flayer': 'images/monsters/mind_flayer.png',
+    'stone-golem': 'images/monsters/stone_golem.png',
+    'vampire-spawn': 'images/monsters/vampire_spawn.png',
+    beholder: 'images/monsters/beholder.png',
+    lich: 'images/monsters/lich.png'
+};
+
+export const NPC_IMAGES = {
+    sildar_hallwinter: 'images/npcs/sildar_hallwinter.png',
+    sildar: 'images/npcs/sildar_hallwinter.png',
+    elmar_barthen: 'images/npcs/elmar_barthen.png',
+    elmar: 'images/npcs/elmar_barthen.png',
+    barthen: 'images/npcs/elmar_barthen.png',
+    toblen_stonehill: 'images/npcs/toblen_stonehill.png',
+    toblen: 'images/npcs/toblen_stonehill.png',
+    tresendar_nothic: 'images/npcs/tresendar_nothic.png',
+    vesk: 'images/npcs/tresendar_nothic.png',
+    nothic: 'images/npcs/tresendar_nothic.png',
+    gundren_rockseeker_captive: 'images/npcs/gundren_rockseeker.png',
+    gundren_rockseeker: 'images/npcs/gundren_rockseeker.png',
+    gundren: 'images/npcs/gundren_rockseeker.png',
+    sir_cassian_vance: 'images/npcs/sir_cassian_vance.png',
+    cassian: 'images/npcs/sir_cassian_vance.png',
+    ghost_apothecary_elias: 'images/npcs/apothecary_elias.png',
+    elias: 'images/npcs/apothecary_elias.png',
+    lady_evelyn_spirit: 'images/npcs/lady_evelyn_ravencrest.png',
+    evelyn: 'images/npcs/lady_evelyn_ravencrest.png',
+    renzo_the_fence: 'images/npcs/renzo_vane.png',
+    renzo: 'images/npcs/renzo_vane.png',
+    madame_belladonna: 'images/npcs/madame_belladonna.png',
+    belladonna: 'images/npcs/madame_belladonna.png',
+    silas_the_whisper: 'images/npcs/silas_the_whisper.png',
+    silas_whisper: 'images/npcs/silas_the_whisper.png',
+    loremaster_elio_vance: 'images/npcs/loremaster_elio_vance.png',
+    elio: 'images/npcs/loremaster_elio_vance.png',
+    archivist_savra: 'images/npcs/archivist_savra.png',
+    savra: 'images/npcs/archivist_savra.png',
+    explorer_mateo_vance: 'images/npcs/explorer_mateo_vance.png',
+    mateo: 'images/npcs/explorer_mateo_vance.png',
+    savant_oros_projection: 'images/npcs/savant_oros_projection.png',
+    oros: 'images/npcs/savant_oros_projection.png',
+    kaelos: 'images/npcs/savant_oros_projection.png',
+    high_priestess_ssethra: 'images/npcs/high_priestess_ssethra.png',
+    ssethra: 'images/npcs/high_priestess_ssethra.png'
 };
 
 export const SCENE_IMAGES = {
@@ -120,41 +212,41 @@ export const SCENE_IMAGES = {
     // Dragon's Lair: The Wrath of Voranthos (8 / 8 Nodes)
     ashford_gates: 'images/scenes/dragon-lair/ashford_gates.png',
     frostbite_pass: 'images/scenes/dragon-lair/frostbite_pass.png',
-    kobold_gallery: 'images/scenes/lost-mine/cragmaw_entrance.png',
-    tiamat_shrine: 'images/scenes/ancient-temple/throne_sleeping_god.png',
+    kobold_gallery: 'images/scenes/dragon-lair/kobold_gallery.png',
+    tiamat_shrine: 'images/scenes/dragon-lair/tiamat_shrine.png',
     magma_bridge: 'images/scenes/dragon-lair/magma_bridge.png',
-    dwarven_armory: 'images/scenes/lost-mine/wave_echo_forge.png',
-    obsidian_antechamber: 'images/scenes/dragon-lair/magma_bridge.png',
+    dwarven_armory: 'images/scenes/dragon-lair/dwarven_armory.png',
+    obsidian_antechamber: 'images/scenes/dragon-lair/obsidian_antechamber.png',
     voranthos_caldera: 'images/scenes/dragon-lair/voranthos_caldera.png',
 
     // The Haunted Manor of Ravencrest (8 / 8 Nodes)
     manor_gates: 'images/scenes/haunted-manor/manor_gates.png',
     grand_foyer: 'images/scenes/haunted-manor/grand_foyer.png',
     whispering_gallery: 'images/scenes/haunted-manor/whispering_gallery.png',
-    alchemist_conservatory: 'images/scenes/haunted-manor/manor_gates.png',
-    master_study: 'images/scenes/haunted-manor/whispering_gallery.png',
-    clocktower_belfry: 'images/scenes/haunted-manor/grand_foyer.png',
-    sunken_crypts: 'images/scenes/haunted-manor/ritual_ossuary.png',
+    alchemist_conservatory: 'images/scenes/haunted-manor/alchemist_conservatory.png',
+    master_study: 'images/scenes/haunted-manor/master_study.png',
+    clocktower_belfry: 'images/scenes/haunted-manor/clocktower_belfry.png',
+    sunken_crypts: 'images/scenes/haunted-manor/sunken_crypts.png',
     ritual_ossuary: 'images/scenes/haunted-manor/ritual_ossuary.png',
 
     // Shadows of the Thieves' Guild (8 / 8 Nodes)
     rusty_anchor: 'images/scenes/thieves-guild/rusty_anchor.png',
-    smuggler_canal: 'images/scenes/lost-mine/flood_hall.png',
-    blackhaven_rooftops: 'images/scenes/thieves-guild/rusty_anchor.png',
-    poisoner_shop: 'images/scenes/lost-mine/phandalin_hub.png',
-    hall_of_whispers: 'images/scenes/haunted-manor/grand_foyer.png',
-    rune_vault_corridor: 'images/scenes/lost-mine/redbrand_cellar.png',
-    guild_treasury: 'images/scenes/thieves-guild/shadow_sanctum.png',
+    smuggler_canal: 'images/scenes/thieves-guild/smuggler_canal.png',
+    blackhaven_rooftops: 'images/scenes/thieves-guild/blackhaven_rooftops.png',
+    poisoner_shop: 'images/scenes/thieves-guild/poisoner_shop.png',
+    hall_of_whispers: 'images/scenes/thieves-guild/hall_of_whispers.png',
+    rune_vault_corridor: 'images/scenes/thieves-guild/rune_vault_corridor.png',
+    guild_treasury: 'images/scenes/thieves-guild/guild_treasury.png',
     shadow_sanctum: 'images/scenes/thieves-guild/shadow_sanctum.png',
 
     // Secrets of the Sleeping God (8 / 8 Nodes)
     ziggurat_gates: 'images/scenes/ancient-temple/ziggurat_gates.png',
-    shifting_blades: 'images/scenes/ancient-temple/ziggurat_gates.png',
-    astrolabe_chamber: 'images/scenes/lost-mine/wave_echo_forge.png',
-    sunken_cenote: 'images/scenes/lost-mine/flood_hall.png',
-    azlanti_library: 'images/scenes/haunted-manor/whispering_gallery.png',
-    serpent_altar: 'images/scenes/ancient-temple/throne_sleeping_god.png',
-    astral_relichall: 'images/scenes/lost-mine/wave_echo_forge.png',
+    shifting_blades: 'images/scenes/ancient-temple/shifting_blades.png',
+    astrolabe_chamber: 'images/scenes/ancient-temple/astrolabe_chamber.png',
+    sunken_cenote: 'images/scenes/ancient-temple/sunken_cenote.png',
+    azlanti_library: 'images/scenes/ancient-temple/azlanti_library.png',
+    serpent_altar: 'images/scenes/ancient-temple/serpent_altar.png',
+    astral_relichall: 'images/scenes/ancient-temple/astral_relichall.png',
     throne_sleeping_god: 'images/scenes/ancient-temple/throne_sleeping_god.png'
 };
 
@@ -213,13 +305,79 @@ export function getMonsterImage(monsterId, monsterName = '') {
     if (nameKey.includes('voranthos') || nameKey.includes('dragon')) return resolveAssetUrl(MONSTER_IMAGES.voranthos);
     if (nameKey.includes('malakor') || nameKey.includes('wight')) return resolveAssetUrl(MONSTER_IMAGES.malakor);
     if (nameKey.includes('vespera') || nameKey.includes('assassin') || nameKey.includes('crimson claw')) return resolveAssetUrl(MONSTER_IMAGES.vespera);
+    if (nameKey.includes('ssethra')) return resolveAssetUrl(MONSTER_IMAGES.ssethra);
+    if (nameKey.includes('yuan-ti') && nameKey.includes('abomination')) return resolveAssetUrl(MONSTER_IMAGES['yuan-ti-abomination']);
+    if (nameKey.includes('yuan-ti')) return resolveAssetUrl(MONSTER_IMAGES.ssethra);
+    if (nameKey.includes('venomfang') || nameKey.includes('green dragon')) return resolveAssetUrl(MONSTER_IMAGES.venomfang);
+    if (nameKey.includes('goblin')) return resolveAssetUrl(MONSTER_IMAGES.goblin);
+    if (nameKey.includes('hell hound') || nameKey.includes('hell-hound')) return resolveAssetUrl(MONSTER_IMAGES['hell-hound']);
+    if (nameKey.includes('wolf')) return resolveAssetUrl(MONSTER_IMAGES.wolf);
+    if (nameKey.includes('klarg') || nameKey.includes('bugbear')) return resolveAssetUrl(MONSTER_IMAGES.bugbear);
+    if (nameKey.includes('bandit') || nameKey.includes('redbrand')) return resolveAssetUrl(MONSTER_IMAGES.bandit);
+    if (nameKey.includes('spider')) return resolveAssetUrl(MONSTER_IMAGES['giant-spider']);
+    if (nameKey.includes('doppelganger')) return resolveAssetUrl(MONSTER_IMAGES.doppelganger);
+    if (nameKey.includes('kobold')) return resolveAssetUrl(MONSTER_IMAGES.kobold);
+    if (nameKey.includes('cultist')) return resolveAssetUrl(MONSTER_IMAGES.cultist);
+    if (nameKey.includes('skeleton')) return resolveAssetUrl(MONSTER_IMAGES.skeleton);
+    if (nameKey.includes('zombie')) return resolveAssetUrl(MONSTER_IMAGES.zombie);
+    if (nameKey.includes('ghoul') || nameKey.includes('ghast')) return resolveAssetUrl(MONSTER_IMAGES.ghoul);
+    if (nameKey.includes('banshee') || nameKey.includes('ghost') || nameKey.includes('specter')) return resolveAssetUrl(MONSTER_IMAGES.banshee);
+    if (nameKey.includes('animated armor') || nameKey.includes('animated-armor')) return resolveAssetUrl(MONSTER_IMAGES['animated-armor']);
+    if (nameKey.includes('mimic')) return resolveAssetUrl(MONSTER_IMAGES.mimic);
+    if (nameKey.includes('gargoyle')) return resolveAssetUrl(MONSTER_IMAGES.gargoyle);
+    if (nameKey.includes('gelatinous') || nameKey.includes('cube')) return resolveAssetUrl(MONSTER_IMAGES['gelatinous-cube']);
+    if (nameKey.includes('helmed horror') || nameKey.includes('helmed-horror')) return resolveAssetUrl(MONSTER_IMAGES['helmed-horror']);
+    if (nameKey.includes('nothic')) return resolveAssetUrl(MONSTER_IMAGES.nothic);
+    if (nameKey.includes('rat')) return resolveAssetUrl(MONSTER_IMAGES['giant-rat']);
+    if (nameKey.includes('guard')) return resolveAssetUrl(MONSTER_IMAGES.guard);
+    if (nameKey.includes('stirge')) return resolveAssetUrl(MONSTER_IMAGES.stirge);
+    if (nameKey.includes('hobgoblin')) return resolveAssetUrl(MONSTER_IMAGES.hobgoblin);
+    if (nameKey.includes('orc')) return resolveAssetUrl(MONSTER_IMAGES.orc);
+    if (nameKey.includes('harpy')) return resolveAssetUrl(MONSTER_IMAGES.harpy);
+    if (nameKey.includes('ogre')) return resolveAssetUrl(MONSTER_IMAGES.ogre);
+    if (nameKey.includes('owlbear')) return resolveAssetUrl(MONSTER_IMAGES.owlbear);
+    if (nameKey.includes('displacer')) return resolveAssetUrl(MONSTER_IMAGES['displacer-beast']);
+    if (nameKey.includes('hag')) return resolveAssetUrl(MONSTER_IMAGES['green-hag']);
+    if (nameKey.includes('mummy')) return resolveAssetUrl(MONSTER_IMAGES.mummy);
+    if (nameKey.includes('basilisk')) return resolveAssetUrl(MONSTER_IMAGES.basilisk);
+    if (nameKey.includes('troll')) return resolveAssetUrl(MONSTER_IMAGES.troll);
+    if (nameKey.includes('wraith')) return resolveAssetUrl(MONSTER_IMAGES.wraith);
+    if (nameKey.includes('mind flayer') || nameKey.includes('illithid')) return resolveAssetUrl(MONSTER_IMAGES['mind-flayer']);
+    if (nameKey.includes('golem')) return resolveAssetUrl(MONSTER_IMAGES['stone-golem']);
+    if (nameKey.includes('vampire')) return resolveAssetUrl(MONSTER_IMAGES['vampire-spawn']);
+    if (nameKey.includes('beholder')) return resolveAssetUrl(MONSTER_IMAGES.beholder);
+    if (nameKey.includes('lich')) return resolveAssetUrl(MONSTER_IMAGES.lich);
 
     return null;
 }
 
 /**
- * Returns 3D model archetype & visual palette for any monster so 3D battles render distinct creature bodies
+ * Returns the resolved portrait URI for a campaign NPC or null
  */
+export function getNpcImage(npcId, npcName = '') {
+    const idKey = (npcId || '').toLowerCase().trim();
+    if (NPC_IMAGES[idKey]) return resolveAssetUrl(NPC_IMAGES[idKey]);
+
+    const nameKey = (npcName || '').toLowerCase();
+    if (nameKey.includes('sildar')) return resolveAssetUrl(NPC_IMAGES.sildar);
+    if (nameKey.includes('elmar') || nameKey.includes('barthen')) return resolveAssetUrl(NPC_IMAGES.elmar);
+    if (nameKey.includes('toblen') || nameKey.includes('stonehill')) return resolveAssetUrl(NPC_IMAGES.toblen);
+    if (nameKey.includes('vesk') || nameKey.includes('nothic')) return resolveAssetUrl(NPC_IMAGES.nothic);
+    if (nameKey.includes('gundren') || nameKey.includes('rockseeker')) return resolveAssetUrl(NPC_IMAGES.gundren);
+    if (nameKey.includes('cassian')) return resolveAssetUrl(NPC_IMAGES.cassian);
+    if (nameKey.includes('elias') || nameKey.includes('apothecary')) return resolveAssetUrl(NPC_IMAGES.elias);
+    if (nameKey.includes('evelyn')) return resolveAssetUrl(NPC_IMAGES.evelyn);
+    if (nameKey.includes('renzo') || nameKey.includes('silver-tongue')) return resolveAssetUrl(NPC_IMAGES.renzo);
+    if (nameKey.includes('belladonna')) return resolveAssetUrl(NPC_IMAGES.belladonna);
+    if (nameKey.includes('silas') && nameKey.includes('whisper')) return resolveAssetUrl(NPC_IMAGES.silas_whisper);
+    if (nameKey.includes('elio')) return resolveAssetUrl(NPC_IMAGES.elio);
+    if (nameKey.includes('savra')) return resolveAssetUrl(NPC_IMAGES.savra);
+    if (nameKey.includes('mateo')) return resolveAssetUrl(NPC_IMAGES.mateo);
+    if (nameKey.includes('oros') || nameKey.includes('kaelos')) return resolveAssetUrl(NPC_IMAGES.oros);
+    if (nameKey.includes('ssethra')) return resolveAssetUrl(NPC_IMAGES.ssethra);
+
+    return null;
+}
 export function getMonsterVisualProfile(monster = {}) {
     const raw = `${monster.monsterId || ''} ${monster.id || ''} ${monster.name || ''} ${monster.type || ''}`.toLowerCase();
     if (raw.includes('dragon') || raw.includes('voranthos') || raw.includes('drake')) {
@@ -366,18 +524,71 @@ export const VOICE_TRACKS = {
     'game-over': 'audio/voices/25_game_over.mp3',
     'level-up': 'audio/voices/26_level_up.mp3',
 
-    // 6. Companion Barks
+    // 6. Companion Barks (legacy staples)
     'cleric-heal': 'audio/voices/27_cleric_heal.mp3',
     'wizard-burst': 'audio/voices/28_wizard_burst.mp3',
-    'rogue-sneak': 'audio/voices/29_rogue_sneak.mp3'
+    'rogue-sneak': 'audio/voices/29_rogue_sneak.mp3',
+
+    // 7. Full-Script Campaign Narration Clips (auto-generated by scripts/generateVoices.mjs)
+    ...CAMPAIGN_VOICE_TRACKS
 };
+
+export function slugifyVoiceId(value) {
+    return String(value || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'unnamed';
+}
 
 /**
  * Returns the resolved URI of a voice track or null
  */
 export function getVoiceTrack(trackKey) {
-    if (!trackKey) return null;
-    const clean = trackKey.toLowerCase().trim();
-    const match = VOICE_TRACKS[clean];
+    if (!trackKey || typeof trackKey !== 'string') return null;
+    const trimmed = trackKey.trim();
+    const match = VOICE_TRACKS[trimmed] || VOICE_TRACKS[trimmed.toLowerCase()];
     return match ? resolveAssetUrl(match) : null;
+}
+
+export function getCampaignIntroVoiceKey(adventureId) {
+    if (!adventureId) return null;
+    const legacy = `${adventureId}-intro`;
+    if (VOICE_TRACKS[legacy]) return legacy;
+    const exact = `${adventureId}__intro`;
+    return VOICE_TRACKS[exact] ? exact : null;
+}
+
+export function getNodeReadAloudVoiceKey(adventureId, nodeId) {
+    if (!adventureId || !nodeId) return null;
+    const exact = `${adventureId}__${nodeId}__readAloud`;
+    return VOICE_TRACKS[exact] ? exact : null;
+}
+
+export function getNpcDialogueVoiceKey(adventureId, nodeId, npc) {
+    if (!adventureId || !nodeId || !npc) return null;
+    const npcSlug = slugifyVoiceId(npc.id || npc.name);
+    const exact = `${adventureId}__${nodeId}__npc__${npcSlug}`;
+    return VOICE_TRACKS[exact] ? exact : null;
+}
+
+export function getChoiceOutcomeVoiceKey(adventureId, nodeId, choice, succeeded) {
+    if (!adventureId || !nodeId || !choice) return null;
+    const choiceSlug = slugifyVoiceId(choice.id || choice.label);
+    const exact = `${adventureId}__${nodeId}__choice__${choiceSlug}__${succeeded ? 'success' : 'fail'}`;
+    return VOICE_TRACKS[exact] ? exact : null;
+}
+
+export function getCampaignEpilogueVoiceKey(adventureId, fallbackTrack = null) {
+    if (fallbackTrack && getVoiceTrack(fallbackTrack)) return fallbackTrack;
+    if (adventureId) {
+        const exact = `${adventureId}__epilogue`;
+        if (VOICE_TRACKS[exact]) return exact;
+    }
+    return null;
+}
+
+export function getCampaignPatronVoiceKey(adventureId) {
+    if (!adventureId) return null;
+    const exact = `${adventureId}__patron`;
+    return VOICE_TRACKS[exact] ? exact : null;
 }
