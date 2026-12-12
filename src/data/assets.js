@@ -74,6 +74,22 @@ export const CAMPAIGN_COVER_IMAGES = {
     'ancient-temple': 'images/covers/ancient_temple.png'
 };
 
+export const BACKGROUND_IMAGES = {
+    soldier: 'images/backgrounds/soldier.png',
+    sage: 'images/backgrounds/sage.png',
+    scholar: 'images/backgrounds/sage.png',
+    criminal: 'images/backgrounds/criminal.png',
+    acolyte: 'images/backgrounds/acolyte.png',
+    'folk-hero': 'images/backgrounds/folk_hero.png',
+    noble: 'images/backgrounds/noble.png',
+    outlander: 'images/backgrounds/outlander.png',
+    outcast: 'images/backgrounds/outlander.png',
+    urchin: 'images/backgrounds/urchin.png',
+    orphan: 'images/backgrounds/urchin.png',
+    entertainer: 'images/backgrounds/entertainer.png',
+    charlatan: 'images/backgrounds/charlatan.png'
+};
+
 export const HERO_PRESET_IMAGES = {
     'kaelen-vanguard': 'images/kaelen_dawnshield.png',
     'kaelen-dawnshield': 'images/kaelen_dawnshield.png',
@@ -313,6 +329,16 @@ export function getCampaignCoverImage(adventureId) {
     if (!adventureId) return null;
     const clean = adventureId.toLowerCase().trim();
     const match = CAMPAIGN_COVER_IMAGES[clean];
+    return match ? resolveAssetUrl(match) : null;
+}
+
+/**
+ * Returns the resolved illustration URI for a character background or null
+ */
+export function getBackgroundImage(backgroundId) {
+    if (!backgroundId) return null;
+    const clean = backgroundId.toLowerCase().trim();
+    const match = BACKGROUND_IMAGES[clean];
     return match ? resolveAssetUrl(match) : null;
 }
 
