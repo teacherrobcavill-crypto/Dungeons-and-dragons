@@ -51,6 +51,29 @@ export const RACE_IMAGES = {
     'half-orc': 'images/half-orc.png'
 };
 
+export const CLASS_IMAGES = {
+    barbarian: 'images/classes/barbarian.png',
+    bard: 'images/classes/bard.png',
+    cleric: 'images/classes/cleric.png',
+    druid: 'images/classes/druid.png',
+    fighter: 'images/classes/fighter.png',
+    monk: 'images/classes/monk.png',
+    paladin: 'images/classes/paladin.png',
+    ranger: 'images/classes/ranger.png',
+    rogue: 'images/classes/rogue.png',
+    sorcerer: 'images/classes/sorcerer.png',
+    warlock: 'images/classes/warlock.png',
+    wizard: 'images/classes/wizard.png'
+};
+
+export const CAMPAIGN_COVER_IMAGES = {
+    'lost-mine': 'images/covers/lost_mine.png',
+    'dragon-lair': 'images/covers/dragon_lair.png',
+    'haunted-manor': 'images/covers/haunted_manor.png',
+    'thieves-guild': 'images/covers/thieves_guild.png',
+    'ancient-temple': 'images/covers/ancient_temple.png'
+};
+
 export const HERO_PRESET_IMAGES = {
     'kaelen-vanguard': 'images/kaelen_dawnshield.png',
     'kaelen-dawnshield': 'images/kaelen_dawnshield.png',
@@ -270,6 +293,26 @@ export function getRaceImage(raceId) {
     if (!raceId) return null;
     const clean = raceId.toLowerCase().trim();
     const match = RACE_IMAGES[clean];
+    return match ? resolveAssetUrl(match) : null;
+}
+
+/**
+ * Returns the resolved image URI for a character class or null
+ */
+export function getClassImage(classId) {
+    if (!classId) return null;
+    const clean = classId.toLowerCase().trim();
+    const match = CLASS_IMAGES[clean];
+    return match ? resolveAssetUrl(match) : null;
+}
+
+/**
+ * Returns the resolved cover art URI for a campaign module or null
+ */
+export function getCampaignCoverImage(adventureId) {
+    if (!adventureId) return null;
+    const clean = adventureId.toLowerCase().trim();
+    const match = CAMPAIGN_COVER_IMAGES[clean];
     return match ? resolveAssetUrl(match) : null;
 }
 

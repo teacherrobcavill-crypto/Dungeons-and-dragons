@@ -1,4 +1,5 @@
 import { classes } from '../../data/classes';
+import { getClassImage } from '../../data/assets';
 
 export default function ClassSelection({
     selectedClass,
@@ -46,6 +47,7 @@ export default function ClassSelection({
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
                 {classes.map((cls) => {
                     const isSelected = currentClassId === cls.id;
+                    const classImage = getClassImage(cls.id);
 
                     return (
                         <div
@@ -59,15 +61,26 @@ export default function ClassSelection({
                         >
                             {/* Selected Checkmark Badge */}
                             {isSelected && (
-                                <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] tracking-wide shadow-sm flex items-center gap-1 animate-fade-in">
+                                <div className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] tracking-wide shadow-sm flex items-center gap-1 animate-fade-in">
                                     <span>✓</span>
                                     <span>SELECTED</span>
                                 </div>
                             )}
 
-                            <div className="text-4xl sm:text-5xl mb-2.5 transition-transform group-hover:scale-110">
-                                {cls.icon}
-                            </div>
+                            {classImage ? (
+                                <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-2.5 rounded-xl overflow-hidden border border-amber-400/40 shadow-md bg-slate-900">
+                                    <img
+                                        src={classImage}
+                                        alt={cls.name}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                        loading="lazy"
+                                    />
+                                </div>
+                            ) : (
+                                <div className="text-4xl sm:text-5xl mb-2.5 transition-transform group-hover:scale-110">
+                                    {cls.icon}
+                                </div>
+                            )}
                             <h3 className={`font-display font-bold text-base sm:text-lg mb-1 ${
                                 isSelected ? 'text-amber-800 dark:text-amber-300' : 'text-gray-900 dark:text-white'
                             }`}>
@@ -96,7 +109,15 @@ export default function ClassSelection({
                 <div className="p-5 sm:p-6 bg-white dark:bg-slate-800/95 border-2 border-amber-500/40 rounded-2xl shadow-md animate-fade-in space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-200 dark:border-slate-700">
                         <div className="flex items-center gap-3">
-                            <span className="text-3xl">{activeClass.icon}</span>
+                            {getClassImage(activeClass.id) ? (
+                                <img
+                                    src={getClassImage(activeClass.id)}
+                                    alt={activeClass.name}
+                                    className="w-12 h-12 rounded-xl object-cover border border-amber-400/50 shadow-sm shrink-0"
+                                />
+                            ) : (
+                                <span className="text-3xl">{activeClass.icon}</span>
+                            )}
                             <div>
                                 <h3 className="font-display font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
                                     <span>{activeClass.name}</span>

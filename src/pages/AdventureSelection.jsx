@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
 import { adventures, generateCustomAdventure } from '../data/adventures';
-import { getSceneImage, getCharacterAvatar } from '../data/assets';
+import { getCampaignCoverImage, getSceneImage, getCharacterAvatar } from '../data/assets';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import Input from '../components/common/Input';
@@ -178,7 +178,7 @@ export default function AdventureSelection() {
                         <div className="space-y-4">
                             {adventures.map((adventure) => {
                                 const nodeCount = adventure.nodes ? Object.keys(adventure.nodes).length : 1;
-                                const startSceneArt = getSceneImage(adventure.startNodeId);
+                                const coverArt = getCampaignCoverImage(adventure.id) || getSceneImage(adventure.startNodeId);
                                 return (
                                     <Card
                                         key={adventure.id}
@@ -191,10 +191,10 @@ export default function AdventureSelection() {
                                         }`}
                                     >
                                         <div className="flex items-start gap-4">
-                                            {startSceneArt ? (
-                                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-amber-400/40 shadow-sm bg-slate-900">
+                                            {coverArt ? (
+                                                <div className="w-28 h-20 sm:w-36 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-amber-400/40 shadow-sm bg-slate-900">
                                                     <img
-                                                        src={startSceneArt}
+                                                        src={coverArt}
                                                         alt={adventure.name}
                                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                         loading="lazy"
