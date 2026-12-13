@@ -22,6 +22,8 @@ export interface AttackRawDamageResult {
   beastEnrageTriggered: boolean;
   dragonkinExecTriggered: boolean;
   archiveLensTriggered: boolean;
+  sluiceClapperTriggered: boolean;
+  wyrmScaleTriggered: boolean;
 }
 
 export interface MitigatedDamageResult {
@@ -35,6 +37,7 @@ export interface MitigatedDamageResult {
   cappedByMagic: boolean;
   magicCapAmount: number;
   aquaticPurityTriggered: boolean;
+  urnBandTriggered: boolean;
 }
 
 function unitHasStatus(unit: CombatantState, statusId: string): boolean {
@@ -144,13 +147,30 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.2;
   }
 
+  // Field Trinket: Sluice-Bell Clapper (+15% damage while any Weather is active)
+  const sluiceClapperTriggered =
+    attacker.trinketId === "sluice-bell-clapper" && Boolean(state.weather);
+  if (sluiceClapperTriggered) {
+    dmg *= 1.15;
+  }
+
+  // Field Trinket: Silt-Wyrm Scale (+15% damage vs Bosses, Dragonkin, or Undead)
+  const wyrmScaleTriggered =
+    attacker.trinketId === "silt-wyrm-scale" &&
+    (defender.isBoss || defender.family === "dragonkin" || defender.family === "undead");
+  if (wyrmScaleTriggered) {
+    dmg *= 1.15;
+  }
+
   return {
     rawAmount: dmg,
     effectiveness,
     typeMult,
     beastEnrageTriggered,
     dragonkinExecTriggered,
-    archiveLensTriggered
+    archiveLensTriggered,
+    sluiceClapperTriggered,
+    wyrmScaleTriggered
   };
 }
 
@@ -182,6 +202,15 @@ export function evaluateMitigatedDamage(params: {
   const reducedByBraced = unitHasStatus(defender, "braced");
   if (reducedByBraced) {
     dmg *= 0.5;
+  }
+
+  // Field Trinket: Urn-Keeper's Band (-20% incoming attack damage at or below 50% max HP)
+  const urnBandTriggered =
+    sourceKind === "ability" &&
+    defender.trinketId === "urn-keepers-band" &&
+    defender.hp * 2 <= defender.maxHp;
+  if (urnBandTriggered) {
+    dmg *= 0.8;
   }
 
   const reducedByBoss = defender.isBoss && defender.bossDamageReduction > 0;
@@ -216,7 +245,8 @@ export function evaluateMitigatedDamage(params: {
     reducedBySandstorm,
     cappedByMagic,
     magicCapAmount,
-    aquaticPurityTriggered
+    aquaticPurityTriggered,
+    urnBandTriggered
   };
 }
 

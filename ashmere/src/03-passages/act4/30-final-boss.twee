@@ -1,0 +1,58 @@
+:: Act4_Auditor_Intro [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Plinth</p>
+<h1>The Drowned Auditor</h1>
+<p class="has-dropcap">Greaves is standing when you come back. You didn't think he could. The fog has risen up around the plinth like a tide, and he rises with it, half coat and half ink, the Master Seal glowing amber in his fist.</p>
+<p>"Both doors," he says. "Good work. Thorough." His voice has too many echoes now. "But I've been holding this so long I'm not sure there's anything left of me that isn't holding it. You'll have to audit me for it. Line by line." Ledger pages lift off the water and begin to turn around him in a slow gale.</p>
+<<if $flags.recruitedWyrmling>><p>His hollow eyes find the hatchling on your shoulder, and for a moment he is only a tired man. "The keeper's child. So the gates still have a clerk."</p><</if>>
+<<nessaLine "“Alistair,” Nessa says, steady. “I kept your room. Come and argue with me about rent.”" "“You owe me eleven months, Greaves,” Nessa says. Her voice cracks on it." "Nessa says nothing at all. She just sets down the kettle and takes up the bar.">>
+<div class="choices">
+  <<if $stillness >= 2>>[[Answer him from inside the fog|Act4_Auditor_Uncanny]] <<ctag "Stillness">><</if>>
+  [[Face The Drowned Auditor|Act4_Auditor_Battle]]
+</div>
+
+:: Act4_Auditor_Uncanny [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Plinth</p>
+<h1>Two Auditors</h1>
+<p class="has-dropcap">You don't speak aloud. You don't need to. The fog in you reaches for the fog in him, and suddenly you are standing in the same grey room, two clerks at one desk.</p>
+<p><em>You're further in than I was at your stage,</em> he says. <em>I can see the edges going.</em></p>
+<p><em>Then you know I can finish this,</em> you answer.</p>
+<p><em>I know you can carry it. That isn't the same.</em> He looks almost kind. <em>When it's over, the seal will offer you a door I never had. Think hard before you walk through it.</em></p>
+<p>The grey room tears. You are back on wet stone, and the Auditor is raising his hand.</p>
+<div class="choices">
+  [[Face The Drowned Auditor|Act4_Auditor_Battle]]
+</div>
+
+:: Act4_Auditor_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Final Boss</p>
+<h1>The Drowned Auditor</h1>
+<<battleEncounter "ashmere:drowned-auditor-boss" "Act4_Auditor_Won" "Act4_Auditor_Lost">>
+
+:: Act4_Auditor_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.drownedAuditor = "won">>
+<p class="passage-kicker">Act IV &middot; The Plinth</p>
+<h1>The Audit Closed</h1>
+<p class="has-dropcap">The gale of pages falls out of the air all at once and lies down on the water like snow. The fog draws back from the plinth in a long sigh. Greaves goes to one knee. He is mostly himself again, and very, very thin.</p>
+<p>He sets the Master Seal down on the stone between you. It is warm. The names on its face catch the kettle-light and seem, for a moment, to move.</p>
+<p>"Balanced," he says. "Every line. I knew they'd send someone thorough." He pushes the seal an inch toward you and takes his hand away. "My signature's no good anymore. Yours is."</p>
+<div class="choices">
+  [[Pick up the Master Seal|Act4_P8_Seal]]
+</div>
+
+:: Act4_Auditor_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.drownedAuditor = "lost">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act IV &middot; The Plinth</p>
+<h1>The Seal Cracks</h1>
+<p class="has-dropcap">The reckoning lands like a falling ledger-shelf. You are on your back in shallow water with the fog pouring into your mouth, and Greaves is standing over you with the seal raised.</p>
+<p>Then the seal cracks. A hairline, amber-bright, straight across the lattice of names. Greaves flinches as if it were his own bone. His grip loosens. The seal slides from his fingers and rings on the plinth, rolling to a stop by your hand.</p>
+<p>"Not like that," he whispers, to himself or to you. "Not by default."</p>
+<div class="callout-box is-fail">The Auditor's hold breaks, but the Stillness takes its due (+1 Stillness Exposure).</div>
+<div class="choices">
+  [[Get up and audit him again|Act4_Auditor_Battle]] <<ctag "Retry">>
+  [[Close your hand on the cracked Master Seal|Act4_P8_Seal]]
+</div>

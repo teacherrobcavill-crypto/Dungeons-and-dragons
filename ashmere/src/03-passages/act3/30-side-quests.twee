@@ -1,0 +1,52 @@
+:: Act3_Reef_Watchtower [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_side_reef_1 = true>>
+<p class="passage-kicker">Act III &middot; The Watchtower &middot; Side Quest</p>
+<h1>The Silent Reef</h1>
+<p class="has-dropcap">Sergeant Brand jangles a ring of keys and unlocks the Watchtower storeroom: a cupboard of confiscated knives, bad liquor and one heavy thing wrapped in sacking. He unwraps it. A bronze bell-clapper, green with age, as long as your forearm.</p><p>"Guild had it pulled off the reef-bell last winter," he says. "Said the ringing frightened people." He snorts. "Without it, Tamsin's barges are running the outer bar blind in the fog. Take it down to her. I never saw you."</p>
+<div class="callout-box is-success">Next step: bring the bronze clapper down to Tamsin's crew at the Silt Docks.</div>
+<div class="choices">
+  [[Return to the Watchtower|Hub_Watchtower]]
+</div>
+
+:: Act3_Reef_Bell [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_side_reef = true>>
+<<set _res = setup.domain.awardSideQuestStat(State.variables, "grit")>>
+<<run setup.battle.unlockTrinket("sluice-bell-clapper")>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<p class="passage-kicker">Act III &middot; The Silt Docks &middot; Side Quest</p>
+<h1>The Harbour Bell</h1>
+<p class="has-dropcap">Tamsin rows you out herself to the outer piling where the reef-bell hangs mute in its iron cage. Her hands hold the boat steady against the swell while you climb, shoulder the clapper up into the bell's throat and drive the pin home with the heel of your boot.</p><p>The first swing rings out over the black water, deep and clean. Out in the fog, a barge-horn answers. Then another.</p><p>Back on the wharf, Tamsin presses a spare clapper-pin into your hand, still warm from her pocket. "For luck," she says. "Ring loud down there."</p>
+<<if _res.overflow>><div class="callout-box is-success">Grit is already at its peak: +1 Cinder-Salt instead. You gain the Sluice-Bell Clapper (Field Trinket).</div><<else>><div class="callout-box is-success">+1 Grit. You gain the Sluice-Bell Clapper (Field Trinket).</div><</if>>
+<div class="choices">
+  [[Return to the Silt Docks|Hub_SiltDocks]]
+</div>
+
+:: Act3_Names_Terrace [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_side_names_1 = true>>
+<<run setup.domain.meetNpc(State.variables, "maren-voss")>>
+<p class="passage-kicker">Act III &middot; The High Terrace &middot; Side Quest</p>
+<h1>The Unburned Book</h1>
+<p class="has-dropcap">Maren Voss stands at a brazier in her Terrace office, feeding Guild ledgers into the coals one by one. She doesn't stop when you come in. The room is thick with the smell of burning ink.</p><p>She holds up a thin grey roll tied with string. "The pauper-tithes. People with no family to sign for them. No urn, no name." Her voice is flat with exhaustion. "I'm burning everything else. Not this. Take it to Olenna before somebody makes me."</p>
+<<if $flags.bunkerGovernor === "won">><p>"Hale's engine is scrap now," she adds. "He sits in the Refinery office and stares at the wall. I'm the one left holding the books."</p><<else>><p>"Hale still thinks he can keep the lid on," she adds. "His iron thing guards the vats and he sleeps beside it. He'd burn this roll for fuel if he knew."</p><</if>>
+<div class="callout-box is-success">Next step: carry the pauper-roll to Sister Olenna at the Cloister of Ash.</div>
+<div class="choices">
+  [[Return to the High Terrace|Hub_HighTerrace]]
+</div>
+
+:: Act3_Names_Cloister [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_side_names = true>>
+<<set _res = setup.domain.awardSideQuestStat(State.variables, "resolve")>>
+<<run setup.battle.unlockTrinket("urn-keepers-band")>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "olenna-marrow", 1)>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash &middot; Side Quest</p>
+<h1>The Uncounted Names</h1>
+<p class="has-dropcap">Olenna unties Maren's roll at the ossuary table and reads the names aloud, slowly, one after another. For each one, a sister scratches it into the shoulder of a fresh clay urn with a bone stylus. It takes until the candles burn down. Nobody hurries.</p><p>When the last name is said, the cellar feels lighter, the way a room does when someone opens a window. Olenna slips a tarnished pewter band from her own finger and closes your hand around it. "Urn-keepers wear these," she says. "You've kept a few tonight."</p>
+<<if _res.overflow>><div class="callout-box is-success">Resolve is already at its peak: +1 Cinder-Salt instead. You gain the Urn-Keeper's Band (Field Trinket).</div><<else>><div class="callout-box is-success">+1 Resolve. You gain the Urn-Keeper's Band (Field Trinket).</div><</if>>
+<div class="choices">
+  [[Return to the Cloister courtyard|Hub_CloisterOfAsh]]
+</div>

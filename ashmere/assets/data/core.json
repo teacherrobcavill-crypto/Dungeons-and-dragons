@@ -511,6 +511,36 @@
         { "kind": "dot", "base": 10, "duration": 2, "statusId": "burning" }
       ],
       "description": "Unleashes a superheated boiler blast for heavy Mechanical damage and inflicts Burning for 2 rounds."
+    },
+    "tidal_undertow": {
+      "id": "tidal_undertow",
+      "name": "Tidal Undertow",
+      "family": "dragonkin",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        { "kind": "damage", "base": 38 },
+        { "kind": "applyStatus", "statusId": "howl_amp", "target": "enemy", "duration": 2 }
+      ],
+      "description": "Drags the target beneath a crushing imperial torrent for heavy Dragonkin damage and shatters their guard for 2 rounds."
+    },
+    "final_audit": {
+      "id": "final_audit",
+      "name": "Final Audit",
+      "family": "magic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        { "kind": "damage", "base": 42 },
+        { "kind": "applyStatus", "statusId": "howl_amp", "target": "enemy", "duration": 2 }
+      ],
+      "description": "Calls down the Master Seal's full reckoning for heavy Magic damage and shatters the target's guard for 2 rounds."
     }
   }
 }

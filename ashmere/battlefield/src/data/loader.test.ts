@@ -71,18 +71,21 @@ describe("battlefield/src/data content loader", () => {
     expect(pack.getFamilyDisplayName("humanoid")).toBe("Humanoid");
     expect(pack.getFamilyDisplayName("dragonkin")).toBe("Dragonkin");
 
-    // Verify Book 1 level cap & 4 Field Trinkets
+    // Verify Book 1 level cap & 7 Field Trinkets (Acts II–III)
     expect(pack.getLevelCap()).toBe(6);
     expect(Object.keys(pack.book.trinkets ?? {})).toEqual([
       "breakwater-rivet",
       "archive-reading-lens",
       "tarnished-tally-pin",
-      "cloister-ash-beads"
+      "cloister-ash-beads",
+      "sluice-bell-clapper",
+      "urn-keepers-band",
+      "silt-wyrm-scale"
     ]);
 
     // Verify every unit's abilities & optional abilityPool exist in core.json
     const unitIds = Object.keys(pack.book.units);
-    expect(unitIds).toHaveLength(21);
+    expect(unitIds).toHaveLength(32);
     for (const unitId of unitIds) {
       const unit = pack.getUnit(unitId);
       expect(unit.abilities).toHaveLength(3);
@@ -94,7 +97,7 @@ describe("battlefield/src/data content loader", () => {
       }
     }
 
-    // Verify all Act I + Act II encounters resolve arena & enemies
+    // Verify all Act I + Act II + Act III + Act IV encounters resolve arena & enemies
     const encounterIds = Object.keys(pack.book.encounters);
     expect(encounterIds).toEqual([
       "ashmere:refinery-skirmish",
@@ -104,7 +107,13 @@ describe("battlefield/src/data content loader", () => {
       "ashmere:peeler-spawn",
       "ashmere:bunker-ambush",
       "ashmere:terrace-cellars",
-      "ashmere:bunker-governor-boss"
+      "ashmere:bunker-governor-boss",
+      "ashmere:archive-flood",
+      "ashmere:cloister-urns",
+      "ashmere:silt-wyrm-boss",
+      "ashmere:vault-sluicegate",
+      "ashmere:memory-tide",
+      "ashmere:drowned-auditor-boss"
     ]);
     for (const encId of encounterIds) {
       const enc = pack.getEncounter(encId);

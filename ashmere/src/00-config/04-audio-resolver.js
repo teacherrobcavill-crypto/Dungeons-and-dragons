@@ -155,7 +155,88 @@
     "Act2_P5_Publish": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
     "Act2_P5_Suppress": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-hale-refinery", stinger: "stinger-pillar-weight" },
     "Act2_P5_Congregation": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-pillar-weight" },
-    "Act3_Start": { bed: "bed-ward-fog-surge", district: "lantern-square", fogOverlay: true, cue: "setpiece-p2-hold", stinger: "stinger-dread-reveal" }
+    "Act3_Start": { bed: "bed-ward-fog-surge", district: "lantern-square", fogOverlay: true, cue: "setpiece-p2-hold", stinger: "stinger-dread-reveal" },
+
+    // Act III: Opening & Utility
+    "Act3_LanternCrack": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-greaves-investigation", fogOverlay: true },
+    "Act3_Nessa_Watch": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+    "Act3_Sanctuary": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+    "Act3_Sanctuary_Salt": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+    "Act3_Sanctuary_Cleanse": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+
+    // Act III: Core Leads
+    "Act3_Archive_Start": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", fogOverlay: true },
+    "Act3_Archive_Battle": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "setpiece-p2-surge", fogOverlay: true },
+    "Act3_Archive_Won": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-clue-discovery" },
+    "Act3_Archive_Lost": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-stillness-exposure" },
+    "Act3_Cloister_Start": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", fogOverlay: true },
+    "Act3_Cloister_Battle": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "setpiece-p2-surge", fogOverlay: true },
+    "Act3_Cloister_Won": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+    "Act3_Cloister_Lost": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-stillness-exposure" },
+    "Act3_Signal_Watchtower": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act3_Signal_Watchtower_Echo": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act3_Signal_Watchtower_Salt": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act3_Signal_Watchtower_Resolve": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation", stinger: "stinger-clue-discovery" },
+    "Act3_Signal_Docks": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act3_Signal_Docks_Done": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+
+    // Act III: Side Quests
+    "Act3_Reef_Watchtower": { bed: "bed-watchtower", district: "watchtower", cue: "cue-tamsin-docks" },
+    "Act3_Reef_Bell": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+    "Act3_Names_Terrace": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act3_Names_Cloister": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+
+    // Act III: Mid-Act Flashpoint (P6)
+    "Act3_P6_Schism": { bed: "bed-ward-fog-surge", district: "lantern-square", cue: "setpiece-p2-surge", fogOverlay: true, stinger: "stinger-breakwater-gutter" },
+    "Act3_P6_Olenna": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-pillar-weight" },
+    "Act3_P6_Vane": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-pillar-weight" },
+    "Act3_P6_Seal": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit", stinger: "stinger-pillar-weight" },
+
+    // Act III: Climax (P7 -> Boss -> Wyrmling/Scale) & Act IV handoff
+    "Act3_Climax_Gate": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness" },
+    "Act3_Climax_P7": { bed: "bed-lantern-square", district: "lantern-square", cue: "setpiece-p2-hold", fogOverlay: true },
+    "Act3_P7_Square": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-maren-audit", stinger: "stinger-pillar-weight" },
+    "Act3_P7_Docks": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-pillar-weight" },
+    "Act3_P7_Gutter": { bed: "bed-ward-fog-surge", cue: "cue-vane-stillness", fogOverlay: true, stinger: "stinger-breakwater-gutter" },
+    "Act3_Boss_Battle": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "setpiece-bunker-governor", fogOverlay: true },
+    "Act3_Boss_Won": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
+    "Act3_Boss_Lost": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-hold", stinger: "stinger-stillness-exposure" },
+    "Act3_Wyrmling_Spare": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+    "Act3_Wyrmling_Scale": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
+    "Act4_Start": { bed: "bed-ward-fog-surge", district: "drowned-vaults", fogOverlay: true, cue: "setpiece-p2-hold", stinger: "stinger-dread-reveal" },
+
+    // Act IV: Descent & Plinth Camp
+    "Act4_Greaves_Talk": { bed: "bed-ward-fog-surge", cue: "cue-greaves-investigation" },
+    "Act4_Greaves_Demand": { bed: "bed-ward-fog-surge", cue: "cue-greaves-investigation" },
+    "Act4_PlinthCamp": { bed: "bed-ward-fog-surge", cue: "cue-nessa-hearth", cueDuck: "strip" },
+    "Act4_PlinthCamp_Wyrmling": { bed: "bed-ward-fog-surge", cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+
+    // Act IV: Chambers
+    "Act4_Sluicegate_Start": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-greaves-investigation", stinger: "stinger-dread-reveal" },
+    "Act4_Sluicegate_Echo": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-vane-stillness", stinger: "stinger-stillness-exposure" },
+    "Act4_Sluicegate_Battle": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "setpiece-p2-surge" },
+    "Act4_Sluicegate_Battle_Echo": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "setpiece-p2-surge" },
+    "Act4_Sluicegate_Won": { bed: "bed-ward-fog-surge", cue: "cue-greaves-investigation", stinger: "stinger-clue-discovery" },
+    "Act4_Sluicegate_Lost": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-hold", stinger: "stinger-stillness-exposure" },
+    "Act4_MemoryTide_Start": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-vane-stillness" },
+    "Act4_MemoryTide_Battle": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "setpiece-p2-surge" },
+    "Act4_MemoryTide_Won": { bed: "bed-ward-fog-surge", cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+    "Act4_MemoryTide_Lost": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-hold", stinger: "stinger-stillness-exposure" },
+
+    // Act IV: Final Boss
+    "Act4_Auditor_Intro": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-greaves-investigation", stinger: "stinger-dread-reveal" },
+    "Act4_Auditor_Uncanny": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: null, hardCutCue: true, stinger: "stinger-stillness-exposure" },
+    "Act4_Auditor_Battle": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "setpiece-bunker-governor" },
+    "Act4_Auditor_Won": { bed: "bed-ward-fog-surge", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
+    "Act4_Auditor_Lost": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-hold", stinger: "stinger-stillness-exposure" },
+
+    // Act IV: P8 & Endings
+    "Act4_P8_Seal": { bed: "bed-ward-fog-surge", cue: null, hardCutCue: true },
+    "Act4_End_Renew": { bed: "bed-cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-pillar-weight" },
+    "Act4_End_Break": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-rite", stinger: "stinger-breakwater-gutter" },
+    "Act4_End_Seat": { bed: "bed-ward-fog-surge", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
+    "Act4_End_Merge": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-vane-stillness", stinger: "stinger-stillness-exposure" },
+    "Ending_FinalLedger": { bed: "bed-lantern-square", cue: "cue-nessa-hearth" }
   };
 
   function resolveDistrictBed(districtId, domain) {

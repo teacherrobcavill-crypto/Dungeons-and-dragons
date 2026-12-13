@@ -1,0 +1,113 @@
+:: Act4_Sluicegate_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Chamber I</p>
+<h1>The Imperial Sluicegate</h1>
+<p class="has-dropcap">The west culvert ends at a gate the height of a church, bronze leaves green with age, chained shut across the middle with links as thick as your wrist. In front of it, waist-deep in black water, stands a file of soldiers who drowned at attention. Corroded scale. Crested helms. Barnacles where their faces were.</p>
+<p>Behind them, something squat and brass shifts on four clawed legs. An amber lantern ticks awake in its chest, and the winch-arms lift with a long groan of chain. The legionaries turn their heads toward you, all at once, as if counting.</p>
+<div class="choices">
+  <<if $stillness >= 2>>[[Listen to what the drowned are counting|Act4_Sluicegate_Echo]] <<ctag "Stillness">><</if>>
+  [[Wade in and break the line|Act4_Sluicegate_Battle]]
+</div>
+
+:: Act4_Sluicegate_Echo [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Chamber I</p>
+<h1>The Weak Link</h1>
+<p class="has-dropcap">You let the fog in a little further than is sensible. The water goes quiet in your ears, and under it you hear them: a muttered roll-call, name after name, in a language older than the Regency.</p>
+<p>One name is missing. The third legionary from the left never answers. His shield is cracked clean through, his helm sits crooked, and the engine behind him keeps its lantern turned toward him, ticking, as if waiting for him to fall out of line. That's the gap. You'll hit there first.</p>
+<p>When you come back to yourself, your hand is very cold, and Nessa is gripping your sleeve.</p>
+<div class="callout-box is-success">Fog-touched insight: the Sluicegate wardens start the fight at 90% health.</div>
+<div class="choices">
+  [[Strike at the gap in the line|Act4_Sluicegate_Battle_Echo]]
+</div>
+
+:: Act4_Sluicegate_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Chamber I</p>
+<h1>The Imperial Sluicegate</h1>
+<<battleEncounter "ashmere:vault-sluicegate" "Act4_Sluicegate_Won" "Act4_Sluicegate_Lost">>
+
+:: Act4_Sluicegate_Battle_Echo [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Chamber I</p>
+<h1>The Imperial Sluicegate</h1>
+<<battleEncounter "ashmere:vault-sluicegate" "Act4_Sluicegate_Won" "Act4_Sluicegate_Lost" 0.90>>
+
+:: Act4_Sluicegate_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.vaultSluicegate = "won">>
+<<set $cinderSalt = Math.min(5, ($cinderSalt || 0) + 1)>>
+<p class="passage-kicker">Act IV &middot; Chamber I</p>
+<h1>The First Seal-Chain</h1>
+<p class="has-dropcap">The last legionary folds into the water without a splash, as though he has been waiting a long time for permission. The gate-engine's lantern gutters, and its winch-arms sag. Somewhere inside it, a ratchet lets go.</p>
+<p>The great chain across the gate shudders, then pays out link by link into the dark. The bronze leaves grind apart a hand's width, then a body's. In the engine's cracked chest you find a lump of cinder-salt, old and clean, crystallised in the shape of a pressed flower.</p>
+<p>"Imperial issue," Nessa says, weighing it. "They burned better stuff back then."</p>
+<div class="callout-box is-success">The first seal-chain is broken. +1 Cinder-Salt.</div>
+<div class="choices">
+  [[Pass through the gate toward the circling water|Act4_MemoryTide_Start]]
+</div>
+
+:: Act4_Sluicegate_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.vaultSluicegate = "lost">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act IV &middot; Chamber I</p>
+<h1>Through the Gap</h1>
+<p class="has-dropcap">A winch-arm takes you across the chest and you go under. Black water, bronze legs, a roll-call of names that now includes yours. You come up choking with the line closing around you.</p>
+<p>Then iron rings on bronze. Nessa has jammed her hearth-bar into the gate's chain-ratchet and is hanging her whole weight off it. The chain jerks and pays out a yard of slack. The gate leaves part a body's width. "Now," she grunts, "while I've still got arms."</p>
+<p>You haul each other through. The bar stays behind, wedged in the gearing. Behind you, the legionaries resume their count.</p>
+<div class="callout-box is-fail">You slipped past the Sluicegate (+1 Stillness Exposure).</div>
+<div class="choices">
+  [[Stagger on toward the circling water|Act4_MemoryTide_Start]]
+</div>
+
+:: Act4_MemoryTide_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Chamber II</p>
+<h1>The Memory-Tide</h1>
+<p class="has-dropcap">Beyond the gate the vault floods into a round basin, and the water turns. Slowly, with no current, it circles a sunken causeway. Salt-grit hisses off the walls on a wind that comes from nowhere. In the eddies, faces surface and sink: dockhands, burners, paupers, children. They are speaking.</p>
+<<if $pillars.P3 === "shutdown">><p>"Cellar door," one says, rising beside you. "Someone opened the cellar door." A ripple of relief runs through the tide.</p>
+<<elseif $pillars.P3 === "smuggle">><p>"Carried us to the Cloister," a woman's face murmurs. "In jars. Quiet. Kindly done." The water near her stills a little.</p>
+<<else>><p>"Quota," something hisses from the deep. "They made a quota of us." The water around your boots goes colder.</p><</if>>
+<<if $pillars.P5 === "publish">><p>"Our names are on the walls up there," says another. "We heard them read aloud."</p>
+<<elseif $pillars.P5 === "suppress">><p>"You closed the book on us," the tide says, in a hundred voices. "We remember who held the pen."</p>
+<<else>><p>"Olenna sings us," a boy's face says. "Some nights. Badly."</p><</if>>
+<<if $leadsDone.act3_side_names>><p>Then one face, an old man's, turns toward you. "You carried the pauper-roll down," he says. "I was on it." The outer eddy slows, and stays slow.</p><</if>>
+<div class="choices">
+  [[Step out onto the causeway|Act4_MemoryTide_Battle]]
+</div>
+
+:: Act4_MemoryTide_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Chamber II</p>
+<h1>The Memory-Tide</h1>
+<<if $leadsDone.act3_side_names>>
+  <<battleEncounter "ashmere:memory-tide" "Act4_MemoryTide_Won" "Act4_MemoryTide_Lost" 0.90 "sandstorm">>
+<<else>>
+  <<battleEncounter "ashmere:memory-tide" "Act4_MemoryTide_Won" "Act4_MemoryTide_Lost" 1 "sandstorm">>
+<</if>>
+
+:: Act4_MemoryTide_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.memoryTide = "won">>
+<p class="passage-kicker">Act IV &middot; Chamber II</p>
+<h1>The Tide Parts</h1>
+<p class="has-dropcap">The last eddy unravels into ordinary fog. The salt-wind drops. The circling water slows, and slows, and then simply stops, flat and black, and draws back from the causeway like a held breath let out.</p>
+<p>A path of wet stone runs straight across the basin to a low arch carved with the same lattice of names as Greaves's seal. Through the arch, a long way off, you can see the plinth, and the small yellow point of Nessa's kettle-flame, still burning.</p>
+<p>"Both doors open," Nessa says. "Now we go and tell him."</p>
+<div class="choices">
+  [[Walk the inner causeway back to Greaves|Act4_Auditor_Intro]]
+</div>
+
+:: Act4_MemoryTide_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.memoryTide = "lost">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act IV &middot; Chamber II</p>
+<h1>The Far Causeway</h1>
+<p class="has-dropcap">The tide takes your legs and then your name. For a long moment you are nobody, turning slowly with the rest of them, perfectly calm.</p>
+<p>Then a hand on your collar, a boot in your ribs, and Nessa's voice, very close, saying your name over and over like a tally she refuses to lose count of. You drag yourself onto wet stone on the far side of the basin, coughing salt. Behind you the eddies are still circling, still talking. One of the voices sounds a little like yours.</p>
+<div class="callout-box is-fail">You crossed the Memory-Tide (+1 Stillness Exposure).</div>
+<div class="choices">
+  [[Limp along the inner causeway back to Greaves|Act4_Auditor_Intro]]
+</div>

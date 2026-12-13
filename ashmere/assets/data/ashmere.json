@@ -34,6 +34,24 @@
       "name": "Cloister Ash-Beads",
       "shortEffect": "+25% heal; Draught cleanses 1",
       "description": "Increases healing dealt and received by +25%. Field Draught also clears 1 active debuff or DoT."
+    },
+    "sluice-bell-clapper": {
+      "id": "sluice-bell-clapper",
+      "name": "Sluice-Bell Clapper",
+      "shortEffect": "+15% dmg in active Weather",
+      "description": "Deals +15% damage while any battlefield Weather is active."
+    },
+    "urn-keepers-band": {
+      "id": "urn-keepers-band",
+      "name": "Urn-Keeper's Band",
+      "shortEffect": "-20% dmg taken at <=50% HP",
+      "description": "Reduces incoming attack damage by 20% while this companion is at or below 50% max HP."
+    },
+    "silt-wyrm-scale": {
+      "id": "silt-wyrm-scale",
+      "name": "Silt-Wyrm Scale",
+      "shortEffect": "+15% dmg vs Boss/Dragon/Undead",
+      "description": "Deals +15% damage against Bosses, Dragonkin, and Undead targets."
     }
   },
   "arenas": {
@@ -56,6 +74,21 @@
       "id": "high-terrace",
       "name": "The High Terrace",
       "backdrop": "assets/art/districts/high-terrace.webp"
+    },
+    "sunken-archive": {
+      "id": "sunken-archive",
+      "name": "The Sunken Archive",
+      "backdrop": "assets/art/districts/sunken-archive.webp"
+    },
+    "cloister-of-ash": {
+      "id": "cloister-of-ash",
+      "name": "The Cloister of Ash",
+      "backdrop": "assets/art/districts/cloister-of-ash.webp"
+    },
+    "drowned-vaults": {
+      "id": "drowned-vaults",
+      "name": "The Drowned Vaults",
+      "backdrop": "assets/art/districts/drowned-vaults.webp"
     }
   },
   "units": {
@@ -180,6 +213,21 @@
       ],
       "sprite": "assets/art/ashmere/units/pier-mastiff.webp"
     },
+    "ashmere:wyrmling": {
+      "id": "ashmere:wyrmling",
+      "name": "Silt-Wyrmling",
+      "family": "dragonkin",
+      "baseStats": { "hp": 8, "power": 10, "speed": 8 },
+      "abilities": ["breath", "cleansing_rain", "rend"],
+      "abilityPool": [
+        { "id": "breath", "unlockLevel": 1 },
+        { "id": "cleansing_rain", "unlockLevel": 1 },
+        { "id": "rend", "unlockLevel": 1 },
+        { "id": "scorched_earth", "unlockLevel": 3 },
+        { "id": "howl", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/wyrmling.webp"
+    },
     "ashmere:cinder-burner": {
       "id": "ashmere:cinder-burner",
       "name": "Cinder-Burner",
@@ -286,6 +334,90 @@
       "isBoss": true,
       "sprite": "assets/art/ashmere/units/bunker-governor.webp",
       "scale": 1.4
+    },
+    "ashmere:ink-wraith": {
+      "id": "ashmere:ink-wraith",
+      "name": "Ink-Wraith",
+      "family": "undead",
+      "baseStats": { "hp": 8, "power": 9, "speed": 9 },
+      "abilities": ["shadow_slash", "darkness", "nocturnal_strike"],
+      "sprite": "assets/art/ashmere/units/ink-wraith.webp"
+    },
+    "ashmere:sluice-reaver": {
+      "id": "ashmere:sluice-reaver",
+      "name": "Sluice-Reaver",
+      "family": "aquatic",
+      "baseStats": { "hp": 9, "power": 9, "speed": 7 },
+      "abilities": ["water_jet", "whirlpool", "cleansing_rain"],
+      "sprite": "assets/art/ashmere/units/sluice-reaver.webp"
+    },
+    "ashmere:urn-wisp": {
+      "id": "ashmere:urn-wisp",
+      "name": "Tithe-Urn Wisp",
+      "family": "magic",
+      "baseStats": { "hp": 7, "power": 10, "speed": 8 },
+      "abilities": ["arcane_bolt", "arcane_surge", "arcane_winds"],
+      "sprite": "assets/art/ashmere/units/urn-wisp.webp"
+    },
+    "ashmere:grave-mouse": {
+      "id": "ashmere:grave-mouse",
+      "name": "Grave-Mouse",
+      "family": "critter",
+      "baseStats": { "hp": 7, "power": 8, "speed": 10 },
+      "abilities": ["scratch", "flurry", "rend"],
+      "sprite": "assets/art/ashmere/units/grave-mouse.webp"
+    },
+    "ashmere:silt-wyrm": {
+      "id": "ashmere:silt-wyrm",
+      "name": "The Silt-Wyrm",
+      "family": "dragonkin",
+      "baseStats": { "hp": 12, "power": 10, "speed": 6 },
+      "abilities": ["breath", "cleansing_rain", "whirlpool"],
+      "isBoss": true,
+      "sprite": "assets/art/ashmere/units/silt-wyrm.webp",
+      "scale": 1.45
+    },
+    "ashmere:vault-legionary": {
+      "id": "ashmere:vault-legionary",
+      "name": "Vault-Legionary",
+      "family": "undead",
+      "baseStats": { "hp": 9, "power": 9, "speed": 7 },
+      "abilities": ["shadow_slash", "darkness", "nocturnal_strike"],
+      "sprite": "assets/art/ashmere/units/vault-legionary.webp"
+    },
+    "ashmere:gate-engine": {
+      "id": "ashmere:gate-engine",
+      "name": "Gate-Engine",
+      "family": "mechanical",
+      "baseStats": { "hp": 10, "power": 9, "speed": 6 },
+      "abilities": ["zap", "deflection", "concuss"],
+      "sprite": "assets/art/ashmere/units/gate-engine.webp"
+    },
+    "ashmere:stillness-eddy": {
+      "id": "ashmere:stillness-eddy",
+      "name": "Stillness-Eddy",
+      "family": "magic",
+      "baseStats": { "hp": 8, "power": 10, "speed": 9 },
+      "abilities": ["arcane_bolt", "arcane_surge", "sandstorm"],
+      "sprite": "assets/art/ashmere/units/stillness-eddy.webp"
+    },
+    "ashmere:ash-revenant": {
+      "id": "ashmere:ash-revenant",
+      "name": "Ash-Revenant",
+      "family": "elemental",
+      "baseStats": { "hp": 9, "power": 10, "speed": 8 },
+      "abilities": ["ember_lash", "immolate", "conflagrate"],
+      "sprite": "assets/art/ashmere/units/ash-revenant.webp"
+    },
+    "ashmere:drowned-auditor": {
+      "id": "ashmere:drowned-auditor",
+      "name": "The Drowned Auditor",
+      "family": "magic",
+      "baseStats": { "hp": 13, "power": 11, "speed": 8 },
+      "abilities": ["arcane_bolt", "arcane_surge", "arcane_winds"],
+      "isBoss": true,
+      "sprite": "assets/art/ashmere/units/drowned-auditor.webp",
+      "scale": 1.45
     }
   },
   "encounters": {
@@ -419,6 +551,137 @@
                 },
                 { "when": { "weatherNot": "scorched_earth" }, "action": { "type": "ABILITY", "abilityId": "scorched_earth" } },
                 { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "conflagrate" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ashmere:archive-flood": {
+      "id": "ashmere:archive-flood",
+      "title": "Sunken Archive Flooded Grates",
+      "arenaId": "sunken-archive",
+      "aiProfile": "tactical",
+      "xpReward": 360,
+      "enemies": [
+        { "unitId": "ashmere:ink-wraith", "level": 4, "rank": 1.1 },
+        { "unitId": "ashmere:brine-ooze", "level": 4, "rank": 1.1 },
+        { "unitId": "ashmere:sluice-reaver", "level": 4, "rank": 1.15 }
+      ]
+    },
+    "ashmere:cloister-urns": {
+      "id": "ashmere:cloister-urns",
+      "title": "Cloister Ossuary Breach",
+      "arenaId": "cloister-of-ash",
+      "aiProfile": "tactical",
+      "xpReward": 420,
+      "enemies": [
+        { "unitId": "ashmere:urn-wisp", "level": 4, "rank": 1.15 },
+        { "unitId": "ashmere:grave-mouse", "level": 4, "rank": 1.1 },
+        { "unitId": "ashmere:vault-sentinel", "level": 4, "rank": 1.15 }
+      ]
+    },
+    "ashmere:silt-wyrm-boss": {
+      "id": "ashmere:silt-wyrm-boss",
+      "title": "Act III Boss: The Silt-Wyrm",
+      "arenaId": "sunken-archive",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.5,
+      "xpReward": 1050,
+      "enemies": [
+        {
+          "unitId": "ashmere:silt-wyrm",
+          "level": 5,
+          "rank": 1.4,
+          "aiProfile": "scripted",
+          "script": [
+            { "when": { "weatherNot": "cleansing_rain" }, "action": { "type": "ABILITY", "abilityId": "cleansing_rain" } },
+            { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "whirlpool" } }
+          ],
+          "phases": [
+            {
+              "id": "imperial_compact",
+              "hpBelowPct": 50,
+              "banner": "IMPERIAL COMPACT — TIDAL UNDERTOW!",
+              "purgeDebuffs": true,
+              "ensureWeather": "cleansing_rain",
+              "script": [
+                {
+                  "when": { "turnMod": 3, "remainder": 0 },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "tidal_undertow",
+                    "label": "Tidal Undertow"
+                  }
+                },
+                { "when": { "weatherNot": "cleansing_rain" }, "action": { "type": "ABILITY", "abilityId": "cleansing_rain" } },
+                { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "whirlpool" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ashmere:vault-sluicegate": {
+      "id": "ashmere:vault-sluicegate",
+      "title": "Drowned Vaults: Imperial Sluicegate",
+      "arenaId": "drowned-vaults",
+      "aiProfile": "tactical",
+      "xpReward": 300,
+      "enemies": [
+        { "unitId": "ashmere:vault-legionary", "level": 5, "rank": 1.15 },
+        { "unitId": "ashmere:gate-engine", "level": 5, "rank": 1.15 },
+        { "unitId": "ashmere:drowned-mariner", "level": 5, "rank": 1.1 }
+      ]
+    },
+    "ashmere:memory-tide": {
+      "id": "ashmere:memory-tide",
+      "title": "Drowned Vaults: The Memory-Tide",
+      "arenaId": "drowned-vaults",
+      "aiProfile": "tactical",
+      "xpReward": 330,
+      "enemies": [
+        { "unitId": "ashmere:stillness-eddy", "level": 5, "rank": 1.15 },
+        { "unitId": "ashmere:ash-revenant", "level": 5, "rank": 1.15 },
+        { "unitId": "ashmere:urn-wisp", "level": 5, "rank": 1.1 }
+      ]
+    },
+    "ashmere:drowned-auditor-boss": {
+      "id": "ashmere:drowned-auditor-boss",
+      "title": "Final Boss: The Drowned Auditor",
+      "arenaId": "drowned-vaults",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.5,
+      "xpReward": 1350,
+      "enemies": [
+        {
+          "unitId": "ashmere:drowned-auditor",
+          "level": 6,
+          "rank": 1.45,
+          "aiProfile": "scripted",
+          "script": [
+            { "when": { "weatherNot": "arcane_winds" }, "action": { "type": "ABILITY", "abilityId": "arcane_winds" } },
+            { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "arcane_surge" } }
+          ],
+          "phases": [
+            {
+              "id": "final_ledger",
+              "hpBelowPct": 50,
+              "banner": "THE FINAL LEDGER — SEA-FOG RECKONING!",
+              "purgeDebuffs": true,
+              "ensureWeather": "darkness",
+              "script": [
+                {
+                  "when": { "turnMod": 3, "remainder": 0 },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "final_audit",
+                    "label": "Final Audit"
+                  }
+                },
+                { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "arcane_surge" } }
               ]
             }
           ]

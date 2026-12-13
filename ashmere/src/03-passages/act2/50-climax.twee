@@ -171,7 +171,6 @@
 <p><<if $pillars.P5 === "publish">>In the square below, the crowd that stopped queuing watches in silence.<<elseif $pillars.P5 === "suppress">>Wardens run to the base with buckets, as if it were a fire.<<else>>On the Cloister roof, Olenna's sisters stop singing.<</if>> Far out over the water, where the Sealed Sluice lies under the fog, a light answers: small, steady, blinking in Regency signal-code. <em>G. Alive. Bring the writ.</em></p>
 <<nessaLine "Nessa takes your hand and doesn't let go." "Nessa reads the signal before you do, and laughs out loud." "&quot;He's alive,&quot; Nessa says. &quot;Of course he is.&quot;">>
 <<backupNudge>>
-<div class="callout-box is-success">End of Act II. Act III continues in the next update.</div>
 <div class="choices">
-  [[Return to the title|Title]]
+  [[Step out beneath the cracked Lantern|Act3_LanternCrack]]
 </div>

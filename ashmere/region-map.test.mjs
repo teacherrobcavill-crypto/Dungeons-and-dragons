@@ -37,7 +37,7 @@ describe("Region Map inspector & SVG module", () => {
     const open = regionMap.getMapInspectorModel(s, "drowned-vaults", domain);
     assert.equal(open.metaText, "Sealed Sluice · Open");
     assert.equal(open.canTravel, true);
-    assert.ok(regionMap.renderFooterHtml(open).includes('data-map-travel="Act4_DrownedVaults"'));
+    assert.ok(regionMap.renderFooterHtml(open).includes('data-map-travel="Act4_PlinthCamp"'));
   });
 
   it("handles travel locks and dark-ward warnings", () => {

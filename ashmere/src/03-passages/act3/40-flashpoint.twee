@@ -1,0 +1,61 @@
+:: Act3_P6_Schism [nobr]
+<<set $inScene = true>>
+<<set $location = "lantern-square">>
+<p class="passage-kicker">Act III &middot; Mid-Act Flashpoint &middot; Pillar Choice</p>
+<h1>The Congregation Schism</h1>
+<p class="has-dropcap">You hear the shouting from three streets away. On the Archive steps, Preceptor Vane's followers have crowbars wedged in the sluice-chains that run down into the water. Sister Olenna's grey-robed sisters have linked arms across the top step to stop them. Somebody has already bled. Ash and glass-dust grind underfoot.</p><p>Vane sees you and spreads his hands. "The writ, Surveyor! It wants an auditor. Open it!" Olenna doesn't shout. She only looks at you. Behind you, Brand's watchmen and a knot of Silt-Breakers wait at the edge of the square for someone to give an order.</p>
+<<nessaLine "&quot;Olenna's buried half this town kindly,&quot; Nessa murmurs. &quot;But it's your call. I'm with you.&quot;" "&quot;Pick fast,&quot; Nessa says. &quot;Before they pick for you.&quot;" "&quot;Go on,&quot; Nessa says. &quot;Show me who you are this time.&quot;">>
+<div class="choices">
+  [[Back Sister Olenna — hold the steps for a measured compact|Act3_P6_Olenna]] <<ctag "Pillar">>
+  [[Back Preceptor Vane — force the sluice-chains open now|Act3_P6_Vane]] <<ctag "Pillar">>
+  [[Bring in the Watch and Silt-Breakers to seal both factions out|Act3_P6_Seal]] <<ctag "Pillar">>
+</div>
+
+:: Act3_P6_Olenna [nobr]
+<<set $inScene = true>>
+<<set $pillars.P6 = "olenna">>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "olenna-marrow", 2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "julian-vane", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<<set _dark = setup.domain.darkenNextSpoke(State.variables)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice &middot; Resolved</p>
+<h1>The Measured Compact</h1>
+<p class="has-dropcap">You climb the steps and stand with the sisters. After a long moment, Vane's people lower their crowbars. Vane himself only shakes his head. "You'll move too slowly," he says, almost gently. "It won't wait for your measured words." Then he walks down into the fog and is gone.</p><p>Olenna kneels and chalks a ward-line across the top step, unhurried. Beyond the rooftops, one of the outer lanterns sputters and goes dim.</p>
+<div class="callout-box is-success">You backed Sister Olenna.<<if _dark>> <<= setup.getDistrictLabel(_dark)>> grows darker.<</if>></div>
+<div class="choices">
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act3_P6_Vane [nobr]
+<<set $inScene = true>>
+<<set $pillars.P6 = "vane">>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "julian-vane", 2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "olenna-marrow", -1)>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<<set _dark = setup.domain.darkenNextSpoke(State.variables)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice &middot; Resolved</p>
+<h1>Chains Broken</h1>
+<p class="has-dropcap">You nod once. Vane's people heave together, and the auxiliary sluice-chains tear loose from the steps with a scream of rust. The sisters scatter. Cold fog pours up out of the water and rolls across the square knee-deep, and for a breath you can't remember why you came up the steps.</p><p>Far below, something old and patient shifts in its sleep. Its bonds are thinner now. Vane's face is shining. "There," he whispers. "Now it can hear us."</p>
+<div class="callout-box is-fail">You backed Preceptor Vane (+1 Stillness Exposure). The Sluice guardian's ward is weakened.<<if _dark>> <<= setup.getDistrictLabel(_dark)>> grows darker.<</if>></div>
+<div class="choices">
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act3_P6_Seal [nobr]
+<<set $inScene = true>>
+<<set $pillars.P6 = "seal">>
+<<run setup.domain.adjustFaction(State.variables, "guild", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", -1)>>
+<<set _dark = setup.domain.darkenNextSpoke(State.variables)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice &middot; Resolved</p>
+<h1>Under Lock</h1>
+<p class="has-dropcap">You raise your arm. Brand's watchmen and the Silt-Breakers come up the steps in a wall of pikes and boathooks and push both robed factions back into the square. Crowbars clatter. Within the hour the Archive doors are chained and barred.</p><p>Olenna stops beside you as the sisters are herded off. "Greaves sealed things too," she says quietly. "That's how he ended up carrying all of it alone." She doesn't wait for an answer.</p>
+<div class="callout-box">You sealed both Congregation factions out. Guild and Silt-Breakers respect the order; the Congregation turns cold.<<if _dark>> <<= setup.getDistrictLabel(_dark)>> grows darker.<</if>></div>
+<div class="choices">
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>

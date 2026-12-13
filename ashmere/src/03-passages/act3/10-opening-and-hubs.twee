@@ -1,0 +1,110 @@
+:: Act3_LanternCrack [nobr]
+<<set $inScene = true>>
+<<set $location = "lantern-square">>
+<<run setup.domain.darkenNextSpoke(State.variables)>>
+<p class="passage-kicker">Act III &middot; The Long Dark &middot; Lantern Square</p>
+<h1>The Long Dark Begins</h1>
+<p class="has-dropcap">Glass-dust sifts down onto the cobbles like frost. Nobody sweeps it; everybody steps around it. Overhead, the Great Lantern's flame leans behind its split lens, and out past the Archive roofs, Greaves's little white lamp keeps its steady twelve-minute beat.</p><p>By the time you reach the fountain, word is already running faster than the fog: Preceptor Vane has been heard cranking the lower Archive grates, and the ash-urns at the Cloister are cracking in sympathy with the Lantern.</p>
+<<if $pillars.P5 === "publish">><p>The names you read aloud are chalked on every doorpost now. People queue for nothing anymore; they stand in knots and stare up at the crack, and some of them look at you as if you put it there.</p><<elseif $pillars.P5 === "suppress">><p>Watchmen walk the square in pairs under the new curfew, pikes sloped. The proclamation board says the crack is "routine settling." Nobody believes the board. Nobody says so out loud.</p><<else>><p>Grey-robed sisters kneel at the Lantern's base, murmuring names into the glass-dust. The fog has come right up to the fountain to listen. It hasn't left.</p><</if>>
+<<nessaLine "&quot;He's alive,&quot; Nessa says, and her voice cracks worse than the glass. &quot;Greaves. Whatever you need, you have it.&quot;" "&quot;That's his cipher,&quot; Nessa says quietly. &quot;I'd know it anywhere. Don't make me hope for nothing.&quot;" "Nessa watches the light blink and says nothing at all. Her knuckles are white on the doorframe.">>
+<div class="callout-box">Act III is open. Trace Vane's flood at the Sunken Archive, Olenna's breach at the Cloister, and Greaves's signal from the Watchtower.</div>
+<div class="choices">
+  [[Step into Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act3_Nessa_Watch [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_util_nessa = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act III &middot; The Tallow &amp; Tin</p>
+<h1>The Last Watch</h1>
+<p class="has-dropcap">The Tallow &amp; Tin is shuttered and the hearth is down to coals. Nessa sits cross-legged on the floor with oilcloth, linen rolls and a tin of bitter salve spread around her like a merchant's stall, packing for the Vaults. Below, Wil is moving casks in the cellar, whistling badly to keep the dark off.</p><p>She doesn't look up when you come in. She just slides a cup of something hot across the boards toward you, $name, and goes on folding bandages into neat, hard squares.</p>
+<<nessaLine "&quot;I owed Greaves a debt,&quot; she says. &quot;Somewhere along the way I started owing you one too. Don't make me collect it on a slab.&quot;" "&quot;I'll go down with you,&quot; she says. &quot;Not because I trust you. Because somebody has to keep count.&quot;" "&quot;I'm coming because of him,&quot; she says, tying off a roll. &quot;Not you. Just so we're clear.&quot;">>
+<div class="callout-box is-success">Nessa trusts you a little more.</div>
+<div class="choices">
+  [[Step back out into the dark|Hub_LanternSquare]]
+</div>
+
+:: Act3_Sanctuary [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash &middot; Sanctuary</p>
+<h1>The Ash-Basin</h1>
+<p class="has-dropcap">Sister Olenna leads you to a shallow stone basin heaped with fine white ash, still warm from the morning rite. She takes your hand and turns it palm-up. Her thumb finds the cold place in your wrist the fog left behind.</p><p>"I can draw it out," she says. "Some of it. You'll sleep better. You'll forget less." She hesitates. "But what's in you now listens to what's down there. Greaves kept his too long. Still, below the Archive, a little of it might show you the way. Choose."</p>
+<div class="choices">
+  <<if $cinderSalt >= 1>>[[Give 1 Cinder-Salt to clear your head|Act3_Sanctuary_Salt]]<</if>>
+  <<if $factions.congregation >= 1>>[[Ask as a friend of the Congregation|Act3_Sanctuary_Cleanse]]<</if>>
+  [[Keep the Stillness — it may be useful below|Hub_CloisterOfAsh]]
+</div>
+
+:: Act3_Sanctuary_Salt [nobr]
+<<set $cinderSalt -= 1>>
+<<goto "Act3_Sanctuary_Cleanse">>
+
+:: Act3_Sanctuary_Cleanse [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_util_sanctuary = true>>
+<<run setup.domain.adjustStillness(State.variables, -1)>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash</p>
+<h1>Quiet Again</h1>
+<p class="has-dropcap">Olenna presses your hand into the ash and holds it there. It's warm, then hot, then nothing. She murmurs a name you don't catch, and then another, and the cold in your wrist runs out through your fingers like water from a cracked jug.</p><p>When you lift your hand, the ash beneath it has turned grey as old pewter. Colours seem a little sharper. You remember, suddenly and clearly, the smell of the barge you came in on.</p>
+<div class="callout-box is-success">Stillness Exposure reduced by 1 tier.</div>
+<div class="choices">
+  [[Return to the Cloister courtyard|Hub_CloisterOfAsh]]
+</div>
+
+:: Act3_HubText_LanternSquare [orphan-ok]
+<<if $pillars.P6>>
+  <p class="has-dropcap">The Great Lantern gutters behind its cracked glass, throwing long, unsteady shadows over the square. Since the schism, robed figures avoid one another at the fountain, and the Archive steps are scuffed with crowbar marks and spilled ash.</p>
+<<elseif $pillars.P5 === "suppress">>
+  <p class="has-dropcap">Curfew bells ring early now. Watchmen hold the corners of the square, and the cracked Great Lantern bleeds a thin, sickly light over shuttered stalls. People hurry, heads down, and nobody lingers by the glass-dust.</p>
+<<else>>
+  <p class="has-dropcap">Lantern Square lies under the cracked Great Lantern, its light gone thin and amber. Glass-dust glitters between the cobbles. Stalls trade in whispers and candle-ends, and every so often someone glances toward the Sluice, waiting for the little white light to blink.</p>
+<</if>>
+<<if $stillness >= 2>>
+  <p><em>Under the crowd-noise you hear something else: dozens of voices, very far down, saying names in the wrong order. When you stop to listen, they stop too.</em></p>
+<</if>>
+
+:: Act3_HubText_Watchtower [orphan-ok]
+<<if $wards.watchtower === "dark">>
+  <p class="has-dropcap">The Watchtower's ward-lamp is out. The stair is black, the rail slick with fog-sweat, and the watchmen at the top keep their backs to the parapet wall as if the dark might push them over.</p>
+<<else>>
+  <p class="has-dropcap">The Watchtower still burns, if barely. Sergeant Brand's men take turns at the parapet glass, logging every blink from the Sealed Sluice in a damp ledger, and the wind up here tastes of cold brine and lamp-oil.</p>
+<</if>>
+
+:: Act3_HubText_SunkenArchive [orphan-ok]
+<<if $leadsDone.act3_lead_archive_flood>>
+  <p class="has-dropcap">Black tidewater laps two steps higher than it did yesterday. The jammed sluice-wheel groans in the dark below, and the Archive's lower shelves have gone to pulp, ink running down the stone in long grey tears.</p>
+<<else>>
+  <p class="has-dropcap">From somewhere below the reading galleries comes the slow clank of a crank-wheel turning. Preceptor Vane is at the lower grates, the archivists whisper, and he won't stop until the old sluices open.</p>
+<</if>>
+<<if $stillness >= 2>>
+  <p><em>The drowned books are whispering. You can almost read them through their covers, the way you'd read a letter held against a lamp.</em></p>
+<</if>>
+
+:: Act3_HubText_SaltRefinery [orphan-ok]
+<<if $wards["salt-refinery"] === "dark">>
+  <p class="has-dropcap">The Refinery chimneys stand cold against the fog. No smoke, no roar, only the tick of cooling iron and the smell of wet ash where the furnaces used to breathe.</p>
+<<else>>
+  <p class="has-dropcap">One chimney in three still smokes. The Refinery coughs and sputters through the Long Dark, burners working half-shifts on half-rations, and the cinder-salt that comes out the chute is grey and thin.</p>
+<</if>>
+
+:: Act3_HubText_SiltDocks [orphan-ok]
+<<if $wards["silt-docks"] === "dark">>
+  <p class="has-dropcap">The wharf lamps are dead. Tamsin's crews load barges by hooded lanterns, passing crates hand to hand in silence, and the only sound is rope creaking and the slap of black water against the pilings.</p>
+<<else>>
+  <p class="has-dropcap">A few wharf lamps still burn along the Silt Docks. Barges ride low with bedding and children, and Tamsin Rook stalks the planks with a tally-board, counting heads against the coming fog.</p>
+<</if>>
+
+:: Act3_HubText_CloisterOfAsh [orphan-ok]
+<<if $leadsDone.act3_lead_cloister_urns>>
+  <p class="has-dropcap">The courtyard smells of scorched clay. Shattered urns have been swept into careful heaps, and the sisters are chalking fresh wards on the ossuary door with hands that won't quite stop shaking.</p>
+<<else>>
+  <p class="has-dropcap">The ash-urns in the Cloister alcoves are sweating brine. Drops bead on the grey clay and run down in salt lines, and from the ossuary cellar comes a dry, patient scratching.</p>
+<</if>>
+
+:: Act3_HubText_HighTerrace [orphan-ok]
+<<if $pillars.P5 === "publish">>
+  <p class="has-dropcap">Overturned carts and sandbags choke the Terrace steps. Since you read the names aloud, the Guild's fine houses have shuttered their windows and armed their footmen, and the barricade watches the square like a held breath.</p>
+<<else>>
+  <p class="has-dropcap">The High Terrace is quiet and very cold. Up in the Warden-Clerk's window, a brazier burns all night, and every so often a curl of charred paper drifts down onto the wet flagstones.</p>
+<</if>>

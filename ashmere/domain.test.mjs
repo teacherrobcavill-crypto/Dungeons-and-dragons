@@ -17,6 +17,9 @@ describe("Ashmere progression & state module", () => {
     assert.equal(s.wards["lantern-square"], "lit");
     assert.equal(Object.keys(s.npcs).length, Object.keys(domain.NPCS).length);
     assert.equal(s.npcs["maren-voss"].met, false);
+    assert.equal(s.flags.vaultSluicegate, false);
+    assert.equal(s.flags.memoryTide, false);
+    assert.equal(s.flags.drownedAuditor, false);
   });
 
   it("normalizes Surveyor setup (default name, pronouns, custom honorific, calling & secondary stat)", () => {

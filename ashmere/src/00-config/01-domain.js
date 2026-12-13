@@ -101,7 +101,7 @@
     "drowned-vaults": {
       id: "drowned-vaults",
       name: "The Drowned Vaults",
-      passage: "Act4_DrownedVaults",
+      passage: "Act4_PlinthCamp",
       bed: "bed-ward-fog-surge",
       defaultWard: "dark",
       isVault: true,
@@ -201,6 +201,14 @@
     "distillation-ledger": {
       name: "Distillation Ledger",
       note: "Hale's own intake book: names, ages, debts — and a weight of ash beside each one."
+    },
+    "compact-rubbing": {
+      name: "Imperial Compact Rubbing",
+      note: "Charcoal-and-wax rubbing of the drowned treaty carved into the Sunken Archive's sluice-lintel."
+    },
+    "ash-urn-sigil": {
+      name: "Cloister Urn-Sigil",
+      note: "A blackened lead seal lifted from Sister Olenna's oldest ash-urn; it hums faintly near salt water."
     }
   };
 
@@ -294,7 +302,16 @@
         terraceCellars: false,
         bunkerGovernor: false,
         garrickFate: false,
-        act2Climax: false
+        act2Climax: false,
+        archiveFlood: false,
+        cloisterUrns: false,
+        siltWyrm: false,
+        recruitedWyrmling: false,
+        wyrmFate: false,
+        act3Climax: false,
+        vaultSluicegate: false,
+        memoryTide: false,
+        drownedAuditor: false
       }
     };
   }
@@ -715,6 +732,142 @@
       isAvailable: function (v) {
         return getAct2CoreCount(v) >= 3 && !!(v.pillars && v.pillars.P3) && !v.flags.act2Climax;
       }
+    },
+
+    // ── Act III: The Long Dark ────────────────────────────────────────────
+    {
+      id: "act3_lead_archive_flood",
+      act: 3,
+      district: "sunken-archive",
+      passage: "Act3_Archive_Start",
+      choiceText: "Confront Vane at the flooded sluice-grates",
+      tag: "Core Lead",
+      rumor: "Preceptor Vane has cranked the lower Archive grates. Black tidewater is rising.",
+      isAvailable: function (v) {
+        return act3Open(v) && !done(v, "act3_lead_archive_flood");
+      }
+    },
+    {
+      id: "act3_lead_cloister_urns",
+      act: 3,
+      district: "cloister-of-ash",
+      passage: "Act3_Cloister_Start",
+      choiceText: "Enter the breached ossuary with Sister Olenna",
+      tag: "Core Lead",
+      rumor: "The ash-urns in the Cloister courtyard have started cracking from the inside.",
+      isAvailable: function (v) {
+        return act3Open(v) && !done(v, "act3_lead_cloister_urns");
+      }
+    },
+    {
+      id: "act3_signal_watchtower",
+      act: 3,
+      district: "watchtower",
+      passage: "Act3_Signal_Watchtower",
+      choiceText: "Triangulate Greaves's signal-lamp from the beacon-cage",
+      tag: "Core Lead",
+      rumor: "The Regency signal over the Sealed Sluice is still blinking in the dark.",
+      isAvailable: function (v) {
+        return act3Open(v) && !done(v, "act3_signal_watchtower") && !done(v, "act3_lead_greaves_signal");
+      }
+    },
+    {
+      id: "act3_lead_greaves_signal",
+      act: 3,
+      district: "silt-docks",
+      passage: "Act3_Signal_Docks",
+      choiceText: "Rig a passage-skiff for the Sealed Sluice",
+      tag: "Core Lead",
+      rumor: "Next step: you have Greaves's bearings — now you need a skiff from the Silt Docks.",
+      isAvailable: function (v) {
+        return act3Open(v) && done(v, "act3_signal_watchtower") && !done(v, "act3_lead_greaves_signal");
+      }
+    },
+    {
+      id: "act3_side_reef_1",
+      act: 3,
+      district: "watchtower",
+      passage: "Act3_Reef_Watchtower",
+      choiceText: "Recover the bronze clapper from the Watchtower stores",
+      tag: "Side Quest",
+      rumor: "Sergeant Brand says the outer reef-bell has gone silent in the Long Dark.",
+      isAvailable: function (v) {
+        return act3Open(v) && !done(v, "act3_side_reef_1");
+      }
+    },
+    {
+      id: "act3_side_reef",
+      act: 3,
+      district: "silt-docks",
+      passage: "Act3_Reef_Bell",
+      choiceText: "Re-hang the harbour fog-bell with Tamsin's crew",
+      tag: "Side Quest",
+      rumor: "Next step: carry the bronze clapper down to the Silt Docks outer piling.",
+      isAvailable: function (v) {
+        return act3Open(v) && done(v, "act3_side_reef_1") && !done(v, "act3_side_reef");
+      }
+    },
+    {
+      id: "act3_side_names_1",
+      act: 3,
+      district: "high-terrace",
+      passage: "Act3_Names_Terrace",
+      choiceText: "Collect Maren Voss's hidden pauper-roll",
+      tag: "Side Quest",
+      rumor: "Maren Voss is burning files on the High Terrace — except one ledger she won't touch.",
+      isAvailable: function (v) {
+        return act3Open(v) && !done(v, "act3_side_names_1");
+      }
+    },
+    {
+      id: "act3_side_names",
+      act: 3,
+      district: "cloister-of-ash",
+      passage: "Act3_Names_Cloister",
+      choiceText: "Deliver the uncounted names to Olenna's ossuary",
+      tag: "Side Quest",
+      rumor: "Next step: Olenna's urns are missing the names from Maren's pauper-roll.",
+      isAvailable: function (v) {
+        return act3Open(v) && done(v, "act3_side_names_1") && !done(v, "act3_side_names");
+      }
+    },
+    {
+      id: "act3_util_nessa",
+      act: 3,
+      district: "lantern-square",
+      passage: "Act3_Nessa_Watch",
+      choiceText: "Keep the last watch with Nessa by the stove",
+      tag: "Optional",
+      rumor: "Nessa is packing oilcloth and bandages for the descent.",
+      isAvailable: function (v) {
+        return act3Open(v) && getAct3CoreCount(v) >= 1 && !done(v, "act3_util_nessa");
+      }
+    },
+    {
+      id: "act3_util_sanctuary",
+      act: 3,
+      district: "cloister-of-ash",
+      passage: "Act3_Sanctuary",
+      choiceText: "Ask Olenna to quiet the Stillness in you",
+      tag: "Optional",
+      rumor: "Olenna's ash-basin is still lit for anyone carrying too much fog.",
+      isAvailable: function (v) {
+        return act3Open(v) && (v.stillness || 0) > 0 && !done(v, "act3_util_sanctuary") &&
+          ((v.cinderSalt || 0) >= 1 || ((v.factions && v.factions.congregation) || 0) >= 1);
+      }
+    },
+    {
+      id: "act3_climax_gate",
+      act: 3,
+      district: "sunken-archive",
+      passage: "Act3_Climax_Gate",
+      choiceText: "Descend to the Sluice Approach and unseal the way",
+      tag: "Point of No Return",
+      isBottleneck: true,
+      rumor: "The Great Lantern is failing. The way to Greaves lies beneath the Archive.",
+      isAvailable: function (v) {
+        return getAct3CoreCount(v) >= 3 && !!(v.pillars && v.pillars.P6) && !v.flags.act3Climax;
+      }
     }
   ];
 
@@ -746,12 +899,25 @@
     return !(v.flags && v.flags.act2Climax);
   }
 
+  function act3Open(v) {
+    return !(v.flags && v.flags.act3Climax);
+  }
+
   var ACT2_CORE_LEADS = ["act2_lead_tithe_ledger", "act2_lead_greaves_notebook", "act2_lead_sabotage_plot"];
+  var ACT3_CORE_LEADS = ["act3_lead_archive_flood", "act3_lead_cloister_urns", "act3_lead_greaves_signal"];
 
   function getAct2CoreCount(v) {
     var count = 0;
     for (var i = 0; i < ACT2_CORE_LEADS.length; i++) {
       if (done(v, ACT2_CORE_LEADS[i])) count++;
+    }
+    return count;
+  }
+
+  function getAct3CoreCount(v) {
+    var count = 0;
+    for (var i = 0; i < ACT3_CORE_LEADS.length; i++) {
+      if (done(v, ACT3_CORE_LEADS[i])) count++;
     }
     return count;
   }
@@ -786,6 +952,26 @@
       if (v.wards[did] === "lit") {
         v.wards[did] = "rationed";
         return did;
+      }
+    }
+    return "";
+  }
+
+  // Act III squeeze: nudge the first remaining Lit spoke to Rationed, or Rationed to Dark.
+  function darkenNextSpoke(v) {
+    if (!v.wards) return "";
+    for (var i = 0; i < VIGIL_CANDIDATES.length; i++) {
+      var did = VIGIL_CANDIDATES[i];
+      if (v.wards[did] === "lit") {
+        v.wards[did] = "rationed";
+        return did;
+      }
+    }
+    for (var j = 0; j < VIGIL_CANDIDATES.length; j++) {
+      var did2 = VIGIL_CANDIDATES[j];
+      if (v.wards[did2] === "rationed") {
+        v.wards[did2] = "dark";
+        return did2;
       }
     }
     return "";
@@ -927,9 +1113,12 @@
     getAvailableStorylets: getAvailableStorylets,
     ACT2_CORE_LEADS: ACT2_CORE_LEADS,
     getAct2CoreCount: getAct2CoreCount,
+    ACT3_CORE_LEADS: ACT3_CORE_LEADS,
+    getAct3CoreCount: getAct3CoreCount,
     getVigilSpoke: getVigilSpoke,
     awardSideQuestStat: awardSideQuestStat,
     rationNextLitSpoke: rationNextLitSpoke,
+    darkenNextSpoke: darkenNextSpoke,
     getActiveLead: getActiveLead,
     enterHub: enterHub,
     gainItem: gainItem,

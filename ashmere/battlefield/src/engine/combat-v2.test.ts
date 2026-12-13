@@ -198,4 +198,114 @@ describe("Combat v2 — Loadouts, Field Trinkets, Recruit Scaling & Multi-Phase 
     expect(fireRes.events.some((e) => e.type === "ABILITY_USED" && e.abilityId === "steam_furnace_discharge")).toBe(true);
     expect(boss.pendingTelegraph).toBeNull();
   });
+
+  it("fires Act III Field Trinkets and runs Silt-Wyrm Phase 2 Imperial Compact + Tidal Undertow", () => {
+    const state = createBattle(pack, {
+      encounterId: "ashmere:silt-wyrm-boss",
+      playerSquad: [
+        { unitId: "ashmere:surveyor", level: 5, trinketId: "silt-wyrm-scale" },
+        { unitId: "ashmere:wyrmling", level: 4, trinketId: "sluice-bell-clapper" },
+        { unitId: "ashmere:nessa-kestrel", level: 5, trinketId: "urn-keepers-band" }
+      ],
+      startHpPct: 0.85,
+      seed: 103
+    });
+
+    const boss = state.enemy.units[0]!;
+    expect(boss.hp).toBe(Math.round(boss.maxHp * 0.85));
+
+    // Silt-Wyrm Scale triggers against Boss/Dragonkin
+    const r1 = resolveRound(state, pack, { type: "ABILITY", abilityIndex: 0 });
+    expect(r1.events.some((e) => e.type === "TRINKET_TRIGGERED" && e.trinketId === "silt-wyrm-scale")).toBe(true);
+
+    // Swap in Wyrmling with Sluice-Bell Clapper during active weather (cleansing_rain set by boss turn 1)
+    state.player.activeIndex = 1;
+    state.weather = { id: "cleansing_rain", name: "Cleansing Rain", roundsRemaining: 5 };
+    const r2 = resolveRound(state, pack, { type: "ABILITY", abilityIndex: 0 });
+    expect(r2.events.some((e) => e.type === "TRINKET_TRIGGERED" && e.trinketId === "sluice-bell-clapper")).toBe(true);
+
+    // Swap in Nessa at 50% HP with Urn-Keeper's Band and verify damage reduction triggers on boss attack
+    state.player.activeIndex = 2;
+    const nessa = state.player.units[2]!;
+    nessa.hp = Math.floor(nessa.maxHp * 0.5);
+    const r3 = resolveRound(
+      state,
+      pack,
+      { type: "ABILITY", abilityIndex: 0 },
+      { type: "ABILITY", abilityIndex: 0 }
+    );
+    expect(r3.events.some((e) => e.type === "TRINKET_TRIGGERED" && e.trinketId === "urn-keepers-band")).toBe(true);
+
+    // Swap back to full-HP Surveyor to trigger Phase 2 (Imperial Compact) and verify Tidal Undertow telegraph
+    state.player.activeIndex = 0;
+    state.phase = "AWAITING_ACTION";
+    boss.hp = Math.floor(boss.maxHp * 0.51);
+    const p2 = resolveRound(
+      state,
+      pack,
+      { type: "ABILITY", abilityIndex: 0 },
+      { type: "ABILITY", abilityIndex: 0 }
+    );
+    expect(p2.events.some((e) => e.type === "PHASE_CHANGED" && e.phaseId === "imperial_compact")).toBe(true);
+
+    state.round = 6;
+    const tel = resolveRound(state, pack, { type: "ABILITY", abilityIndex: 0 });
+    expect(tel.events.some((e) => e.type === "TELEGRAPH_STARTED" && e.abilityId === "tidal_undertow")).toBe(true);
+  });
+
+  it("runs Act IV encounters: Memory-Tide Salt-Squall start & Drowned Auditor Phase 2 Sea-Fog + Final Audit", () => {
+    const tide = createBattle(pack, {
+      encounterId: "ashmere:memory-tide",
+      playerSquad: [
+        { unitId: "ashmere:surveyor", level: 6 },
+        { unitId: "ashmere:nessa-kestrel", level: 6 },
+        { unitId: "ashmere:wyrmling", level: 5 }
+      ],
+      startHpPct: 0.9,
+      startWeather: "sandstorm",
+      seed: 104
+    });
+    expect((tide.weather as { id: string } | null)?.id).toBe("sandstorm");
+    expect(tide.enemy.units[0]!.hp).toBe(Math.round(tide.enemy.units[0]!.maxHp * 0.9));
+
+    const state = createBattle(pack, {
+      encounterId: "ashmere:drowned-auditor-boss",
+      playerSquad: [
+        { unitId: "ashmere:surveyor", level: 6, trinketId: "silt-wyrm-scale" },
+        { unitId: "ashmere:nessa-kestrel", level: 6, trinketId: "urn-keepers-band" },
+        { unitId: "ashmere:wyrmling", level: 6, trinketId: "sluice-bell-clapper" }
+      ],
+      seed: 105
+    });
+
+    const boss = state.enemy.units[0]!;
+    // Round 1: Boss keeps Lantern Gale (arcane_winds) up
+    const r1 = resolveRound(state, pack, { type: "ABILITY", abilityIndex: 0 });
+    expect(r1.events.some((e) => e.type === "ABILITY_USED" && e.abilityId === "arcane_winds")).toBe(true);
+    expect((state.weather as { id: string } | null)?.id).toBe("arcane_winds");
+
+    // Drop boss just above 50% with a debuff, then strike below 50% -> Phase 2 shifts to Sea-Fog (darkness)
+    boss.hp = Math.floor(boss.maxHp * 0.51);
+    boss.statuses.push({ id: "bleeding", duration: 3, base: 10, family: "beast" });
+    const p2 = resolveRound(
+      state,
+      pack,
+      { type: "ABILITY", abilityIndex: 0 },
+      { type: "ABILITY", abilityIndex: 0 }
+    );
+    expect(p2.events.some((e) => e.type === "PHASE_CHANGED" && e.phaseId === "final_ledger")).toBe(true);
+    expect(boss.statuses.some((st) => st.id === "bleeding")).toBe(false);
+    expect((state.weather as { id: string } | null)?.id).toBe("darkness");
+
+    // Turn 6 (turnMod 3 === 0) -> Boss telegraphs Final Audit
+    state.round = 6;
+    const tel = resolveRound(state, pack, { type: "ABILITY", abilityIndex: 0 });
+    expect(tel.events.some((e) => e.type === "TELEGRAPH_STARTED" && e.abilityId === "final_audit")).toBe(true);
+    expect(boss.pendingTelegraph?.abilityId).toBe("final_audit");
+
+    // Next turn -> Boss unleashes Final Audit and clears telegraph
+    const fire = resolveRound(state, pack, { type: "ABILITY", abilityIndex: 1 });
+    expect(fire.events.some((e) => e.type === "ABILITY_USED" && e.abilityId === "final_audit")).toBe(true);
+    expect(boss.pendingTelegraph).toBeNull();
+  });
 });

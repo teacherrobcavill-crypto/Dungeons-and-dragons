@@ -1,0 +1,26 @@
+:: Ending_FinalLedger [nobr]
+<<set $inScene = true>>
+<<set _endTitles = { renew: "The Compact Renewed", break: "The Seal Broken", seat: "The New Auditor", merge: "Into the Stillness" }>>
+<<set _endSummaries = { renew: "You renewed the drowned compact on honest terms. The dead keep the Stillness down; Ashmere keeps their names.", break: "You shattered the Master Seal. The drowned dead went free, and Ashmere learned to live without stolen light.", seat: "You relieved Greaves and took his place on the plinth, holding the compact alone in the dark.", merge: "You stepped into the Stillness and rewrote the compact in your own memory." }>>
+<<set _ward = { lit: 0, rationed: 0, dark: 0 }>>
+<<for _wd range setup.domain.DISTRICT_ORDER>><<set _ws = $wards[_wd] || "lit">><<set _ward[_ws] = (_ward[_ws] || 0) + 1>><</for>>
+<<set _pillarNames = { P1: "The Deputy Note", P2: "The Surge", P3: "The Tithe-Cellars", P4: "The Refinery Furnace", P5: "The Intake Books", P6: "The Congregation Schism", P7: "The Lantern's Last Burn", P8: "The Master Seal" }>>
+<<set _wyrm = { spared: "Spared — the Silt-Wyrmling walks with you", slain: "Slain — you carry the Silt-Wyrm Scale", slipped: "Slipped past — the guardian still keeps the Sluice" }>>
+<<set _nt = $npcs["nessa-kestrel"].trust>>
+<p class="passage-kicker">Survey Complete</p>
+<h1>The Surveyor's Final Ledger</h1>
+<div class="callout-box is-success"><strong><<= _endTitles[$pillars.P8] || "The Survey Abandoned">></strong><br><<= _endSummaries[$pillars.P8] || "">></div>
+<h2>Ashmere's Ward Toll</h2>
+<p>Lit: <strong><<= _ward.lit>></strong> &middot; Rationed: <strong><<= _ward.rationed>></strong> &middot; Dark: <strong><<= _ward.dark>></strong></p>
+<h2>Final Faction Standings</h2>
+<p>Lamplighters' Guild: <strong><<= setup.factionTierLabel($factions.guild)>></strong><br>Silt-Breakers: <strong><<= setup.factionTierLabel($factions.siltBreakers)>></strong><br>Quiet Congregation: <strong><<= setup.factionTierLabel($factions.congregation)>></strong></p>
+<h2>Surveyor's Record</h2>
+<p><<= $pronouns.honorific>> <<= $name>>, <<= setup.callingLabel($calling)>><br>Stillness: <strong><<= setup.stillnessLabel($stillness)>></strong><br>Nessa Kestrel: <<if _nt >= 2>>A friend for life, and a room that's yours.<<elseif _nt >= 0>>Square accounts, and a seat by the hearth.<<else>>An open debt neither of you mentions.<</if>><br>The Silt-Wyrm: <<= _wyrm[$flags.wyrmFate] || "Unrecorded">></p>
+<h2>Compact Pillars</h2>
+<ul>
+<<for _pk range ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]>><li><<= _pillarNames[_pk]>>: <strong><<= $pillars[_pk] ? String($pillars[_pk]).toUpperFirst() : "Undecided">></strong></li><</for>>
+</ul>
+<<backupNudge>>
+<div class="choices">
+  [[Begin a New Survey|Title]]
+</div>

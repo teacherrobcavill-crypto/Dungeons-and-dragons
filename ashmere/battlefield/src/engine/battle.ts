@@ -1015,6 +1015,32 @@ function applyAttackDamage(
     });
   }
 
+  if (raw.sluiceClapperTriggered) {
+    const tDef = pack.getTrinket("sluice-bell-clapper");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      trinketId: "sluice-bell-clapper",
+      trinketName: tDef?.name ?? "Sluice-Bell Clapper",
+      detail: "+15% in active weather"
+    });
+  }
+
+  if (raw.wyrmScaleTriggered) {
+    const tDef = pack.getTrinket("silt-wyrm-scale");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      trinketId: "silt-wyrm-scale",
+      trinketName: tDef?.name ?? "Silt-Wyrm Scale",
+      detail: "+15% vs Boss/Dragon/Undead"
+    });
+  }
+
   const prevHpPct = defender.hp / defender.maxHp;
 
   const dealt = dealFinalDamage(state, {
@@ -1089,6 +1115,19 @@ function dealFinalDamage(state: BattleState, params: DealDamageParams): number {
       unitName: target.name,
       passive: "magic_spellshield",
       detail: `Damage capped at ${mitigated.magicCapAmount} (35% Max HP)`
+    });
+  }
+
+  if (mitigated.urnBandTriggered) {
+    const tDef = pack.getTrinket("urn-keepers-band");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: target.side,
+      unitId: target.unitId,
+      unitName: target.name,
+      trinketId: "urn-keepers-band",
+      trinketName: tDef?.name ?? "Urn-Keeper's Band",
+      detail: "-20% dmg below 50% HP"
     });
   }
 

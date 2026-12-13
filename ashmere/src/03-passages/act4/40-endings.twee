@@ -1,0 +1,74 @@
+:: Act4_P8_Seal [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Pillar Choice</p>
+<h1>The Master Seal</h1>
+<p class="has-dropcap">It is heavier than it looks, and warmer. Thousands of names under your thumb, each one cut by hand. Somewhere above you, Ashmere is waiting through the dark without knowing it is waiting for you.</p>
+<p>Greaves lays it out like a final report. "Renew the compact, and the dead keep the Stillness down in exchange for being remembered, properly this time. Break the seal, and they go free, and the Stillness goes where it likes. Or take my seat, and hold it all yourself, the way I did." He coughs. "Those are the columns. Pick one and sign."</p>
+<<if $stillness >= 2>><p><em>And under his voice, from the seal itself, a fourth column you can feel more than see: an open door into the fog, where the compact could be rewritten from the inside.</em></p><</if>>
+<div class="choices">
+  [[Renew the Compact with your writ and Olenna's sigil|Act4_End_Renew]] <<ctag "Ending">>
+  [[Shatter the Master Seal and free the drowned dead|Act4_End_Break]] <<ctag "Ending">>
+  [[Relieve Greaves and take his seat on the plinth|Act4_End_Seat]] <<ctag "Ending">>
+  <<if $stillness >= 2>>[[Step into the Stillness and rewrite the compact in your own memory|Act4_End_Merge]] <<ctag "Stillness Ending">><</if>>
+</div>
+
+:: Act4_End_Renew [nobr]
+<<set $inScene = true>>
+<<set $pillars.P8 = "renew">>
+<p class="passage-kicker">Act IV &middot; Ending</p>
+<h1>The Compact Renewed</h1>
+<p class="has-dropcap">You lay your writ on the stone, set Olenna's lead sigil on the writ, and press the Master Seal down through both. The wax is your own blood and a drop of tallow. It takes. A low note runs through the vaults, like every bell in Ashmere struck once, far away.</p>
+<p>The names on the seal brighten one by one. Up and down the niches, the grey shapes settle, as though lying back down. The fog thins to a mist you can see through.</p>
+<<if $pillars.P7 === "docks">><p>When you climb out, the Silt Docks are lit and half empty. Tamsin's barges come back with the spring tide to a town that has started, haltingly, to read the names aloud at dusk.</p>
+<<elseif $pillars.P7 === "gutter">><p>When you climb out, the Great Lantern is cold. It never needs lighting again. The Cloister sings the names now, every night, and the fog keeps a respectful distance.</p>
+<<else>><p>When you climb out, the Great Lantern is burning on clean salt. Maren's ledgers list the dead by name now, not by weight.</p><</if>>
+<<nessaLine "Nessa keeps Greaves’s room. Then, after a decent interval, she gives it to you." "Nessa sends you a bill for the kettle. You pay it." "Nessa closes The Tallow &amp; Tin for a week and doesn’t say why.">>
+<div class="choices">
+  [[Close the ledger|Ending_FinalLedger]]
+</div>
+
+:: Act4_End_Break [nobr]
+<<set $inScene = true>>
+<<set $pillars.P8 = "break">>
+<p class="passage-kicker">Act IV &middot; Ending</p>
+<h1>The Seal Broken</h1>
+<p class="has-dropcap">You raise the Master Seal over your head and bring it down on the plinth's edge. It splits along a line you didn't know was there. Then it simply comes apart, names spilling out of it like sparks from a struck flint.</p>
+<p>The niches empty. Not violently. The grey shapes rise, one after another, and drift up through the vault roof like breath on a cold morning. The Stillness goes with them, loose and grieving and no longer anyone's to burn.</p>
+<<if $pillars.P7 === "docks">><p>The fog that winter is the worst anyone remembers. But Tamsin's barges got the most vulnerable out, and when spring comes, the estuary is clear for the first time in a century.</p>
+<<elseif $pillars.P7 === "gutter">><p>With the Great Lantern already dark, Ashmere goes through one long, terrible night. By morning, the fog has lifted. There is no fuel left to steal, and nothing left to steal it from.</p>
+<<else>><p>The Great Lantern gutters within the week. There is nothing left to distil. Hale's refinery stands silent, and Ashmere learns to live by ordinary lamplight and its own memory.</p><</if>>
+<<nessaLine "Nessa lights a candle in Greaves’s window every night that winter. You sit up with her." "Nessa rebuilds the hearth twice that winter. She never complains about the cost." "Nessa leaves on the first barge in spring. She leaves you the keys.">>
+<div class="choices">
+  [[Close the ledger|Ending_FinalLedger]]
+</div>
+
+:: Act4_End_Seat [nobr]
+<<set $inScene = true>>
+<<set $pillars.P8 = "seat">>
+<p class="passage-kicker">Act IV &middot; Ending</p>
+<h1>The New Auditor</h1>
+<p class="has-dropcap">"Go home, Alistair," you say. You take the seal in both hands and sit down where he sat. The stone is still warm from him.</p>
+<p>He doesn't argue. Nessa helps him to his feet. He is so light she nearly overbalances. At the culvert mouth he stops and looks back, and for once he doesn't say anything at all. Then they are gone, and the fog folds in around your shoulders, cool and patient, and the names begin to murmur to you.</p>
+<<if $pillars.P7 === "docks">><p>Up above, the evacuation barges come home in spring to a quieter town. No one rations anything anymore. The fog simply stays where you tell it.</p>
+<<elseif $pillars.P7 === "gutter">><p>Up above, the dark Lantern is torn down and the mast is used for a fishing derrick. No one needs it. The vaults keep themselves now.</p>
+<<else>><p>Up above, the Great Lantern burns low and steady, needing almost no salt. Maren Voss cannot account for it in her ledgers. She stops trying.</p><</if>>
+<<if $flags.wyrmFate === "spared">><p>The hatchling never leaves. It curls on the plinth steps and keeps the gate, the way its mother did.</p><</if>>
+<<nessaLine "Every month a kettle arrives on the plinth, still warm. You never see who brings it." "Sometimes you hear Nessa’s voice at the culvert mouth, reading out the week’s rumours." "Nobody comes down. That is fair.">>
+<div class="choices">
+  [[Close the ledger|Ending_FinalLedger]]
+</div>
+
+:: Act4_End_Merge [nobr]
+<<set $inScene = true>>
+<<set $pillars.P8 = "merge">>
+<p class="passage-kicker">Act IV &middot; Stillness Ending</p>
+<h1>Into the Stillness</h1>
+<p class="has-dropcap">You don't sign it. You step into it. The seal opens under your hand like a door, and the fog comes up through your feet, and you let it.</p>
+<p>It doesn't hurt. You are standing in a grey room with thousands of people in it, and every one of them knows your name, and you know all of theirs. Nobody is a weight of ash. Nobody is a line in a quota. You rewrite the compact from inside, in your own memory, where no Guild can ever reach it: <em>we remember each other.</em></p>
+<<if $pillars.P7 === "docks">><p>On the surface, Tamsin's barges come home through fog that parts for them. Old sailors swear it hums.</p>
+<<elseif $pillars.P7 === "gutter">><p>On the surface, the fog stays, but it is gentle now. People who walk in it come out remembering things they had lost.</p>
+<<else>><p>On the surface, the Great Lantern burns for a while, then is quietly let go. It isn't needed. The fog has someone in it who cares.</p><</if>>
+<<nessaLine "Nessa still sets a place for you. Some nights the fog sits in the chair." "Nessa tells the story at the hearth, and gets it slightly wrong on purpose, so you’ll come back and correct her." "Nessa won’t talk about you. But she keeps the window open.">>
+<div class="choices">
+  [[Close the ledger|Ending_FinalLedger]]
+</div>

@@ -1,0 +1,68 @@
+:: Act4_Start [nobr]
+<<set $act = 4>>
+<<set $vaultsUnlocked = true>>
+<<set $location = "drowned-vaults">>
+<<set $inScene = true>>
+<<plate "plates/act-4-drowned-vaults.webp" "Act IV — The Drowned Vaults">>
+<p class="passage-kicker">Act IV &middot; The Drowned Vaults</p>
+<h1>The Master Seal</h1>
+<p class="has-dropcap">Past the Sluice the water goes flat as slate, and the walls fall away into vaults the lamp can't find the top of. Stone niches climb into the dark in rows, each one holding a grey shape that might be a body and might only be fog.</p>
+<p>In the middle of a drowned hall, on a plinth just above the waterline, sits a man in the ruin of a Regency coat. Half of him is still there. The rest has gone soft at the edges, like charcoal rubbed with a thumb. In his lap he holds a heavy iron seal in both hands. He looks up. "You brought the writ," says Alistair Greaves. "Good. Sit. We need to talk about the ledger."</p>
+<<if $pillars.P7 === "docks">><p>Far above, Tamsin's barges will be out past the bar by now, lamps strung across the estuary. Whatever happens down here, some of Ashmere got away.</p>
+<<elseif $pillars.P7 === "gutter">><p>Far above, the Great Lantern is dark. Down here the fog is thick enough to taste, and every niche is listening.</p>
+<<else>><p>Far above, the Great Lantern still burns over the square, cracked and stubborn. You hope it holds long enough for you to climb back to it.</p><</if>>
+<<backupNudge>>
+<div class="choices">
+  [[Sit on the plinth steps and hear him out|Act4_Greaves_Talk]]
+  [[Keep your distance and demand the seal|Act4_Greaves_Demand]]
+</div>
+
+:: Act4_Greaves_Talk [nobr]
+<<set $inScene = true>>
+<<set $npcs["alistair-greaves"].met = true>>
+<p class="passage-kicker">Act IV &middot; The Plinth</p>
+<h1>The Predecessor's Account</h1>
+<p class="has-dropcap">The stone is cold through your coat. Greaves talks the way auditors talk, in sums. "The compact was simple. The drowned dead keep the Stillness below. Ashmere keeps their names. Then the Guild found it could burn the names instead. Cheaper than remembering."</p>
+<p>He turns the seal over. Its face is a lattice of tiny engraved names, thousands of them, worn smooth in places. "This is the master. Whoever holds it signs the compact. I held it to stop Hale renewing on worse terms. I've held it a long time." He lifts his hand. You can see the water through his fingers. "Two doors stand between this plinth and the vault where it must be pressed. I can't walk to them anymore. You can."</p>
+<div class="choices">
+  [[Make camp on the plinth before you go|Act4_PlinthCamp]]
+</div>
+
+:: Act4_Greaves_Demand [nobr]
+<<set $inScene = true>>
+<<set $npcs["alistair-greaves"].met = true>>
+<p class="passage-kicker">Act IV &middot; The Plinth</p>
+<h1>Writ and Seal</h1>
+<p class="has-dropcap">"By Regency writ," you say, and hold it up, "hand me that seal." Your voice comes back off the vaults a dozen times, smaller each time.</p>
+<p>Greaves almost smiles. "I wrote that sentence. Word for word, first week in Ashmere." He doesn't let go. "It isn't mine to hand over, and it isn't yours to take. It goes into the Pressing Vault, past the Sluicegate and the Memory-Tide, and the one who presses it decides what Ashmere owes its dead." He looks at the writ, then at you. "I'll be here. I'm not going anywhere. That's rather the problem."</p>
+<<if $stillness >= 2>><p><em>Under his voice you hear the niches murmuring his name back to him, slower each time, as if they are forgetting how it goes.</em></p><</if>>
+<div class="choices">
+  [[Make camp on the plinth before you go|Act4_PlinthCamp]]
+</div>
+
+:: Act4_PlinthCamp [nobr]
+<<set $inScene = true>>
+<<set $location = "drowned-vaults">>
+<<run setup.battle.restAll()>>
+<p class="passage-kicker">Act IV &middot; Plinth Camp</p>
+<h1>The Last Dry Stone</h1>
+<p class="has-dropcap">Nessa unrolls her hearth-kit on the plinth like she's opening shop: tin kettle, tallow stub, a twist of salt in waxed paper. The flame is small and very yellow against all that grey. Greaves watches it the way a starving man watches bread.</p>
+<p>You bind what needs binding and eat what can be eaten. Two culverts lead off the hall: one west, choked with rusted bronze; one east, where the water moves in slow circles against no current at all.</p>
+<<nessaLine "“Kettle’s on,” Nessa says, quiet. “Whatever’s past those doors, we walk back through them together. I’m not opening a tab I can’t close.”" "Nessa hands you a cup without looking at you. “Drink it. You look like him.” She tips her head at Greaves. “Don’t.”" "Nessa keeps her back to the plinth. “I came down for Greaves,” she says. “Not for you. Remember that if it goes bad.”">>
+<<if $flags.recruitedWyrmling>><p>The hatchling slides off the bow into the black water and circles the plinth once, slow, nose low, tasting something old.</p><</if>>
+<div class="callout-box is-success">Your squad is fully rested. Adjust loadouts and Field Trinkets in the Sheet drawer before you go.</div>
+<div class="choices">
+  <<if $flags.recruitedWyrmling>>[[Follow the hatchling to the water's edge|Act4_PlinthCamp_Wyrmling]]<</if>>
+  [[Take the west culvert to the Imperial Sluicegate|Act4_Sluicegate_Start]]
+</div>
+
+:: Act4_PlinthCamp_Wyrmling [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Plinth Camp</p>
+<h1>The Hatchling's Homecoming</h1>
+<p class="has-dropcap">The hatchling has stopped at the foot of a niche older than the rest, its bronze lip crusted with barnacles. Carved into the stone is a coil of scales wrapped around a seal. The wyrmling presses its brow to the carving and clicks, softly, over and over.</p>
+<p>"Its kind signed first," Greaves says from the plinth. He sounds surprised to remember it. "Before the empire. Before the Guild. The wyrms kept the gates, and the gates kept the compact." He looks at the hatchling for a long moment. "Its mother was the last honest clerk down here. You spared it. That will be noticed."</p>
+<p>The hatchling climbs back onto your shoulder, cold and heavy and certain.</p>
+<div class="choices">
+  [[Take the west culvert to the Imperial Sluicegate|Act4_Sluicegate_Start]]
+</div>

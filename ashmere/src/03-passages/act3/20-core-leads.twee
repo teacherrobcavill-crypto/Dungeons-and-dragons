@@ -1,0 +1,165 @@
+:: Act3_Archive_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "julian-vane")>>
+<p class="passage-kicker">Act III &middot; The Sunken Archive &middot; Core Lead</p>
+<h1>The Flooded Grates</h1>
+<p class="has-dropcap">Preceptor Julian Vane leans his whole weight on the crank-wheel at the bottom of the Archive stair, coat soaked to the hips. Iron teeth bite. Somewhere below, a grate groans open, and black tidewater surges up through the floor-gratings, cold enough to make your shins ache.</p><p>"It wants to be let in," he says, smiling, not stopping. "It always did."</p><p>Something climbs the iron walkway behind the flood: a hooded shape of dripping ink and vellum, a sliding grey ooze, and a barnacled hunter with a tide-harpoon, plates clanking.</p>
+<<nessaLine "&quot;Left side's mine,&quot; Nessa says, hefting her hearth-bar. &quot;Keep your feet dry if you can.&quot;" "&quot;Wonderful,&quot; Nessa says. &quot;Hold the rail. Try not to drown.&quot;" "Nessa takes the far end of the walkway without being asked, and without looking at you.">>
+<div class="choices">
+  [[Hold the iron walkway against the flood|Act3_Archive_Battle]]
+</div>
+
+:: Act3_Archive_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Sunken Archive &middot; Skirmish</p>
+<h1>Archive Flood</h1>
+<<battleEncounter "ashmere:archive-flood" "Act3_Archive_Won" "Act3_Archive_Lost">>
+
+:: Act3_Archive_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.archiveFlood = "won">>
+<<set $leadsDone.act3_lead_archive_flood = true>>
+<<run setup.domain.gainItem(State.variables, "compact-rubbing")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "julian-vane", 1)>>
+<p class="passage-kicker">Act III &middot; The Sunken Archive</p>
+<h1>The Treaty in the Lintel</h1>
+<p class="has-dropcap">The last of them slides back under the black water. You jam a broken shelf-post through the spokes of the sluice-wheel, and the flood stops rising with a sullen gurgle.</p><p>Above the grate, carved into the lintel and furred with weed, are rows of imperial letters. Vane is already pressing charcoal paper against the stone. "The old compact," he breathes. "The dead below agreed to keep the fog. In return, the living kept their names." He reads a clause twice. "Any reckoning requires an auditor's writ and a living witness." He hands you the rubbing. "That would be you."</p>
+<div class="callout-box is-success">Core Lead complete. You gained the Imperial Compact Rubbing.</div>
+<div class="choices">
+  [[Climb back to the upper walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act3_Archive_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.archiveFlood = "lost">>
+<<set $leadsDone.act3_lead_archive_flood = true>>
+<<run setup.domain.gainItem(State.variables, "compact-rubbing")>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act III &middot; The Sunken Archive</p>
+<h1>Swept Under</h1>
+<p class="has-dropcap">The harpoon catches your shoulder and the flood does the rest. The world goes black and freezing, and something in the water whispers your name back to you slightly wrong. Then a hand fists in your collar. Nessa hauls you over the rail, swearing steadily.</p><p>The grate is jammed wide open now. The water won't go back down. Vane splashes up the stair, a crumpled sheet of charcoal paper in his fist, and thrusts it into your coat. "The compact," he gasps. "I got it. Whatever else, you'll need it below."</p>
+<div class="callout-box is-fail">Core Lead complete (fail-forward). You gained the Imperial Compact Rubbing, but took +1 Stillness Exposure.</div>
+<div class="choices">
+  [[Climb back to the upper walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act3_Cloister_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "olenna-marrow")>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash &middot; Core Lead</p>
+<h1>The Breached Ossuary</h1>
+<p class="has-dropcap">Sister Olenna Marrow waits at the top of the ossuary steps with a lamp in one hand and a broom-handle in the other, which is not how you imagined a Keeper holding a vigil. "They started cracking when the Lantern did," she says.</p><p>Below, in alcoves cut floor to ceiling, the tithe-urns are splitting. Pale filaments of light seep out of the clay and knot together in the air. Grey shapes with ember eyes scurry along the shelves. At the far end, an old iron sentinel the Guild installed decades ago is grinding into motion, its joints shedding rust.</p>
+<div class="choices">
+  [[Step into the ossuary and contain the breach|Act3_Cloister_Battle]]
+</div>
+
+:: Act3_Cloister_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash &middot; Skirmish</p>
+<h1>Cloister Urns</h1>
+<<battleEncounter "ashmere:cloister-urns" "Act3_Cloister_Won" "Act3_Cloister_Lost">>
+
+:: Act3_Cloister_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.cloisterUrns = "won">>
+<<set $leadsDone.act3_lead_cloister_urns = true>>
+<<run setup.domain.gainItem(State.variables, "ash-urn-sigil")>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "olenna-marrow", 1)>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash</p>
+<h1>The Lead Seal</h1>
+<p class="has-dropcap">The last wisp unravels into drifting ash. The sentinel locks rigid, and the cellar falls silent except for the drip of brine from cracked clay.</p><p>Olenna walks to the oldest alcove, older than the Guild, and lifts out a small disc of blackened lead stamped with the Cloister's flame. "The first urn-sigil," she says, pressing it into your palm. It's heavier than it looks. "Whatever guards the water under the Archive was made by the same compact. Show it this. It may remember who we were."</p>
+<div class="callout-box is-success">Core Lead complete. You gained the Cloister Urn-Sigil. Congregation standing rises.</div>
+<div class="choices">
+  [[Return to the courtyard|Hub_CloisterOfAsh]]
+</div>
+
+:: Act3_Cloister_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.cloisterUrns = "lost">>
+<<set $leadsDone.act3_lead_cloister_urns = true>>
+<<run setup.domain.gainItem(State.variables, "ash-urn-sigil")>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act III &middot; The Cloister of Ash</p>
+<h1>Cold Ash</h1>
+<p class="has-dropcap">You give ground step by step until your heels hit the cellar stair and Nessa drags you up it. Olenna slams the ossuary door behind you and bars it with her broom-handle. Out in the courtyard, every lamp gutters at once and steadies, dimmer than before.</p><p>The cold clings to your skin like wet wool. Olenna opens her fist. In it is a disc of blackened lead stamped with a flame. "The first urn-sigil," she says. "I got it out. The guardian below the Archive was made by the same compact. Show it this."</p>
+<div class="callout-box is-fail">Core Lead complete (fail-forward). You gained the Cloister Urn-Sigil, but took +1 Stillness Exposure.</div>
+<div class="choices">
+  [[Return to the courtyard|Hub_CloisterOfAsh]]
+</div>
+
+:: Act3_Signal_Watchtower [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Watchtower &middot; Core Lead</p>
+<h1>Greaves's Bearings</h1>
+<p class="has-dropcap">Sergeant Brand meets you at the top of the Watchtower with a spyglass and a chart weighted at the corners with cold teacups. "There," he says, pointing. "Every twelve minutes."</p><p>Out over the Sealed Sluice, the little white lamp blinks its cipher. But the fog bends it. One moment it's left of the old Archive arch, the next it's hanging over open water where nothing stands. Brand has pencilled a dozen positions on the chart, and none of them agree.</p>
+<<if $stillness >= 2>>
+  <p><em>Under the wind, quite clearly, you hear a click. A shutter closing. Then another. Nobody else turns their head.</em></p>
+<</if>>
+<div class="choices">
+  <<if $stillness >= 2>>[[Listen to the fog-echo and chart the channel directly|Act3_Signal_Watchtower_Echo]] <<ctag "Stillness Shortcut">><</if>>
+  [[Calculate the refraction on Brand's chart|Act3_Signal_Watchtower_Resolve]] <<checkTag "insight" 3 "archivist">>
+  <<if $cinderSalt >= 1>>[[Burn 1 Cinder-Salt in the beacon to cut the mist|Act3_Signal_Watchtower_Salt]] <<ctag "1 Cinder-Salt">><</if>>
+</div>
+
+:: Act3_Signal_Watchtower_Echo [nobr]
+<<set $leadsDone.act3_signal_echo = true>>
+<<goto "Act3_Signal_Watchtower_Resolve">>
+
+:: Act3_Signal_Watchtower_Salt [nobr]
+<<set $cinderSalt -= 1>>
+<<set $leadsDone.act3_signal_salt = true>>
+<<goto "Act3_Signal_Watchtower_Resolve">>
+
+:: Act3_Signal_Watchtower_Resolve [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_signal_watchtower = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 3, "archivist")>>
+<p class="passage-kicker">Act III &middot; The Watchtower</p>
+<h1>Channel Marked</h1>
+<<if $leadsDone.act3_signal_echo>>
+  <p class="has-dropcap">You close your eyes and listen. The fog carries the click of Greaves's shutter, and under it the slow knock of water against drowned pilings. You trace them with a finger on Brand's chart, one by one, from the Archive arch out to the Sluice.</p><p>When you open your eyes, Brand is staring at you. He takes a half-step back and covers it by coughing. "Right," he says. "That's... right. I'll not ask how."</p>
+  <div class="callout-box is-success">Uncanny Stillness shortcut: clean bearings charted at no cost. Next step: rig a skiff at the Silt Docks.</div>
+<<elseif $leadsDone.act3_signal_salt || _chk.pass>>
+  <p class="has-dropcap">You work the angles until the pencil marks stop disagreeing, or else the cinder-salt flares in the beacon and burns a white hole through the mist long enough to see true. Either way, the line comes clean.</p><p>An old imperial culvert runs under the water from the Sunken Archive's lower arch straight to the Sealed Sluice. Brand whistles through his teeth and inks it in. "Greaves went by boat," he says. "And so will you."</p>
+  <div class="callout-box is-success">Clean bearings charted. Next step: rig a skiff at the Silt Docks.</div>
+<<else>>
+  <<run setup.domain.adjustStillness(State.variables, 1)>>
+  <p class="has-dropcap">You stare into the fog until your eyes water and the light swims. The longer you look, the more it seems to look back. A cold ache settles behind your eyes and refuses to leave.</p><p>In the end you and Brand settle on a rough line from the Sunken Archive's lower arch toward the Sluice. It's wrong in places. It'll have to do.</p>
+  <div class="callout-box is-fail">Rough bearings charted (+1 Stillness Exposure). Next step: rig a skiff at the Silt Docks.</div>
+<</if>>
+<div class="choices">
+  [[Descend from the Watchtower|Hub_Watchtower]]
+</div>
+
+:: Act3_Signal_Docks [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "tamsin-rook")>>
+<p class="passage-kicker">Act III &middot; The Silt Docks &middot; Core Lead</p>
+<h1>The Sluice Skiff</h1>
+<p class="has-dropcap">Tamsin Rook spreads Brand's chart across an upturned crate and pins it with her tally-board. She traces the culvert line with a tarred thumb. "Low arch. Tight bends. Current'll want to pull you into the pilings." She spits over the side. "You need something narrow with an iron nose, and somebody who knows how to rig it."</p>
+<<if $flags.garrickFate === "free">>
+  <p>"That'd be me," says Garrick Fenner, stepping out from behind a stack of nets. He nods at you once, the way you'd nod at someone you've shared a gantry with. Then he and two of Tamsin's hands drop an iron-prowed skiff off the slip with a slap of black water. "Quarter turns," he says. "I remember."</p>
+<<elseif $flags.garrickFate === "detained">>
+  <p>"Garrick could have rigged it blind," Tamsin says. "But he's in irons up the Terrace, thanks to you." She lets that sit. Then she whistles, and two hands drag out a patched dory with an iron strap bolted to the bow. "It'll float. Bring it back."</p>
+<<elseif $flags.garrickFate === "fugitive">>
+  <p>Tamsin hands you a scrap of tarred sailcloth without a word. On it, in a diver's square capitals: <em>PIER 4. UNDER. DON'T THANK ME.</em> Beneath Pier 4, chained to a barnacled piling, rides a lean iron-prowed skiff, oars shipped and greased.</p>
+<<else>>
+  <p>Tamsin barks an order. Her crew haul an iron-prowed skiff down off the boat-rack and set it in the water with barely a splash. "Built for the old sluice-runs," she says. "Haven't needed one in twenty years."</p>
+<</if>>
+<div class="choices">
+  [[Moored and ready — stow your gear for the Archive approach|Act3_Signal_Docks_Done]]
+</div>
+
+:: Act3_Signal_Docks_Done [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act3_lead_greaves_signal = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<p class="passage-kicker">Act III &middot; The Silt Docks</p>
+<h1>Passage Secured</h1>
+<p class="has-dropcap">You row the skiff up the black channel under the Archive at slack tide, oars muffled with rag. At the lower arch the culvert opens like a throat, and the water goes from cold to very cold. You moor her to a rusted ring beside the iron stair and stow the lamp, the rope and the rubbing in oilcloth under the thwart.</p><p>Somewhere down the culvert, faintly, the white light blinks.</p>
+<<nessaLine "&quot;Good knots,&quot; Nessa says, checking them anyway. &quot;We'll find him. Both of us.&quot;" "&quot;So that's the door,&quot; Nessa says. &quot;Funny. I always pictured it bigger.&quot;" "Nessa checks your knots, reties one of them, and climbs back up the stair without comment.">>
+<div class="callout-box is-success">Core Lead complete. Passage to the Sealed Sluice is ready beneath the Sunken Archive.</div>
+<div class="choices">
+  [[Return to the Silt Docks|Hub_SiltDocks]]
+</div>

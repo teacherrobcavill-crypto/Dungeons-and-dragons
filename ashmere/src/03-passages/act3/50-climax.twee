@@ -1,0 +1,132 @@
+:: Act3_Climax_Gate [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Point of No Return</p>
+<h1>The Sluice Approach</h1>
+<p class="has-dropcap">The skiff rides at its mooring ring, oilcloth snug under the thwart. In your coat, the compact rubbing crackles against the cold lead weight of Olenna's sigil. Down the culvert, the white light blinks.</p><p>Overhead, through the Archive's broken roof, you can see the Great Lantern. The crack has spread. Fine glass falls past the skylight like snow. Whatever you haven't finished up there will have to stay unfinished.</p>
+<div class="callout-box"><strong>Point of No Return:</strong> Stepping down into the Sluice Approach locks in the Act III climax and permanently retires any unfinished Act III Side Quests or Cloister Sanctuary visits.</div>
+<div class="choices">
+  [[Decide the Great Lantern's last burn and descend|Act3_Climax_P7]]
+  [[Wait — I still have business in Ashmere|Hub_SunkenArchive]]
+</div>
+
+:: Act3_Climax_P7 [nobr]
+<<set $inScene = true>>
+<<set $flags.act3Climax = true>>
+<p class="passage-kicker">Act III &middot; Climax &middot; Pillar Choice</p>
+<h1>The Lantern's Last Burn</h1>
+<p class="has-dropcap">Boots clatter on the iron stair. A Lamplighter's runner, no older than Wil, skids to a stop, chest heaving. "Warden-Clerk's compliments," he gasps. "Three casks of clean salt left. That's all. She says it's your writ, so it's your call."</p><p>Three casks. Enough to keep Lantern Square and the inner wards breathing through the dark. Or enough to light the Silt Docks so Tamsin's barges can get out past the bar. Or none of it, and let the Great Lantern gutter, and the old ward on the Sluice slacken with it.</p>
+<div class="choices">
+  [[Hold the last salt for Lantern Square and the inner wards|Act3_P7_Square]] <<ctag "Pillar">>
+  [[Divert the last burn to light the Silt Docks for Tamsin's evacuation|Act3_P7_Docks]] <<ctag "Pillar">>
+  [[Let the Great Lantern gutter into the Stillness to weaken the Sluice ward|Act3_P7_Gutter]] <<ctag "Pillar">>
+</div>
+
+:: Act3_P7_Square [nobr]
+<<set $inScene = true>>
+<<set $pillars.P7 = "square">>
+<<run setup.domain.adjustFaction(State.variables, "guild", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", -1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice &middot; Resolved</p>
+<h1>Hold the Heart</h1>
+<p class="has-dropcap">"The Square," you tell the runner. "Hold the heart." He nods and is gone up the stair. Minutes later, the Great Lantern's light steadies through the skylight, cracked but burning.</p><p>You push off. The culvert swallows the skiff and spits it out into a drowned rotunda, a vast round chamber of imperial pillars standing to their waists in black water. In the middle, something lifts out of the deep in bronze and obsidian coils, collar-rings glinting, and turns one amber eye on you.</p>
+<<if $stillness >= 2>><p><em><em>WRIT-BEARER,</em> it says, not aloud. <em>LIVING WITNESS. YOU COME LATE.</em></em></p><</if>>
+<div class="choices">
+  [[Face The Silt-Wyrm|Act3_Boss_Battle]]
+</div>
+
+:: Act3_P7_Docks [nobr]
+<<set $inScene = true>>
+<<set $pillars.P7 = "docks">>
+<<set $wards["silt-docks"] = "lit">>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice &middot; Resolved</p>
+<h1>Light the Channel</h1>
+<p class="has-dropcap">"The Docks," you say. "Give it to Tamsin." Before you've pushed off, an amber flare blooms over the waterfront, and far off, the reef-bell starts ringing barges out past the bar.</p><p>You row into the culvert. It opens into a drowned rotunda of imperial pillars standing waist-deep in black water. In the middle, something lifts out of the deep in bronze and obsidian coils, collar-rings glinting, and turns one amber eye on you.</p>
+<<if $stillness >= 2>><p><em><em>YOU SENT THE LIGHT AWAY,</em> it says inside your skull. <em>GOOD. I SEE BETTER IN THE DARK.</em></em></p><</if>>
+<div class="choices">
+  [[Face The Silt-Wyrm|Act3_Boss_Battle]]
+</div>
+
+:: Act3_P7_Gutter [nobr]
+<<set $inScene = true>>
+<<set $pillars.P7 = "gutter">>
+<<set $wards["lantern-square"] = "dark">>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", -1)>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice &middot; Resolved</p>
+<h1>Into the Dark</h1>
+<p class="has-dropcap">"None of it," you say. "Let it gutter." The runner stares, then goes. Through the skylight, the Great Lantern sinks from amber to ember to grey. The square goes silent. The bronze ward-rings set in the culvert walls dim one by one as you row past them, and the fog breathes in after you.</p><p>In the drowned rotunda ahead, something huge lifts out of the black water, its collar-rings dull and flickering. It moves stiffly, like a guard woken from a very long watch with its armour half-buckled.</p>
+<div class="callout-box">The Great Lantern gutters (+1 Stillness Exposure). The Silt-Wyrm's imperial ward is weakened for this fight.</div>
+<div class="choices">
+  [[Face The Silt-Wyrm|Act3_Boss_Battle]]
+</div>
+
+:: Act3_Boss_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Boss</p>
+<h1>The Silt-Wyrm</h1>
+<<if $pillars.P7 === "gutter">>
+  <<battleEncounter "ashmere:silt-wyrm-boss" "Act3_Boss_Won" "Act3_Boss_Lost" 0.85>>
+<<elseif $pillars.P6 === "vane">>
+  <<battleEncounter "ashmere:silt-wyrm-boss" "Act3_Boss_Won" "Act3_Boss_Lost" 0.90>>
+<<else>>
+  <<battleEncounter "ashmere:silt-wyrm-boss" "Act3_Boss_Won" "Act3_Boss_Lost">>
+<</if>>
+
+:: Act3_Boss_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.siltWyrm = "won">>
+<p class="passage-kicker">Act III &middot; The Sluice Approach</p>
+<h1>The Hatchling in the Sluice</h1>
+<p class="has-dropcap">The Silt-Wyrm sinks with a sound like a ship's hull settling. Its great head comes to rest on the rotunda steps, and one collar-ring splits with a crack. Behind it, the iron sluice-gate shudders and grinds open on its own.</p><p>In a niche behind the split collar, two things glint. One is a warm bronze scale as broad as a shield, still pulsing with tide-runes. The other is moving: a slate-blue hatchling, no longer than your arm, curled in the wet silt and staring at you with amber eyes. You can only take one.</p>
+<div class="choices">
+  [[Spare the hatchling and call it to your side|Act3_Wyrmling_Spare]] <<ctag "Recruit Dragonkin">>
+  [[Claim the fallen guardian's imperial scale and push on|Act3_Wyrmling_Scale]] <<ctag "Field Trinket">>
+</div>
+
+:: Act3_Wyrmling_Spare [nobr]
+<<set $inScene = true>>
+<<set $flags.wyrmFate = "spared">>
+<<set $flags.recruitedWyrmling = true>>
+<<run setup.battle.recruit("ashmere:wyrmling", { minLevel: 3, scaleToMedian: true })>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act III &middot; The Sluice Approach</p>
+<h1>The Compact Honored</h1>
+<p class="has-dropcap">You hold out Olenna's blackened lead sigil on your open palm. The hatchling's nostrils flare. It creeps forward, sniffs the old flame-stamp, and presses its brow against your hand, cold and smooth as river stone. Whatever compact made its parent, it still remembers.</p><p>Then it scrambles up over the gunwale, coils itself on the skiff's iron bow like a figurehead, and chirps impatiently at the open gate.</p>
+<<nessaLine "&quot;Well,&quot; Nessa says, reaching out a careful finger for it to sniff. &quot;Wil's going to want to name it.&quot;" "&quot;If it bites me,&quot; Nessa says, &quot;I'm charging you for the bandage.&quot;" "Nessa looks at the hatchling for a long moment. &quot;Maybe you're kinder than I thought,&quot; she says, grudgingly.">>
+<div class="callout-box is-success">Silt-Wyrmling (Dragonkin) joins your squad.</div>
+<div class="choices">
+  [[Row through the unsealed gate toward Greaves's signal|Act4_Start]]
+</div>
+
+:: Act3_Wyrmling_Scale [nobr]
+<<set $inScene = true>>
+<<set $flags.wyrmFate = "slain">>
+<<run setup.battle.unlockTrinket("silt-wyrm-scale")>>
+<<set $cinderSalt = Math.min(5, ($cinderSalt || 0) + 1)>>
+<p class="passage-kicker">Act III &middot; The Sluice Approach</p>
+<h1>The Imperial Scale</h1>
+<p class="has-dropcap">You set your blade under the edge of the scale and lever. It comes free with a wet crack, heavy and warm against your chest, its runes slowly dimming to a dull amber glow. The hatchling hisses and lunges at your boot.</p><p>You stamp, shout, and swing the scale at it. It flinches, then turns and flees into a dark side-culvert, its thin cry echoing long after it's out of sight. Beside you, Nessa says nothing.</p>
+<div class="callout-box is-success">You gain the Silt-Wyrm Scale (Field Trinket) and +1 Cinder-Salt.</div>
+<div class="choices">
+  [[Row through the unsealed gate toward Greaves's signal|Act4_Start]]
+</div>
+
+:: Act3_Boss_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.siltWyrm = "lost">>
+<<set $flags.wyrmFate = "slipped">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act III &middot; The Sluice Approach</p>
+<h1>Through the Side Culvert</h1>
+<p class="has-dropcap">The wyrm's tail comes down across the skiff and splits it like kindling. You go under. The water is black and endless, and full of voices that know your name. Then Nessa's hand closes on your collar, and she's kicking hard for a slot in the rotunda wall: an overflow drain, barely shoulder-wide.</p><p>You crawl through on elbows and knees with the wyrm's roar shaking grit from the ceiling. The drain lets out past the iron gate, onto a slick stone ledge. Behind you the guardian coils, wounded and furious, but you're through.</p>
+<div class="callout-box is-fail">You slipped past the Silt-Wyrm (+1 Stillness Exposure).</div>
+<div class="choices">
+  [[Follow Greaves's signal into the Drowned Vaults|Act4_Start]]
+</div>
