@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
-  - [Design Act I's locations, storylets and side quests](05-act1-location-depth-and-side-quests.md) (open)
+  - [Design Act I's locations, storylets and side quests](05-act1-location-depth-and-side-quests.md) (closed)
 
 ## Question
 

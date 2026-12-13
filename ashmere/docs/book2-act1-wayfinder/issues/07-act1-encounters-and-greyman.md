@@ -5,7 +5,7 @@
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
   - [Design Book 2's Act I combat slice: Lv 7–8, Mastery Ranks, families, weather](03-book2-combat-slice.md) (open)
-  - [Design Act I's locations, storylets and side quests](05-act1-location-depth-and-side-quests.md) (open)
+  - [Design Act I's locations, storylets and side quests](05-act1-location-depth-and-side-quests.md) (closed)
 
 ## Question
 

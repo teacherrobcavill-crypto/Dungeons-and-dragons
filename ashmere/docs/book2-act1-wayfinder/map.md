@@ -38,6 +38,7 @@ A build-ready **Book 2 Act I Handoff Spec** at `ashmere/docs/book2/act1-handoff-
 <!-- One line per resolved ticket: [Ticket Title](issues/NN-slug.md): one-line gist -->
 
 - [Audit the engine and data for Book 2 support](issues/01-engine-and-data-audit.md): multi-book layout, levelCap and weather are plain data changes; the family-effectiveness matrix is hardcoded TS and needs its own AFK plumbing ticket; the ledger page needs three brand-new state fields (ending, Mark, fragment 1).
+- [Design Act I's locations, storylets and side quests](issues/05-act1-location-depth-and-side-quests.md): Greenwood/Shrine/Old Harrow open, Gaunt's Keep teased locked, Tourney Ground/Granary-Mill barred; 3 Core Leads hard-gate the Flashpoint; two free-standing non-combat side quests (*The Keeper's Doubt*, *Old Debts*); storylet surfacing reuses Ashmere's existing pip/rumor/bottleneck-tag UI as-is.
 
 ## Not yet specified
 
