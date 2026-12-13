@@ -311,8 +311,21 @@
         act3Climax: false,
         vaultSluicegate: false,
         memoryTide: false,
-        drownedAuditor: false
-      }
+        drownedAuditor: false,
+        // Book 2 Act I
+        book2CoreLeadWrenDone: false,
+        book2CoreLeadFalconDone: false,
+        book2CoreLeadShrineDone: false,
+        book2FlashpointFired: false,
+        book2FieldsChoice: ""
+      },
+      // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
+      // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
+      ending: "renew",
+      // Book 2: a one-time aside inside Act I's existing side-quest content; flavor only.
+      reconciliationMark: false,
+      // Book 2: the Tallyman's one unapproved fragment of the Surveyor's Open Account.
+      fragment1: false
     };
   }
 
@@ -1084,6 +1097,16 @@
     return "Devoted";
   }
 
+  // Book 2: Nessa's Trust tier for the Tallyman's ledger page, wrapping the
+  // existing 5-tier factionTierLabel() scale into the bible's 3-word vocabulary
+  // (Warm / Guarded / Strained) without introducing a second trust mechanic.
+  function nessaTrustLabelBook2(score) {
+    var tier = factionTierLabel(score);
+    if (tier === "Trusted" || tier === "Devoted") return "Warm";
+    if (tier === "Neutral") return "Guarded";
+    return "Strained"; // Hostile or Wary
+  }
+
   function wardLabel(status) {
     if (status === "dark") return "Dark";
     if (status === "rationed") return "Rationed";
@@ -1134,6 +1157,7 @@
     callingLabel: callingLabel,
     stillnessLabel: stillnessLabel,
     factionTierLabel: factionTierLabel,
+    nessaTrustLabelBook2: nessaTrustLabelBook2,
     wardLabel: wardLabel,
     statPips: statPips
   };
@@ -1152,6 +1176,7 @@
     setup.callingLabel = callingLabel;
     setup.stillnessLabel = stillnessLabel;
     setup.factionTierLabel = factionTierLabel;
+    setup.nessaTrustLabelBook2 = nessaTrustLabelBook2;
     setup.wardLabel = wardLabel;
     setup.statPips = statPips;
     setup.getActiveLead = function (districtId) {

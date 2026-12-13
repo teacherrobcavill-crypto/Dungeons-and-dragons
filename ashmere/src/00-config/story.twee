@@ -48,6 +48,11 @@ Ashmere
 /* Misc. local storylet flags (single-scene callbacks, not Pillars) */
 <<set $flags = _init.flags>>
 
+/* Book 2: Ashmere's closed account carried onto the Tallyman's ledger page */
+<<set $ending = _init.ending>>
+<<set $reconciliationMark = _init.reconciliationMark>>
+<<set $fragment1 = _init.fragment1>>
+
 :: StoryScript [script]
 // SugarCube v2.37.3+ Saves & History Configuration
 Config.saves.maxSlotSaves = 8;
