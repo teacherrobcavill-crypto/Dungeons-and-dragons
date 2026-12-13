@@ -1,7 +1,7 @@
 # Run Pre-Spec Audit and assemble the Book 2 Act I Handoff Spec
 
 - **Label**: `wayfinder:grilling`
-- **Status**: Open (Unclaimed)
+- **Status**: Closed (Resolved 2026-12-13)
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
   - [Audit the engine and data for Book 2 support](01-engine-and-data-audit.md) (closed)
@@ -18,3 +18,11 @@
 1. List every Act I player-facing guardrail, check and manual step in plain English, and wait for vetoes.
 2. Update `ashmere/docs/GLOSSARY.md`.
 3. Assemble `ashmere/docs/book2/act1-handoff-spec.md`.
+
+## Resolution (2026-12-13)
+
+1. **Pre-spec audit**: 5 guardrails listed, no vetoes (Core-Lead gate on the Flashpoint; 3 locked/barred hub spokes; no hub return from the Greyman through Tithe Day; Retry-on-loss for the Greyman; fixed Lv 7 Calling stat spreads). No auth/token concerns anywhere in Act I.
+2. **Glossary updated**: Mastery Rank entry now carries Book 2's concrete Lv 7/8 numbers; the Anatomy Families entry clarifies that Human and Beast reuse existing families (Beast's real passive stays Enrage); new entries for the Greyman's two-phase Reseeding mechanic, *The Keeper's Doubt* / *Old Debts*, and the Tallyman's Chalk-Mark.
+3. **Handoff spec assembled**: [ashmere/docs/book2/act1-handoff-spec.md](../../book2/act1-handoff-spec.md), in the three parts the map specified (engineering milestones, a prose-free narrative blueprint, and the asset/audio pack summary).
+
+This closes the Book 2 Act I wayfinder. All 9 tickets resolved.
