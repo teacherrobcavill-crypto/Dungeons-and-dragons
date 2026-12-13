@@ -1,0 +1,222 @@
+:: B2A2_BackPaths_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Back Paths</p>
+<h1>Where Wren Goes</h1>
+<<npcChip "wren-ashby">>
+<p class="has-dropcap">Wren waits until Nessa's out of earshot. "There's somewhere I go," she says, not looking at you. "Up the back paths. I'd take you. If you wanted." She says it like a dare.</p>
+<p>The back paths aren't paths at all: a deer-run, a dry streambed, a fallen oak you go under instead of round. Wren moves through it like water. Then she drops flat, and so do you.</p>
+<p>Below, where the streambed crosses the old drove road, two of Gaunt's men-at-arms are sitting their horses, and a brass hound is ticking back and forth across the ford with its nose to the stones. Overhead the sky has gone the colour of a bruise. Thunder grumbles down the valley.</p>
+<p>"They've never come this deep before," Wren breathes. "Never."</p>
+<div class="choices">
+  [[Go down and clear the ford|B2A2_BackPaths_Skirmish]]
+  [[Not today. Slip back the way you came|Hub_Greenwood]]
+</div>
+
+:: B2A2_BackPaths_Skirmish [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Back Paths</p>
+<h1>Summer Thunder</h1>
+<p class="has-dropcap">The first drops hit the stones as big as coins. The man-at-arms wheels his horse with a shout, and the brass hound comes at you through the ford, its spring whining. Lightning cracks somewhere close, and the hound's eyes flare with it.</p>
+<<battleEncounter "book2:back-paths-skirmish" "B2A2_BackPaths_Pip" "B2A2_BackPaths_Lost" 1 "summer_thunder">>
+
+:: B2A2_BackPaths_Lost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Back Paths</p>
+<h1>Gone to Ground</h1>
+<p class="has-dropcap">Wren drags you back up the streambed by your collar, and the two of you lie in the bracken in the pouring rain while the patrol clatters past below. They don't look up. They never do, she whispers. That's the whole secret of the back paths.</p>
+<p>When the hoofbeats are gone, she sits up, soaked, and wrings out her hair. "Another day, then," she says. "The way'll keep. It's kept twelve years."</p>
+<div class="choices">
+  [[Try the ford again|B2A2_BackPaths_Skirmish]]
+  [[Head back to the wood's edge|Hub_Greenwood]]
+</div>
+
+:: B2A2_BackPaths_Pip [nobr]
+<<set $inScene = true>>
+<<set $flags.backPathsComplete = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "wren-ashby", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "wren-ashby", "Trusting. Showed you the hollow where Pip is hiding. Left him in your keeping.")>>
+<p class="passage-kicker">Core Lead &middot; The Back Paths</p>
+<h1>The Hollow</h1>
+<p class="has-dropcap">Past the ford the streambed climbs, and climbs, and then drops into a hollow so deep the rain hardly reaches it. There's a charcoal-burner's hut, a thread of smoke, and a boy of twelve sitting in the doorway with a book. He looks up, sees Wren, and grins with his whole face.</p>
+<p>"Pip," says Wren. "This is the Knight." Then she turns to you, and her voice goes rough. "There's no aunt in the south. There never was. It's just him and me and Old Moll's lot bringing bread." She swallows. "If anything happens to me, he's yours to keep safe. Not to take up the Hill. To keep."</p>
+<p>Pip squints at you. "Are you going to take me up the Hill?" You tell him no. He considers this, then nods and goes back to his book.</p>
+<div class="callout-box is-success">Wren trusts you now. Pip's Hideout is on the map.</div>
+<div class="choices">
+  [[Sit a while in the hollow|Hub_PipsHideout]]
+</div>
+
+:: B2A2_Audit_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "aveline-thorne")>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>The Counting-Room</h1>
+<<npcChip "aveline-thorne">>
+<p class="has-dropcap">Baroness Aveline Thorne receives you at the door of the counting-room, and doesn't let you past it. She's a narrow woman in plain grey wool, with ink on her cuffs and the patient face of someone who's checked every sum in the Marches twice.</p>
+<<if $pillars.W2 === "burn">>
+  <p>"You burned Old Harrow," she says. "Every stalk of it. Whatever was written in those fields, it's ash now, and so is any reason I had to open my books to you." She folds her hands. "The Council's ledgers are the Council's business, Knight. Good day."</p>
+  <p>The door shuts. Behind it, you hear a key turn. There are other ways into a counting-room.</p>
+  <div class="choices">
+    <<if setup.domain.evaluateCheck(State.variables, "guile", 5, "fixer").pass>>
+      <a data-passage="B2A2_Audit_Slip"><span>Come back after dark and slip the lock <<checkTag "guile" 5 "fixer">></span></a>
+    <</if>>
+    <<if setup.domain.evaluateCheck(State.variables, "insight", 5, "archivist").pass>>
+      <a data-passage="B2A2_Audit_Copy"><span>Find the clerks' copy-book and read the sums from that <<checkTag "insight" 5 "archivist">></span></a>
+    <</if>>
+    <<if $giltGrain > 0>>
+      [[Buy a junior clerk's evening with a sack of Gilt-grain (1 Gilt-grain)|B2A2_Audit_Bribe]]
+    <</if>>
+    [[Pull rank as Tithe-Knight and demand the books (Banner Council standing drops)|B2A2_Audit_Rank]]
+    [[Leave it for now|Hub_GauntsKeep]]
+  </div>
+<<else>>
+  <<if $pillars.W2 === "keep">>
+    <p>"You kept Old Harrow," she says. "Fenced it. Measured it. My clerks tell me your apothecary walks the edge of the grey with a notebook." A pause. "So do I. Every week." She stands aside. "Come in. I'd like to see your figures against mine."</p>
+  <<else>>
+    <p>"You let the Chapter bless Old Harrow," she says. "Kind. And it changed nothing, did it? I walked out there after. The grey's exactly where it was." She looks at you a long moment, then stands aside. "You went and looked too. Come in."</p>
+  <</if>>
+  <div class="choices">
+    [[Follow her in to the ledgers|B2A2_Audit_Ledgers]]
+  </div>
+<</if>>
+
+:: B2A2_Audit_Slip [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "guile", 5, "fixer")>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>After Dark</h1>
+<<if _chk.lens>>
+  <p class="has-dropcap">A counting-room lock is built to keep out honest men, and you've never been accused of being one of those. The wards give on the second try. The door doesn't even creak.</p>
+<<else>>
+  <p class="has-dropcap">You wait in the chapel until the Keep's lamps go down one by one. The counting-room lock is good, but the hinge-pins are better: you lift the whole door off its hinges instead.</p>
+<</if>>
+<p>The ledgers are on a lectern under a hooded lamp, as if someone left them out for you. You've barely opened the first when a voice behind you says, quite calmly, "Page forty. Start there." Thorne is sitting in the dark by the cold hearth. She has been all along.</p>
+<div class="choices">
+  [[Turn to page forty|B2A2_Audit_Ledgers]]
+</div>
+
+:: B2A2_Audit_Copy [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>The Copy-Book</h1>
+<p class="has-dropcap">Every great ledger has a lesser twin: the day-book the junior clerks keep, so that the great one never sees a blot. You find it in the scriveners' loft under a stack of tally-sticks, and you read it standing up by a slit window until your eyes ache.</p>
+<p>The day-book has the sums. It doesn't have the columns beside them, only page references. You're copying them out when the loft door opens and Thorne climbs the last few steps, slightly out of breath. She looks at what you've found, and sighs. "If you're going to read it anyway, you may as well read it properly. Come down."</p>
+<div class="choices">
+  [[Follow her down to the ledgers|B2A2_Audit_Ledgers]]
+</div>
+
+:: B2A2_Audit_Bribe [nobr]
+<<set $inScene = true>>
+<<run setup.domain.adjustGiltGrain(State.variables, -1)>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>A Clerk's Evening</h1>
+<p class="has-dropcap">The youngest clerk in the Keep has five sisters and a mother with a bad chest, and a sack of golden bread is more than he earns in a month. He lets you into the counting-room after vespers, and stands at the door biting his nails the whole time.</p>
+<p>You've only just found the right shelf when he gives a strangled squeak. Thorne is in the doorway behind him. She looks at the clerk, and at the sack, and at you. "Go home, Tam," she says. "Take the bread. Your mother needs it more than the Knight does." Then she shuts the door with herself on the inside.</p>
+<div class="callout-box">-1 Gilt-grain.</div>
+<div class="choices">
+  [[Face the Baroness across the ledgers|B2A2_Audit_Ledgers]]
+</div>
+
+:: B2A2_Audit_Rank [nobr]
+<<set $inScene = true>>
+<<run setup.domain.adjustFaction(State.variables, "council", -1)>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>The Knight's Word</h1>
+<p class="has-dropcap">You go back to the door and knock until she opens it. "The old word," you say. "The barons aid the Knight. I'm asking for aid." Two of Gaunt's household knights stop on the stair to watch. It's a public request now, and she knows it.</p>
+<p>Thorne's mouth thins. "You'll make enemies, using the law like a crowbar," she says. Then, so only you can hear, "Good. Somebody ought to." She steps aside and lets you in. Behind you, one of the knights hurries off up the stair toward Gaunt's rooms.</p>
+<div class="callout-box">The Banner Council's standing drops.</div>
+<div class="choices">
+  [[Go in to the ledgers|B2A2_Audit_Ledgers]]
+</div>
+
+:: B2A2_Audit_Ledgers [nobr]
+<<set $inScene = true>>
+<<set $flags.auditComplete = true>>
+<<run setup.domain.gainItem(State.variables, "thorne-ledgers")>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>The Second Column</h1>
+<p class="has-dropcap">The ledgers are bound in grey calfskin, one for each seven years, going back further than the Keep. Thorne turns them for you. Harvest after harvest, field after field, bushels of gold in a fair round hand. And then, four years ago, a note in a different hand: <em>The Marshal's order. Call the next tithe now.</em> Gaunt's signature.</p>
+<p>"Four years," Thorne says. "Not seven. Because the old fields were going grey, and he panicked." She runs a finger down the margin. "That's not what I wanted you to see."</p>
+<p>Beside every field's gold there's a second column. Not bushels. Names. <em>Hollis Wade</em> beside the Keep's own fields. Older names beside older fields, all the way back. Every harvest tallied against a tithed child, like a debt against a debtor.</p>
+<p>"I've kept these books for twenty years," says Thorne. "I still don't know what that column means. I only know it balances."</p>
+<div class="choices">
+  [[Look up at Nessa|B2A2_Audit_Rhyme]]
+</div>
+
+:: B2A2_Audit_Rhyme [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; Thorne's Audit</p>
+<h1>Behind the Paying</h1>
+<<npcChip "nessa-kestrel">>
+<<if $ledgerNessa === "warm">>
+  <p class="has-dropcap">Nessa has gone very quiet. She reaches past you and lays her hand flat on the page, over the names, the way you'd lay a hand on someone's shoulder. When she speaks it's almost gentle.</p>
+<<elseif $ledgerNessa === "guarded">>
+  <p class="has-dropcap">Nessa has the page angled to the lamp, and she's checking the totals under her breath. They come out right. She checks them again. They still come out right, and that seems to be the worst part.</p>
+<<else>>
+  <p class="has-dropcap">Nessa doesn't look at the ledger. She looks at you, hard, the way she looked at you on the first day in the Pavilion. Then she looks down, and her shoulders drop.</p>
+<</if>>
+<p>"It's the salt again, isn't it?" she says. "Someone's always paying behind the paying."</p>
+<p>And there it is. Ashmere ran on the past of its dead, and nobody saw the bill because it was paid in the dark. The Marches pay in sunlight, in bread and banners, and that's the cover. The tithe everyone mourns is the price everyone can see. Behind it is a second debt that nobody's been shown. The gold isn't grown. It's spent. You're standing in the account book of whatever's spending it.</p>
+<div class="callout-box is-success">Clue: Thorne's Tithe-Ledgers. Gaunt called the tithe early, and every field's gold is tallied against a tithed child.</div>
+<div class="choices">
+  [[Decide what to do with the ledgers|B2A2_Ledgers_Choice]]
+</div>
+
+:: B2A2_Ledgers_Choice [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Pillar Choice &middot; The Ledgers</p>
+<h1>What a Ledger Is For</h1>
+<p class="has-dropcap">Thorne closes the ledger and rests both hands on it. "I've shown you because I can't carry it any more," she says. "But think before you take it anywhere. What's in here could set Wyrmsfoot alight."</p>
+<p>Nessa says the commons have a right to know what their bread is paid with. Wren, who has been standing in the doorway the whole time without a word, says the commons will tear the town down. Thorne says a book like this is a lever, and a lever's no use if you throw it at a crowd.</p>
+<div class="choices">
+  <a data-passage="B2A2_Ledgers_Read"><span>Read them out in Wyrmsfoot square <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A2_Ledgers_Thorne"><span>Give them back to Thorne, as leverage against Gaunt <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A2_Ledgers_Keep"><span>Keep them, and say nothing yet <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+</div>
+
+:: B2A2_Ledgers_Read [nobr]
+<<set $inScene = true>>
+<<set $pillars.W3 = "read_aloud">>
+<<set $flags.ledgersChoice = "read_aloud">>
+<<set $factions.council = -2>>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<<set $fieldStatus.wyrmsfoot = "ashen">>
+<p class="passage-kicker">Pillar Choice &middot; The Ledgers</p>
+<h1>In the Square</h1>
+<p class="has-dropcap">You stand on the step of the market cross with the grey ledger open, and you read. Gaunt's order first. Then the second column, name by name, field by field. It takes a long time. Nobody leaves.</p>
+<p>When you close the book, nobody cheers. A woman drops the loaf she's carrying. A man spits on it. Then someone throws a stone at the hound-and-tower over the Council's hall, and someone else throws another, and by nightfall there's a crowd outside Gaunt's Keep that the gate guards can't count.</p>
+<p>In the morning the bread in Wyrmsfoot is grey. All of it, every stall. The Breath has come down the Hill in the night and settled in the lanes, and it doesn't lift.</p>
+<div class="callout-box">Pillar Choice: the ledgers read aloud. The Banner Council is Hostile. The commons lean your way. Wyrmsfoot is Ashen.</div>
+<div class="choices">
+  [[Walk back through a grey town|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A2_Ledgers_Thorne [nobr]
+<<set $inScene = true>>
+<<set $pillars.W3 = "given_thorne">>
+<<set $flags.ledgersChoice = "given_thorne">>
+<<run setup.domain.consumeItem(State.variables, "thorne-ledgers")>>
+<<run setup.domain.adjustFaction(State.variables, "council", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "aveline-thorne", "Holds her ledgers over Gaunt now. A quiet ally, if you need one.")>>
+<p class="passage-kicker">Pillar Choice &middot; The Ledgers</p>
+<h1>A Lever</h1>
+<p class="has-dropcap">You push the ledger back across the table to her. Thorne looks at it for a long moment, and then at you. "You trust me with this," she says. It isn't quite a question.</p>
+<p>Within the week, two of the lesser barons stop sitting at Gaunt's end of the Council table. Then a third. Nobody says why. Thorne passes you on the Keep stair and doesn't stop, but she touches two fingers to her ink-stained cuff as she goes by, the way a clerk marks a line as checked.</p>
+<p>Gaunt still has the Marshal's chair. He just has fewer people standing behind it.</p>
+<div class="callout-box">Pillar Choice: the ledgers given to Thorne. The Banner Council splits away from Gaunt.</div>
+<div class="choices">
+  [[Ride back down to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A2_Ledgers_Keep [nobr]
+<<set $inScene = true>>
+<<set $pillars.W3 = "kept">>
+<<set $flags.ledgersChoice = "kept">>
+<p class="passage-kicker">Pillar Choice &middot; The Ledgers</p>
+<h1>A Card Held Back</h1>
+<p class="has-dropcap">You wrap the ledger in oilcloth and put it under your arm. Thorne doesn't argue. "Somebody has to hold it until it's worth more than a riot," she says. "Just don't let Gaunt know you have it."</p>
+<p>Nessa sews it into the lining of a pavilion cushion that night, muttering about the quality of baronial calfskin. Wren watches her do it and says, "You're a strange lot, Knights." You think she might mean it kindly.</p>
+<p>Outside, Wyrmsfoot goes on with its tourney, cheering and betting and eating its golden bread, and knows nothing at all.</p>
+<div class="callout-box">Pillar Choice: the ledgers kept. Nothing changes yet. It will.</div>
+<div class="choices">
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>

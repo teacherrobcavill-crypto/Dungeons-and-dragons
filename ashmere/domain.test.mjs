@@ -192,3 +192,35 @@ describe("Book 2 Act II: Ashen exposure and Gilt-grain", () => {
     assert.equal(domain.isWeatheredBattle(s), false);
   });
 });
+
+describe("Book 2 Act II storylet gates", () => {
+  const ids = (v, d) => domain.getAvailableStorylets(v, d).map((s) => s.id);
+
+  it("opens the Flashpoint only after both Core Leads, and the Trial only after the Flashpoint", () => {
+    const v = domain.applyBook2Start(domain.createInitialState());
+    v.act = 2;
+    assert.ok(ids(v, "greenwood").includes("b2a2_lead_backpaths"));
+    assert.ok(ids(v, "gaunts-keep").includes("b2a2_lead_audit"));
+    assert.ok(ids(v, "granary-mill").includes("b2a2_chaff_devil"));
+    assert.ok(!ids(v, "tithe-stone-shrine").includes("b2a2_flashpoint"));
+    assert.ok(!ids(v, "tourney-ground").includes("b2a2_trial"));
+
+    v.flags.auditComplete = true;
+    assert.ok(!ids(v, "tithe-stone-shrine").includes("b2a2_flashpoint"));
+    v.flags.backPathsComplete = true;
+    assert.ok(ids(v, "tithe-stone-shrine").includes("b2a2_flashpoint"));
+    assert.ok(!ids(v, "tourney-ground").includes("b2a2_trial"));
+
+    v.flags.act2FlashpointChoice = "back_ambry";
+    assert.ok(!ids(v, "tithe-stone-shrine").includes("b2a2_flashpoint"));
+    assert.ok(ids(v, "tourney-ground").includes("b2a2_trial"));
+    v.flags.trialOutcome = "lost";
+    assert.ok(!ids(v, "tourney-ground").includes("b2a2_trial"));
+  });
+
+  it("clamps Gilt-grain between 0 and 9", () => {
+    const v = domain.applyBook2Start(domain.createInitialState());
+    assert.equal(domain.adjustGiltGrain(v, -3), 0);
+    assert.equal(domain.adjustGiltGrain(v, 20), 9);
+  });
+});

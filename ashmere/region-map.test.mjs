@@ -60,3 +60,24 @@ describe("Region Map inspector & SVG module", () => {
     assert.equal(act4.lockText, "The way back is sealed.");
   });
 });
+
+describe("Book 2 Act II map", () => {
+  it("opens the three barred spokes from Act II and keeps Pip's Hideout hidden until The Back Paths", () => {
+    const v = domain.applyBook2Start(domain.createInitialState());
+    v.inScene = false;
+    assert.equal(regionMap.getMapInspectorModel(v, "gaunts-keep", domain).canTravel, false);
+    assert.ok(!regionMap.getVisibleDistrictIds(v, domain).includes("pips-hideout"));
+
+    v.act = 2;
+    for (const id of ["gaunts-keep", "tourney-ground", "granary-mill"]) {
+      assert.equal(regionMap.getMapInspectorModel(v, id, domain).canTravel, true, id);
+    }
+    assert.ok(!regionMap.getVisibleDistrictIds(v, domain).includes("pips-hideout"));
+
+    v.flags.backPathsComplete = true;
+    assert.ok(regionMap.getVisibleDistrictIds(v, domain).includes("pips-hideout"));
+    const hideout = regionMap.getMapInspectorModel(v, "pips-hideout", domain);
+    assert.equal(hideout.canTravel, true);
+    assert.equal(hideout.metaText, "Outside the greying");
+  });
+});

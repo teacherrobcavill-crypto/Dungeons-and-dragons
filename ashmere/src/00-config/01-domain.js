@@ -113,7 +113,9 @@
 
     // ---- Book 2: The Wyrmtithe Marches ----
     // No Ward Lanterns here: each district carries a Field Status instead
-    // (gilded / greying / ashen). `barred` holds the map's lock line while a spoke is shut.
+    // (gilded / greying / ashen). `barred` holds the map's lock line while a spoke is shut;
+    // `openFromAct` lifts the bar from that Act on. `hiddenUntilFlag` keeps a spoke off the
+    // map until that $flags key is set; `noField` districts sit outside the greying.
     "wyrmsfoot": {
       id: "wyrmsfoot",
       book: "book2",
@@ -131,11 +133,12 @@
       id: "gaunts-keep",
       book: "book2",
       name: "Gaunt's Keep",
-      passage: null,
+      passage: "Hub_GauntsKeep",
       art: "assets/art/wyrmtithe/districts/gaunts-keep.webp",
       bed: "bed-wyrms-breath",
       defaultField: "gilded",
       barred: "The Knight has no cause to let you in — not yet.",
+      openFromAct: 2,
       x: 78,
       y: 52,
       connections: [],
@@ -145,11 +148,12 @@
       id: "tourney-ground",
       book: "book2",
       name: "The Tourney Ground",
-      passage: null,
+      passage: "Hub_TourneyGround",
       art: "assets/art/wyrmtithe/districts/tourney-ground.webp",
       bed: "bed-wyrms-breath",
       defaultField: "gilded",
       barred: "Way barred.",
+      openFromAct: 2,
       x: 262,
       y: 52,
       connections: [],
@@ -178,7 +182,7 @@
       defaultField: "gilded",
       x: 62,
       y: 150,
-      connections: [],
+      connections: ["pips-hideout"],
       rumor: "The hunt went in at dawn. Nothing it wanted has come out."
     },
     "old-harrow-manor": {
@@ -198,15 +202,30 @@
       id: "granary-mill",
       book: "book2",
       name: "The Granary-Mill",
-      passage: null,
+      passage: "Hub_GranaryMill",
       art: "assets/art/wyrmtithe/districts/granary-mill.webp",
       bed: "bed-wyrms-breath",
       defaultField: "gilded",
       barred: "Way barred.",
+      openFromAct: 2,
       x: 236,
       y: 232,
       connections: [],
       rumor: "The millstones turn day and night, and the sacks come out gold."
+    },
+    "pips-hideout": {
+      id: "pips-hideout",
+      book: "book2",
+      name: "Pip's Hideout",
+      passage: "Hub_PipsHideout",
+      art: "assets/art/wyrmtithe/districts/pips-hideout.webp",
+      bed: "bed-greenwood",
+      noField: true,
+      hiddenUntilFlag: "backPathsComplete",
+      x: 40,
+      y: 214,
+      connections: [],
+      rumor: "A charcoal-burner's hut deep in the Greenwood, where the gold never reached."
     }
   };
 
@@ -227,7 +246,8 @@
     "tithe-stone-shrine",
     "greenwood",
     "old-harrow-manor",
-    "granary-mill"
+    "granary-mill",
+    "pips-hideout"
   ];
 
   var BOOKS = {
@@ -306,6 +326,30 @@
       faction: "The Hedge-Brethren",
       portrait: "assets/art/wyrmtithe/portraits/wren-ashby.webp",
       defaultNote: "Poacher, nineteen. Elder sister of the named child. Not telling you where he is."
+    },
+    "aveline-thorne": {
+      name: "Baroness Aveline Thorne",
+      faction: "The Banner Council",
+      portrait: "assets/art/wyrmtithe/portraits/aveline-thorne.webp",
+      defaultNote: "Keeps the Council's tithe-ledgers at Gaunt's Keep. Counts everything twice."
+    },
+    "cassian-dray": {
+      name: "Lector Cassian Dray",
+      faction: "The Ring Chapter",
+      portrait: "assets/art/wyrmtithe/portraits/cassian-dray.webp",
+      defaultNote: "Preaches that the greying means the Hill wants a double tithe."
+    },
+    "old-moll-tanner": {
+      name: "Old Moll Tanner",
+      faction: "The Hedge-Brethren",
+      portrait: "assets/art/wyrmtithe/portraits/old-moll-tanner.webp",
+      defaultNote: "Runs the Brethren's escape paths out of the Marches. Feeds everyone."
+    },
+    "ned-corrigan": {
+      name: "Ned Corrigan",
+      faction: "The Hedge-Brethren",
+      portrait: "assets/art/wyrmtithe/portraits/ned-corrigan.webp",
+      defaultNote: "His daughter's name is on the Stone. He wants the granaries burned."
     }
   };
 
@@ -358,6 +402,18 @@
     "falcon-jesses": {
       name: "Brass Falcon's Jesses",
       note: "Red leather tags stamped with Gaunt's hound-and-tower. The bird came down where the gold goes grey."
+    },
+    "thorne-ledgers": {
+      name: "Thorne's Tithe-Ledgers",
+      note: "Two columns to a page: each field's gold, and beside it, the name of a tithed child."
+    },
+    "listsmans-wax-seal": {
+      name: "Listsman's Wax-Seal",
+      note: "The tourney clerk's seal, lifted off the short-counted betting-books."
+    },
+    "millstone-shard": {
+      name: "Millstone Shard",
+      note: "A chip of the Granary-Mill's runner-stone. Plain grey grit, with no gold in it at all."
     }
   };
 
@@ -431,6 +487,7 @@
     var fieldStatus = {};
     for (var f = 0; f < DISTRICT_ORDER_BOOK2.length; f++) {
       var fid = DISTRICT_ORDER_BOOK2[f];
+      if (DISTRICTS[fid].noField) continue;
       fieldStatus[fid] = DISTRICTS[fid].defaultField || "gilded";
     }
 
@@ -594,6 +651,18 @@
       seat: "Ashmere's Relieved Auditor",
       merge: "Ashmere's Fog-Remembered"
     }[ending] || "Ashmere's Seal-Bearer";
+  }
+
+  // Book 2 Gilt-grain: traded, burned or eaten; clamped 0..9. Spending it never moves Field Status.
+  function adjustGiltGrain(v, delta) {
+    v.giltGrain = clamp((v.giltGrain || 0) + delta, 0, 9);
+    return v.giltGrain;
+  }
+
+  // Book 2 Act II: the Flashpoint opens once both Core Leads (the audit, The Back Paths) are done.
+  function isB2Act2FlashpointReady(v) {
+    var fl = (v && v.flags) || {};
+    return Boolean(fl.auditComplete && fl.backPathsComplete);
   }
 
   // Book 2 Ashen exposure: a fight in an Ashen district with no Gilt-grain starts weathered.
@@ -796,6 +865,107 @@
       rumor: "Something walks the Old Harrow fields at dusk, and the stubble greys behind it.",
       isAvailable: function (v) {
         return b2Flag(v, "book2FlashpointFired") && !(v.pillars && v.pillars.W2);
+      }
+    },
+    // ---- Book 2 Act II: Two Knights ----
+    {
+      id: "b2a2_lead_backpaths",
+      act: 2,
+      district: "greenwood",
+      passage: "B2A2_BackPaths_Start",
+      choiceText: "Let Wren take you up the back paths",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Wren keeps looking toward the deep wood, where the paths go.",
+      isAvailable: function (v) {
+        return v.book === "book2" && !b2Flag(v, "backPathsComplete");
+      }
+    },
+    {
+      id: "b2a2_lead_audit",
+      act: 2,
+      district: "gaunts-keep",
+      passage: "B2A2_Audit_Start",
+      choiceText: "Ask for Baroness Thorne and her tithe-ledgers",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Baroness Thorne keeps the Council's ledgers in the Keep's counting-room.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "auditComplete");
+      }
+    },
+    {
+      id: "b2a2_chaff_devil",
+      act: 2,
+      district: "granary-mill",
+      passage: "B2A2_Chaff_Start",
+      choiceText: "Go and see what's boiling up out of the threshing-floor",
+      tag: "Optional",
+      rumor: "Something is spinning in the golden chaff at the Mill, and it won't settle.",
+      isAvailable: function (v) {
+        return !(v.flags && v.flags.chaffDevilOutcome);
+      }
+    },
+    {
+      id: "b2a2_side_bushel",
+      act: 2,
+      district: "granary-mill",
+      passage: "B2A2_Bushel_Start",
+      choiceText: "Answer the old woman beckoning from behind the weigh-house",
+      tag: "Side Quest",
+      rumor: "Old Moll Tanner wants a word, out of sight of the weigh-house.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a2_side_bushel");
+      }
+    },
+    {
+      id: "b2a2_prelims",
+      act: 2,
+      district: "tourney-ground",
+      passage: "B2A2_Prelims_Start",
+      choiceText: "Take your turn in the preliminary lists",
+      tag: "Optional",
+      rumor: "Gaunt's retainers are testing all comers in the lists before the Trial.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a2_prelims") && !(v.flags && v.flags.trialOutcome);
+      }
+    },
+    {
+      id: "b2a2_side_tiltyard",
+      act: 2,
+      district: "tourney-ground",
+      passage: "B2A2_TiltYard_Start",
+      choiceText: "Look into the betting-books that don't add up",
+      tag: "Side Quest",
+      rumor: "The tourney's betting-books come up short every evening.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a2_side_tiltyard");
+      }
+    },
+    {
+      id: "b2a2_flashpoint",
+      act: 2,
+      district: "tithe-stone-shrine",
+      passage: "B2A2_Naming",
+      choiceText: "Push through the crowd at the Tithe-Stone",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "Lector Dray is calling the Chapter to the Stone. He says the Hill wants a second name.",
+      isAvailable: function (v) {
+        return isB2Act2FlashpointReady(v) && !(v.flags && v.flags.act2FlashpointChoice);
+      }
+    },
+    {
+      id: "b2a2_trial",
+      act: 2,
+      district: "tourney-ground",
+      passage: "B2A2_Trial_Approach",
+      choiceText: "Ride out to answer the Trial of Two Knights",
+      tag: "Advances to Act III",
+      isBottleneck: true,
+      rumor: "The lists are ready. The Grey Knight is waiting at the far end.",
+      isAvailable: function (v) {
+        return Boolean(v.flags && v.flags.act2FlashpointChoice) && !v.flags.trialOutcome;
       }
     },
     {
@@ -1520,6 +1690,8 @@
     reconciliationMarkName: reconciliationMarkName,
     fieldStatusLabel: fieldStatusLabel,
     isWeatheredBattle: isWeatheredBattle,
+    adjustGiltGrain: adjustGiltGrain,
+    isB2Act2FlashpointReady: isB2Act2FlashpointReady,
     fieldStatusMood: fieldStatusMood,
     NPCS: NPCS,
     ITEMS: ITEMS,

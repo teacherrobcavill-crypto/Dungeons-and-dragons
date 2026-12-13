@@ -67,7 +67,15 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Hub</p>
 <h1>Wyrmsfoot</h1>
 <<districtBanner "wyrmsfoot">>
-<<if $flags.book2FlashpointFired>>
+<<if $act >= 2 && $fieldStatus.wyrmsfoot === "ashen">>
+  <p class="has-dropcap">The tourney pennons still fly, but the town under them has gone the colour of cold porridge. The bread on the stalls is grey-crusted. People queue at the bakers anyway, and pay double, and look at you as you pass as if you'd done it. In a way, you did. You read the ledgers out.</p>
+  <p>The Wyrm's Breath has crept down off the Hill. It hangs in the lanes at knee height, and it gets into your chest.</p>
+<<elseif $act >= 2 && $flags.trialOutcome>>
+  <p class="has-dropcap">The tourney's over, and the town is taking down its pennons. Up on the Hill, the smoke-ring is wider than it was. Everyone has noticed. Nobody says so.</p>
+<<elseif $act >= 2>>
+  <p class="has-dropcap">Wyrmsfoot is a tourney town now: pennons on every gable, bookmakers on every corner, and squires running errands at a dead sprint. It ought to be merry. Under the bunting the gold on the rooftops has a grey edge to it, like a coin that's been handled too much.</p>
+  <p>Two names are on everyone's lips, and one of them is yours.</p>
+<<elseif $flags.book2FlashpointFired>>
   <p class="has-dropcap">The bunting is still up, but somebody has cut half of it down, and the rest hangs in ragged loops over the market cross. Golden crusts lie trodden into the cobbles. Shutters are closed at midday. When you pass, people stop talking, and they start again behind you, lower.</p>
   <p>Up the slope, the Hill sits in its ring of smoke, patient as a creditor. Tithe Day hasn't moved. Everybody here can count.</p>
 <<elseif _first>>
@@ -79,6 +87,9 @@
   <p class="has-dropcap">The festival goes on, bright as brass. Children chase each other through the bunting. A baker presses a golden roll into your hand and won't take a coin. "For the Knight," she says, and doesn't quite meet your eye.</p>
 <</if>>
 <<mapTrigger>>
+<<if $act >= 2 && $fieldStatus.wyrmsfoot === "ashen" && $giltGrain <= 0>>
+  <div class="callout-box is-fail">The Wyrm's Breath weighs on you here. With no Gilt-grain, any fight in Wyrmsfoot starts weathered.</div>
+<</if>>
 <div class="choices">
   <<hubStorylets "wyrmsfoot">>
   [[Duck into the Pavilion for a word with Nessa|B2A1_Pavilion_Rest]]
@@ -87,9 +98,15 @@
 :: B2A1_Pavilion_Rest [nobr]
 <<set $inScene = true>>
 <<set _core = setup.domain.getB2Act1CoreCount(State.variables)>>
-<p class="passage-kicker">Act I &middot; The Tithe-Knight's Pavilion</p>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Tithe-Knight's Pavilion</p>
 <h1>The Buttercup Tent</h1>
-<<if $flags.book2FlashpointFired>>
+<<if $act >= 2 && $flags.auditComplete>>
+  <p class="has-dropcap">Nessa has copied the second column out in her own hand, small and neat, and pinned it to the tent-pole where she can't help seeing it. She's stopped eating the bread. You notice she's stopped offering it to you.</p>
+  <p>"Every harvest, a name," she says. "I keep thinking about the ones at the top. The old ones. Whatever they were paying, it's running out." She pours your tea. "That's why it's faster. Isn't it."</p>
+<<elseif $act >= 2>>
+  <p class="has-dropcap">Nessa has the tithe-rolls spread across the trestle, weighed down with cups. She doesn't look up when you come in. "Four years," she says. "The Stone says four, and the Council says seven, and somebody's lying. The ledgers will be at the Keep. Thorne keeps them, they say. A baroness who counts."</p>
+  <p>She finally looks up. "And Wren keeps watching the trees. You might ask her what she's waiting to show you."</p>
+<<elseif $flags.book2FlashpointFired>>
   <p class="has-dropcap">Nessa has tied the pavilion flaps shut. Somebody threw a crust at the silk this morning, she says, and she's not having it. She pours you something hot and sits across from you with her elbows on the table.</p>
   <p>"Funny town," she says. "Loves you on Monday. Wants a child walked up a hill on Tuesday. And all of it gold." She pushes a roll round her plate. "Ashmere paid in the dark. This lot pay in daylight and call it a party."</p>
 <<elseif _core === 0>>
@@ -108,7 +125,11 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>The Greenwood</h1>
 <<districtBanner "greenwood">>
-<<if _first>>
+<<if $act >= 2 && $flags.backPathsComplete>>
+  <p class="has-dropcap">Wren walks the Greenwood differently now. She points out the back paths as you go, the way you'd show someone where you keep the spare key. Deep in the trees, off to the west, a thread of woodsmoke goes up from the hollow.</p>
+<<elseif $act >= 2>>
+  <p class="has-dropcap">Gaunt's road patrols are working the wood edge now, in pairs, with a clockwork hound clicking at their heels. Wren watches them through the leaves with her jaw set. Then she looks at you for a long moment, as if weighing something.</p>
+<<elseif _first>>
   <p class="has-dropcap">The Greenwood starts all at once, at the edge of the last golden field, as if the trees had agreed on a line and kept to it. Under the leaves it's green and cool and full of small noises. Somewhere ahead a horn sounds, two short notes, and then doesn't sound again.</p>
   <p>There are snares here if you know how to look: a loop of twine at ankle height, a bent sapling, a scatter of grain to bait something. Somebody lives in this wood, and somebody doesn't want visitors.</p>
 <<elseif $flags.book2CoreLeadWrenDone>>
@@ -127,7 +148,11 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>The Tithe-Stone Shrine</h1>
 <<districtBanner "tithe-stone-shrine">>
-<<if _first>>
+<<if $act >= 2 && $flags.act2FlashpointChoice>>
+  <p class="has-dropcap">The Shrine is quieter after the naming. Ambry's novices keep a vigil at the foot of the Stone, and the last line on it is still empty. Somebody has laid a single golden loaf there. Nobody has eaten it.</p>
+<<elseif $act >= 2>>
+  <p class="has-dropcap">There are more people at the Shrine than there were. They stand in knots between the columns, listening to a tall priest in a black-edged robe. He's preaching from the steps of the Stone, and they're nodding along.</p>
+<<elseif _first>>
   <p class="has-dropcap">The Shrine is a ring of white columns on a rise east of town, open to the sky. In its centre stands the Tithe-Stone, taller than a man and pale as tallow. Names are cut into it in a long column, oldest at the top, worn almost smooth, newest at the bottom, still sharp.</p>
   <p>Grey-robed priests of the Ring Chapter move between the columns, sweeping and murmuring. Nobody here is celebrating. They're keeping a vigil.</p>
 <<else>>
@@ -144,13 +169,18 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>Old Harrow Manor</h1>
 <<districtBanner "old-harrow-manor">>
-<<if $flags.book2FlashpointFired>>
+<<if $act >= 2>>
+  <p class="has-dropcap">Old Harrow is quiet. The manor's shutters are nailed now, and the lane is empty. Where the Greyman fell the ground is still bare and white, and the wind blows across it without picking anything up.</p>
+<<elseif $flags.book2FlashpointFired>>
   <p class="has-dropcap">At dusk the stubble out here goes the colour of ash, and something moves in it that isn't the wind. Lamps burn in the manor's upper windows. Nobody comes out to light the gate.</p>
 <<elseif _first>>
   <p class="has-dropcap">Old Harrow was the first manor in the Marches, and its fields were the first to go gold. You can tell. Everywhere else the wheat shines. Here it's the colour of old straw, then of dust, and at the far edge, by the hedgerows, it's grey as cold hearth-ash. The grey is moving inward. It isn't fast, but you can see where it was last week.</p>
   <p>The manor house watches it from the hill, all shut windows.</p>
 <<else>>
   <p class="has-dropcap">A dry wind combs the grey stubble. Chaff lifts and turns and settles, as if the field were breathing out.</p>
+<</if>>
+<<if $act >= 2 && $fieldStatus["old-harrow-manor"] === "ashen" && $giltGrain <= 0>>
+  <div class="callout-box is-fail">The Wyrm's Breath weighs on you here. With no Gilt-grain, any fight at Old Harrow starts weathered.</div>
 <</if>>
 <<mapTrigger>>
 <div class="choices">

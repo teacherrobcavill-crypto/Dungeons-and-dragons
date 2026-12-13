@@ -1,0 +1,231 @@
+:: B2A2_Chaff_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Granary-Mill</p>
+<h1>The Chaff-devil</h1>
+<p class="has-dropcap">Behind the barn, the chaff-heap from the golden threshing has stood up. It's a whirling column of husk and dust taller than a man, turning in a wind that moves nothing else, and it hisses like sand on glass. The millers are hiding in the weigh-house. One of them has a pitchfork, and is plainly hoping not to need it.</p>
+<p>"It came up out of the threshing this morning," the head miller whispers. "Gilt chaff, off the gold. It won't settle, and it won't leave, and it's had two of my lads' eyebrows already."</p>
+<p>The devil leans toward you. In the heart of it, among the gold, there are flecks of grey, like ash in a candle-flame. It doesn't look angry. It looks lost.</p>
+<div class="choices">
+  <<if setup.domain.evaluateCheck(State.variables, "insight", 5, "archivist").pass>>
+    <a data-passage="B2A2_Chaff_Calm"><span>Stand still and read what it wants <<checkTag "insight" 5 "archivist">></span></a>
+  <</if>>
+  <<if $giltGrain > 0>>
+    [[Offer it a handful of golden grain (1 Gilt-grain)|B2A2_Chaff_Offer]]
+  <</if>>
+  [[Disperse it before it hurts someone|B2A2_Chaff_Fight]]
+  [[Leave it spinning, for now|Hub_GranaryMill]]
+</div>
+
+:: B2A2_Chaff_Calm [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 5, "archivist")>>
+<<set $flags.chaffDevilOutcome = "calmed">>
+<<set $flags.recruitedChaffDevil = true>>
+<<set $fieldStatus["granary-mill"] = "greying">>
+<<run setup.battle.recruit("book2:chaff-devil", { scaleToMedian: true, minLevel: 8 })>>
+<p class="passage-kicker">Act II &middot; The Granary-Mill</p>
+<h1>What It Wants</h1>
+<<if _chk.lens>>
+  <p class="has-dropcap">You read it like a column of figures. It isn't attacking. It's spinning round something that's missing: a field it was cut from, an old harvest gone grey.</p>
+<<else>>
+  <p class="has-dropcap">You stand very still and watch until you see the pattern. It isn't attacking. It's circling, the way a dog circles a place where someone used to sit.</p>
+<</if>>
+<p>You hold out your hand, palm up and empty. The devil slows. It leans down to you, and the hiss goes soft, and a little whirl of husk curls round your wrist like a cat's tail. When you walk away from the barn, it comes with you.</p>
+<p>Behind you, the stacked sacks in the barn have a grey bloom on them that wasn't there this morning.</p>
+<div class="callout-box is-success">The Chaff-devil has joined your squad. The Granary-Mill is Greying.</div>
+<div class="choices">
+  [[Walk back round to the mill-yard|Hub_GranaryMill]]
+</div>
+
+:: B2A2_Chaff_Offer [nobr]
+<<set $inScene = true>>
+<<run setup.domain.adjustGiltGrain(State.variables, -1)>>
+<<set $flags.chaffDevilOutcome = "calmed">>
+<<set $flags.recruitedChaffDevil = true>>
+<<set $fieldStatus["granary-mill"] = "greying">>
+<<run setup.battle.recruit("book2:chaff-devil", { scaleToMedian: true, minLevel: 8 })>>
+<p class="passage-kicker">Act II &middot; The Granary-Mill</p>
+<h1>A Handful of Gold</h1>
+<p class="has-dropcap">You break open a golden loaf and scatter the crumbs on the threshing-floor. The devil drops on them like a hawk. It spins them up into itself, gold into gold, and for a moment it burns so bright the millers cover their eyes.</p>
+<p>Then it settles. It's smaller now, and quieter, and it noses along the floor after you like a dog that's been fed. When you go, it goes with you.</p>
+<p>The head miller watches it leave, then looks at the empty floor where the crumbs were. "Feeds on it," he says slowly. "Feeds on the gold. Then what's the gold, Knight?" You don't have an answer for him yet.</p>
+<div class="callout-box is-success">-1 Gilt-grain. The Chaff-devil has joined your squad. The Granary-Mill is Greying.</div>
+<div class="choices">
+  [[Walk back round to the mill-yard|Hub_GranaryMill]]
+</div>
+
+:: B2A2_Chaff_Fight [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Granary-Mill</p>
+<h1>Gale in the Barn</h1>
+<p class="has-dropcap">You step in, and the devil screams like a kettle and tears loose. The chaff-heap goes up in a golden gale, and the whole barn fills with stinging, blinding dust.</p>
+<<battleEncounter "book2:chaff-devil-dispersal" "B2A2_Chaff_Dispersed" "B2A2_Chaff_Retry" 1 "chaff_gale">>
+
+:: B2A2_Chaff_Retry [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Granary-Mill</p>
+<h1>Blown Out</h1>
+<p class="has-dropcap">The gale throws you out through the barn door and into the millpond. You come up spitting golden husk. The devil spins back to its heap and goes on turning, quite calm again, as if nothing had happened.</p>
+<p>The head miller hands you a sack to dry your face on. It's the wrong thing to dry your face on. You're gold to the eyebrows now.</p>
+<div class="choices">
+  [[Go back in|B2A2_Chaff_Fight]]
+  [[Leave it be for now|Hub_GranaryMill]]
+</div>
+
+:: B2A2_Chaff_Dispersed [nobr]
+<<set $inScene = true>>
+<<set $flags.chaffDevilOutcome = "dispersed">>
+<<set $fieldStatus["granary-mill"] = "greying">>
+<<run setup.domain.adjustGiltGrain(State.variables, 2)>>
+<p class="passage-kicker">Act II &middot; The Granary-Mill</p>
+<h1>Settled</h1>
+<p class="has-dropcap">The devil comes apart all at once, with a sound like a long breath let out. Husk rains down over the barn in a golden drizzle, and then there's nothing but a heap of chaff on the floor, still and ordinary.</p>
+<p>The millers come out of the weigh-house cheering. They press two sacks of golden flour on you, the best in the barn, and won't hear a word against it.</p>
+<p>Later, when you look back from the road, there's a grey bloom on the stacked sacks that wasn't there this morning. And in the swept-up heap of chaff, among the gold, there are a lot of grey flecks.</p>
+<div class="callout-box is-success">+2 Gilt-grain. The Chaff-devil is gone. The Granary-Mill is Greying.</div>
+<div class="choices">
+  [[Walk back round to the mill-yard|Hub_GranaryMill]]
+</div>
+
+:: B2A2_Prelims_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Tourney Ground</p>
+<h1>The Preliminary Lists</h1>
+<p class="has-dropcap">Before any Trial, the old custom goes, the Tithe-Knight's claim is tested in the lists. Gaunt has kept the custom with enthusiasm. Three of his household retainers are waiting at the tilt-barrier, and behind them a jointed brass knight on a clockwork frame, its visor a grille of polished bars, cranks its sword arm up and down.</p>
+<<if $pillars.W1 === "custody">>
+  <p>Up in the Marshal's box, the Ashbys sit between their guards and watch you. Gaunt leans over to say something to them, smiling, and the mother looks away.</p>
+<</if>>
+<p>The stands are packed. The noon sun is hard and gold on the sand. A herald calls your name, and then the name of the Lord Marshal's champion of the lists, and the crowd stamps on the boards.</p>
+<div class="choices">
+  [[Ride out|B2A2_Prelims_Fight]]
+  [[Not today|Hub_TourneyGround]]
+</div>
+
+:: B2A2_Prelims_Fight [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Tourney Ground</p>
+<h1>Gilded Noon</h1>
+<p class="has-dropcap">The retainers come at you on foot, shields locked. The brass knight walks behind them, slow and certain, its mainspring ticking louder with every step.</p>
+<<battleEncounter "book2:tourney-prelims" "B2A2_Prelims_Won" "B2A2_Prelims_Lost" 1 "gilded_noon">>
+
+:: B2A2_Prelims_Lost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Tourney Ground</p>
+<h1>Unhorsed</h1>
+<p class="has-dropcap">You end up on your back in the sand with a brass sword resting on your breastplate. The stands groan, and then, from somewhere at the back, somebody starts clapping anyway. A few others join in.</p>
+<p>"Prelims," says the herald, not unkindly, helping you up. "Nobody holds the prelims against a knight. The Trial's another thing."</p>
+<div class="choices">
+  [[Ask for another pass|B2A2_Prelims_Fight]]
+  [[Walk off the sand|Hub_TourneyGround]]
+</div>
+
+:: B2A2_Prelims_Won [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.b2a2_prelims = true>>
+<<run setup.domain.adjustGiltGrain(State.variables, 1)>>
+<p class="passage-kicker">Act II &middot; The Tourney Ground</p>
+<h1>The Lists Are Yours</h1>
+<p class="has-dropcap">The brass knight's mainspring winds down with a long falling whine, and it sits in the sand like a dropped toy. The last retainer raises his shield and yields. The stands come to their feet.</p>
+<p>A purse of gold-wheat is tossed down from the stands, then another, and then a woman in a baker's apron throws a whole loaf. You catch it. The cheer doubles. Across the lists, the flaps of the grey pavilion haven't moved once the whole time.</p>
+<div class="callout-box is-success">+1 Gilt-grain. The prelims are yours.</div>
+<div class="choices">
+  [[Walk off the sand|Hub_TourneyGround]]
+</div>
+
+:: B2A2_TiltYard_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "ned-corrigan")>>
+<p class="passage-kicker">Side Quest &middot; The Tilt-Yard Ledger</p>
+<h1>Short by Silver</h1>
+<<npcChip "ned-corrigan">>
+<p class="has-dropcap">The tourney clerk has been short in his betting-books every night for a week, a few silver at a time. He's terrified Gaunt will think it's him. It takes you an evening of watching the bookmakers' boards to see who it really is: a big, quiet man in a farmer's smock who places small bets and never collects.</p>
+<p>He doesn't run when you sit down beside him. "Ned Corrigan," he says. "My girl's name is on the Stone. Eleven years up." He doesn't look at you. "We skim the books, aye. Every penny goes on wagons. Wagons get families out of the Marches before their child is named. Arrest me if you like."</p>
+<div class="choices">
+  [[Square the books quietly so nobody looks for him|B2A2_TiltYard_Quiet]]
+  [[Expose the skimming to the tourney clerk|B2A2_TiltYard_Expose]]
+</div>
+
+:: B2A2_TiltYard_Quiet [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.b2a2_side_tiltyard = true>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "resolve")>>
+<<run setup.domain.gainItem(State.variables, "listsmans-wax-seal")>>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<p class="passage-kicker">Side Quest &middot; The Tilt-Yard Ledger</p>
+<h1>A Clean Book</h1>
+<p class="has-dropcap">You sit up with the clerk that night and go through his books line by line. By dawn there's a ruled-off loss marked <em>wagers void, rain</em>, and a clerk who'll swear he made it himself. Nobody will ever look past it.</p>
+<p>Ned finds you at the barrier the next day. He doesn't thank you. He just presses a lump of red wax into your hand, the clerk's spare seal, lifted off the books the first night. "So you'll know us," he says. "If you ever need a wagon."</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Resolve is already at its peak. Key Item: Listsman's Wax-Seal. The Hedge-Brethren remember.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Resolve. Key Item: Listsman's Wax-Seal. The Hedge-Brethren remember.</div>
+<</if>>
+<div class="choices">
+  [[Back to the lists|Hub_TourneyGround]]
+</div>
+
+:: B2A2_TiltYard_Expose [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.b2a2_side_tiltyard = true>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "resolve")>>
+<<run setup.domain.gainItem(State.variables, "listsmans-wax-seal")>>
+<<run setup.domain.adjustFaction(State.variables, "council", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "brethren", -1)>>
+<p class="passage-kicker">Side Quest &middot; The Tilt-Yard Ledger</p>
+<h1>Square Dealing</h1>
+<p class="has-dropcap">You take it to the clerk. The bets are struck off and the books balanced, and the clerk, weak with relief, gives you his spare seal for your trouble. Ned's people are barred from the betting-boards for the rest of the tourney. Nobody is arrested. You make sure of that much.</p>
+<p>Ned doesn't argue. He just looks at you, a long, flat, tired look. "There's a family in the Lowfold won't get their wagon now," he says. "I hope you sleep, Knight." Then he walks away through the crowd and doesn't look back.</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Resolve is already at its peak. Key Item: Listsman's Wax-Seal. The Banner Council approves. The Hedge-Brethren do not.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Resolve. Key Item: Listsman's Wax-Seal. The Banner Council approves. The Hedge-Brethren do not.</div>
+<</if>>
+<div class="choices">
+  [[Back to the lists|Hub_TourneyGround]]
+</div>
+
+:: B2A2_Bushel_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "old-moll-tanner")>>
+<p class="passage-kicker">Side Quest &middot; The Uncounted Bushel</p>
+<h1>Mountain Oats</h1>
+<<npcChip "old-moll-tanner">>
+<p class="has-dropcap">Old Moll Tanner is a round, brown, wrinkled woman with a pipe in her teeth and flour to the elbows, and she has a handcart full of sacks behind the weigh-house. She opens one. Oats. Grey-brown, plain and lumpy, with no shine to them at all.</p>
+<p>"Mountain oats," she says. "Grown up past the Hill's shadow, where the gold doesn't reach. Every sack that goes through the Mill gets weighed and tithed and turned to golden flour. These mustn't be." She taps the cart. "There's children I feed that I'll not have eating the gold. I don't know what's in it, Knight. I only know I don't like it."</p>
+<p>The weigh-house door is in plain sight of the cart, and Gaunt's tithe-men are in it.</p>
+<div class="choices">
+  <a data-passage="B2A2_Bushel_Run"><span>Take the handles and walk the cart past them <<checkTag "grit" 5 "ex-warden">></span></a>
+</div>
+
+:: B2A2_Bushel_Run [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "grit", 5, "ex-warden")>>
+<<set $leadsDone.b2a2_side_bushel = true>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "grit")>>
+<<run setup.domain.gainItem(State.variables, "millstone-shard")>>
+<p class="passage-kicker">Side Quest &middot; The Uncounted Bushel</p>
+<h1>Past the Weigh-House</h1>
+<<if _chk.lens>>
+  <p class="has-dropcap">You've walked contraband past better guards than these. You pull the cart straight past the weigh-house door at a steady plod, nod to the tithe-men like you've a right to be there, and they nod back.</p>
+<<elseif _chk.pass>>
+  <p class="has-dropcap">The cart is heavier than it looks. You haul it past the weigh-house door at a walk, without hurrying, sweat running down your back. A tithe-man looks up. Then down again. Nobody questions a Knight with a cart.</p>
+<<else>>
+  <p class="has-dropcap">A wheel sticks right outside the weigh-house door, and a tithe-man steps out to look. You put your shoulder to the cart and shove until something gives, and you're off down the lane before he finds his voice.</p>
+<</if>>
+<<if $flags.backPathsComplete>>
+  <p>You take the oats all the way up the back paths to the hollow. Pip helps you unload, complaining the whole time, and eats a handful raw.</p>
+<<else>>
+  <p>Moll's grandson meets you at the mill's edge with a mule and takes the sacks on from there, somewhere into the Greenwood you're not told about.</p>
+<</if>>
+<<if $pillars.W1 === "free">>
+  <p>One of the people waiting for the oats is a sunburnt farm woman you last saw in the Wyrmsfoot stocks. Mistress Ashby takes your hand in both of hers and doesn't say anything at all.</p>
+<</if>>
+<p>Moll gives you a chip of grey stone from her apron pocket. "Off the old runner-stone, before they gilded the Mill. Honest grit," she says.</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Grit is already at its peak. Key Item: Millstone Shard.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Grit. Key Item: Millstone Shard.</div>
+<</if>>
+<div class="choices">
+  [[Walk back to the mill-yard|Hub_GranaryMill]]
+</div>

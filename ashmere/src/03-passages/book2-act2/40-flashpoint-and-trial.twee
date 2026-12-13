@@ -1,0 +1,132 @@
+:: B2A2_Naming [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "cassian-dray")>>
+<p class="passage-kicker">Flashpoint &middot; The Tithe-Stone</p>
+<h1>A Second Name</h1>
+<<npcChip "cassian-dray">>
+<p class="has-dropcap">The whole Ring Chapter is at the Stone, and half of Wyrmsfoot behind it. Lector Cassian Dray stands on the plinth: tall, hollow-cheeked, his black-edged robe snapping in the wind. "The Hill was denied its child," he calls. "The fields grey. The Hill is owed. The Hill asks for <em>two</em>."</p>
+<p>He points to the Stone. Under the last name, fresh and black, there's a scorch-mark: the Hill's sign, they call it, the mark that comes before a naming. The crowd moans. Mother Ambry stands at the foot of the plinth with her hands knotted together, white to the knuckles.</p>
+<<if $pillars.W1 === "sanctuary">>
+  <p>Behind her, under the Ring's grey cloaks, the Ashbys stand close together. Ambry has put herself squarely between them and Dray, and she doesn't move.</p>
+<</if>>
+<p>Up close, the scorch-mark is wrong. Fire spreads. This was drawn, with a hot iron, in strokes. You can see where the iron was lifted and set down again.</p>
+<div class="choices">
+  <a data-passage="B2A2_Naming_Expose"><span>Climb up and show them the marks were made by hand <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A2_Naming_Suspend"><span>Stand with Ambry: no naming until the Trial is done <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A2_Naming_Warn"><span>Let the naming stand, and send word to the Hedge-Brethren <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+</div>
+
+:: B2A2_Naming_Expose [nobr]
+<<set $inScene = true>>
+<<set $pillars.W4 = "expose_rigging">>
+<<set $flags.act2FlashpointChoice = "expose_rigging">>
+<<run setup.domain.adjustFaction(State.variables, "chapter", 1)>>
+<<set $factions.council = -2>>
+<p class="passage-kicker">Flashpoint &middot; The Tithe-Stone</p>
+<h1>Strokes of an Iron</h1>
+<p class="has-dropcap">You climb the plinth past Dray and lay your thumb on the scorch-mark, and trace it. Lift, set down. Lift, set down. "The Hill didn't do this," you say. "A smith did. Look."</p>
+<p>They look. The novices crowd up first, and then the old priests, and one by one they put their fingers where yours was. Somebody finds the next mark up, on Hollis Wade's name, and it's the same.</p>
+<p>Dray says nothing at all. Half the Chapter turns their backs on him, and stands behind Ambry instead. That night, a rider goes up to the Keep at the gallop. The man who heats the irons, it turns out, wears the hound-and-tower.</p>
+<div class="callout-box">Pillar Choice: the rigging exposed. The Ring Chapter swings toward Ambry. The Banner Council is Hostile.</div>
+<div class="choices">
+  [[Leave the Shrine|Hub_TitheStoneShrine]]
+</div>
+
+:: B2A2_Naming_Suspend [nobr]
+<<set $inScene = true>>
+<<set $pillars.W4 = "back_ambry">>
+<<set $flags.act2FlashpointChoice = "back_ambry">>
+<<run setup.domain.adjustFaction(State.variables, "chapter", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "cassian-dray", "Sidelined until the Trial. He hasn't stopped preaching. He's only stopped being listened to.")>>
+<p class="passage-kicker">Flashpoint &middot; The Tithe-Stone</p>
+<h1>Until the Hill Has Judged</h1>
+<p class="has-dropcap">You go and stand beside Ambry. You don't say anything. You don't need to. The Tithe-Knight standing at the Keeper's shoulder says it for you.</p>
+<p>Ambry lifts her chin. "There are two knights in the Marches," she says, and her voice carries further than you'd think. "Until the Trial says which the Hill sent, the Stone names no one. No one." Dray opens his mouth. The oldest priests in the Chapter turn and look at him, and he closes it again.</p>
+<p>The crowd goes home slowly, muttering, cheated of something it didn't really want. Ambry sits down on the plinth step afterward and puts her face in her hands for a while.</p>
+<div class="callout-box">Pillar Choice: the naming suspended until the Trial. Ambry holds the Chapter. Dray is sidelined.</div>
+<div class="choices">
+  [[Leave the Shrine|Hub_TitheStoneShrine]]
+</div>
+
+:: B2A2_Naming_Warn [nobr]
+<<set $inScene = true>>
+<<set $pillars.W4 = "warn_brethren">>
+<<set $flags.act2FlashpointChoice = "warn_brethren">>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<p class="passage-kicker">Flashpoint &middot; The Tithe-Stone</p>
+<h1>A Name, and an Empty House</h1>
+<p class="has-dropcap">You step back into the crowd and let it happen. While Dray is still reading out the omens, Wren is gone. You don't see her go.</p>
+<p>The name Dray cuts into the Stone is a family called Fenner, from the Lowfold. By the time the Chapter's procession gets down to the Lowfold that evening, the Fenner house is empty, the hearth is cold, and there are cart-tracks going west into the Greenwood. Nobody follows them. Somehow the Brethren's wagons were already waiting.</p>
+<p>Wyrmsfoot doesn't sleep that night. Every family with a child sits up with the shutters barred, listening for the procession.</p>
+<div class="callout-box">Pillar Choice: the naming stood. The family is safe with the Hedge-Brethren, who remember it. Wyrmsfoot is frightened.</div>
+<div class="choices">
+  [[Leave the Shrine|Hub_TitheStoneShrine]]
+</div>
+
+:: B2A2_Trial_Approach [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Bottleneck &middot; The Trial of Two Knights</p>
+<h1>The Lists at Noon</h1>
+<p class="has-dropcap">Every soul in the Marches is at the Tourney Ground. The stands creak. Barons in the high boxes, the Chapter in grey down one side, the Brethren in leaf-brown along the hedge, pretending they aren't there. The bookmakers have stopped taking bets.</p>
+<p>At the far end of the lists, the grey pavilion's flaps open, and the Grey Knight walks out onto the sand. No horse. No squire. They stop at the barrier and lift their sword to you, flat, in the old salute.</p>
+<p><em>"The Trial is called. Two stand where one is owed. Let the Hill judge."</em></p>
+<<if $flags.ledgersChoice === "read_aloud">>
+  <p>The commons' stand is on its feet, shouting your name. They've read the ledgers too, or heard them. They know whose side they're on.</p>
+<</if>>
+<p>Nessa squeezes your arm. Wren says nothing at all, and checks your buckles twice.</p>
+<div class="choices">
+  [[Walk out onto the sand|B2A2_Trial]]
+  [[Not yet. One more thing to see to first|Hub_TourneyGround]]
+</div>
+
+:: B2A2_Trial [nobr]
+<<set $inScene = true>>
+<<set _bearing = $flags.ledgersChoice === "read_aloud" ? 0.9 : 1>>
+<p class="passage-kicker">Boss &middot; The Trial of Two Knights</p>
+<h1>Bearing</h1>
+<p class="has-dropcap">This isn't a fight to the death. It can't be. You've seen what your blows do to the Grey Knight: nothing. It's a Trial of bearing. Whoever loses their footing, their stance, their nerve first in front of the whole of the Marches, yields.</p>
+<p>The Grey Knight settles into guard. You do the same.</p>
+<<battleEncounter "book2:trial-of-two-knights" "B2A2_Trial_Won" "B2A2_Trial_Lost" _bearing "gilded_noon">>
+
+:: B2A2_Trial_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.trialOutcome = "won">>
+<<set $pillars.W5 = "won">>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<p class="passage-kicker">Boss &middot; The Trial of Two Knights</p>
+<h1>The Yield</h1>
+<p class="has-dropcap">The Grey Knight's guard drops. It isn't a stagger. It's deliberate, formal, a hand's breadth at a time, until their sword-point rests on the sand. There isn't a mark on them. They bow, exactly as deep as the rite requires and not a hair deeper.</p>
+<p><em>"The Hill has judged. The Trial is yielded."</em></p>
+<p>They turn and walk back down the lists toward the road to the Keep, and the stands erupt. The commons pour over the barrier toward you. Up in the high box, Gaunt gets to his feet, looks at you a long moment, and then goes down the steps after the Grey Knight. A good third of the barons don't follow him.</p>
+<p>Wren is the first to reach you. She doesn't say anything. She just holds on.</p>
+<div class="callout-box is-success">The Trial is won. The commons follow the Tithe-Knight. Gaunt stays with the Grey Knight, and the Council splits.</div>
+<div class="choices">
+  [[Ride back into Wyrmsfoot at the head of the crowd|B2A3_TitleCard]]
+</div>
+
+:: B2A2_Trial_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.trialOutcome = "lost">>
+<<set $pillars.W5 = "lost">>
+<p class="passage-kicker">Boss &middot; The Trial of Two Knights</p>
+<h1>The Hill Has Judged</h1>
+<p class="has-dropcap">Your squad can't stand any more, and you're down on one knee in the sand with no memory of getting there. The Grey Knight stands over you. They don't strike. They lower their sword, formally, and wait.</p>
+<p><em>"The Hill has judged."</em></p>
+<p>The stands are silent for a long moment. Then they start to cheer, not for you. Grey ribbons come out of pockets. Gaunt is on his feet in the high box, smiling at last.</p>
+<p>You're still the Tithe-Knight. Nobody can take the word away from you. But when you walk back through Wyrmsfoot that evening, doors close as you pass. Only Wren walks beside you, and the Brethren in the hedgerows, who never cared what the Hill thought.</p>
+<div class="callout-box">The Trial is lost. The commons follow the Grey Knight. The tale goes on.</div>
+<div class="choices">
+  [[Walk on|B2A3_TitleCard]]
+</div>
+
+:: B2A3_TitleCard [nobr]
+<<set $act = 3>>
+<<set $inScene = true>>
+<p class="passage-kicker">The Wyrmtithe Marches</p>
+<h1>Act III: <em>The Grey Harvest</em></h1>
+<p class="has-dropcap">The Grey Knight has gone up to Gaunt's Keep, and Gaunt has sent out word: before the harvest is in, the Marches will see what the Hill does to those who don't pay. Out in the fields, the grey is spreading faster than anyone can measure.</p>
+<div class="callout-box">Act III of Book II is still being written. Your progress so far is saved with this run.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Return to the title|Title]]
+</div>

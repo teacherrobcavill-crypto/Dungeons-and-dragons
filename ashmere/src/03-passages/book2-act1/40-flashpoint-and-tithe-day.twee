@@ -208,8 +208,7 @@
 <p class="passage-kicker">The Wyrmtithe Marches</p>
 <h1>Act II: <em>Two Knights</em></h1>
 <p class="has-dropcap">The Marches have two Tithe-Knights now, and only one of them came down from the Hill. Wyrmsfoot's gold has begun to grey at the edges. In the Pavilion, Nessa lays out every tithe-roll she can find, and starts adding them up.</p>
-<div class="callout-box">Act II of Book II is still being written. Your progress so far is saved with this run.</div>
 <<backupNudge>>
 <div class="choices">
-  [[Return to the title|Title]]
+  [[Begin Act II|B2A2_Opening]]
 </div>

@@ -18,7 +18,10 @@
 
   function getVisibleDistrictIds(v, domain) {
     if (v && v.book === "book2" && domain.DISTRICT_ORDER_BOOK2) {
-      return domain.DISTRICT_ORDER_BOOK2.slice();
+      return domain.DISTRICT_ORDER_BOOK2.filter(function (id) {
+        var d = domain.DISTRICTS[id];
+        return !(d && d.hiddenUntilFlag) || Boolean(v.flags && v.flags[d.hiddenUntilFlag]);
+      });
     }
     var ids = domain.DISTRICT_ORDER.slice();
     if (v && (v.vaultsUnlocked || v.act >= 3)) {
@@ -41,7 +44,7 @@
     var isCurrent = v.location === did;
     var field = (v.fieldStatus && v.fieldStatus[did]) || d.defaultField || "gilded";
     var lead = domain.getActiveLead(v, did);
-    var barred = Boolean(d.barred) || !d.passage;
+    var barred = !d.passage || (Boolean(d.barred) && !(d.openFromAct && (v.act || 1) >= d.openFromAct));
     var canTravel = !isCurrent && !v.inScene && !barred;
 
     var lockText = "";
@@ -59,7 +62,7 @@
       isVault: false,
       ward: getNodeMood(v, d, domain),
       lead: lead,
-      metaText: "Field Status: " + domain.fieldStatusLabel(field),
+      metaText: d.noField ? "Outside the greying" : "Field Status: " + domain.fieldStatusLabel(field),
       noteText: isCurrent ? (lead || "You are here.") : (lead ? "Next step: " + lead : d.rumor),
       canTravel: canTravel,
       lockText: lockText

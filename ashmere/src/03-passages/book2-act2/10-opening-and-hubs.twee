@@ -1,0 +1,97 @@
+:: B2A2_Opening [nobr]
+<<set $inScene = true>>
+<<set $location = "wyrmsfoot">>
+<<run setup.domain.adjustGiltGrain(State.variables, 1)>>
+<p class="passage-kicker">Act II &middot; Two Knights</p>
+<h1>The Proclamation</h1>
+<p class="has-dropcap">By the third morning Wyrmsfoot has stopped being a festival and become a tourney town. Pavilions have gone up in the meadow below the Hill, striped and pennoned. There are carpenters on the lists, and bookmakers chalking odds on boards outside every tavern. The odds are on you, and on the other one.</p>
+<p>A herald in Gaunt's grey reads it out at the market cross. Two knights have come out of the Breath, and the Marches can't keep both. At the turn of the moon there will be a Trial of Two Knights, and the Hill's true champion will stand. Until then the Grey Knight lodges at Gaunt's Keep, and the Keep's doors stand open to you both.</p>
+<p>Outside the Pavilion you find a sack of gold-crusted loaves, sealed with the hound-and-tower. The Knight's dole. Nessa looks at it and doesn't open it.</p>
+<div class="callout-box is-success">+1 Gilt-grain. Gaunt's Keep, the Tourney Ground and the Granary-Mill are open on the map.</div>
+<div class="choices">
+  [[Walk out into the tourney town|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_GauntsKeep [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "gaunts-keep")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
+<h1>Gaunt's Keep</h1>
+<<districtBanner "gaunts-keep">>
+<<if _first>>
+  <p class="has-dropcap">Gaunt's Keep stands on a spur north of town, square and grey, with the hound-and-tower flying from every corner. The fields below its walls are the brightest in the Marches. Not a stalk of grey in them. The wheat shines so hard it hurts to look at.</p>
+  <p>The gate guards straighten when they see you, and stand aside. Inside the yard, a grey horse is being walked up and down by a groom who won't look at it. Nobody says whose it is. Nobody needs to.</p>
+<<elseif $flags.auditComplete>>
+  <p class="has-dropcap">The yard is busy with grooms and clerks, and every one of them goes quiet when you cross it. Word of the counting-room has got round. Up on the wall-walk, a grey shape stands very still, looking out over the gold.</p>
+<<else>>
+  <p class="has-dropcap">The Keep smells of beeswax and horse. Clerks hurry between the hall and the counting-room with armfuls of rolls. Somewhere above you, slow and even, armoured feet pace a corridor and turn and pace back.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "gaunts-keep">>
+  [[Ride back down to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_TourneyGround [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "tourney-ground")>>
+<<set _falconMended = setup.battle.getRosterRows(State.variables).some(function (r) { return r.unitId === "book2:brass-falcon"; })>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
+<h1>The Tourney Ground</h1>
+<<districtBanner "tourney-ground">>
+<<if $flags.trialOutcome === "won">>
+  <p class="has-dropcap">The lists are empty and the stands are coming down. Children play at knights in the trampled sand. Every one of them wants to be you.</p>
+<<elseif $flags.trialOutcome === "lost">>
+  <p class="has-dropcap">The stands are coming down. A boy is selling grey ribbons from a tray, and doing a brisk trade. Nobody meets your eye.</p>
+<<elseif _first>>
+  <p class="has-dropcap">The Tourney Ground is a long meadow raked flat, with a tilt-barrier down the middle and stands at either side hung with every banner in the Marches. Grooms walk horses. Squires polish. Somewhere a man is hammering a dent out of a breastplate.</p>
+  <p>As you cross the sand, a murmur follows you along the stands. "<em>The Dragon's sign.</em>" People lean out to see the wyrmling on your shoulder. At the far end of the lists, a grey pavilion stands with its flaps shut, and the murmur stops there.</p>
+<<else>>
+  <p class="has-dropcap">Hooves drum on the sand. A lance cracks on a shield, and the stands roar. The bookmakers' boards have the two knights' odds side by side, and somebody keeps rubbing them out and chalking them closer.</p>
+<</if>>
+<<if _falconMended>>
+  <p>Your brass falcon tilts its head at the stands, and Gaunt's master-falconer glares at it from across the barrier.</p>
+<<else>>
+  <p>High overhead, a brass falcon wheels over the lists on Gaunt's lure, flashing in the sun.</p>
+<</if>>
+<<if $pillars.W1 === "custody" && !$flags.trialOutcome>>
+  <p>In the Marshal's box, between two guards, sit a farmer and his wife in borrowed Sunday clothes. The Ashbys. Gaunt has given them the best seats in the house, where everyone can see them.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "tourney-ground">>
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_GranaryMill [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "granary-mill")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
+<h1>The Granary-Mill</h1>
+<<districtBanner "granary-mill">>
+<<if _first>>
+  <p class="has-dropcap">The Granary-Mill sits on the river south of town, a great timber barn with a waterwheel as tall as a house. The wheel never stops. Carts queue at the weigh-house all day, and the sacks that come out of the mill are stencilled with the hound-and-tower and are heavy with golden flour.</p>
+  <p>The millers are dusted gold from head to foot, like gilded statues. The dust gets in your throat. It tastes of nothing at all.</p>
+<<elseif $flags.chaffDevilOutcome>>
+  <p class="has-dropcap">The wheel still turns, but slower. There's a grey bloom on the stacked sacks now, like mould on bread, and the millers brush at it and brush at it and it won't come off.</p>
+<<else>>
+  <p class="has-dropcap">The threshing-floor roars. Out behind the barn, the chaff-heap is moving on its own, turning over and over in a wind that touches nothing else.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "granary-mill">>
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_PipsHideout [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "pips-hideout")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Hidden Spoke</p>
+<h1>Pip's Hideout</h1>
+<<if _first>>
+  <p class="has-dropcap">It's a charcoal-burner's hut in a hollow so deep in the Greenwood that the light comes down green. The bracken round it hasn't been cut. A thread of smoke goes up from a clay chimney and loses itself in the leaves.</p>
+  <p>The grass here is just grass. Green, ordinary, a bit ragged. You realise you haven't seen grass that colour since you came out of the Breath. Nothing here is gold, and nothing here is grey.</p>
+<<else>>
+  <p class="has-dropcap">The hollow is quiet. A pot is on the fire. Somebody has whittled a little wooden horse and left it on the step for you, which you choose to take as a compliment.</p>
+  <p>Pip is on the woodpile with his book, as ever. He gives you a nod, which from Pip is a speech.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "pips-hideout">>
+  [[Take the back path out to the Greenwood|Hub_Greenwood]]
+</div>
