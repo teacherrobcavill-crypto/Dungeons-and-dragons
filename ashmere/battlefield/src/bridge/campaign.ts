@@ -12,6 +12,8 @@ import { CANONICAL_FAMILY_NAMES, type BaseStats, type ContentPack, type FamilyId
 import {
   clampLevel,
   computeUnitStats,
+  getMasteryRankMultiplier,
+  getMasteryRankTier,
   MAX_LEVEL,
   MIN_LEVEL,
   xpToNextLevel,
@@ -135,6 +137,24 @@ export function createStoryCampaign(pack?: ContentPack, bookId = "ashmere"): Cam
   return buildCampaignFromIds([STORY_STARTER_ID], pack, bookId);
 }
 
+export const BOOK2_FRESH_START_LEVEL = 7;
+export const BOOK2_STARTER_ID = "ashmere:wyrmling";
+export const BOOK2_STARTER_TRINKET_ID = "tallymans-chalk-mark";
+
+/**
+ * "Begin at Book II" fresh start: only the wyrmling present at Lv 7,
+ * with the Tallyman's Chalk-Mark unlocked and equipped.
+ */
+export function createBook2FreshStartCampaign(pack?: ContentPack): CampaignState {
+  const campaign = buildCampaignFromIds([BOOK2_STARTER_ID], pack, "book2");
+  const wyrmling = campaign.compendium[0]!;
+  wyrmling.level = BOOK2_FRESH_START_LEVEL;
+  wyrmling.hp = getCompendiumUnitMaxHp(wyrmling, pack);
+  unlockTrinket(campaign, BOOK2_STARTER_TRINKET_ID);
+  equipTrinket(campaign, BOOK2_STARTER_ID, BOOK2_STARTER_TRINKET_ID);
+  return campaign;
+}
+
 export function ensureCampaign(
   raw: unknown,
   pack?: ContentPack,
@@ -174,12 +194,9 @@ export function ensureCampaign(
  */
 export function getCompendiumUnitMaxHp(record: CampaignUnitRecord, pack?: ContentPack): number {
   const spec = resolveUnitSpec(record.unitId, pack);
-  return computeUnitStats(
-    spec.baseStats,
-    clampLevel(record.level),
-    record.rank ?? 1.0,
-    spec.hpMultiplier
-  ).maxHp;
+  const level = clampLevel(record.level);
+  const rank = Math.max(record.rank ?? 1.0, getMasteryRankMultiplier(level));
+  return computeUnitStats(spec.baseStats, level, rank, spec.hpMultiplier).maxHp;
 }
 
 /**
@@ -403,6 +420,8 @@ interface ProjectedCompendiumUnit {
   power: number;
   speed: number;
   rank: number;
+  /** Mastery Rank tier (0 = none, 1 = Rank I at Lv 7, 2 = Rank II at Lv 8) */
+  masteryRank: 0 | 1 | 2;
   downed: boolean;
   sprite?: string;
   loadout?: [string, string, string];
@@ -425,7 +444,7 @@ function projectCompendiumUnit(
   const spec = def ?? resolveUnitSpec(record.unitId, pack);
   const levelCap = pack?.getLevelCap() ?? MAX_LEVEL;
   const level = clampLevel(record.level, levelCap);
-  const rank = record.rank ?? 1.0;
+  const rank = Math.max(record.rank ?? 1.0, getMasteryRankMultiplier(level));
   const stats = computeUnitStats(spec.baseStats, level, rank, spec.hpMultiplier ?? 1.0);
   const hp = hardMode
     ? Math.max(0, Math.min(stats.maxHp, Math.floor(record.hp)))
@@ -444,6 +463,7 @@ function projectCompendiumUnit(
     power: stats.power,
     speed: stats.speed,
     rank,
+    masteryRank: getMasteryRankTier(level),
     downed: Boolean(hardMode && hp <= 0),
     sprite: def?.sprite,
     loadout: hasPackUnit && pack ? getEffectiveLoadout(record, pack) : record.loadout,

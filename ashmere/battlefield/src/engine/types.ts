@@ -96,6 +96,8 @@ export interface CombatantState {
   /** Passive tracking */
   usedMechanicalRevive: boolean;
   usedUndeadPassive: boolean;
+  /** Harvest-Born Reseeding: once per battle, survive a lethal hit at 1 HP */
+  usedHarvestBornReseeding: boolean;
   dealtDamageThisRound: boolean;
   actedThisRound: boolean;
   /** Dragonkin Execution passive: pending becomes active next round */
@@ -180,7 +182,11 @@ export type PassiveName =
   | "elemental_weatherproof"
   | "beast_enrage"
   | "aquatic_purity"
-  | "mechanical_failsafe";
+  | "mechanical_failsafe"
+  | "brass_automaton_wound_spring"
+  | "harvest_born_reseeding"
+  | "marked_prey"
+  | "dragons_sign";
 
 export type TurnEvent =
   | {

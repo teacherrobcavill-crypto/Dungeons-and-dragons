@@ -21,7 +21,10 @@
       "id": "scorched_earth",
       "name": "Scorched Earth",
       "duration": 9,
-      "endOfRoundDamage": { "family": "dragonkin", "base": 8 },
+      "endOfRoundDamage": {
+        "family": "dragonkin",
+        "base": 8
+      },
       "countsAsStatus": "burning",
       "description": "Deals Dragonkin damage to active units each round; all units count as Burning (nullified on Elementals)."
     },
@@ -30,7 +33,9 @@
       "name": "Cleansing Rain",
       "duration": 9,
       "shortenHostileDotsBy": 1,
-      "familyDamageBonus": { "aquatic": 0.25 },
+      "familyDamageBonus": {
+        "aquatic": 0.25
+      },
       "description": "Shortens hostile DoT durations by 1 round and boosts Aquatic abilities by +25%."
     },
     "arcane_winds": {
@@ -39,6 +44,22 @@
       "duration": 9,
       "preventStunAndRoot": true,
       "description": "Units cannot be stunned or rooted while Arcane Storm rages."
+    },
+    "gilded_noon": {
+      "id": "gilded_noon",
+      "name": "Gilded Noon",
+      "duration": 5,
+      "description": "Book 2's baseline fair-weather state over Gilded fields. Purely a Field Status signal — no combat effect."
+    },
+    "chaff_gale": {
+      "id": "chaff_gale",
+      "name": "Chaff-Gale",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "familyDamageBonus": {
+        "harvest_born": 0.1
+      },
+      "description": "Dust and chaff blown off the dying fields. Lowers Accuracy by 10% and boosts Harvest-Born damage by 10% (home-turf advantage)."
     }
   },
   "statuses": {
@@ -107,6 +128,30 @@
       "name": "Tidal Salve",
       "kind": "hot",
       "description": "Restores 18% max HP at the end of each round, even while on the backline."
+    },
+    "marked": {
+      "id": "marked",
+      "name": "Marked",
+      "kind": "debuff",
+      "description": "Takes +15% damage from all attacks (Mark the Prey)."
+    },
+    "snared": {
+      "id": "snared",
+      "name": "Snared",
+      "kind": "debuff",
+      "description": "Caught in a poacher's snare (Snare Line). Exploited by Culling Shot."
+    },
+    "shrieked": {
+      "id": "shrieked",
+      "name": "Shrieked",
+      "kind": "debuff",
+      "description": "Rattled by a clockwork shriek. -10% Accuracy on its own attacks."
+    },
+    "dragons_sign": {
+      "id": "dragons_sign",
+      "name": "Dragon's Sign",
+      "kind": "buff",
+      "description": "Rallied by the wyrmling's roar. +20% damage."
     }
   },
   "abilities": {
@@ -118,7 +163,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "A disciplined strike dealing Humanoid damage."
     },
     "breath": {
@@ -129,7 +179,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Breathes searing energy dealing Dragonkin damage."
     },
     "arcane_bolt": {
@@ -140,7 +195,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Launches a focused bolt of Magic damage."
     },
     "pecking_strike": {
@@ -151,7 +211,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Dives at the target for Flying damage."
     },
     "water_jet": {
@@ -162,7 +227,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Blasts the target with pressurized Aquatic damage."
     },
     "ember_lash": {
@@ -173,7 +243,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Whips the target with Elemental flame."
     },
     "zap": {
@@ -184,7 +259,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Discharges a jolt of Mechanical damage."
     },
     "bite": {
@@ -195,7 +275,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Lunges forward with a vicious Beast attack."
     },
     "scratch": {
@@ -206,7 +291,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Scratches and gnaws the target for Critter damage."
     },
     "shadow_slash": {
@@ -217,7 +307,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "damage", "base": 20 }],
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
       "description": "Carves through the target for Undead damage."
     },
     "darkness": {
@@ -229,8 +324,15 @@
       "accuracy": 100,
       "cooldown": 5,
       "effects": [
-        { "kind": "damage", "base": 25 },
-        { "kind": "setWeather", "weatherId": "darkness", "duration": 5 }
+        {
+          "kind": "damage",
+          "base": 25
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "darkness",
+          "duration": 5
+        }
       ],
       "description": "Deals Undead damage and shrouds the field in Darkness for 5 rounds (-10% Accuracy, -50% Healing)."
     },
@@ -243,8 +345,15 @@
       "accuracy": 100,
       "cooldown": 5,
       "effects": [
-        { "kind": "damage", "base": 25 },
-        { "kind": "setWeather", "weatherId": "sandstorm", "duration": 5 }
+        {
+          "kind": "damage",
+          "base": 25
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "sandstorm",
+          "duration": 5
+        }
       ],
       "description": "Deals Flying damage and summons Sandstorm for 5 rounds (flat damage reduction, -10% Accuracy)."
     },
@@ -257,8 +366,15 @@
       "accuracy": 100,
       "cooldown": 3,
       "effects": [
-        { "kind": "damage", "base": 20 },
-        { "kind": "setWeather", "weatherId": "scorched_earth", "duration": 9 }
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "scorched_earth",
+          "duration": 9
+        }
       ],
       "description": "Deals Dragonkin damage and ignites Scorched Earth for 9 rounds (all units count as Burning)."
     },
@@ -271,8 +387,15 @@
       "accuracy": 100,
       "cooldown": 3,
       "effects": [
-        { "kind": "damage", "base": 15 },
-        { "kind": "setWeather", "weatherId": "cleansing_rain", "duration": 9 }
+        {
+          "kind": "damage",
+          "base": 15
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "cleansing_rain",
+          "duration": 9
+        }
       ],
       "description": "Deals Aquatic damage and summons Cleansing Rain for 9 rounds (+25% Aquatic damage, shortens DoTs)."
     },
@@ -285,8 +408,15 @@
       "accuracy": 100,
       "cooldown": 3,
       "effects": [
-        { "kind": "damage", "base": 20 },
-        { "kind": "setWeather", "weatherId": "arcane_winds", "duration": 9 }
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "arcane_winds",
+          "duration": 9
+        }
       ],
       "description": "Deals Magic damage and conjures Arcane Storm for 9 rounds (prevents Stuns and Roots)."
     },
@@ -298,7 +428,14 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "multiHit", "base": 8, "minHits": 2, "maxHits": 3 }],
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 8,
+          "minHits": 2,
+          "maxHits": 3
+        }
+      ],
       "description": "Strikes 2–3 times for Critter damage (bypasses Magic 35% cap)."
     },
     "rend": {
@@ -310,8 +447,16 @@
       "accuracy": 100,
       "cooldown": 2,
       "effects": [
-        { "kind": "damage", "base": 12 },
-        { "kind": "dot", "base": 10, "duration": 3, "statusId": "bleeding" }
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 3,
+          "statusId": "bleeding"
+        }
       ],
       "description": "Deals Beast damage and inflicts Bleeding for 3 rounds."
     },
@@ -324,8 +469,16 @@
       "accuracy": 100,
       "cooldown": 2,
       "effects": [
-        { "kind": "damage", "base": 10 },
-        { "kind": "dot", "base": 12, "duration": 3, "statusId": "burning" }
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "dot",
+          "base": 12,
+          "duration": 3,
+          "statusId": "burning"
+        }
       ],
       "description": "Deals Elemental damage and sets the target Burning for 3 rounds."
     },
@@ -337,7 +490,12 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 3,
-      "effects": [{ "kind": "heal", "base": 30 }],
+      "effects": [
+        {
+          "kind": "heal",
+          "base": 30
+        }
+      ],
       "description": "Restores health to the active unit."
     },
     "regenerate": {
@@ -348,7 +506,14 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 4,
-      "effects": [{ "kind": "hot", "base": 12, "duration": 4, "statusId": "regenerating" }],
+      "effects": [
+        {
+          "kind": "hot",
+          "base": 12,
+          "duration": 4,
+          "statusId": "regenerating"
+        }
+      ],
       "description": "Applies Regenerating, healing at the end of each round for 4 rounds."
     },
     "deflection": {
@@ -359,7 +524,11 @@
       "priority": 1,
       "accuracy": 100,
       "cooldown": 3,
-      "effects": [{ "kind": "deflect" }],
+      "effects": [
+        {
+          "kind": "deflect"
+        }
+      ],
       "description": "Priority +1. Avoids all incoming attacks for the current round."
     },
     "concuss": {
@@ -371,8 +540,16 @@
       "accuracy": 100,
       "cooldown": 4,
       "effects": [
-        { "kind": "damage", "base": 15 },
-        { "kind": "applyStatus", "statusId": "stunned", "target": "enemy", "duration": 1 }
+        {
+          "kind": "damage",
+          "base": 15
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
       ],
       "description": "Deals Humanoid damage and Stuns the target for 1 round."
     },
@@ -384,7 +561,14 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 3,
-      "effects": [{ "kind": "applyStatus", "statusId": "howl_amp", "target": "enemy", "duration": 2 }],
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
       "description": "Shatters the enemy's guard, causing it to take 2x damage for 2 rounds."
     },
     "arcane_surge": {
@@ -395,7 +579,14 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 0,
-      "effects": [{ "kind": "ramp", "base": 14, "stepBase": 6, "maxStacks": 3 }],
+      "effects": [
+        {
+          "kind": "ramp",
+          "base": 14,
+          "stepBase": 6,
+          "maxStacks": 3
+        }
+      ],
       "description": "Deals Magic damage that increases with each consecutive cast (up to 3 stacks)."
     },
     "whirlpool": {
@@ -406,7 +597,13 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 3,
-      "effects": [{ "kind": "delayedHit", "base": 38, "delayRounds": 2 }],
+      "effects": [
+        {
+          "kind": "delayedHit",
+          "base": 38,
+          "delayRounds": 2
+        }
+      ],
       "description": "Summons a whirlpool that erupts in 2 rounds for heavy Aquatic damage."
     },
     "nocturnal_strike": {
@@ -422,7 +619,9 @@
           "kind": "conditionalBonus",
           "base": 25,
           "bonusBase": 25,
-          "requires": { "weather": "darkness" }
+          "requires": {
+            "weather": "darkness"
+          }
         }
       ],
       "description": "50% base Accuracy (always hits in Darkness). Deals double damage when Darkness is active."
@@ -440,7 +639,9 @@
           "kind": "conditionalBonus",
           "base": 24,
           "bonusBase": 24,
-          "requires": { "targetStatus": "burning" }
+          "requires": {
+            "targetStatus": "burning"
+          }
         }
       ],
       "description": "Deals Elemental damage, dealing double damage if the target is Burning."
@@ -453,7 +654,13 @@
       "priority": 0,
       "accuracy": 100,
       "cooldown": 3,
-      "effects": [{ "kind": "heal", "base": 35, "healPct": 0.35 }],
+      "effects": [
+        {
+          "kind": "heal",
+          "base": 35,
+          "healPct": 0.35
+        }
+      ],
       "description": "Universal self-heal. Restores 35% of the active companion's max HP (3-turn cooldown per companion)."
     },
     "tidal_salve": {
@@ -465,7 +672,15 @@
       "accuracy": 100,
       "cooldown": 3,
       "targetAlly": true,
-      "effects": [{ "kind": "hot", "base": 16, "healPct": 0.18, "duration": 3, "statusId": "tidal_salve" }],
+      "effects": [
+        {
+          "kind": "hot",
+          "base": 16,
+          "healPct": 0.18,
+          "duration": 3,
+          "statusId": "tidal_salve"
+        }
+      ],
       "description": "Coats any living companion (active or benched) in restorative brine, healing 18% max HP per round for 3 rounds."
     },
     "apotheca_poultice": {
@@ -478,8 +693,15 @@
       "cooldown": 3,
       "targetAlly": true,
       "effects": [
-        { "kind": "heal", "base": 28, "healPct": 0.28 },
-        { "kind": "cleanse", "count": 1 }
+        {
+          "kind": "heal",
+          "base": 28,
+          "healPct": 0.28
+        },
+        {
+          "kind": "cleanse",
+          "count": 1
+        }
       ],
       "description": "Restores 28% max HP to any living companion (active or benched) and clears 1 active debuff or DoT."
     },
@@ -492,8 +714,16 @@
       "accuracy": 100,
       "cooldown": 2,
       "effects": [
-        { "kind": "damage", "base": 14 },
-        { "kind": "dot", "base": 10, "duration": 2, "statusId": "burning" }
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 2,
+          "statusId": "burning"
+        }
       ],
       "description": "Hurls an ignited apotheca vial for light Humanoid damage and inflicts Burning for 2 rounds."
     },
@@ -507,8 +737,16 @@
       "cooldown": 3,
       "isBossOnly": true,
       "effects": [
-        { "kind": "damage", "base": 38 },
-        { "kind": "dot", "base": 10, "duration": 2, "statusId": "burning" }
+        {
+          "kind": "damage",
+          "base": 38
+        },
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 2,
+          "statusId": "burning"
+        }
       ],
       "description": "Unleashes a superheated boiler blast for heavy Mechanical damage and inflicts Burning for 2 rounds."
     },
@@ -522,8 +760,16 @@
       "cooldown": 3,
       "isBossOnly": true,
       "effects": [
-        { "kind": "damage", "base": 38 },
-        { "kind": "applyStatus", "statusId": "howl_amp", "target": "enemy", "duration": 2 }
+        {
+          "kind": "damage",
+          "base": 38
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 2
+        }
       ],
       "description": "Drags the target beneath a crushing imperial torrent for heavy Dragonkin damage and shatters their guard for 2 rounds."
     },
@@ -537,10 +783,337 @@
       "cooldown": 3,
       "isBossOnly": true,
       "effects": [
-        { "kind": "damage", "base": 42 },
-        { "kind": "applyStatus", "statusId": "howl_amp", "target": "enemy", "duration": 2 }
+        {
+          "kind": "damage",
+          "base": 42
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 2
+        }
       ],
       "description": "Calls down the Master Seal's full reckoning for heavy Magic damage and shatters the target's guard for 2 rounds."
+    },
+    "sling_shot": {
+      "id": "sling_shot",
+      "name": "Sling Shot",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A quick ranged Humanoid strike."
+    },
+    "snare_line": {
+      "id": "snare_line",
+      "name": "Snare Line",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Deals light Humanoid damage and Snares the target for 2 rounds."
+    },
+    "back_path_slip": {
+      "id": "back_path_slip",
+      "name": "Back-Path Slip",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "deflect"
+        }
+      ],
+      "description": "Priority +1. Repositions, avoiding all incoming attacks for the current round."
+    },
+    "culling_shot": {
+      "id": "culling_shot",
+      "name": "Culling Shot",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 36,
+          "requires": {
+            "targetStatus": "snared"
+          }
+        }
+      ],
+      "description": "Deals heavy bonus Humanoid damage against a Snared target."
+    },
+    "brush_the_trail": {
+      "id": "brush_the_trail",
+      "name": "Brush the Trail",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2,
+          "hitsAllEnemies": true
+        }
+      ],
+      "description": "An upgraded Snare Line: deals light Humanoid damage and Snares every enemy for 2 rounds."
+    },
+    "harrying_dive": {
+      "id": "harrying_dive",
+      "name": "Harrying Dive",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "A diving strike that briefly rattles the target's Accuracy."
+    },
+    "mark_the_prey": {
+      "id": "mark_the_prey",
+      "name": "Mark the Prey",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 8
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 3
+        }
+      ],
+      "description": "Light damage; tags the target as Marked for 3 rounds."
+    },
+    "wind_rider": {
+      "id": "wind_rider",
+      "name": "Wind-Rider",
+      "family": "brass_automaton",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Rides the updraft, reducing incoming damage by 50% for the current round."
+    },
+    "clockwork_shriek": {
+      "id": "clockwork_shriek",
+      "name": "Clockwork Shriek",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "duration": 2,
+          "hitsAllEnemies": true
+        }
+      ],
+      "description": "An area shriek that rattles every enemy's Accuracy for 2 rounds."
+    },
+    "talon_strike": {
+      "id": "talon_strike",
+      "name": "Talon Strike",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 16,
+          "bonusBase": 34,
+          "requires": {
+            "targetStatus": "marked"
+          }
+        }
+      ],
+      "description": "A guaranteed critical strike against a Marked target."
+    },
+    "measured_dose": {
+      "id": "measured_dose",
+      "name": "Measured Dose",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "targetAlly": true,
+      "effects": [
+        {
+          "kind": "heal",
+          "base": 35,
+          "healPct": 0.35
+        },
+        {
+          "kind": "cleanse",
+          "count": 2
+        }
+      ],
+      "description": "Restores 35% max HP to any living companion (active or benched) and clears 2 active debuffs or DoTs."
+    },
+    "dragons_sign": {
+      "id": "dragons_sign",
+      "name": "Dragon's Sign",
+      "family": "dragonkin",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "dragons_sign",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Rallies with a dragon's roar, boosting its own damage by 20% for 2 rounds."
+    },
+    "ledger_strike": {
+      "id": "ledger_strike",
+      "name": "Ledger Strike",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 22,
+          "bonusBase": 32,
+          "requires": {
+            "targetStatus": "marked"
+          }
+        }
+      ],
+      "description": "A precise, tallying strike; heavy bonus Humanoid damage against a Marked target."
+    },
+    "scythe_tithe": {
+      "id": "scythe_tithe",
+      "name": "Scythe Tithe",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A reaping scythe strike dealing Harvest-Born damage."
+    },
+    "chaff_scatter": {
+      "id": "chaff_scatter",
+      "name": "Chaff Scatter",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "dot",
+          "base": 8,
+          "duration": 3,
+          "statusId": "bleeding"
+        }
+      ],
+      "description": "Scatters cutting chaff, dealing Harvest-Born damage and leaving the target Bleeding for 3 rounds."
+    },
+    "gleaning_hook": {
+      "id": "gleaning_hook",
+      "name": "Gleaning Hook",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 30,
+          "requires": {
+            "weather": "chaff_gale"
+          }
+        }
+      ],
+      "description": "A hooked reaping strike that always finds its mark under a Chaff-Gale."
     }
   }
 }

@@ -12,6 +12,7 @@ import {
   type ContentPack
 } from "./data/index.js";
 import {
+  createBook2FreshStartCampaign,
   createDefaultCampaign,
   createStoryCampaign,
   ensureCampaign,
@@ -50,6 +51,7 @@ export interface AshmereBattlefieldAPI {
   restCompendium(campaign?: unknown): void;
   createDefaultCampaign(bookId?: string): CampaignState;
   createStoryCampaign(bookId?: string): CampaignState;
+  createBook2FreshStartCampaign(): CampaignState;
   recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean;
   setUnitLoadout(campaign: unknown, unitId: string, loadout: [string, string, string]): boolean;
   rotateUnitLoadout(campaign: unknown, unitId: string, abilityId: string): boolean;
@@ -133,6 +135,9 @@ export function createBattlefieldAPI(loaderOptions?: ContentLoaderOptions): Ashm
     },
     createStoryCampaign(bookId = "ashmere"): CampaignState {
       return createStoryCampaign(cachedPacks.get(bookId), bookId);
+    },
+    createBook2FreshStartCampaign(): CampaignState {
+      return createBook2FreshStartCampaign(cachedPacks.get("book2"));
     },
     recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean {
       const ctx = resolveCampaignContext(campaign);

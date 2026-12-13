@@ -82,6 +82,16 @@
       return fresh;
     }
 
+    function resetBook2Campaign(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      var fresh = bf && bf.createBook2FreshStartCampaign
+        ? bf.createBook2FreshStartCampaign()
+        : createEmptyShell();
+      if (vars) vars.campaign = fresh;
+      return fresh;
+    }
+
     function resetArenaCampaign(v) {
       var vars = getVars(v);
       var hardMode = !!(vars && vars.campaign && vars.campaign.hardMode);
@@ -323,6 +333,7 @@
       isAvailable: isAvailable,
       ensureStoryCampaign: ensureStoryCampaign,
       resetStoryCampaign: resetStoryCampaign,
+      resetBook2Campaign: resetBook2Campaign,
       recruit: recruit,
       unlockTrinket: unlockTrinket,
       equipTrinket: equipTrinket,

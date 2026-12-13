@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "bookId": "book2",
+  "title": "The Wyrmtithe Marches",
+  "levelCap": 8,
+  "weatherDisplayNames": {},
+  "familyDisplayNames": {
+    "humanoid": "Human"
+  },
+  "trinkets": {
+    "tallymans-chalk-mark": {
+      "id": "tallymans-chalk-mark",
+      "name": "Tallyman's Chalk-Mark",
+      "shortEffect": "+10% dmg vs debuffed/DoT",
+      "description": "Deals +10% damage against targets suffering any active debuff or DoT. The free counterpart to the Tithe-Scale Coin."
+    },
+    "tithe-scale-coin": {
+      "id": "tithe-scale-coin",
+      "name": "Tithe-Scale Coin",
+      "shortEffect": "+20% dmg vs Marked/Snared",
+      "description": "Deals +20% damage against a Marked or Snared target."
+    },
+    "poachers-twine": {
+      "id": "poachers-twine",
+      "name": "Poacher's Twine",
+      "shortEffect": "+20% dmg vs targets <=50% HP",
+      "description": "Deals +20% damage against a target at or below 50% max HP."
+    }
+  },
+  "arenas": {
+    "greenwood": {
+      "id": "greenwood",
+      "name": "The Greenwood",
+      "backdrop": "assets/art/wyrmtithe/districts/greenwood.webp"
+    },
+    "old-harrow-manor": {
+      "id": "old-harrow-manor",
+      "name": "Old Harrow Manor",
+      "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+    }
+  },
+  "units": {
+    "ashmere:surveyor": {
+      "id": "ashmere:surveyor",
+      "name": "The Surveyor",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 8,
+        "speed": 8
+      },
+      "hpMultiplier": 2.0,
+      "abilities": [
+        "strike",
+        "deflection",
+        "concuss"
+      ],
+      "abilityPool": [
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 1
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mend",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "ledger_strike",
+          "unlockLevel": 7
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/surveyor.webp"
+    },
+    "ashmere:nessa-kestrel": {
+      "id": "ashmere:nessa-kestrel",
+      "name": "Nessa Kestrel",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 7,
+        "power": 8,
+        "speed": 9
+      },
+      "abilities": [
+        "strike",
+        "apotheca_poultice",
+        "salt_vial"
+      ],
+      "abilityPool": [
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "apotheca_poultice",
+          "unlockLevel": 1
+        },
+        {
+          "id": "salt_vial",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 3
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 5
+        },
+        {
+          "id": "measured_dose",
+          "unlockLevel": 7
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
+    },
+    "ashmere:wyrmling": {
+      "id": "ashmere:wyrmling",
+      "name": "Silt-Wyrmling",
+      "family": "dragonkin",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 8
+      },
+      "abilities": [
+        "breath",
+        "cleansing_rain",
+        "rend"
+      ],
+      "abilityPool": [
+        {
+          "id": "breath",
+          "unlockLevel": 1
+        },
+        {
+          "id": "cleansing_rain",
+          "unlockLevel": 1
+        },
+        {
+          "id": "rend",
+          "unlockLevel": 1
+        },
+        {
+          "id": "scorched_earth",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "dragons_sign",
+          "unlockLevel": 7
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/wyrmling.webp"
+    },
+    "book2:wren-ashby": {
+      "id": "book2:wren-ashby",
+      "name": "Wren Ashby",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "sling_shot",
+        "snare_line",
+        "back_path_slip"
+      ],
+      "abilityPool": [
+        {
+          "id": "sling_shot",
+          "unlockLevel": 1
+        },
+        {
+          "id": "snare_line",
+          "unlockLevel": 2
+        },
+        {
+          "id": "back_path_slip",
+          "unlockLevel": 3
+        },
+        {
+          "id": "culling_shot",
+          "unlockLevel": 5
+        },
+        {
+          "id": "brush_the_trail",
+          "unlockLevel": 7
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp"
+    },
+    "book2:brass-falcon": {
+      "id": "book2:brass-falcon",
+      "name": "Brass Falcon",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "harrying_dive",
+        "mark_the_prey",
+        "wind_rider"
+      ],
+      "abilityPool": [
+        {
+          "id": "harrying_dive",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mark_the_prey",
+          "unlockLevel": 2
+        },
+        {
+          "id": "wind_rider",
+          "unlockLevel": 3
+        },
+        {
+          "id": "clockwork_shriek",
+          "unlockLevel": 5
+        },
+        {
+          "id": "talon_strike",
+          "unlockLevel": 7
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp"
+    },
+    "book2:hedge-brethren-scout": {
+      "id": "book2:hedge-brethren-scout",
+      "name": "Hedge-Brethren Scout",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 8,
+        "speed": 7
+      },
+      "abilities": [
+        "strike",
+        "concuss",
+        "deflection"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/hedge-brethren-scout.webp"
+    },
+    "book2:woodland-cur": {
+      "id": "book2:woodland-cur",
+      "name": "Woodland Cur",
+      "family": "beast",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 6
+      },
+      "abilities": [
+        "bite",
+        "rend",
+        "howl"
+      ],
+      "sprite": "assets/art/ashmere/units/pier-mastiff.webp"
+    },
+    "book2:harrow-grounds-keeper": {
+      "id": "book2:harrow-grounds-keeper",
+      "name": "Harrow Grounds-keeper",
+      "family": "harvest_born",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 6
+      },
+      "abilities": [
+        "scythe_tithe",
+        "chaff_scatter",
+        "gleaning_hook"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/harrow-grounds-keeper.webp"
+    },
+    "book2:greyman": {
+      "id": "book2:greyman",
+      "name": "The Greyman of Old Harrow",
+      "family": "harvest_born",
+      "baseStats": {
+        "hp": 14,
+        "power": 11,
+        "speed": 7
+      },
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "abilities": [
+        "scythe_tithe",
+        "chaff_scatter",
+        "gleaning_hook"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/greyman.webp",
+      "scale": 1.4
+    }
+  },
+  "encounters": {
+    "book2:hunt-skirmish": {
+      "id": "book2:hunt-skirmish",
+      "title": "The Hunt Skirmish",
+      "arenaId": "greenwood",
+      "aiProfile": "wild",
+      "xpReward": 200,
+      "enemies": [
+        {
+          "unitId": "book2:hedge-brethren-scout",
+          "level": 7,
+          "rank": 1.0
+        },
+        {
+          "unitId": "book2:hedge-brethren-scout",
+          "level": 7,
+          "rank": 1.0
+        },
+        {
+          "unitId": "book2:woodland-cur",
+          "level": 7,
+          "rank": 1.0
+        }
+      ]
+    },
+    "book2:wrens-ambush": {
+      "id": "book2:wrens-ambush",
+      "title": "Wren's Ambush",
+      "arenaId": "greenwood",
+      "aiProfile": "tactical",
+      "xpReward": 0,
+      "enemies": [
+        {
+          "unitId": "book2:wren-ashby",
+          "level": 7,
+          "rank": 1.05
+        }
+      ]
+    },
+    "book2:old-harrow-skirmish": {
+      "id": "book2:old-harrow-skirmish",
+      "title": "Old Harrow Skirmish",
+      "arenaId": "old-harrow-manor",
+      "aiProfile": "tactical",
+      "xpReward": 260,
+      "enemies": [
+        {
+          "unitId": "book2:harrow-grounds-keeper",
+          "level": 7,
+          "rank": 1.15
+        },
+        {
+          "unitId": "book2:harrow-grounds-keeper",
+          "level": 7,
+          "rank": 1.15
+        }
+      ]
+    },
+    "book2:greyman-boss": {
+      "id": "book2:greyman-boss",
+      "title": "Act I Boss: The Greyman of Old Harrow",
+      "arenaId": "old-harrow-manor",
+      "aiProfile": "tactical",
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "xpReward": 500,
+      "enemies": [
+        {
+          "unitId": "book2:greyman",
+          "level": 8,
+          "rank": 1.3
+        }
+      ]
+    }
+  }
+}

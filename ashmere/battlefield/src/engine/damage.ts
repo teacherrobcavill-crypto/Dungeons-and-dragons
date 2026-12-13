@@ -21,9 +21,15 @@ export interface AttackRawDamageResult {
   typeMult: number;
   beastEnrageTriggered: boolean;
   dragonkinExecTriggered: boolean;
+  woundSpringTriggered: boolean;
+  markedBonusTriggered: boolean;
+  dragonsSignTriggered: boolean;
   archiveLensTriggered: boolean;
   sluiceClapperTriggered: boolean;
   wyrmScaleTriggered: boolean;
+  chalkMarkTriggered: boolean;
+  titheScaleCoinTriggered: boolean;
+  poachersTwineTriggered: boolean;
 }
 
 export interface MitigatedDamageResult {
@@ -122,6 +128,25 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.5;
   }
 
+  // Brass Automaton Wound-Spring: winds tighter under damage, +25% below 50% HP
+  const woundSpringTriggered =
+    attacker.family === "brass_automaton" && attacker.hp < attacker.maxHp * 0.5;
+  if (woundSpringTriggered) {
+    dmg *= 1.25;
+  }
+
+  // Mark the Prey (Book 2): any attack against a Marked target gets +15% damage
+  const markedBonusTriggered = unitHasStatus(defender, "marked");
+  if (markedBonusTriggered) {
+    dmg *= 1.15;
+  }
+
+  // Dragon's Sign (Book 2): the wyrmling's rallying roar, +20% damage for its duration
+  const dragonsSignTriggered = unitHasStatus(attacker, "dragons_sign");
+  if (dragonsSignTriggered) {
+    dmg *= 1.2;
+  }
+
   if (state.weather) {
     const wDef = pack.core.weathers[state.weather.id];
     const bonus = wDef?.familyDamageBonus?.[family];
@@ -162,15 +187,43 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.15;
   }
 
+  // Field Trinket: Tallyman's Chalk-Mark (+10% damage vs targets with any active debuff or DoT)
+  const chalkMarkTriggered =
+    attacker.trinketId === "tallymans-chalk-mark" && defenderHasDebuffOrDot;
+  if (chalkMarkTriggered) {
+    dmg *= 1.1;
+  }
+
+  // Field Trinket: Tithe-Scale Coin (+20% damage vs a Marked or Snared target)
+  const titheScaleCoinTriggered =
+    attacker.trinketId === "tithe-scale-coin" &&
+    (unitHasStatus(defender, "marked") || unitHasStatus(defender, "snared"));
+  if (titheScaleCoinTriggered) {
+    dmg *= 1.2;
+  }
+
+  // Field Trinket: Poacher's Twine (+20% damage vs a target at or below 50% HP)
+  const poachersTwineTriggered =
+    attacker.trinketId === "poachers-twine" && defender.hp <= defender.maxHp * 0.5;
+  if (poachersTwineTriggered) {
+    dmg *= 1.2;
+  }
+
   return {
     rawAmount: dmg,
     effectiveness,
     typeMult,
     beastEnrageTriggered,
     dragonkinExecTriggered,
+    woundSpringTriggered,
+    markedBonusTriggered,
+    dragonsSignTriggered,
     archiveLensTriggered,
     sluiceClapperTriggered,
-    wyrmScaleTriggered
+    wyrmScaleTriggered,
+    chalkMarkTriggered,
+    titheScaleCoinTriggered,
+    poachersTwineTriggered
   };
 }
 

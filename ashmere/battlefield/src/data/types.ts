@@ -15,7 +15,9 @@ export const CANONICAL_FAMILY_IDS = [
   "beast",
   "critter",
   "flying",
-  "dragonkin"
+  "dragonkin",
+  "brass_automaton",
+  "harvest_born"
 ] as const;
 
 export type FamilyId = (typeof CANONICAL_FAMILY_IDS)[number];
@@ -30,7 +32,9 @@ export const CANONICAL_FAMILY_NAMES: Readonly<Record<FamilyId, string>> = {
   beast: "Beast",
   critter: "Critter",
   flying: "Flying",
-  dragonkin: "Dragonkin"
+  dragonkin: "Dragonkin",
+  brass_automaton: "Brass Automaton",
+  harvest_born: "Harvest-Born"
 };
 
 export type AbilityStyle = "melee" | "spell" | "buff";
@@ -78,7 +82,14 @@ export type AbilityEffect =
   | { kind: "hot"; base: number; duration: number; statusId: string; healPct?: number }
   | { kind: "deflect" }
   | { kind: "setWeather"; weatherId: string; duration: number }
-  | { kind: "applyStatus"; statusId: string; target: EffectTarget; duration: number }
+  | {
+      kind: "applyStatus";
+      statusId: string;
+      target: EffectTarget;
+      duration: number;
+      /** When target is "enemy": apply to every living unit on the opponent's team, not just the active one. */
+      hitsAllEnemies?: boolean;
+    }
   | { kind: "ramp"; base: number; stepBase: number; maxStacks: number }
   | { kind: "delayedHit"; base: number; delayRounds: number }
   | { kind: "cleanse"; count: number }
