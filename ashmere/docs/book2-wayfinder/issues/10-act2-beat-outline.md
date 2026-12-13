@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [The Book 2 Wayfinder — World, Premise & Act Beats](../map.md)
 - **Blocked by**: 
-  - [Outline Book 2 Act I: the hunt and Tithe Day](09-act1-beat-outline.md) (open)
+  - [Outline Book 2 Act I: the hunt and Tithe Day](09-act1-beat-outline.md) (closed)
 
 ## Question
 

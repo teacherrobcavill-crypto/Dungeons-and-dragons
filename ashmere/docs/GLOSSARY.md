@@ -51,6 +51,7 @@
 - **Wyrmsfoot**: Book 2's hub, a market town at the foot of the Hill. It transforms across the acts: festival, then mob, then tourney, then greying. You rest at the **Tithe-Knight's Pavilion** on the town green, which Nessa runs.
 - **Book 2 Spokes**: **Gaunt's Keep**, **The Tourney Ground**, **The Tithe-Stone Shrine**, **The Greenwood**, **Old Harrow Manor** and **The Granary-Mill**. The endgame node is **Inside the Hill**, reached through the Scorched Ring.
 - **Pip's Hideout**: A hidden Book 2 spoke that appears on the map once Wren reaches Trusting. It's the node the barons later threaten.
+- **The Greyman of Old Harrow**: Book 2's Act I boss. It's a Harvest-Born colossus of ash-pale wheat risen from the first fields to grey, fought under Chaff-Gale.
 
 ## Protagonist & Identity
 
