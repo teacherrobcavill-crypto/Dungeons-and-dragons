@@ -1,6 +1,6 @@
 # The Wyrmtithe Marches — Style Anchor & First Cast (Book 2, 02)
 
-> **Count**: 6 pieces: 1 plate, 1 portrait and 4 battle standees.
+> **Count**: 8 pieces: 1 plate, 2 portraits and 5 battle standees.
 > **Order**: Generate #1, then #2, then #3–#6. The style rules are in [01-style-bible.md](01-style-bible.md).
 
 ---
@@ -67,3 +67,26 @@ Full-body character illustration of a knee-high spinning whirlwind elemental mad
 ```text
 Full-body character illustration of a lean long-eared brown hare whose fur carries an unnatural burnished gold-leaf sheen along its back and ears, eerily bright unblinking dark eyes, alert and poised to spring, a faint stillness about it as if it has not aged in a hundred years, sunlit heraldic high-fantasy painterly game art with crisp sepia ink linework and flat tempera colour, three-quarter combat-ready stance facing RIGHT, entire body and feet fully visible with slight breathing room at all edges, flat even studio lighting with no dramatic directional shadows, NO cast floor shadow, NO ground plane, NO props or scenery, isolated cleanly on a solid flat #FFFFFF white background, crisp dark-outlined silhouette edges.
 ```
+
+---
+
+## 7. The Grey Knight — *The Bailiff (portrait)*
+- **Target file**: `ashmere/assets/art/wyrmtithe/portraits/grey-knight.webp`
+- **Aspect ratio**: `1:1`
+- **Consistency note**: Attach `wren-ashby.webp` as the portrait style reference. **Never show a face**: the Bailiff stays visored in Book 2.
+
+```text
+Illuminated manuscript miniature bust portrait, crisp sepia ink linework, flat egg-tempera colour on warm vellum, outer edges fading into a deep umber vignette for seamless dark-mode blending, centered head-and-shoulders framing, no text, no lettering, no watermark, no decorative border, no frame. A knight in a fully closed great helm with a narrow black eye-slit, no face visible at all, the armour painted in dull pewter grey with no heraldry and no colour, a plain grey surcoat, and a small, cold iron seal hanging on a chain at the collar. Around the figure the bright tempera palette drains away, as if the knight stands in a patch of tarnish. Still, patient, unreadable.
+```
+
+---
+
+## 8. The Grey Knight — *The Bailiff (boss standee)*
+- **Target file**: `ashmere/art-raw/wyrmtithe/grey-knight.png` → `assets/art/wyrmtithe/units/grey-knight.webp`
+- **Size**: Boss (`768×768`). Run the sprite script with `--boss grey-knight`.
+
+```text
+Full-body character illustration of a tall knight in full plate armour of dull pewter grey with no heraldry, a fully closed great helm with a narrow black eye-slit and no face visible, a plain grey surcoat, a cold iron seal on a chain at the collar, holding a long plain grey sword lowered in a patient guard, standing utterly still and upright, sunlit heraldic high-fantasy painterly game art with crisp sepia ink linework and flat tempera colour, three-quarter combat-ready stance facing RIGHT, entire body and feet fully visible with slight breathing room at all edges, flat even studio lighting with no dramatic directional shadows, NO cast floor shadow, NO ground plane, NO props or scenery, isolated cleanly on a solid flat #FFFFFF white background, crisp dark-outlined silhouette edges.
+```
+
+> This faces **RIGHT** like every Ashmere standee, enemies included.

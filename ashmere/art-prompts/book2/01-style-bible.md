@@ -61,13 +61,13 @@ Battle standees still need Ashmere's technical cutout rules, because `prep-sprit
 
 ---
 
-## Asset Checklist (first batch, 6 pieces)
+## Asset Checklist (first batch, 8 pieces)
 
 The prompts are in [02-anchor-and-cast.md](02-anchor-and-cast.md):
 
 - **Plates** (`assets/art/wyrmtithe/plates/`): `title-wyrmtithe`
-- **Portraits** (`assets/art/wyrmtithe/portraits/`): `wren-ashby`
-- **Standees** (`art-raw/wyrmtithe/` → `assets/art/wyrmtithe/units/`): `wren-ashby`, `brass-falcon`, `chaff-devil`, `gilt-hare`
+- **Portraits** (`assets/art/wyrmtithe/portraits/`): `wren-ashby`, `grey-knight` (always visored, never a face)
+- **Standees** (`art-raw/wyrmtithe/` → `assets/art/wyrmtithe/units/`): `wren-ashby`, `brass-falcon`, `chaff-devil`, `gilt-hare`, and `grey-knight` (boss size; add `--boss grey-knight`)
 
 Pip Ashby **deliberately has no art**. She's never on-screen in danger, so the prose carries her.
 
@@ -75,6 +75,5 @@ Pip Ashby **deliberately has no art**. She's never on-screen in danger, so the p
 - act and ending plates;
 - district art (once the district-status system is themed);
 - faction portraits;
-- the Bailiff;
 - the bestiary;
 - the Surveyor's look as Tithe-Knight.

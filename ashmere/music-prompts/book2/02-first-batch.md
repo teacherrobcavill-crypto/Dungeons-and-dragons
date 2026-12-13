@@ -1,6 +1,6 @@
-# The Wyrmtithe Marches — First Batch: Title, Arrival & Wren (Book 2, 02)
+# The Wyrmtithe Marches — First Batch: Title, Arrival, Wren & the Grey Knight (Book 2, 02)
 
-> **Count**: 3 tracks (`lyria-3.5`, `audio/wav`).
+> **Count**: 4 tracks (`lyria-3.5`, `audio/wav`).
 > **Rules**: See [01-sonic-style-bible.md](01-sonic-style-bible.md). Post-process with Ashmere's loop-trim and `loudnorm` steps.
 > **Image-to-music**: Once `title-wyrmtithe.webp` exists, attach it to #1 and #2 using the `--body @payload.json` pattern in [Ashmere's sonic bible](../01-sonic-style-bible.md).
 
@@ -57,4 +57,22 @@ Beatless luminous early-music chamber ambience, distant and gently reverberant, 
 ```bash
 gemini-api music -m lyria-3.5 --body '{"response_format":{"type":"audio","mime_type":"audio/wav"}}' \
   --out ashmere/assets/audio/wyrmtithe/cues/cue-wren-ashby.wav -f prompt.txt
+```
+
+---
+
+## 4. The Grey Knight — *The Bailiff's motif* (score cue, loop)
+- **Asset ID**: `cue-grey-knight`
+- **Target file**: `ashmere/assets/audio/wyrmtithe/cues/cue-grey-knight.wav`
+- **Acoustic space**: Great hall
+- **Tonal anchor**: D Phrygian, draining a G Mixolydian warmth
+- **Saga note**: This is the Bailiff's motif in **every Book**. Later Books reuse the three-note contrabass descent unchanged; only the warmth being drained changes.
+
+```text
+Beatless luminous early-music chamber ambience, distant and gently reverberant, built on slowly evolving sunlit modal harmonies, sustained viola da gamba consort drones and a soft bright harmonic shimmer, with sparse solo period instruments far back in the mix, washed in warm reverb and dissolved inside the harmony — never close-miked, never dry, never upfront. Acoustic space: tall warm stone great hall with bright early reflections and a long golden reverb tail, recessed far-field perspective. A loopable p to mf menace cue. It begins on a warm G Mixolydian gamba consort chord, which slowly loses its warmth, thinning and turning cold and grey as a low, cold D Phrygian bowed contrabass drone rises beneath it. Over this, a solo low bowed contrabass plays a slow, patient three-note descending figure, unhurried and final, like a ledger being closed. The figure repeats with long silences between, each time a little closer. Cold, controlled, inevitable, never frantic, never horror. Continuous 2-minute cue with steady restrained energy from 0:00 to 2:00; no big build, no climax, no fade-out, designed for seamless looping. Strictly beatless, unmeasured, free-time ambient drone with continuous unbroken sustain. No drums, no percussion, no beat, no rhythm section. Instrumental only, no vocals, no singing, no lyrics, no spoken words.
+```
+
+```bash
+gemini-api music -m lyria-3.5 --body '{"response_format":{"type":"audio","mime_type":"audio/wav"}}' \
+  --out ashmere/assets/audio/wyrmtithe/cues/cue-grey-knight.wav -f prompt.txt
 ```

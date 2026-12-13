@@ -70,6 +70,7 @@ Use Ashmere's two blocks verbatim: the **Strictly Instrumental Guard**, or the *
 | **The Surveyor as Tithe-Knight** (Cover) | Natural horn, a heraldic fifth that **never resolves home** | G Mixolydian over a hollow gamba drone | It's the role's fanfare, and it rings hollow on purpose |
 | **Wren Ashby** (Witness) | Alto recorder: agile, darting, ornamented phrases in free time | Light, airy gamba and harp | Furtive at **Wary**, warmer and longer-breathed at **Trusting**, and a single steady held line at **Sworn** |
 | **Nessa Kestrel** (returning) | Her Ashmere **oboe**, unchanged | Re-harmonised from D Dorian into G Mixolydian | She sounds like she's from somewhere else, because she is |
+| **The Bailiff as the Grey Knight** (saga-wide) | Low bowed contrabass: a slow, patient **three-note descent that closes like a ledger**, the same in every Book | Ashmere's cold D Phrygian, a drone that **drains the warmth** out of whatever is playing | It never changes between Books. In Book 2 the Marches' bright harmony thins and greys wherever it enters |
 | **Factions and barons** | *To be set by the local systems ticket.* Natural horn and sackbut are reserved for the barons. | — | — |
 
 Pets get no leitmotifs, as in Ashmere.
@@ -92,9 +93,10 @@ Save to `ashmere/assets/audio/wyrmtithe/`:
 
 This keeps Book 2's files separate from Ashmere's. **Note**: `generate_audio.py` currently batches only Ashmere's three prompt files. For now, generate the Book 2 tracks one at a time with the `gemini-api music` commands in each prompt.
 
-## First-Batch Checklist (3 tracks)
+## First-Batch Checklist (4 tracks)
 
 The prompts are in [02-first-batch.md](02-first-batch.md):
 - `setpiece-wyrmtithe-title`: The Marches theme with the Gold.
 - `bed-wyrms-breath`: The arrival point, Stillness bleeding into sunlight.
 - `cue-wren-ashby`: Wren's theme.
+- `cue-grey-knight`: The Bailiff's motif, used in every Book.
