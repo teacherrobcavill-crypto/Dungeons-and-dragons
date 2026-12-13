@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [The Book 2 Wayfinder — World, Premise & Act Beats](../map.md)
 - **Blocked by**: 
-  - [Design Book 2's Reconciliation endings](13-reconciliation-endings.md) (open)
+  - [Design Book 2's Reconciliation endings](13-reconciliation-endings.md) (closed)
 
 ## Question
 

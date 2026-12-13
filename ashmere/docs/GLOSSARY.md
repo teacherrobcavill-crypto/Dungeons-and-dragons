@@ -58,6 +58,7 @@
 - **The flank breach**: A back way into the Hill, found in Act III by following the gilt-hare (or by Wren, later, if the hare was missed). It's how the party enters Act IV.
 - **The true Dragon's bones**: The real, long-dead Dragon's skeleton, coiled around the descent to the Living Hoard. It's seen first in Book 2's Act IV.
 - **Collection-lines**: The three golden chains of the Grey Knight's rite in the Living Hoard. The Surveyor breaks them in Book 2's objective-based finale.
+- **Book 2 Reconciliation endings**: **renew** *The Honest Tithe* (Mark: *The Open Tither*), **break** *The Waking* (*Hoard-Waker*), **seat** *The Honest Watch* (*Hill-Warden*) and **merge** *The Shared Reckoning* (*Year-Sharer*). Every ending wakes the sleepers; they differ in who pays for the stolen years.
 
 ## Protagonist & Identity
 
