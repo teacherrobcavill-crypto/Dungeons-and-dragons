@@ -44,6 +44,7 @@ A build-ready **Book 2 Act I Handoff Spec** at `ashmere/docs/book2/act1-handoff-
 - [Design Wren's and the brass falcon's combat kits](issues/04-wren-and-brass-falcon-kits.md): Wren's snare-then-execute kit and the falcon's mark-then-execute kit, both 5 moves, both joining with the full kit already known at the party's current (always Lv 7) level; Wren's ambush fight uses her real kit as a preview.
 - [Design Act I's four encounters and the Greyman boss fight](issues/07-act1-encounters-and-greyman.md): hunt skirmish (Hedge-Brethren + Beast) → Wren's solo ambush → Old Harrow skirmish (cut-down Reseeding) → the Greyman (two phases split by full Reseeding, Retry on loss); rank climbs 1.0→1.3 across the four.
 - [Design the "Begin at Book II" flow and the Lv 7 starting kit](issues/02-fresh-start-flow-and-kit.md): title-screen link, a one-tap ledger page (with a no-save fallback), Calling stat spreads (5/3/3/3), one new starting Trinket (Tallyman's Chalk-Mark), and Nessa's/the wyrmling's new Lv 7 moves.
+- [Draft Act I's asset and audio prompt pack](issues/08-act1-asset-and-audio-pack.md): 6 new art prompts drafted ([08-asset-pack-draft.md](issues/08-asset-pack-draft.md)), 7 new audio tracks identified, Woodland Cur reuses `pier-mastiff`, the Ashby parents get no art (Pip's precedent), hub-souring and the fields-choice transition both stay single-file.
 
 ## Not yet specified
 
