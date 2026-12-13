@@ -34,7 +34,14 @@
     "setpiece-wyrmtithe-title": { url: "assets/audio/wyrmtithe/web/setpieces/setpiece-wyrmtithe-title.m4a", loop: false },
     "bed-wyrms-breath": { url: "assets/audio/wyrmtithe/web/beds/bed-wyrms-breath.m4a", loop: true },
     "cue-wren-ashby": { url: "assets/audio/wyrmtithe/web/cues/cue-wren-ashby.m4a", loop: true },
-    "cue-grey-knight": { url: "assets/audio/wyrmtithe/web/cues/cue-grey-knight.m4a", loop: true }
+    "cue-grey-knight": { url: "assets/audio/wyrmtithe/web/cues/cue-grey-knight.m4a", loop: true },
+    "bed-wyrmsfoot": { url: "assets/audio/wyrmtithe/web/beds/bed-wyrmsfoot.m4a", loop: true },
+    "bed-greenwood": { url: "assets/audio/wyrmtithe/web/beds/bed-greenwood.m4a", loop: true },
+    "bed-tithe-stone-shrine": { url: "assets/audio/wyrmtithe/web/beds/bed-tithe-stone-shrine.m4a", loop: true },
+    "bed-old-harrow": { url: "assets/audio/wyrmtithe/web/beds/bed-old-harrow.m4a", loop: true },
+    "cue-greyman": { url: "assets/audio/wyrmtithe/web/cues/cue-greyman.m4a", loop: true },
+    "stinger-greyman-reseed": { url: "assets/audio/wyrmtithe/web/stingers/stinger-greyman-reseed.m4a", loop: false },
+    "stinger-flashpoint-stocks": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-stocks.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {
