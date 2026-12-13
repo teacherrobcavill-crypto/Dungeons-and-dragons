@@ -5,7 +5,30 @@
 - **Ashmere**: An isolated estuary town built atop drowned imperial sluices and vaults, sealed off from the mainland each winter by sea-fog.
 - **Ash-Lanterns**: The network of ward-lamps (and central Great Lantern) that hold back the Stillness across Ashmere's districts.
 - **Cinder-Salt (Echo-Ash)**: The rare lantern fuel that feeds the Ash-Lanterns—secretly distilled from crystallized memories harvested from the drowned imperial dead and, more recently, quiet tithes from the town's dying and indebted.
-- **The Stillness**: A creeping, memory-erasing fog and rot rising from the Drowned Vaults—the accumulated weight of unburied and harvested memory rather than a mindless monster.
+- **The Stillness**: A creeping, memory-erasing fog and rot rising from the Drowned Vaults—the accumulated weight of unburied and harvested memory rather than a mindless monster. Across the saga it is also the medium every Leap passes through.
+
+## Saga (Beyond Book 1)
+
+- **The Ledger (of Compacts)**: The vast cross-world account in which every world's founding Compact is entered; it drew the Surveyor out of Ashmere after the first honest reconciliation in centuries. Whether the Ledger should exist at all is the saga's final audit.
+- **Compact**: A world's foundational bargain whose hidden cost is paid by someone unseen (in Ashmere, lantern-light paid for with the drowned dead's memories). Each adventure turns on uncovering and settling one rotting Compact.
+- **Book**: One self-contained adventure in one world, built from the Adventure Blueprint; Ashmere is Book 1.
+- **Act IV Epilogue (Saga Epilogue)**: The optional post-`Ending_FinalLedger` sequence that lets a season pass, hands Nessa and Ashmere's pets into the Companion Log, introduces The Tallyman, and cuts on the Book II hook — without altering Acts I–IV.
+- **Leap**: The Surveyor's involuntary passage from one world to the next through the Stillness, arriving in their own body with name, pronouns, Calling, and memories intact—but with no brief explaining why they are there. A Leap only follows a Reconciliation and its epilogue.
+- **Cover**: The local role a world already casts the Surveyor in on arrival (an oath-witness, an expected tracker, a foretold pilgrim); accepted by locals, unexplained to the Surveyor, and itself a clue to the world's Compact. The Cover is genuinely believed, not a disguise: gifted beings (fae true-sight, titans, oath-magic) may *sense* its seam, but it never breaks or exposes the Surveyor.
+- **Reconciliation**: The final multi-column choice by which the Surveyor settles a world's rotting Compact, closing its account in the Ledger; the Master Seal choice is Ashmere's Reconciliation.
+- **The Surveyor's Open Account**: The Surveyor's own forgotten entry in the Ledger—a personal debt the Stillness erased from memory, recovered fragment by fragment across worlds.
+- **The Tallyman**: A weary, ancient clerk of the Ledger stationed in the Stillness between worlds; stamps each closed Reconciliation, withholds any brief on the next world, and quietly slips the Surveyor one unapproved fragment of their Open Account before each Leap.
+- **The Bailiff**: A rival world-walking Surveyor serving the Custodians who settles rotting Compacts through ruthless Foreclosure and carries a private mandate to collect on—or erase—the Surveyor's Open Account. First appears in Book 2, never absent two Books running, and escalates with each appearance.
+- **The Custodians**: The distant authority behind the Ledger of Compacts, kept behind the curtain until the saga's final audit.
+- **Foreclosure**: The Bailiff's brutal alternative to Reconciliation—balancing a world's rotting Compact by erasing the debtors rather than honoring or rewriting the debt.
+- **Witness**: A speaking, people-like companion (human, elf, dwarf, centaur, etc.; never a pure animal) bound to the Surveyor's Ledger who crosses Leaps in flesh and blood as a speaking voice and moral counterweight (1 new Witness gained per adventure, starting with Nessa Kestrel). Only Nessa is an always-present voice; other Witnesses speak only while in the active squad, plus one guaranteed Margin step-out beat per Book.
+- **Adventure Blueprint**: The reusable per-Book template (world flavor, rotting Compact, Stillness arrival, Cover, crisis, new Witness, 2–3 pets, returning-cast hooks, arc payload, Reconciliation endings, epilogue + Leap, and an optional **Rhyme** with an earlier world).
+- **Rhyme**: A deliberate thematic echo between worlds (e.g. a drowned debt echoing Ashmere) that invites wonder but does not by itself justify revisiting a past world.
+- **The Margin**: The quiet, timeless Stillness-rest between pages of the Ledger where benched Witnesses and bound pets wait when not in the active squad, replacing any physical home base.
+- **Companion Log**: The player-facing record (in-fiction, the Ledger's Witness & Bond roll) tracking all recruited Witnesses and animal, mechanical, or elemental pets carried across Leaps.
+- **Reconciliation Mark**: A permanent named saga trait earned on the Surveyor's record upon closing a world's Compact (e.g., *Ashmere's Seal-Bearer / Seal-Breaker / Relieved Auditor / Fog-Remembered*), unlocking cross-world dialogue and callbacks.
+- **Mastery Rank**: Higher-tier ability upgrades (Rank II, Rank III, etc.) unlocked as companions climb past Lv 6 across subsequent books, deepening existing moves while keeping the 3-move battle loadout intact.
+- **Wyrmtithe Marches**: Book 2's world. It is a heraldic, dragon-tithed high-fantasy realm whose peace is bought by a seven-yearly tithe of a firstborn to the Dragon on the Hill.
 
 ## Protagonist & Identity
 
@@ -43,7 +66,7 @@
 
 ## Capabilities & Standing
 
-- **Core Stats**: The Surveyor's four numeric capabilities on a small 1–5 scale — **Grit** (physical toughness, threats, hazards), **Insight** (ledgers, runes, deduction), **Guile** (persuasion, streetwise, reading motives), and **Resolve** (nerve against the Stillness and fear).
+- **Core Stats**: The Surveyor's four numeric capabilities on a small 1–5 scale in Book 1 (the cap rises by +3 each later Book) — **Grit** (physical toughness, threats, hazards), **Insight** (ledgers, runes, deduction), **Guile** (persuasion, streetwise, reading motives), and **Resolve** (nerve against the Stillness and fear).
 - **Key Items & Clues**: Unique narrative evidence, keys, writs, and ciphers carried by the Surveyor that unlock discoveries or choices without currency or shop systems.
 - **Faction Standing**: The Surveyor's visible political relationship with each of Ashmere's three factions, expressed in five qualitative tiers (**Hostile → Wary → Neutral → Trusted → Devoted**) rather than raw numbers.
 - **Stillness Exposure**: The Surveyor's personal toll from lingering in the fog or suffering harm, tracked across four double-edged tiers (**Clear → Touched → Frayed → Hollowed**) that alter prose, nerve/memory checks, uncanny insights, combat tells, and Act IV endings rather than causing mid-campaign death or combat roll penalties.
