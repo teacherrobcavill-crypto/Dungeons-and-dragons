@@ -34,6 +34,11 @@
 - **Tithe-Stone**: The stone where the Hill "names" each tithe-year's child, with the name scorched into its face. The naming can be rigged.
 - **The Wyrm's Breath**: The Marches' name for the Stillness that pools in the scorched ring around the Hill, where the drained years seep out. It is the Surveyor's arrival point in Book 2.
 - **Tithe-Knight**: The Surveyor's Cover in the Marches. Legend holds that the Hill sends a champion out of the Wyrm's Breath each tithe-year to walk the named child up the Hill. The barons must aid them and the commons must yield to them. No Tithe-Knight has ever come back down.
+- **Wren Ashby**: Book 2's Witness. She's a 19-year-old poacher who knows the Hill's back paths and is the elder sister of this tithe-year's named child. Her Trust tiers are **Wary**, **Trusting** and **Sworn**. She wants Pip out of the Marches, but underneath she wants to pay the debt herself.
+- **Pip Ashby**: Wren's 12-year-old sister, named on the Tithe-Stone in Book 2's tithe-year.
+- **Brass falcon**: A Book 2 mechanical pet. It's a baronial hunting automaton taken from the barons' hunt.
+- **Chaff-devil**: A Book 2 elemental pet. It's a knee-high whirlwind of golden chaff risen from the gilded tithe-fields.
+- **Gilt-hare**: A Book 2 animal pet. It's a hare with a golden sheen from grazing the tithe-fields, and it never ages.
 
 ## Protagonist & Identity
 

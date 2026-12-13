@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [The Book 2 Wayfinder — World, Premise & Act Beats](../map.md)
 - **Blocked by**: 
-  - [Design Book 2's Witness, pets and returning-cast beats](03-book2-witness-pets-and-returning-cast.md) (open)
+  - [Design Book 2's Witness, pets and returning-cast beats](03-book2-witness-pets-and-returning-cast.md) (closed)
   - [Stage the Bailiff's in-person debut and Book 2's arc payload](04-bailiff-debut-and-arc-payload.md) (open)
   - [Theme Book 2's local systems: resource, district status, factions, combat flavour](05-book2-local-systems.md) (open)
   - [Design the fresh-Surveyor start alongside save carry-over](06-fresh-surveyor-start.md) (open)

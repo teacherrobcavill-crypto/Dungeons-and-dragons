@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [The Book 2 Wayfinder — World, Premise & Act Beats](../map.md)
 - **Blocked by**: 
-  - [Lock Book 2's rotting Compact, Cover, arrival and crisis](02-book2-compact-cover-and-crisis.md) (open)
+  - [Lock Book 2's rotting Compact, Cover, arrival and crisis](02-book2-compact-cover-and-crisis.md) (closed)
 
 ## Question
 
