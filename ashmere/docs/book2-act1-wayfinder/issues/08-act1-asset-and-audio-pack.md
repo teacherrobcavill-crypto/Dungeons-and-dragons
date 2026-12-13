@@ -1,7 +1,7 @@
 # Draft Act I's asset and audio prompt pack
 
 - **Label**: `wayfinder:research`
-- **Status**: Open (Unclaimed)
+- **Status**: Claimed (2026-12-13)
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
   - [Design Wren's and the brass falcon's combat kits](04-wren-and-brass-falcon-kits.md) (closed)
