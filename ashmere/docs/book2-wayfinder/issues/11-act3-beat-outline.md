@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [The Book 2 Wayfinder — World, Premise & Act Beats](../map.md)
 - **Blocked by**: 
-  - [Outline Book 2 Act II: the Trial of Two Knights](10-act2-beat-outline.md) (open)
+  - [Outline Book 2 Act II: the Trial of Two Knights](10-act2-beat-outline.md) (closed)
 
 ## Question
 

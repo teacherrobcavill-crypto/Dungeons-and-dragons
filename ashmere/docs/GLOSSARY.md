@@ -52,6 +52,8 @@
 - **Book 2 Spokes**: **Gaunt's Keep**, **The Tourney Ground**, **The Tithe-Stone Shrine**, **The Greenwood**, **Old Harrow Manor** and **The Granary-Mill**. The endgame node is **Inside the Hill**, reached through the Scorched Ring.
 - **Pip's Hideout**: A hidden Book 2 spoke that appears on the map once Wren reaches Trusting. It's the node the barons later threaten.
 - **The Greyman of Old Harrow**: Book 2's Act I boss. It's a Harvest-Born colossus of ash-pale wheat risen from the first fields to grey, fought under Chaff-Gale.
+- **The Trial of Two Knights**: Book 2's Act II boss and Bottleneck, a losable tourney duel against the Grey Knight that decides which knight the commons follow. A loss fails forward.
+- **The second column**: The column in the barons' tithe-ledgers that tallies each field's gold against a tithed child's name. It's found in Act II, before anyone knows what it means.
 
 ## Protagonist & Identity
 
