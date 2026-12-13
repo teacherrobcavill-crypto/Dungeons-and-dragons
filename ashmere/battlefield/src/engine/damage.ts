@@ -141,6 +141,12 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.15;
   }
 
+  // Status damage-dealt multipliers (Book 2 Act III: Cowed from True-Bone Roar)
+  for (const s of attacker.statuses) {
+    const mult = pack.core.statuses[s.id]?.damageDealtMult;
+    if (mult) dmg *= mult;
+  }
+
   // Dragon's Sign (Book 2): the wyrmling's rallying roar, +20% damage for its duration
   const dragonsSignTriggered = unitHasStatus(attacker, "dragons_sign");
   if (dragonsSignTriggered) {

@@ -73,6 +73,30 @@
         "brass_automaton": 0.15
       },
       "description": "Humid lightning over the Marches. Deals light Brass Automaton damage to active units each round and boosts Brass Automaton damage by 15%."
+    },
+    "scorch_smoke": {
+      "id": "scorch_smoke",
+      "name": "Scorch-Smoke",
+      "duration": 5,
+      "accuracyMod": -0.05,
+      "endOfRoundDamage": {
+        "family": "brass_automaton",
+        "base": 8
+      },
+      "familyDamageBonus": {
+        "brass_automaton": 0.15
+      },
+      "description": "Fake dragon-smoke from the Scorched Ring. Burns active units for Brass Automaton damage each round, lowers Accuracy by 5%, and boosts Brass Automaton damage by 15%."
+    },
+    "wyrms_breath": {
+      "id": "wyrms_breath",
+      "name": "Wyrm's Breath",
+      "duration": 5,
+      "healingMod": -0.25,
+      "familyDamageBonus": {
+        "hollowed_year": 0.2
+      },
+      "description": "Cold years-fog off the Hill. Boosts Hollowed Year damage by 20% and cuts all healing by 25%."
     }
   },
   "statuses": {
@@ -187,6 +211,47 @@
       "kind": "buff",
       "damageTakenMult": 0.75,
       "description": "Under the Tithe-Knight's ward. Takes 25% less damage from attacks."
+    },
+    "borrowed_time_slip": {
+      "id": "borrowed_time_slip",
+      "name": "Out of Time",
+      "kind": "buff",
+      "avoidsAllAttacks": true,
+      "description": "Slipped out of the present: avoids all attacks until it returns."
+    },
+    "borrowed_haste": {
+      "id": "borrowed_haste",
+      "name": "Borrowed Haste",
+      "kind": "buff",
+      "speedMult": 1.25,
+      "description": "Returned from borrowed time: +25% Speed."
+    },
+    "quickened": {
+      "id": "quickened",
+      "name": "Quickened",
+      "kind": "buff",
+      "speedMult": 1.25,
+      "description": "+25% Speed."
+    },
+    "gilded_blur": {
+      "id": "gilded_blur",
+      "name": "Gilded Blur",
+      "kind": "buff",
+      "evasionMod": 0.35,
+      "description": "A golden blur of movement: attacks against it are 35% less likely to hit."
+    },
+    "cowed": {
+      "id": "cowed",
+      "name": "Cowed",
+      "kind": "debuff",
+      "damageDealtMult": 0.8,
+      "description": "Shaken by a true roar: deals 20% less damage."
+    },
+    "withering": {
+      "id": "withering",
+      "name": "Withering",
+      "kind": "dot",
+      "description": "Years drain away: takes Hollowed Year damage each round."
     }
   },
   "abilities": {
@@ -1385,6 +1450,486 @@
         }
       ],
       "description": "Priority +1. A Brass Automaton dive with bonus damage while Wound-Spring is active (below 50% HP)."
+    },
+    "quick_foot_kick": {
+      "id": "quick_foot_kick",
+      "name": "Quick-Foot Kick",
+      "family": "beast",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        }
+      ],
+      "description": "Priority +1. A lightning kick dealing Beast damage."
+    },
+    "gilded_feint": {
+      "id": "gilded_feint",
+      "name": "Gilded Feint",
+      "family": "beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "gilded_blur",
+          "target": "self",
+          "duration": 1
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Blurs out of reach this round (attacks are 35% less likely to hit) and gains +25% Speed for 2 rounds."
+    },
+    "flank_leap": {
+      "id": "flank_leap",
+      "name": "Flank-Leap",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 16,
+          "requires": {
+            "targetSlower": true
+          }
+        }
+      ],
+      "description": "Bonus Beast damage against a slower target."
+    },
+    "hares_turn": {
+      "id": "hares_turn",
+      "name": "Hare's Turn",
+      "family": "beast",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 1
+        },
+        {
+          "kind": "damage",
+          "base": 14
+        }
+      ],
+      "description": "Priority +1. Turns to meet the blow: takes 50% less damage this round and strikes back for Beast damage."
+    },
+    "briar_sprint": {
+      "id": "briar_sprint",
+      "name": "Briar-Sprint",
+      "family": "beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "count": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Shakes off up to 2 debuffs and gives the whole squad +25% Speed for 2 rounds."
+    },
+    "sun_bolt_rush": {
+      "id": "sun_bolt_rush",
+      "name": "Sun-Bolt Rush",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 22,
+          "bonusBase": 24,
+          "requires": {
+            "selfHpBelowPct": 50
+          }
+        }
+      ],
+      "description": "A heavy Beast finisher with bonus damage while Enrage is active (below 50% HP)."
+    },
+    "golden_blur": {
+      "id": "golden_blur",
+      "name": "Golden Blur",
+      "family": "beast",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 14,
+          "minHits": 2,
+          "maxHits": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "gilded_blur",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Priority +1. Two quick Beast strikes, then blurs out of reach for the rest of the round."
+    },
+    "tithe_breakers_vow": {
+      "id": "tithe_breakers_vow",
+      "name": "Tithe-Breaker's Vow",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 26,
+          "bonusBase": 22,
+          "requires": {
+            "targetHasBuff": true
+          }
+        }
+      ],
+      "description": "A heavy Humanoid strike with bonus damage against a buffed or shielded target."
+    },
+    "clean_ledger": {
+      "id": "clean_ledger",
+      "name": "Clean Ledger",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "targetAlly": true,
+      "effects": [
+        {
+          "kind": "heal",
+          "base": 32
+        },
+        {
+          "kind": "cleanse",
+          "count": 3
+        }
+      ],
+      "description": "Heals an ally and clears up to 3 debuffs and DoTs (strong against Scorch-Smoke burns)."
+    },
+    "true_bone_roar": {
+      "id": "true_bone_roar",
+      "name": "True-Bone Roar",
+      "family": "dragonkin",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        },
+        {
+          "kind": "dispel",
+          "count": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Dragonkin damage that strips up to 2 enemy buffs and Cows the target (-20% damage) for 2 rounds."
+    },
+    "hill_path_volley": {
+      "id": "hill_path_volley",
+      "name": "Hill-Path Volley",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 20,
+          "requires": {
+            "targetStatus": "snared"
+          }
+        }
+      ],
+      "description": "A volley of Humanoid shots with bonus damage against a Snared target."
+    },
+    "gilded_pinion": {
+      "id": "gilded_pinion",
+      "name": "Gilded Pinion",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority +1. A Brass Automaton dive that Marks the target and gives the falcon +25% Speed for 2 rounds."
+    },
+    "harvest_hollow": {
+      "id": "harvest_hollow",
+      "name": "Harvest Hollow",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "extendStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "by": 1
+        },
+        {
+          "kind": "extendStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "by": 1
+        },
+        {
+          "kind": "heal",
+          "base": 10
+        }
+      ],
+      "description": "Harvest-Born damage that keeps Blinded and Shrieked on the target 1 round longer, and heals the Chaff-devil slightly."
+    },
+    "year_siphon": {
+      "id": "year_siphon",
+      "name": "Year-Siphon",
+      "family": "hollowed_year",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "Draws the years out of the target, dealing Hollowed Year damage."
+    },
+    "stolen_hour": {
+      "id": "stolen_hour",
+      "name": "Stolen Hour",
+      "family": "hollowed_year",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Hollowed Year damage that Cows the target (-20% damage) for 2 rounds."
+    },
+    "dust_of_years": {
+      "id": "dust_of_years",
+      "name": "Dust of Years",
+      "family": "hollowed_year",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 3,
+          "statusId": "withering"
+        }
+      ],
+      "description": "Withers the target for Hollowed Year damage each round for 3 rounds."
+    },
+    "stoke_the_furnace": {
+      "id": "stoke_the_furnace",
+      "name": "Stoke the Furnace",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 2,
+          "statusId": "burning"
+        }
+      ],
+      "description": "A shovel of live coals: Humanoid damage that Burns for 2 rounds."
+    },
+    "smoke_pot": {
+      "id": "smoke_pot",
+      "name": "Smoke-Pot",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "scorch_smoke",
+          "duration": 5
+        }
+      ],
+      "description": "Hurls a smoke-pot, dealing Humanoid damage and summoning Scorch-Smoke for 5 rounds."
+    },
+    "piston_ram": {
+      "id": "piston_ram",
+      "name": "Piston Ram",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A brass piston slams forward, dealing Brass Automaton damage."
+    },
+    "scorch_bellows": {
+      "id": "scorch_bellows",
+      "name": "Scorch-Bellows",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "scorch_smoke",
+          "duration": 5
+        }
+      ],
+      "description": "The bellows blast fake dragon-smoke: Brass Automaton damage and Scorch-Smoke for 5 rounds."
+    },
+    "dragon_roar": {
+      "id": "dragon_roar",
+      "name": "Dragon-Roar",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A brass horn bellows a dragon's roar: light damage and Shrieked (-10% Accuracy) for 2 rounds."
+    },
+    "open_furnace": {
+      "id": "open_furnace",
+      "name": "Open Furnace",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 46
+        },
+        {
+          "kind": "dot",
+          "base": 12,
+          "duration": 2,
+          "statusId": "burning"
+        }
+      ],
+      "description": "Telegraphed. The cracked casing vents the whole furnace: massive Brass Automaton damage and a 2-round Burn."
     }
   }
 }

@@ -205,7 +205,7 @@
           hpLabel +
           "</span></div>";
 
-        var masteryRoman = ["", "I", "II", "III", "IV"][r.masteryRank] || "";
+        var masteryRoman = ["", "I", "II", "III", "IV", "V", "VI"][r.masteryRank] || "";
         if (masteryRoman) {
           html +=
             '<div class="sheet-item-note" data-mastery-rank="' +
@@ -213,7 +213,7 @@
             '" style="margin-top:2px;">Mastery Rank ' +
             masteryRoman +
             " — a " +
-            (r.masteryRank >= 3 ? "steady" : "small") +
+            (r.masteryRank >= 5 ? "seasoned" : r.masteryRank >= 3 ? "steady" : "small") +
             " boost to Power and Speed</div>";
         }
 

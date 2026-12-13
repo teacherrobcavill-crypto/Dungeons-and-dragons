@@ -15,7 +15,8 @@ export const CANONICAL_FAMILIES = new Set([
   "flying",
   "dragonkin",
   "brass_automaton",
-  "harvest_born"
+  "harvest_born",
+  "hollowed_year"
 ]);
 
 const ABILITY_STYLES = new Set(["melee", "spell", "buff"]);
@@ -272,6 +273,11 @@ function validateEffect(effect, prefix, weatherIds, statusIds, errors) {
         errors.push(`${prefix}: cleanse requires positive integer count`);
       }
       break;
+    case "dispel":
+      if (!isPositiveInt(effect.count)) {
+        errors.push(`${prefix}: dispel requires positive integer count`);
+      }
+      break;
     case "conditionalBonus":
       if (!isPositiveNumber(effect.base) || !isPositiveNumber(effect.bonusBase)) {
         errors.push(`${prefix}: conditionalBonus requires positive base and bonusBase`);
@@ -291,12 +297,19 @@ function validateEffect(effect, prefix, weatherIds, statusIds, errors) {
         ) {
           errors.push(`${prefix}: conditionalBonus requires.selfHpBelowPct must be in (0, 100]`);
         }
+        for (const flag of ["targetHasBuff", "targetSlower"]) {
+          if (effect.requires[flag] !== undefined && effect.requires[flag] !== true) {
+            errors.push(`${prefix}: conditionalBonus requires.${flag} must be true when set`);
+          }
+        }
         if (
           effect.requires.weather === undefined &&
           effect.requires.targetStatus === undefined &&
-          effect.requires.selfHpBelowPct === undefined
+          effect.requires.selfHpBelowPct === undefined &&
+          effect.requires.targetHasBuff === undefined &&
+          effect.requires.targetSlower === undefined
         ) {
-          errors.push(`${prefix}: conditionalBonus requires must specify weather, targetStatus, or selfHpBelowPct`);
+          errors.push(`${prefix}: conditionalBonus requires must specify weather, targetStatus, selfHpBelowPct, targetHasBuff, or targetSlower`);
         }
       }
       break;

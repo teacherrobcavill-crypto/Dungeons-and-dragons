@@ -17,7 +17,8 @@ export const CANONICAL_FAMILY_IDS = [
   "flying",
   "dragonkin",
   "brass_automaton",
-  "harvest_born"
+  "harvest_born",
+  "hollowed_year"
 ] as const;
 
 export type FamilyId = (typeof CANONICAL_FAMILY_IDS)[number];
@@ -34,7 +35,8 @@ export const CANONICAL_FAMILY_NAMES: Readonly<Record<FamilyId, string>> = {
   flying: "Flying",
   dragonkin: "Dragonkin",
   brass_automaton: "Brass Automaton",
-  harvest_born: "Harvest-Born"
+  harvest_born: "Harvest-Born",
+  hollowed_year: "Hollowed Year"
 };
 
 export type AbilityStyle = "melee" | "spell" | "buff";
@@ -76,6 +78,10 @@ export interface StatusDef {
   accuracyMod?: number;
   /** Subtracted from the hit chance of attacks against the holder, e.g. 0.3 for Husk-Veiled. */
   evasionMod?: number;
+  /** Multiplies the holder's Speed for turn order, e.g. 1.25 for Quickened. */
+  speedMult?: number;
+  /** Multiplies the damage the holder deals, e.g. 0.8 for Cowed. */
+  damageDealtMult?: number;
 }
 
 export type AbilityEffect =
@@ -97,6 +103,8 @@ export type AbilityEffect =
       hitsAllAllies?: boolean;
     }
   | { kind: "extendStatus"; statusId: string; target: EffectTarget; by: number }
+  /** Strips up to `count` buffs from the enemy target. */
+  | { kind: "dispel"; count: number }
   | { kind: "ramp"; base: number; stepBase: number; maxStacks: number }
   | { kind: "delayedHit"; base: number; delayRounds: number }
   | { kind: "cleanse"; count: number }
@@ -109,6 +117,10 @@ export type AbilityEffect =
         targetStatus?: string;
         /** Caster's HP must be strictly below this percent of max (e.g. 50 = Wound-Spring range). */
         selfHpBelowPct?: number;
+        /** Target must hold at least one buff (Knight's Ward, Braced, Husk-Veiled, ...). */
+        targetHasBuff?: boolean;
+        /** Target's effective Speed must be strictly lower than the caster's. */
+        targetSlower?: boolean;
       };
     };
 

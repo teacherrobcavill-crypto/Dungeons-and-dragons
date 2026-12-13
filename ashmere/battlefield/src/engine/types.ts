@@ -98,6 +98,8 @@ export interface CombatantState {
   usedUndeadPassive: boolean;
   /** Harvest-Born Reseeding: once per battle, survive a lethal hit at 1 HP */
   usedHarvestBornReseeding: boolean;
+  /** Hollowed Year Borrowed Time: once per battle, slips out of the present below 50% HP */
+  usedBorrowedTime?: boolean;
   dealtDamageThisRound: boolean;
   actedThisRound: boolean;
   /** Dragonkin Execution passive: pending becomes active next round */
@@ -187,6 +189,7 @@ export type PassiveName =
   | "magic_spellshield"
   | "elemental_weatherproof"
   | "beast_enrage"
+  | "hollowed_year_borrowed_time"
   | "aquatic_purity"
   | "mechanical_failsafe"
   | "brass_automaton_wound_spring"

@@ -292,5 +292,10 @@ describe("Battle HUD — Tactical Combat Log Formatter", () => {
     expect(formatMasteryRankBadge(10, false)).toBe("IV");
     expect(formatMasteryRankSheetLine(3)).toBe("Mastery Rank III — a steady boost to Power and Speed");
     expect(formatMasteryRankSheetLine(4)).toBe("Mastery Rank IV — a steady boost to Power and Speed");
+
+    // Book 2 Act III: Ranks V–VI at Lv 11–12
+    expect(formatMasteryRankBadge(11, false)).toBe("V");
+    expect(formatMasteryRankBadge(12, false)).toBe("VI");
+    expect(formatMasteryRankSheetLine(6)).toBe("Mastery Rank VI — a seasoned boost to Power and Speed");
   });
 });

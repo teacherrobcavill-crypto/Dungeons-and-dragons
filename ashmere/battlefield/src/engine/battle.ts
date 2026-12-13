@@ -633,8 +633,8 @@ function determineTurnOrder(
   if (pPrio > ePrio) return { firstSide: "player", speedTie: false };
   if (ePrio > pPrio) return { firstSide: "enemy", speedTie: false };
 
-  const pSpeed = getEffectiveSpeed(getActiveUnit(state, "player"), state.round);
-  const eSpeed = getEffectiveSpeed(getActiveUnit(state, "enemy"), state.round);
+  const pSpeed = getEffectiveSpeed(getActiveUnit(state, "player"), state.round, pack);
+  const eSpeed = getEffectiveSpeed(getActiveUnit(state, "enemy"), state.round, pack);
 
   if (pSpeed > eSpeed) return { firstSide: "player", speedTie: false };
   if (eSpeed > pSpeed) return { firstSide: "enemy", speedTie: false };
@@ -815,7 +815,7 @@ function executeAbilityByDef(
 
   // Check Deflect & Accuracy for hostile abilities
   if (isHostile && isUnitAlive(target)) {
-    if (hasStatus(target, "deflecting")) {
+    if (avoidsAllAttacks(target, pack)) {
       events.push({
         type: "ATTACK_MISSED",
         attackerSide: side,
@@ -875,8 +875,16 @@ function executeAbilityByDef(
         !eff.requires.targetStatus ||
         unitCountsAsStatus(state, target, eff.requires.targetStatus, pack);
       const selfHpOk = selfHpBelowPctMet(actor, eff.requires.selfHpBelowPct);
+      const buffOk =
+        !eff.requires.targetHasBuff ||
+        target.statuses.some((s) => pack.core.statuses[s.id]?.kind === "buff");
+      const slowerOk =
+        !eff.requires.targetSlower ||
+        getEffectiveSpeed(target, state.round, pack) < getEffectiveSpeed(actor, state.round, pack);
       const effectiveBase =
-        weatherOk && statusOk && selfHpOk ? eff.base + eff.bonusBase : eff.base;
+        weatherOk && statusOk && selfHpOk && buffOk && slowerOk
+          ? eff.base + eff.bonusBase
+          : eff.base;
       applyAttackDamage(state, actor, target, ability, effectiveBase, pack, events);
     } else if (eff.kind === "heal") {
       const team = getTeam(state, side);
@@ -1003,6 +1011,27 @@ function executeAbilityByDef(
       if (existing) {
         existing.duration += eff.by;
       }
+    } else if (eff.kind === "dispel") {
+      if (!isUnitAlive(target)) continue;
+      let removed = 0;
+      const kept = [];
+      for (const status of target.statuses) {
+        const def = pack.core.statuses[status.id];
+        if (def?.kind === "buff" && removed < eff.count) {
+          removed += 1;
+          events.push({
+            type: "STATUS_EXPIRED",
+            side: target.side,
+            unitId: target.unitId,
+            unitName: target.name,
+            statusId: status.id,
+            statusName: def?.name ?? status.id
+          });
+        } else {
+          kept.push(status);
+        }
+      }
+      target.statuses = kept;
     }
   }
 }
@@ -1284,10 +1313,52 @@ function dealFinalDamage(state: BattleState, params: DealDamageParams): number {
   if (target.hp <= 0) {
     handleLethalDamage(state, target, pack, events);
   } else {
+    checkBorrowedTime(target, pack, events);
     checkBossPhaseTransitions(state, target, pack, events);
   }
 
   return amount;
+}
+
+/** True while the unit holds any status that avoids all attacks (Deflecting, Out of Time). */
+function avoidsAllAttacks(unit: CombatantState, pack: ContentPack): boolean {
+  return unit.statuses.some((s) => pack.core.statuses[s.id]?.avoidsAllAttacks);
+}
+
+/** Rounds a Hollowed Year stays out of reach (the rest of this round plus the next). */
+export const BORROWED_TIME_SLIP_ROUNDS = 2;
+/** Borrowed Haste lasts through the two rounds after the slip ends. */
+export const BORROWED_TIME_HASTE_ROUNDS = 4;
+
+/**
+ * Hollowed Year Borrowed Time: once per battle, the first time the unit drops
+ * below 50% HP it slips out of the present (avoids all attacks through next
+ * round), then returns with +25% Speed for two rounds.
+ */
+function checkBorrowedTime(
+  unit: CombatantState,
+  pack: ContentPack,
+  events: TurnEvent[]
+): void {
+  if (unit.family !== "hollowed_year" || unit.usedBorrowedTime || !isUnitAlive(unit)) return;
+  if (unit.hp >= unit.maxHp * 0.5) return;
+  unit.usedBorrowedTime = true;
+  events.push({
+    type: "PASSIVE_TRIGGERED",
+    side: unit.side,
+    unitId: unit.unitId,
+    unitName: unit.name,
+    passive: "hollowed_year_borrowed_time",
+    detail: "Slips out of the present, then returns faster"
+  });
+  applyOrRefreshStatus(unit, pack, events, {
+    id: "borrowed_time_slip",
+    duration: BORROWED_TIME_SLIP_ROUNDS
+  });
+  applyOrRefreshStatus(unit, pack, events, {
+    id: "borrowed_haste",
+    duration: BORROWED_TIME_HASTE_ROUNDS
+  });
 }
 
 function checkBossPhaseTransitions(
@@ -1622,7 +1693,7 @@ function resolveDelayedStrikes(
     const target = getActiveUnit(state, strike.targetSide);
     if (!isUnitAlive(target)) continue;
 
-    if (hasStatus(target, "deflecting")) {
+    if (avoidsAllAttacks(target, pack)) {
       events.push({
         type: "ATTACK_MISSED",
         attackerSide: strike.sourceSide,

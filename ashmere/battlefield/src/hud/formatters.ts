@@ -437,10 +437,10 @@ export function formatTurnEventsBatch(
   return entries;
 }
 
-const MASTERY_ROMAN = ["", "I", "II", "III", "IV"] as const;
+const MASTERY_ROMAN = ["", "I", "II", "III", "IV", "V", "VI"] as const;
 
 /**
- * Formats a player unit's Mastery Rank as a Roman-numeral HUD badge ("I"–"IV"),
+ * Formats a player unit's Mastery Rank as a Roman-numeral HUD badge ("I"–"VI"),
  * or null for Lv 1–6 and for enemies (whose internal rank dial is not player-facing).
  */
 export function formatMasteryRankBadge(level: number, isEnemy = false): string | null {
@@ -450,11 +450,11 @@ export function formatMasteryRankBadge(level: number, isEnemy = false): string |
 
 /**
  * Formats the player-facing Sheet line for a Mastery Rank tier (no raw numbers).
- * Ranks I–II are "a small boost"; Ranks III–IV are "a steady boost".
+ * Ranks I–II are "a small boost"; III–IV "a steady boost"; V–VI "a seasoned boost".
  */
 export function formatMasteryRankSheetLine(tier: MasteryRankTier): string | null {
   const roman = MASTERY_ROMAN[tier];
   if (!roman) return null;
-  const size = tier >= 3 ? "steady" : "small";
+  const size = tier >= 5 ? "seasoned" : tier >= 3 ? "steady" : "small";
   return `Mastery Rank ${roman} — a ${size} boost to Power and Speed`;
 }

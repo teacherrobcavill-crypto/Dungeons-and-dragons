@@ -2,10 +2,11 @@
   "schemaVersion": 1,
   "bookId": "book2",
   "title": "The Wyrmtithe Marches",
-  "levelCap": 10,
+  "levelCap": 12,
   "weatherDisplayNames": {},
   "familyDisplayNames": {
-    "humanoid": "Human"
+    "humanoid": "Human",
+    "hollowed_year": "Hollowed Year"
   },
   "trinkets": {
     "tallymans-chalk-mark": {
@@ -47,6 +48,16 @@
       "id": "tourney-ground",
       "name": "The Tourney Ground",
       "backdrop": "assets/art/wyrmtithe/districts/tourney-ground.webp"
+    },
+    "gaunts-keep": {
+      "id": "gaunts-keep",
+      "name": "Gaunt's Keep Courtyard",
+      "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+    },
+    "scorched-ring": {
+      "id": "scorched-ring",
+      "name": "The Scorched Ring",
+      "backdrop": "assets/art/wyrmtithe/districts/wyrmsfoot.webp"
     }
   },
   "units": {
@@ -93,6 +104,10 @@
         {
           "id": "knights_ward",
           "unlockLevel": 9
+        },
+        {
+          "id": "tithe_breakers_vow",
+          "unlockLevel": 11
         }
       ],
       "sprite": "assets/art/ashmere/units/surveyor.webp"
@@ -139,6 +154,10 @@
         {
           "id": "salt_ledger_critique",
           "unlockLevel": 9
+        },
+        {
+          "id": "clean_ledger",
+          "unlockLevel": 11
         }
       ],
       "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
@@ -185,6 +204,10 @@
         {
           "id": "ember_crest",
           "unlockLevel": 9
+        },
+        {
+          "id": "true_bone_roar",
+          "unlockLevel": 11
         }
       ],
       "sprite": "assets/art/ashmere/units/wyrmling.webp"
@@ -227,6 +250,10 @@
         {
           "id": "dead_fall_snare",
           "unlockLevel": 9
+        },
+        {
+          "id": "hill_path_volley",
+          "unlockLevel": 11
         }
       ],
       "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp"
@@ -269,6 +296,10 @@
         {
           "id": "mainspring_dive",
           "unlockLevel": 9
+        },
+        {
+          "id": "gilded_pinion",
+          "unlockLevel": 11
         }
       ],
       "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp"
@@ -378,6 +409,10 @@
         {
           "id": "golden_squall",
           "unlockLevel": 9
+        },
+        {
+          "id": "harvest_hollow",
+          "unlockLevel": 11
         }
       ],
       "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp"
@@ -432,6 +467,103 @@
       ],
       "sprite": "assets/art/wyrmtithe/units/grey-knight.webp",
       "scale": 1.3
+    },
+    "book2:gilt-hare": {
+      "id": "book2:gilt-hare",
+      "name": "Gilt-hare",
+      "family": "beast",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 12
+      },
+      "abilities": [
+        "quick_foot_kick",
+        "gilded_feint",
+        "flank_leap"
+      ],
+      "abilityPool": [
+        {
+          "id": "quick_foot_kick",
+          "unlockLevel": 1
+        },
+        {
+          "id": "gilded_feint",
+          "unlockLevel": 2
+        },
+        {
+          "id": "flank_leap",
+          "unlockLevel": 3
+        },
+        {
+          "id": "hares_turn",
+          "unlockLevel": 5
+        },
+        {
+          "id": "briar_sprint",
+          "unlockLevel": 7
+        },
+        {
+          "id": "sun_bolt_rush",
+          "unlockLevel": 9
+        },
+        {
+          "id": "golden_blur",
+          "unlockLevel": 11
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp"
+    },
+    "book2:hollowed-year-wisp": {
+      "id": "book2:hollowed-year-wisp",
+      "name": "Hollowed Year Wisp",
+      "family": "hollowed_year",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "year_siphon",
+        "stolen_hour",
+        "dust_of_years"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/hollowed-year-wisp.webp"
+    },
+    "book2:furnace-tender": {
+      "id": "book2:furnace-tender",
+      "name": "Furnace-Tender",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 9,
+        "power": 9,
+        "speed": 7
+      },
+      "abilities": [
+        "strike",
+        "stoke_the_furnace",
+        "smoke_pot"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/furnace-tender.webp"
+    },
+    "book2:smoke-engine": {
+      "id": "book2:smoke-engine",
+      "name": "The Smoke-Engine",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 15,
+        "power": 12,
+        "speed": 7
+      },
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "abilities": [
+        "piston_ram",
+        "scorch_bellows",
+        "dragon_roar"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/smoke-engine.webp",
+      "scale": 1.6
     }
   },
   "encounters": {
@@ -579,6 +711,142 @@
           "unitId": "book2:grey-knight",
           "level": 10,
           "rank": 1.7
+        }
+      ]
+    },
+    "book2:collection-aftermath": {
+      "id": "book2:collection-aftermath",
+      "title": "The Collection Aftermath",
+      "arenaId": "gaunts-keep",
+      "aiProfile": "tactical",
+      "xpReward": 380,
+      "enemies": [
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 11,
+          "rank": 1.75
+        },
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 11,
+          "rank": 1.75
+        }
+      ]
+    },
+    "book2:hideout-vanguard": {
+      "id": "book2:hideout-vanguard",
+      "title": "The Hideout Approach",
+      "arenaId": "greenwood",
+      "aiProfile": "tactical",
+      "xpReward": 420,
+      "enemies": [
+        {
+          "unitId": "book2:baronial-man-at-arms",
+          "level": 11,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book2:baronial-man-at-arms",
+          "level": 11,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book2:lists-automaton",
+          "level": 11,
+          "rank": 1.85
+        }
+      ]
+    },
+    "book2:scorched-ring-guard": {
+      "id": "book2:scorched-ring-guard",
+      "title": "The Scorched Ring Guard",
+      "arenaId": "scorched-ring",
+      "aiProfile": "tactical",
+      "xpReward": 460,
+      "enemies": [
+        {
+          "unitId": "book2:furnace-tender",
+          "level": 12,
+          "rank": 1.95
+        },
+        {
+          "unitId": "book2:furnace-tender",
+          "level": 12,
+          "rank": 1.95
+        },
+        {
+          "unitId": "book2:lists-automaton",
+          "level": 12,
+          "rank": 1.95
+        }
+      ]
+    },
+    "book2:smoke-engine-boss": {
+      "id": "book2:smoke-engine-boss",
+      "title": "Act III Boss: The Smoke-Engine",
+      "arenaId": "scorched-ring",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "xpReward": 800,
+      "enemies": [
+        {
+          "unitId": "book2:smoke-engine",
+          "level": 12,
+          "rank": 2.1,
+          "aiProfile": "scripted",
+          "script": [
+            {
+              "when": {
+                "weatherNot": "scorch_smoke"
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "scorch_bellows"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "dragon_roar"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "bellows-crack",
+              "hpBelowPct": 50,
+              "banner": "WOUND-SPRING — THE CASING CRACKS!",
+              "purgeDebuffs": true,
+              "ensureWeather": "scorch_smoke",
+              "script": [
+                {
+                  "when": {
+                    "turnMod": 3,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "open_furnace",
+                    "label": "Open Furnace"
+                  }
+                },
+                {
+                  "when": {
+                    "weatherNot": "scorch_smoke"
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "scorch_bellows"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

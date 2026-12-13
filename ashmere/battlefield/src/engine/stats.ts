@@ -25,14 +25,17 @@ export function clampLevel(level: number, levelCap = MAX_LEVEL): number {
 }
 
 /** Mastery Rank tier: 0 = none, 1–4 = Rank I–IV. */
-export type MasteryRankTier = 0 | 1 | 2 | 3 | 4;
+export type MasteryRankTier = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 /**
  * Mastery Rank: the player-facing tier built on the `rank` multiplier.
- * Rank I at Lv 7 (rank 1.1), II at Lv 8 (1.2), III at Lv 9 (1.3), IV at Lv 10+ (1.4).
+ * Rank I at Lv 7 (rank 1.1), II at Lv 8 (1.2), III at Lv 9 (1.3), IV at Lv 10 (1.4),
+ * V at Lv 11 (1.5), VI at Lv 12+ (1.6).
  * 0 below Lv 7.
  */
 export function getMasteryRankTier(level: number): MasteryRankTier {
+  if (level >= 12) return 6;
+  if (level >= 11) return 5;
   if (level >= 10) return 4;
   if (level >= 9) return 3;
   if (level >= 8) return 2;

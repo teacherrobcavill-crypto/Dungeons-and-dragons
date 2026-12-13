@@ -62,9 +62,14 @@ export function unitCountsAsStatus(
 
 /**
  * Effective speed including Flying passive (+50% Speed while above 50% HP)
- * and Tarnished Tally-Pin Field Trinket (+2 Speed on Round 1 or swap-in round).
+ * Tarnished Tally-Pin Field Trinket (+2 Speed on Round 1 or swap-in round), and
+ * status Speed multipliers (Quickened, Borrowed Haste) when a pack is given.
  */
-export function getEffectiveSpeed(unit: CombatantState, round?: number): number {
+export function getEffectiveSpeed(
+  unit: CombatantState,
+  round?: number,
+  pack?: ContentPack
+): number {
   let spd =
     unit.family === "flying" && unit.hp > unit.maxHp * 0.5
       ? Math.round(unit.speed * 1.5)
@@ -74,6 +79,12 @@ export function getEffectiveSpeed(unit: CombatantState, round?: number): number 
     (round === 1 || (round !== undefined && round === unit.tallyPinBoostRound))
   ) {
     spd += 2;
+  }
+  if (pack) {
+    for (const s of unit.statuses) {
+      const mult = pack.core.statuses[s.id]?.speedMult;
+      if (mult) spd = Math.round(spd * mult);
+    }
   }
   return spd;
 }
