@@ -137,7 +137,7 @@ Both free-standing: no ordering requirement against the Core Leads, the Flashpoi
 
 ## Part 3: Asset and audio prompt pack
 
-Full detail, including every ready-to-paste prompt, lives in [01-asset-pack-draft.md](../book2-act2-wayfinder/issues/01-asset-pack-draft.md). Summary:
+Full detail, including every ready-to-paste prompt, lives in [01-asset-pack-draft.md](../book2-act2-wayfinder/issues/01-asset-pack-draft.md). The Gemini handoff (paste-ready art sheet, Lyria batch, and wiring steps) is [02-gemini-asset-handoff.md](../book2-act2-wayfinder/issues/02-gemini-asset-handoff.md). Summary:
 
 ### Already exists — don't regenerate
 

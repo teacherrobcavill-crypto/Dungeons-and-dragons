@@ -41,7 +41,14 @@
     "bed-old-harrow": { url: "assets/audio/wyrmtithe/web/beds/bed-old-harrow.m4a", loop: true },
     "cue-greyman": { url: "assets/audio/wyrmtithe/web/cues/cue-greyman.m4a", loop: true },
     "stinger-greyman-reseed": { url: "assets/audio/wyrmtithe/web/stingers/stinger-greyman-reseed.m4a", loop: false },
-    "stinger-flashpoint-stocks": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-stocks.m4a", loop: false }
+    "stinger-flashpoint-stocks": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-stocks.m4a", loop: false },
+    "bed-gaunts-keep": { url: "assets/audio/wyrmtithe/web/beds/bed-gaunts-keep.m4a", loop: true },
+    "bed-tourney-ground": { url: "assets/audio/wyrmtithe/web/beds/bed-tourney-ground.m4a", loop: true },
+    "bed-granary-mill": { url: "assets/audio/wyrmtithe/web/beds/bed-granary-mill.m4a", loop: true },
+    "bed-pips-hideout": { url: "assets/audio/wyrmtithe/web/beds/bed-pips-hideout.m4a", loop: true },
+    "cue-trial-of-two-knights": { url: "assets/audio/wyrmtithe/web/cues/cue-trial-of-two-knights.m4a", loop: true },
+    "stinger-second-column": { url: "assets/audio/wyrmtithe/web/stingers/stinger-second-column.m4a", loop: false },
+    "stinger-flashpoint-second-naming": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-second-naming.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {
