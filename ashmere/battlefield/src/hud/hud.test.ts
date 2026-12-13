@@ -9,6 +9,8 @@ import type { TurnEvent } from "../engine/types.js";
 import {
   AB_HUD_CSS,
   buildAbilityButtonViewModels,
+  formatMasteryRankBadge,
+  formatMasteryRankSheetLine,
   formatTurnEventsBatch,
   formatTurnEventToLog,
   injectHudStyles,
@@ -272,5 +274,17 @@ describe("Battle HUD — Tactical Combat Log Formatter", () => {
       pack
     );
     expect(forced).toBeNull();
+  });
+
+  it("formats Mastery Rank HUD Roman-numeral badges and Sheet lines without raw numbers", () => {
+    expect(AB_HUD_CSS).toContain(".ab-mastery-badge");
+    expect(formatMasteryRankBadge(6, false)).toBeNull();
+    expect(formatMasteryRankBadge(7, false)).toBe("I");
+    expect(formatMasteryRankBadge(8, false)).toBe("II");
+    expect(formatMasteryRankBadge(8, true)).toBeNull();
+
+    expect(formatMasteryRankSheetLine(0)).toBeNull();
+    expect(formatMasteryRankSheetLine(1)).toBe("Mastery Rank I — a small boost to Power and Speed");
+    expect(formatMasteryRankSheetLine(2)).toBe("Mastery Rank II — a small boost to Power and Speed");
   });
 });

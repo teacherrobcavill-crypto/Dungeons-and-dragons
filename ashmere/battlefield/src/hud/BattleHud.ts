@@ -17,6 +17,8 @@ import type { CameraMode, FloatingCallout } from "../stage/types.js";
 import {
   buildAbilityButtonViewModels,
   buildFieldDraughtViewModel,
+  formatMasteryRankBadge,
+  formatMasteryRankSheetLine,
   formatTurnEventsBatch,
   HUD_FAMILY_COLORS,
   resolveInitialTeamSelection,
@@ -788,6 +790,13 @@ export class BattleHud implements BattleHudController {
     nameWrap.append(el("span", "ab-unit-name", unit.name));
     if (unit.isBoss) {
       nameWrap.append(el("span", "ab-boss-tag", "Boss"));
+    }
+    const masteryRoman = formatMasteryRankBadge(unit.level, isEnemy);
+    if (masteryRoman) {
+      const masteryBadge = el("span", "ab-mastery-badge", masteryRoman);
+      masteryBadge.title =
+        formatMasteryRankSheetLine(masteryRoman === "II" ? 2 : 1) ?? `Mastery Rank ${masteryRoman}`;
+      nameWrap.append(masteryBadge);
     }
 
     header.append(nameWrap, el("span", "ab-unit-level", `Lv ${unit.level}`));

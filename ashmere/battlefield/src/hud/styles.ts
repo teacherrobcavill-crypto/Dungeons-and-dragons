@@ -229,6 +229,19 @@ export const AB_HUD_CSS = /* css */ `
   text-transform: uppercase;
 }
 
+.ab-mastery-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(216, 162, 76, 0.2);
+  border: 1px solid rgba(216, 162, 76, 0.65);
+  color: #f7dca8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
 .ab-reserve-pips {
   display: inline-flex;
   align-items: center;

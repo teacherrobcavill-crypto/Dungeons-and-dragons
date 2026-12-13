@@ -169,4 +169,23 @@ describe("Unified SugarCube Battle Adapter", () => {
     assert.equal(reset.hardMode, true);
     assert.equal(reset.cameraMode, "tactical_top");
   });
+
+  it("renders Mastery Rank line in Sheet roster for Lv 7/8 units and omits it below Lv 7", () => {
+    const vars = { campaign: null };
+    const bf = makeFakeBattlefield();
+    bf.getRosterRows = () => [
+      { unitId: "ashmere:surveyor", name: "The Surveyor", level: 6, family: "Human", hp: 200, maxHp: 200, downed: false, masteryRank: 0 },
+      { unitId: "book2:wren-ashby", name: "Wren Ashby", level: 7, family: "Human", hp: 240, maxHp: 240, downed: false, masteryRank: 1 },
+      { unitId: "book2:brass-falcon", name: "Brass Falcon", level: 8, family: "Brass Automaton", hp: 260, maxHp: 260, downed: false, masteryRank: 2 }
+    ];
+    const { battle } = createBattleAdapter({
+      getBattlefield: () => bf,
+      getVars: (v) => v || vars
+    });
+
+    const html = battle.renderSheetRosterHtml(vars);
+    assert.ok(html.includes("Mastery Rank I — a small boost to Power and Speed"));
+    assert.ok(html.includes("Mastery Rank II — a small boost to Power and Speed"));
+    assert.equal((html.match(/Mastery Rank /g) || []).length, 2);
+  });
 });

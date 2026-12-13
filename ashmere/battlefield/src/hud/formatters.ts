@@ -14,6 +14,7 @@ import {
   previewAbilityDamage
 } from "../engine/queries.js";
 import { FAMILY_COLORS, formatPassiveLabel } from "../engine/families.js";
+import { getMasteryRankTier } from "../engine/stats.js";
 import type { AbilitySlot, BattleState, TurnEvent } from "../engine/types.js";
 import type {
   AbilityButtonViewModel,
@@ -415,4 +416,25 @@ export function formatTurnEventsBatch(
   }
 
   return entries;
+}
+
+/**
+ * Formats a player unit's Mastery Rank as a Roman-numeral HUD badge ("I" / "II"),
+ * or null for Lv 1–6 and for enemies (whose internal rank dial is not player-facing).
+ */
+export function formatMasteryRankBadge(level: number, isEnemy = false): string | null {
+  if (isEnemy) return null;
+  const tier = getMasteryRankTier(level);
+  if (tier === 2) return "II";
+  if (tier === 1) return "I";
+  return null;
+}
+
+/**
+ * Formats the player-facing Sheet line for a Mastery Rank tier (no raw numbers).
+ */
+export function formatMasteryRankSheetLine(tier: 0 | 1 | 2): string | null {
+  if (tier === 2) return "Mastery Rank II — a small boost to Power and Speed";
+  if (tier === 1) return "Mastery Rank I — a small boost to Power and Speed";
+  return null;
 }
