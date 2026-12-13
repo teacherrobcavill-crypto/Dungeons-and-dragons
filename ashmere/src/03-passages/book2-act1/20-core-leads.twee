@@ -1,0 +1,164 @@
+:: B2A1_Wren_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>The Hunt's Trail</h1>
+<p class="has-dropcap">The hunt's trail is easy to follow: hoof-churn, a dropped glove, a broken horn-strap. Then it stops being easy. The prints scatter into the bracken. A little further on you find the hunt itself, or what's left of it. Three of Gaunt's huntsmen are sitting under an oak nursing bruises and a twisted ankle, and their hounds are nowhere.</p>
+<p>"Hedge-Brethren," one spits. "Poachers. They turned us round in our own wood."</p>
+<p>Ahead, between the trees, figures in leaf-brown cloaks are watching you. Dogs pace at their heels. One calls out, not unkindly: "Go home, Knight. There's nothing up this path you want."</p>
+<p>They don't move aside.</p>
+<div class="choices">
+  [[Press on through them|B2A1_Wren_Skirmish]]
+</div>
+
+:: B2A1_Wren_Skirmish [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>Leaf-Brown Cloaks</h1>
+<p class="has-dropcap">The Brethren fan out between the trunks, and their curs come in low and silent. They aren't fighting to kill. They're fighting to send you home.</p>
+<<battleEncounter "book2:hunt-skirmish" "B2A1_Wren_Track" "B2A1_Wren_SkirmishLost">>
+
+:: B2A1_Wren_SkirmishLost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>Turned Round</h1>
+<p class="has-dropcap">You come to on your back in the bracken with a cur standing on your chest, licking your chin with great seriousness. Its owner whistles it off. The Brethren have melted back into the trees. They took nothing and broke nothing, and they left your horn neatly on a stump.</p>
+<p>The message is clear enough: <em>not this way, not today</em>. Nessa helps you up and picks a leaf out of your collar.</p>
+<p>"Again?" she says. You nod.</p>
+<div class="choices">
+  [[Go back up the path|B2A1_Wren_Skirmish]]
+</div>
+
+:: B2A1_Wren_Track [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>The Back Path</h1>
+<p class="has-dropcap">The Brethren give way, grudgingly, and the curs slink after them. Beyond where they stood, the path forks. The left fork is wide and trampled, and it's plainly a lie. The right fork is barely there at all: a bent fern, a pale scuff on a root, a single long brown hair caught on a thorn.</p>
+<p>You take the right fork. It climbs, and narrows, and then the trees close overhead and it goes very quiet. Not the quiet of an empty wood. The quiet of a wood that's holding its breath.</p>
+<p>Something clicks, small and sharp, right by your boot.</p>
+<div class="choices">
+  [[Freeze|B2A1_Wren_Ambush]]
+</div>
+
+:: B2A1_Wren_Ambush [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>The Snare</h1>
+<<npcChip "wren-ashby">>
+<p class="has-dropcap">A loop of twine snaps tight round your ankle, and a sling-stone cracks off the tree beside your head. "That one was a warning," says a voice from above. A young woman drops out of the branches: freckled, scratched, in a poacher's patched coat, with a second stone already in her sling.</p>
+<p>"You'll be the Knight," she says. "Come to fetch my brother up the Hill. You're not having him."</p>
+<<battleEncounter "book2:wrens-ambush" "B2A1_Wren_Won" "B2A1_Wren_Lost">>
+
+:: B2A1_Wren_Won [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>Wren Ashby</h1>
+<p class="has-dropcap">She's fast, and she's clever, and in the end she's out of stones. She ends up sitting in the leaf-litter with her own snare-line round her wrists and murder in her eyes. Nessa sits down opposite her without a word and offers a heel of bread.</p>
+<p>The girl looks at the bread a long time. Then she takes it. "Wren," she says, with her mouth full. "Wren Ashby. And if you're going to drag me back to Gaunt, get on with it."</p>
+<p>You cut the twine instead.</p>
+<div class="choices">
+  [[Hear her out|B2A1_Wren_Joins]]
+</div>
+
+:: B2A1_Wren_Lost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>Wren Ashby</h1>
+<p class="has-dropcap">The last thing you see is the sling's shadow. The next thing is leaf-mould, a headache, and a freckled young woman crouching over you with a stone in one hand. She's looking at you the way you'd look at a puzzle with a piece missing.</p>
+<p>"You could've set the hounds on me," she says. "Back at the fork. You'd the horn. You didn't blow it." She sits back on her heels. "Why not?"</p>
+<p>You tell her the truth: you haven't decided yet whose side you're on. She snorts. Then she puts the stone away. "Wren," she says. "Wren Ashby."</p>
+<div class="choices">
+  [[Hear her out|B2A1_Wren_Joins]]
+</div>
+
+:: B2A1_Wren_Joins [nobr]
+<<set $inScene = true>>
+<<set $flags.book2CoreLeadWrenDone = true>>
+<<run setup.domain.meetNpc(State.variables, "wren-ashby")>>
+<<run setup.domain.setNpcNote(State.variables, "wren-ashby", "Wary. Says Pip is safe with an aunt in the south. You don't believe her.")>>
+<<run setup.battle.recruit("book2:wren-ashby", { minLevel: 7 })>>
+<p class="passage-kicker">Act I &middot; The Greenwood</p>
+<h1>A Shield With a Sword In It</h1>
+<p class="has-dropcap">Wren's terms are simple, and she says them like she's practised. She'll come with you. If the Knight is seen hunting with an Ashby, nobody else will be hunting Ashbys. "You're the best hiding place in the Marches," she says. "Everybody's watching you, so nobody's looking round you."</p>
+<p>And her brother, Pip? "Gone south. Aunt's place. Long gone." She says it too quickly, and she doesn't look at you while she says it.</p>
+<p>You let it lie. She hasn't any reason to trust you yet, and you haven't given her one. Nessa catches your eye over Wren's head, and raises one eyebrow very slightly.</p>
+<div class="callout-box is-success">Wren Ashby has joined your squad (Wary).</div>
+<div class="choices">
+  [[Head back to the edge of the wood|Hub_Greenwood]]
+</div>
+
+:: B2A1_Falcon_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Old Harrow Manor</p>
+<h1>The Bright Thing</h1>
+<p class="has-dropcap">It's lying in the grey stubble at the edge of the fields, just where the gold gives out: a falcon made of brass. Its wing is sprung at the shoulder and its tail-feathers are bent like a spoon. Inside its chest, through a crack, you can see a tight coil of spring trembling, still trying to wind.</p>
+<p>Red leather jesses hang from its legs, stamped with a silver hound-and-tower. Gaunt's mark. It's one of the huntsmen's birds, sent up to spot the Ashbys from the air.</p>
+<p>The strange part is the gilt. Its breast was gilded once, you can tell. Where it lay against the grey stubble, the gilding has gone dull and pale. The colour's been drunk out of it.</p>
+<div class="choices">
+  <a data-passage="B2A1_Falcon_Mend"><span>Kneel and mend the bird yourself <<checkTag "insight" 4 "archivist">></span></a>
+  [[Carry it back to Gaunt's huntsmen|B2A1_Falcon_Return]]
+</div>
+
+:: B2A1_Falcon_Mend [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 4, "archivist")>>
+<<set $flags.book2CoreLeadFalconDone = true>>
+<<run setup.domain.gainItem(State.variables, "falcon-jesses")>>
+<<run setup.domain.adjustFaction(State.variables, "council", -1)>>
+<<run setup.battle.recruit("book2:brass-falcon", { minLevel: 7 })>>
+<p class="passage-kicker">Act I &middot; Old Harrow Manor</p>
+<h1>Wound-Spring</h1>
+<<if _chk.lens>>
+  <p class="has-dropcap">It's built like a ledger: every part numbered, every gear in its column. You read it the way you'd read a set of accounts, and find the mistake in the wing-root inside a minute. A pin has sheared. You replace it with a nail from your boot-heel.</p>
+<<elseif _chk.pass>>
+  <p class="has-dropcap">It takes most of an hour, a borrowed hairpin from Nessa, and a lot of patience, but you find the sheared pin in the wing-root and coax the spring back into its housing.</p>
+<<else>>
+  <p class="has-dropcap">You get it wrong twice. The spring bites your thumb once. Nessa tuts and holds the light steady. On the third try, something clicks home in the wing-root, and you're not altogether sure it was you who did it.</p>
+<</if>>
+<p>The falcon shudders, flexes its wings, and looks at you with a cold glass eye. Then it steps onto your wrist. You unbuckle Gaunt's red jesses and pocket them. The huntsmen won't thank you for this.</p>
+<div class="callout-box is-success">The brass falcon has joined your squad. The Banner Council's standing drops.</div>
+<div class="choices">
+  [[Walk back across the fields|Hub_OldHarrowManor]]
+</div>
+
+:: B2A1_Falcon_Return [nobr]
+<<set $inScene = true>>
+<<set $flags.book2CoreLeadFalconDone = true>>
+<<run setup.domain.gainItem(State.variables, "falcon-jesses")>>
+<<run setup.domain.adjustFaction(State.variables, "council", 1)>>
+<p class="passage-kicker">Act I &middot; Old Harrow Manor</p>
+<h1>Property of the Marshal</h1>
+<p class="has-dropcap">The huntsmen are camped by the manor gate, and they're very glad to see the bird. Their master-falconer turns it over in his gloved hands and clicks his tongue at the bent tail. "Came down over the grey," he says. "They always do now. Something in the stubble gums up the works."</p>
+<p>He hands you back one red jess, the one that tore. "Keep it. For your trouble, Knight. The Lord Marshal will hear you were helpful."</p>
+<p>Out in the grey, the patch where the falcon lay has spread a little further. Or maybe you're imagining it.</p>
+<div class="callout-box">The Banner Council's standing rises.</div>
+<div class="choices">
+  [[Walk back across the fields|Hub_OldHarrowManor]]
+</div>
+
+:: B2A1_Shrine_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "ysolde-ambry")>>
+<p class="passage-kicker">Act I &middot; The Tithe-Stone Shrine</p>
+<h1>The Keeper of the Stone</h1>
+<<npcChip "ysolde-ambry">>
+<p class="has-dropcap">Mother Ysolde Ambry is up a short ladder with a chisel, deepening the strokes of a name that the weather has softened. She's small and weathered, with a grey robe and a sunburnt nose, and she climbs down to greet you with real joy.</p>
+<p>"Knight. I prayed you'd come to the Stone before you went to the Hill." She lays her palm against the pale rock. "Every child the Hill has called is here. We keep them. We say their names at every vigil, so that nobody forgets what was given."</p>
+<p>She means it, every word. You can see that she means it.</p>
+<div class="choices">
+  [[Read down the column of names|B2A1_Shrine_Anomaly]]
+</div>
+
+:: B2A1_Shrine_Anomaly [nobr]
+<<set $inScene = true>>
+<<set $flags.book2CoreLeadShrineDone = true>>
+<<run setup.domain.gainItem(State.variables, "tithe-stone-rubbing")>>
+<p class="passage-kicker">Act I &middot; The Tithe-Stone Shrine</p>
+<h1>Seven, Seven, Seven, Four</h1>
+<p class="has-dropcap">There's a harvest-mark cut beside each name: a little sheaf, and a number. You read down them the way you'd read down a column of figures. Seven harvests between this name and the next. Seven again. Seven. Seven. Seven.</p>
+<p>And then, at the bottom, under the freshest name but one, there's a gap of four.</p>
+<p>"Hollis Wade," says Ambry fondly, following your finger. "A sweet boy. Barely four harvests past, that was. The Hill asked early." She smiles at you, untroubled. "It has its reasons. We don't presume to audit the Hill."</p>
+<p>You take a rubbing, charcoal over paper, the last six names. Ambry doesn't stop you. She thinks it's devotion.</p>
+<div class="callout-box is-success">Clue: Tithe-Stone Rubbing. The tithe has come three years early.</div>
+<div class="choices">
+  [[Leave the Stone to its vigil|Hub_TitheStoneShrine]]
+</div>

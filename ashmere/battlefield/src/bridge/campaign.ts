@@ -138,20 +138,21 @@ export function createStoryCampaign(pack?: ContentPack, bookId = "ashmere"): Cam
 }
 
 export const BOOK2_FRESH_START_LEVEL = 7;
-export const BOOK2_STARTER_ID = "ashmere:wyrmling";
+export const BOOK2_STARTER_IDS: readonly string[] = [STORY_STARTER_ID, "ashmere:wyrmling"];
 export const BOOK2_STARTER_TRINKET_ID = "tallymans-chalk-mark";
 
 /**
- * "Begin at Book II" fresh start: only the wyrmling present at Lv 7,
- * with the Tallyman's Chalk-Mark unlocked and equipped.
+ * "Begin at Book II" fresh start: the Surveyor plus only the wyrmling, both at Lv 7,
+ * with the Tallyman's Chalk-Mark unlocked and equipped on the Surveyor.
  */
 export function createBook2FreshStartCampaign(pack?: ContentPack): CampaignState {
-  const campaign = buildCampaignFromIds([BOOK2_STARTER_ID], pack, "book2");
-  const wyrmling = campaign.compendium[0]!;
-  wyrmling.level = BOOK2_FRESH_START_LEVEL;
-  wyrmling.hp = getCompendiumUnitMaxHp(wyrmling, pack);
+  const campaign = buildCampaignFromIds(BOOK2_STARTER_IDS, pack, "book2");
+  for (const unit of campaign.compendium) {
+    unit.level = BOOK2_FRESH_START_LEVEL;
+    unit.hp = getCompendiumUnitMaxHp(unit, pack);
+  }
   unlockTrinket(campaign, BOOK2_STARTER_TRINKET_ID);
-  equipTrinket(campaign, BOOK2_STARTER_ID, BOOK2_STARTER_TRINKET_ID);
+  equipTrinket(campaign, STORY_STARTER_ID, BOOK2_STARTER_TRINKET_ID);
   return campaign;
 }
 

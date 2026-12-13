@@ -109,6 +109,104 @@
       y: 246,
       connections: [],
       rumor: "The Sealed Sluice beneath Ashmere."
+    },
+
+    // ---- Book 2: The Wyrmtithe Marches ----
+    // No Ward Lanterns here: each district carries a Field Status instead
+    // (gilded / greying / ashen). `barred` holds the map's lock line while a spoke is shut.
+    "wyrmsfoot": {
+      id: "wyrmsfoot",
+      book: "book2",
+      name: "Wyrmsfoot",
+      passage: "Hub_Wyrmsfoot",
+      art: "assets/art/wyrmtithe/districts/wyrmsfoot.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      x: 170,
+      y: 128,
+      connections: ["gaunts-keep", "tourney-ground", "tithe-stone-shrine", "greenwood", "old-harrow-manor", "granary-mill"],
+      rumor: "Festival bunting over the market cross, and the Hill above it all."
+    },
+    "gaunts-keep": {
+      id: "gaunts-keep",
+      book: "book2",
+      name: "Gaunt's Keep",
+      passage: null,
+      art: "assets/art/wyrmtithe/districts/gaunts-keep.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      barred: "The Knight has no cause to let you in — not yet.",
+      x: 78,
+      y: 52,
+      connections: [],
+      rumor: "The Lord Marshal's banners hang straight in a wind that isn't blowing."
+    },
+    "tourney-ground": {
+      id: "tourney-ground",
+      book: "book2",
+      name: "The Tourney Ground",
+      passage: null,
+      art: "assets/art/wyrmtithe/districts/tourney-ground.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      barred: "Way barred.",
+      x: 262,
+      y: 52,
+      connections: [],
+      rumor: "Lists being raked smooth for a tourney nobody has announced."
+    },
+    "tithe-stone-shrine": {
+      id: "tithe-stone-shrine",
+      book: "book2",
+      name: "Tithe-Stone Shrine",
+      passage: "Hub_TitheStoneShrine",
+      art: "assets/art/wyrmtithe/districts/tithe-stone-shrine.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      x: 272,
+      y: 150,
+      connections: [],
+      rumor: "The Ring Chapter keeps the Stone, and the Stone keeps the names."
+    },
+    "greenwood": {
+      id: "greenwood",
+      book: "book2",
+      name: "The Greenwood",
+      passage: "Hub_Greenwood",
+      art: "assets/art/wyrmtithe/districts/greenwood.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      x: 62,
+      y: 150,
+      connections: [],
+      rumor: "The hunt went in at dawn. Nothing it wanted has come out."
+    },
+    "old-harrow-manor": {
+      id: "old-harrow-manor",
+      book: "book2",
+      name: "Old Harrow Manor",
+      passage: "Hub_OldHarrowManor",
+      art: "assets/art/wyrmtithe/districts/old-harrow-manor.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "greying",
+      x: 104,
+      y: 232,
+      connections: [],
+      rumor: "The oldest fields in the Marches, and the first to lose their colour."
+    },
+    "granary-mill": {
+      id: "granary-mill",
+      book: "book2",
+      name: "The Granary-Mill",
+      passage: null,
+      art: "assets/art/wyrmtithe/districts/granary-mill.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      barred: "Way barred.",
+      x: 236,
+      y: 232,
+      connections: [],
+      rumor: "The millstones turn day and night, and the sacks come out gold."
     }
   };
 
@@ -121,6 +219,25 @@
     "cloister-of-ash",
     "high-terrace"
   ];
+
+  var DISTRICT_ORDER_BOOK2 = [
+    "wyrmsfoot",
+    "gaunts-keep",
+    "tourney-ground",
+    "tithe-stone-shrine",
+    "greenwood",
+    "old-harrow-manor",
+    "granary-mill"
+  ];
+
+  var BOOKS = {
+    ashmere: { chartTitle: "Ashmere Chart", dialogTitle: "Ashmere — District Chart", order: DISTRICT_ORDER, home: "lantern-square" },
+    book2: { chartTitle: "Chart of the Marches", dialogTitle: "The Wyrmtithe Marches — Chart", order: DISTRICT_ORDER_BOOK2, home: "wyrmsfoot" }
+  };
+
+  function getBook(v) {
+    return BOOKS[(v && v.book) || "ashmere"] || BOOKS.ashmere;
+  }
 
   var NPCS = {
     "maren-voss": {
@@ -170,6 +287,25 @@
       faction: "Vanished Predecessor",
       portrait: "assets/art/portraits/alistair-greaves.webp",
       defaultNote: "Your vanished Regency predecessor."
+    },
+    // ---- Book 2 ----
+    "edric-gaunt": {
+      name: "Lord Marshal Edric Gaunt",
+      faction: "The Banner Council",
+      portrait: "assets/art/wyrmtithe/portraits/edric-gaunt.webp",
+      defaultNote: "Marshal of the Marches. Handed you the hunt in front of the whole town."
+    },
+    "ysolde-ambry": {
+      name: "Mother Ysolde Ambry",
+      faction: "The Ring Chapter",
+      portrait: "assets/art/wyrmtithe/portraits/ysolde-ambry.webp",
+      defaultNote: "Keeper of the Tithe-Stone. Believes every word carved on it."
+    },
+    "wren-ashby": {
+      name: "Wren Ashby",
+      faction: "The Hedge-Brethren",
+      portrait: "assets/art/wyrmtithe/portraits/wren-ashby.webp",
+      defaultNote: "Poacher, nineteen. Elder sister of the named child. Not telling you where he is."
     }
   };
 
@@ -209,8 +345,46 @@
     "ash-urn-sigil": {
       name: "Cloister Urn-Sigil",
       note: "A blackened lead seal lifted from Sister Olenna's oldest ash-urn; it hums faintly near salt water."
+    },
+    // ---- Book 2 ----
+    "open-account-fragment-1": {
+      name: "Open Account — Fragment I",
+      note: "A torn ledger slip in the Tallyman's hand: your name, your Calling, and a debt you don't remember signing."
+    },
+    "tithe-stone-rubbing": {
+      name: "Tithe-Stone Rubbing",
+      note: "Charcoal over the last six names on the Stone. Seven years between each, until the last: four."
+    },
+    "falcon-jesses": {
+      name: "Brass Falcon's Jesses",
+      note: "Red leather tags stamped with Gaunt's hound-and-tower. The bird came down where the gold goes grey."
     }
   };
+
+  // Book 2 Act I: the three Core Leads that gate the Flashpoint (tracked as $flags).
+  var B2_ACT1_CORE_LEADS = ["book2CoreLeadWrenDone", "book2CoreLeadFalconDone", "book2CoreLeadShrineDone"];
+
+  function getB2Act1CoreCount(v) {
+    var fl = (v && v.flags) || {};
+    var count = 0;
+    for (var i = 0; i < B2_ACT1_CORE_LEADS.length; i++) {
+      if (fl[B2_ACT1_CORE_LEADS[i]]) count++;
+    }
+    return count;
+  }
+
+  var CALLING_STAT_PRESETS_BOOK2 = {
+    "ex-warden": { grit: 5, insight: 3, guile: 3, resolve: 3 },
+    "archivist": { grit: 3, insight: 5, guile: 3, resolve: 3 },
+    "fixer": { grit: 3, insight: 3, guile: 5, resolve: 3 }
+  };
+
+  var NESSA_TIER_SCORES_BOOK2 = { warm: 1, guarded: 0, strained: -1 };
+
+  // Core Stat cap rises +3 per Book (saga bible §5).
+  function getStatCap(v) {
+    return v && v.book === "book2" ? 8 : 5;
+  }
 
   var CALLINGS = {
     "ex-warden": { label: "Ex-Warden", primaryStat: "grit" },
@@ -254,6 +428,12 @@
       wards[did] = DISTRICTS[did].defaultWard || "lit";
     }
 
+    var fieldStatus = {};
+    for (var f = 0; f < DISTRICT_ORDER_BOOK2.length; f++) {
+      var fid = DISTRICT_ORDER_BOOK2[f];
+      fieldStatus[fid] = DISTRICTS[fid].defaultField || "gilded";
+    }
+
     var npcs = {};
     var npcIds = Object.keys(NPCS);
     for (var j = 0; j < npcIds.length; j++) {
@@ -262,6 +442,8 @@
     }
 
     return {
+      // Which Book this run is in: "ashmere" | "book2". Scopes the map, Sheet and battles.
+      book: "ashmere",
       name: "",
       pronouns: Object.assign({}, PRONOUN_PRESETS.they),
       calling: "",
@@ -279,6 +461,8 @@
       inScene: false,
       visited: {},
       wards: wards,
+      // Book 2: per-district Field Status ("gilded" | "greying" | "ashen").
+      fieldStatus: fieldStatus,
       vaultsUnlocked: false,
       factions: { guild: 0, siltBreakers: 0, congregation: 0 },
       commitment: "",
@@ -317,7 +501,9 @@
         book2CoreLeadFalconDone: false,
         book2CoreLeadShrineDone: false,
         book2FlashpointFired: false,
-        book2FieldsChoice: ""
+        book2FieldsChoice: "",
+        // Set on the ledger page when no completed Ashmere run was found on this device.
+        book2Newcomer: false
       },
       // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
       // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
@@ -325,8 +511,91 @@
       // Book 2: a one-time aside inside Act I's existing side-quest content; flavor only.
       reconciliationMark: false,
       // Book 2: the Tallyman's one unapproved fragment of the Surveyor's Open Account.
-      fragment1: false
+      fragment1: false,
+      // Book 2: Nessa's carried Trust tier as chosen on the ledger page ("warm" | "guarded" | "strained").
+      ledgerNessa: "warm"
     };
+  }
+
+  // ---- Book 2: Ashmere completion stamp ----
+  // Ashmere's Final Ledger writes a small record to localStorage so Book 2's ledger page can
+  // pre-select the carried ending and Nessa's tier. No record → renew + Warm.
+  var COMPLETION_KEY = "ashmere.book1.completion";
+
+  function recordAshmereCompletion(v, storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store || !v || !v.pillars || !v.pillars.P8) return false;
+    var trust = v.npcs && v.npcs["nessa-kestrel"] ? v.npcs["nessa-kestrel"].trust || 0 : 0;
+    var tier = nessaTrustLabelBook2(trust).toLowerCase();
+    try {
+      store.setItem(COMPLETION_KEY, JSON.stringify({ ending: v.pillars.P8, nessa: tier }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readAshmereCompletion(storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    var fallback = { found: false, ending: "renew", nessa: "warm" };
+    if (!store) return fallback;
+    try {
+      var rec = JSON.parse(store.getItem(COMPLETION_KEY) || "null");
+      var okEnding = rec && ["renew", "break", "seat", "merge"].indexOf(rec.ending) !== -1;
+      var okNessa = rec && Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, rec.nessa);
+      if (!okEnding || !okNessa) return fallback;
+      return { found: true, ending: rec.ending, nessa: rec.nessa };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  // Applied once the Tallyman stamps the ledger page: Lv 7 preset stats, Book 2 resets
+  // (bible §5: Stillness, Key Items, factions and local resources reset per Book).
+  function applyBook2Start(v) {
+    v.book = "book2";
+    if (!CALLINGS[v.calling]) v.calling = "archivist";
+    v.stats = Object.assign({}, CALLING_STAT_PRESETS_BOOK2[v.calling]);
+    v.cinderSalt = 0;
+    v.stillness = 0;
+    v.act = 1;
+    v.location = "wyrmsfoot";
+    v.visited = {};
+    v.items = ["open-account-fragment-1"];
+    v.factions = { guild: 0, siltBreakers: 0, congregation: 0, council: 0, brethren: 0, chapter: 0 };
+    if (["renew", "break", "seat", "merge"].indexOf(v.ending) === -1) v.ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, v.ledgerNessa)) v.ledgerNessa = "warm";
+    v.reconciliationMark = true;
+    v.fragment1 = true;
+    if (v.npcs && v.npcs["nessa-kestrel"]) {
+      v.npcs["nessa-kestrel"].trust = NESSA_TIER_SCORES_BOOK2[v.ledgerNessa];
+      v.npcs["nessa-kestrel"].met = true;
+      v.npcs["nessa-kestrel"].note = "Runs the Tithe-Knight's Pavilion. Followed you through the Breath.";
+    }
+    return v;
+  }
+
+  // Ashmere's Reconciliation Mark for the carried ending (saga bible §5).
+  function reconciliationMarkName(ending) {
+    return {
+      renew: "Ashmere's Seal-Bearer",
+      "break": "Ashmere's Seal-Breaker",
+      seat: "Ashmere's Relieved Auditor",
+      merge: "Ashmere's Fog-Remembered"
+    }[ending] || "Ashmere's Seal-Bearer";
+  }
+
+  function fieldStatusLabel(status) {
+    if (status === "ashen") return "Ashen";
+    if (status === "greying") return "Greying";
+    return "Gilded";
+  }
+
+  // Field Status → the banner's existing Ward-mood CSS class.
+  function fieldStatusMood(status) {
+    if (status === "ashen") return "dark";
+    if (status === "greying") return "rationed";
+    return "lit";
   }
 
   function applySurveyorSetup(v) {
@@ -412,7 +681,105 @@
   }
 
   // Unified Act I Storylet & Active Lead Catalog (queried by both Hubs and Region Map)
+  function b2Flag(v, key) {
+    return Boolean(v && v.flags && v.flags[key]);
+  }
+
+  function b2Done(v, key) {
+    return Boolean(v && v.leadsDone && v.leadsDone[key]);
+  }
+
   var STORYLETS = [
+    // ---- Book 2 Act I: The Named Child ----
+    {
+      id: "b2a1_flashpoint",
+      act: 1,
+      district: "wyrmsfoot",
+      passage: "B2A1_Stocks",
+      choiceText: "Push through the crowd at the market cross",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "A crowd is gathering at the Wyrmsfoot stocks.",
+      isAvailable: function (v) {
+        return getB2Act1CoreCount(v) === 3 && !b2Flag(v, "book2FlashpointFired");
+      }
+    },
+    {
+      id: "b2a1_lead_wren",
+      act: 1,
+      district: "greenwood",
+      passage: "B2A1_Wren_Start",
+      choiceText: "Follow the hunt's trail under the trees",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "The hunt has gone quiet somewhere past the deer-path.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "book2CoreLeadWrenDone");
+      }
+    },
+    {
+      id: "b2a1_side_debts",
+      act: 1,
+      district: "greenwood",
+      passage: "B2A1_Debts_Start",
+      choiceText: "Answer the smallholder waving from the hedge",
+      tag: "Side Quest",
+      rumor: "A smallholder has lost a pig to a snare, and the hunt is close.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a1_side_debts");
+      }
+    },
+    {
+      id: "b2a1_lead_shrine",
+      act: 1,
+      district: "tithe-stone-shrine",
+      passage: "B2A1_Shrine_Start",
+      choiceText: "Read the names on the Tithe-Stone",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Mother Ambry is at the Stone, recutting a name the rain has softened.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "book2CoreLeadShrineDone");
+      }
+    },
+    {
+      id: "b2a1_side_doubt",
+      act: 1,
+      district: "tithe-stone-shrine",
+      passage: "B2A1_Doubt_Start",
+      choiceText: "Follow the novice who says the Mother wants a private word",
+      tag: "Side Quest",
+      rumor: "Mother Ambry has asked for you. Quietly.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a1_side_doubt");
+      }
+    },
+    {
+      id: "b2a1_lead_falcon",
+      act: 1,
+      district: "old-harrow-manor",
+      passage: "B2A1_Falcon_Start",
+      choiceText: "Follow the glint out in the grey stubble",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Something bright came down in the Old Harrow fields.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "book2CoreLeadFalconDone");
+      }
+    },
+    {
+      id: "b2a1_greyman",
+      act: 1,
+      district: "old-harrow-manor",
+      passage: "B2A1_Harrow_Approach",
+      choiceText: "Go up the lane to the manor house",
+      tag: "Advances to Act II",
+      isBottleneck: true,
+      rumor: "Something walks the Old Harrow fields at dusk, and the stubble greys behind it.",
+      isAvailable: function (v) {
+        return b2Flag(v, "book2FlashpointFired") && !(v.pillars && v.pillars.W2);
+      }
+    },
     {
       id: "act1_p2_surge",
       act: 1,
@@ -949,11 +1316,12 @@
   // Side-quest reward: +1 to the themed stat, or +1 Cinder-Salt if it is already at 5.
   function awardSideQuestStat(v, statKey) {
     if (!v.stats) v.stats = { grit: 1, insight: 1, guile: 1, resolve: 1 };
-    if ((v.stats[statKey] || 1) >= 5) {
-      v.cinderSalt = clamp((v.cinderSalt || 0) + 1, 0, 5);
+    var cap = getStatCap(v);
+    if ((v.stats[statKey] || 1) >= cap) {
+      if (v.book !== "book2") v.cinderSalt = clamp((v.cinderSalt || 0) + 1, 0, 5);
       return { overflow: true };
     }
-    v.stats[statKey] = clamp((v.stats[statKey] || 1) + 1, 1, 5);
+    v.stats[statKey] = clamp((v.stats[statKey] || 1) + 1, 1, cap);
     return { overflow: false };
   }
 
@@ -1036,7 +1404,7 @@
   }
 
   function adjustFaction(v, factionKey, delta) {
-    if (!v.factions) v.factions = { guild: 0, siltBreakers: 0, congregation: 0 };
+    if (!v.factions) v.factions = { guild: 0, siltBreakers: 0, congregation: 0, council: 0, brethren: 0, chapter: 0 };
     v.factions[factionKey] = clamp((v.factions[factionKey] || 0) + delta, -2, 2);
     return v.factions[factionKey];
   }
@@ -1048,7 +1416,7 @@
 
   function adjustStat(v, statKey, delta) {
     if (!v.stats) v.stats = { grit: 1, insight: 1, guile: 1, resolve: 1 };
-    v.stats[statKey] = clamp((v.stats[statKey] || 1) + delta, 1, 5);
+    v.stats[statKey] = clamp((v.stats[statKey] || 1) + delta, 1, getStatCap(v));
     return v.stats[statKey];
   }
 
@@ -1113,14 +1481,27 @@
     return "Lit";
   }
 
-  function statPips(val) {
-    var n = clamp(val || 0, 0, 5);
-    return "●".repeat(n) + "○".repeat(5 - n);
+  function statPips(val, cap) {
+    var max = cap || 5;
+    var n = clamp(val || 0, 0, max);
+    return "●".repeat(n) + "○".repeat(max - n);
   }
 
   var domain = {
     DISTRICTS: DISTRICTS,
     DISTRICT_ORDER: DISTRICT_ORDER,
+    DISTRICT_ORDER_BOOK2: DISTRICT_ORDER_BOOK2,
+    BOOKS: BOOKS,
+    getBook: getBook,
+    B2_ACT1_CORE_LEADS: B2_ACT1_CORE_LEADS,
+    getB2Act1CoreCount: getB2Act1CoreCount,
+    getStatCap: getStatCap,
+    recordAshmereCompletion: recordAshmereCompletion,
+    readAshmereCompletion: readAshmereCompletion,
+    applyBook2Start: applyBook2Start,
+    reconciliationMarkName: reconciliationMarkName,
+    fieldStatusLabel: fieldStatusLabel,
+    fieldStatusMood: fieldStatusMood,
     NPCS: NPCS,
     ITEMS: ITEMS,
     CALLINGS: CALLINGS,

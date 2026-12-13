@@ -1,0 +1,92 @@
+:: PrologueSetup_Book2 [nobr]
+<<set $inScene = true>>
+<<set $book = "book2">>
+<<run setup.battle.resetBook2Campaign(State.variables)>>
+<p class="passage-kicker">Book II &middot; The Wyrmtithe Marches</p>
+<h1>The Surveyor's Papers</h1>
+<p class="has-dropcap">There's no barge this time and no Regency clerk. There's a desk that isn't standing on anything, a lamp that doesn't need oil, and a sheaf of papers with your identity lines left blank. The grey beyond the lamplight is very quiet, the way a held breath is quiet.</p>
+<p>Fill them in. Wherever you're going next, they'll read these papers, and they'll call you what they say. Your Calling is the trade you had before the Ledger found a use for you. A whole survey of hard work stands behind it now.</p>
+<div class="setup-form">
+  <div class="setup-field">
+    <label for="surveyor-name">Chosen Name</label>
+    <<textbox "$name" $name>>
+  </div>
+  <div class="setup-field">
+    <label for="surveyor-calling">Calling (sets your Core Stats at Lv 7)</label>
+    <<listbox "$calling" autoselect>>
+      <<option "Ex-Warden (Grit 5, others 3)" "ex-warden">>
+      <<option "Archivist (Insight 5, others 3)" "archivist">>
+      <<option "Fixer (Guile 5, others 3)" "fixer">>
+    <</listbox>>
+  </div>
+</div>
+<div class="choices">
+  [[Sign the papers and carry them to the lamp|B2_Ledger]]
+</div>
+
+:: B2_Ledger [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applySurveyorSetup(State.variables)>>
+<<set _det = setup.domain.readAshmereCompletion()>>
+<<set $ending = _det.ending>>
+<<set $ledgerNessa = _det.nessa>>
+<<set $flags.book2Newcomer = !_det.found>>
+<<set _endTitles = { renew: "The Compact Renewed", break: "The Seal Broken", seat: "The New Auditor", merge: "Into the Stillness" }>>
+<<set _nessaTitles = { warm: "Warm", guarded: "Guarded", strained: "Strained" }>>
+<p class="passage-kicker">Between Worlds &middot; The Stillness</p>
+<h1>The Tallyman's Ledger</h1>
+<p class="has-dropcap">The clerk behind the lamp is older than the desk, older than ink, and visibly tired of both. He turns a great ledger round to face you and taps a page headed <em>ASHMERE</em> with one cracked fingernail. A column of figures runs down it in a hand that looks a little like yours.</p>
+<p>"Closing entry," says the Tallyman. "I need it as it happened, not as you'd like it. Read it back to me."</p>
+<<if _det.found>>
+  <div class="callout-box">
+    <strong>Ashmere's account:</strong> <<= _endTitles[$ending]>><br>
+    <strong>Nessa Kestrel's trust:</strong> <<= _nessaTitles[$ledgerNessa]>>
+  </div>
+  <details class="sheet-details">
+    <summary>Choose differently</summary>
+    <<include "B2_Ledger_Choices">>
+  </details>
+<<else>>
+  <p>The entry is blotted, as if someone spilled the fog on it. "Then tell me," he says. "I'll take your word. I generally do."</p>
+  <<include "B2_Ledger_Choices">>
+<</if>>
+<div class="choices">
+  <<if _det.found>>
+    <<link "Stamp as written" "B2_Stamp">><<set $ending = _det.ending>><<set $ledgerNessa = _det.nessa>><</link>>
+    [[Stamp it with my corrections|B2_Stamp]]
+  <<else>>
+    [[Stamp the closing entry|B2_Stamp]]
+  <</if>>
+</div>
+
+:: B2_Ledger_Choices [nobr orphan-ok]
+<div class="setup-form">
+  <div class="setup-field">
+    <span class="setup-label">How Ashmere's account closed</span>
+    <label><<radiobutton "$ending" "renew" autocheck>> The Compact Renewed</label>
+    <label><<radiobutton "$ending" "break" autocheck>> The Seal Broken</label>
+    <label><<radiobutton "$ending" "seat" autocheck>> The New Auditor</label>
+    <label><<radiobutton "$ending" "merge" autocheck>> Into the Stillness</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">How Nessa Kestrel parted with you</span>
+    <label><<radiobutton "$ledgerNessa" "warm" autocheck>> Warm</label>
+    <label><<radiobutton "$ledgerNessa" "guarded" autocheck>> Guarded</label>
+    <label><<radiobutton "$ledgerNessa" "strained" autocheck>> Strained</label>
+  </div>
+</div>
+
+:: B2_Stamp [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyBook2Start(State.variables)>>
+<<set _markName = setup.domain.reconciliationMarkName($ending)>>
+<<set _callName = setup.callingLabel($calling)>>
+<p class="passage-kicker">Between Worlds &middot; The Stillness</p>
+<h1>Stamped and Closed</h1>
+<p class="has-dropcap">The stamp comes down hard enough to make the lamp jump. When the Tallyman lifts it, the ink reads <em>RECONCILED</em>, and beneath it, smaller, a mark in your name: <strong>_markName</strong>. You feel it settle on you the way a coat settles, a little heavy at the shoulders.</p>
+<p>"Where next?" you ask. He looks at you as if you've asked a cashbox for directions. "Not my column." He shuts the ledger.</p>
+<p>Then, without looking up, he slides something across the desk with two fingers: a torn slip in that same tired hand. It carries your name, and your Calling, <em>_callName</em>, and a sum owed. You don't remember signing it. "That didn't come from me," he says. "Mind the step."</p>
+<div class="callout-box is-success">Reconciliation Mark: _markName. Open Account, Fragment I recovered.</div>
+<div class="choices">
+  [[Step past the lamp and into the grey|B2A1_Arrival]]
+</div>

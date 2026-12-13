@@ -13,9 +13,16 @@
 <<widget "districtBanner">>
   <<set _did = _args[0]>>
   <<set _d = setup.DISTRICTS[_did]>>
-  <<set _ward = $wards[_did] || "lit">>
-  <<set _src = "assets/art/districts/" + _did + ".webp">>
-  <<set _cap = (_d ? _d.name : _did) + " (" + setup.wardLabel(_ward) + ")">>
+  <<if _d && _d.book>>
+    <<set _field = $fieldStatus[_did] || _d.defaultField || "gilded">>
+    <<set _ward = setup.domain.fieldStatusMood(_field)>>
+    <<set _src = _d.art>>
+    <<set _cap = _d.name + " (" + setup.domain.fieldStatusLabel(_field) + ")">>
+  <<else>>
+    <<set _ward = $wards[_did] || "lit">>
+    <<set _src = "assets/art/districts/" + _did + ".webp">>
+    <<set _cap = (_d ? _d.name : _did) + " (" + setup.wardLabel(_ward) + ")">>
+  <</if>>
   <<set _cls = "art-district-banner art-hide-on-error ward-" + _ward>>
   <div @class="_cls" @data-lightbox-src="_src" @data-lightbox-caption="_cap">
     <img class="art-img" @src="_src" @alt="_cap" />
@@ -40,7 +47,7 @@
 /* Quiet one-line inline Map trigger for Hub passages */
 <<widget "mapTrigger">>
   <button type="button" class="map-trigger-banner" data-open-map="true">
-    <span class="map-trigger-title">Ashmere Chart</span>
+    <span class="map-trigger-title"><<= setup.domain.getBook(State.variables).chartTitle>></span>
     <span class="map-trigger-sub">Inspect districts &amp; leads &rsaquo;</span>
   </button>
 <</widget>>

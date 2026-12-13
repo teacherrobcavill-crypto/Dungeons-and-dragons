@@ -38,7 +38,7 @@
    Unified encounter mounter for Acts I–IV with built-in no-engine fallback links. */
 <<widget "battleEncounter">>
   <div id="ab-mount" class="ab-mount"></div>
-  <<set _abOpts = { encounterId: _args[0], container: "#ab-mount", onWin: _args[1], onLose: _args[2] }>>
+  <<set _abOpts = { encounterId: _args[0], container: "#ab-mount", onWin: _args[1], onLose: _args[2], bookId: $book }>>
   <<if typeof _args[3] === "number">><<set _abOpts.startHpPct = _args[3]>><</if>>
   <<if _args[4]>><<set _abOpts.startWeather = _args[4]>><</if>>
   <<if setup.battle && setup.battle.isAvailable()>>

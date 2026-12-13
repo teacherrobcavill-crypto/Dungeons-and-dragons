@@ -24,13 +24,13 @@ function loadBook2Pack() {
 describe("Book 2 Act I — book pack, Mastery Rank, and new passives/kits", () => {
   const pack = loadBook2Pack();
 
-  it("loads book2.json with a Lv 8 cap, and 'Begin at Book II' starts only the wyrmling at Lv 7 with the Chalk-Mark", () => {
+  it("loads book2.json with a Lv 8 cap, and 'Begin at Book II' starts the Surveyor and only the wyrmling at Lv 7", () => {
     expect(pack.getLevelCap()).toBe(8);
 
     const campaign = createBook2FreshStartCampaign(pack);
     expect(campaign.bookId).toBe("book2");
-    expect(campaign.compendium.map((u) => u.unitId)).toEqual(["ashmere:wyrmling"]);
-    expect(campaign.compendium[0]!.level).toBe(7);
+    expect(campaign.compendium.map((u) => u.unitId)).toEqual(["ashmere:surveyor", "ashmere:wyrmling"]);
+    expect(campaign.compendium.every((u) => u.level === 7)).toBe(true);
     expect(campaign.unlockedTrinkets).toContain("tallymans-chalk-mark");
     expect(campaign.compendium[0]!.trinketId).toBe("tallymans-chalk-mark");
 

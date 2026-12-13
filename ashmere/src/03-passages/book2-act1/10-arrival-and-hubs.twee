@@ -1,0 +1,159 @@
+:: B2A1_Arrival [nobr]
+<<set $inScene = true>>
+<<set _wyrmLine = {
+  renew: "The wyrmling sits up on your shoulder, calm as a cat on a warm wall, and blinks at them. That's all it takes.",
+  break: "The wyrmling sneezes a fat orange spark and scrabbles round your collar, all claws and appetite. The crowd gasps, then laughs, then roars.",
+  seat: "The wyrmling uncurls from round your shoulders slowly, like something waking on cold steps after a long watch. It looks at them as if it's been waiting.",
+  merge: "The wyrmling flickers on your shoulder, half there, like something remembered rather than seen. The nearest children reach for it anyway."
+}[$ending]>>
+<<plate "wyrmtithe/plates/title-wyrmtithe.webp" "The Wyrmtithe Marches">>
+<p class="passage-kicker">Act I &middot; The Named Child</p>
+<h1>Out of the Dragon's Smoke</h1>
+<p class="has-dropcap">The grey thins, and the light comes in gold. You're walking out of a ring of smoke at the foot of a long green hill. The grass is scorched black, and beyond it there's a town strung with bunting, and a crowd. The crowd is cheering. It takes you a step or two to understand that it's cheering for you.</p>
+<p>"The Knight! The Hill's sent the Knight!" Children run along the scorch-line, daring each other closer. Somebody's ringing a bell. A woman holds up a loaf of bread so golden it shines.</p>
+<p>Then a boy points at your shoulder and screams, "<em>The Dragon's sign!</em>" _wyrmLine</p>
+<div class="choices">
+  [[Walk down into the cheering|B2A1_Gaunt]]
+</div>
+
+:: B2A1_Gaunt [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "edric-gaunt")>>
+<<set _gauntLine = {
+  renew: "\"You have the look of someone who keeps a bargain,\" he says, quietly enough for you alone. \"Good. This one needs keeping.\"",
+  break: "His eyes rest on you a beat too long. \"You have the look of someone who has broken a seal or two,\" he murmurs. \"Not here, I hope.\"",
+  seat: "He studies you, and something in his face goes still, almost reverent. \"You carry yourself like a warden who stood a long watch,\" he says softly.",
+  merge: "He leans close, and frowns. \"You smell of fog,\" he murmurs. \"Fog that remembers things.\" He doesn't seem to like it."
+}[$ending]>>
+<p class="passage-kicker">Act I &middot; Wyrmsfoot</p>
+<h1>The Lord Marshal</h1>
+<<npcChip "edric-gaunt">>
+<p class="has-dropcap">The crowd parts for a man in a grey surcoat with a silver hound-and-tower on the breast. He's tall and lean, and he smiles like someone who's practised it in a mirror. Lord Marshal Edric Gaunt takes your hand and raises it high, and the square goes wild.</p>
+<p>_gauntLine</p>
+<p>Then, loudly, for everyone: "Tithe-Knight! The Stone named the Ashby boy, and the Ashbys have run with him. You know the old word. The barons aid you, the commons yield to you." He presses a hunting horn into your hand. "The hunt is yours. Bring the child to the Hill by Tithe Day."</p>
+<p>The cheering doubles. Nobody has asked you anything.</p>
+<div class="choices">
+  [[Take the horn, and say nothing yet|B2A1_Pavilion]]
+</div>
+
+:: B2A1_Pavilion [nobr]
+<<set $inScene = true>>
+<<run setup.battle.recruit("ashmere:nessa-kestrel", { minLevel: 7 })>>
+<p class="passage-kicker">Act I &middot; The Tithe-Knight's Pavilion</p>
+<h1>Somebody Has Put the Kettle On</h1>
+<<npcChip "nessa-kestrel">>
+<<if $ledgerNessa === "warm">>
+  <p class="has-dropcap">The Knight's pavilion is striped silk the colour of buttercups, and Nessa Kestrel is already inside it, sleeves rolled, a copper hair-fork through her curls. She came through the grey behind you, apparently, and found the place before you did. "Sunlight," she says, beaming. "Actual sunlight, <<= $pronouns.honorific>>. I'd forgotten it was yellow."</p>
+  <p>She breaks a golden loaf and hands you half. Then she chews, and slows, and stops. "That's odd," she says. "It tastes of nothing. Lovely-looking thing, and it tastes like it's already been eaten."</p>
+<<elseif $ledgerNessa === "guarded">>
+  <p class="has-dropcap">The Knight's pavilion is striped silk the colour of buttercups. Nessa Kestrel sits inside it at a trestle table, under a stack of borrowed tithe-rolls. She doesn't get up. She came through the grey behind you and went straight to the paperwork, because of course she did.</p>
+  <p>"Seven years between tithes," she says, running a finger down a column. "That's the custom. That's what they say, anyway." She turns the page. "I'll believe it when it adds up."</p>
+<<else>>
+  <p class="has-dropcap">The Knight's pavilion is striped silk the colour of buttercups. Nessa Kestrel is standing in the middle of it with her arms folded. She came through the grey behind you, and she's clearly been waiting to say this the whole way.</p>
+  <p>"You took the job," she says, "of walking a child up a hill." She lets that sit. "Explain that."</p>
+  <p>You can't, yet. She sees you can't. After a moment she nods once, and pulls out a stool. "Then we find out what's up that hill first. Together."</p>
+<</if>>
+<<if $flags.book2Newcomer>>
+  <p>"Ashmere," she adds, more quietly, "would have liked the bunting. Never mind. You'll have to take my word for a few things, and I'll take yours."</p>
+<</if>>
+<div class="callout-box is-success">Nessa Kestrel has joined your squad.</div>
+<div class="choices">
+  [[Step out into Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_Wyrmsfoot [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "wyrmsfoot")>>
+<<set _core = setup.domain.getB2Act1CoreCount(State.variables)>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Hub</p>
+<h1>Wyrmsfoot</h1>
+<<districtBanner "wyrmsfoot">>
+<<if $flags.book2FlashpointFired>>
+  <p class="has-dropcap">The bunting is still up, but somebody has cut half of it down, and the rest hangs in ragged loops over the market cross. Golden crusts lie trodden into the cobbles. Shutters are closed at midday. When you pass, people stop talking, and they start again behind you, lower.</p>
+  <p>Up the slope, the Hill sits in its ring of smoke, patient as a creditor. Tithe Day hasn't moved. Everybody here can count.</p>
+<<elseif _first>>
+  <p class="has-dropcap">Wyrmsfoot is all festival. Banners hang from every gable, a fiddler saws at a jig on the steps of the market cross, and the bakers' stalls are heaped with bread so golden it looks gilded. The fields beyond the rooftops shine. Above it all the Hill rises, green and quiet, with its ring of smoke around its foot.</p>
+  <p>Everyone nods to you. Everyone's glad. Nobody mentions the Ashby boy, and you notice how carefully they don't.</p>
+<<elseif _core === 3>>
+  <p class="has-dropcap">The fiddler has stopped playing. A knot of people stands round the market cross, and more are coming down every lane. Somebody's shouting the name Ashby, and somebody else is shouting it louder.</p>
+<<else>>
+  <p class="has-dropcap">The festival goes on, bright as brass. Children chase each other through the bunting. A baker presses a golden roll into your hand and won't take a coin. "For the Knight," she says, and doesn't quite meet your eye.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "wyrmsfoot">>
+  [[Duck into the Pavilion for a word with Nessa|B2A1_Pavilion_Rest]]
+</div>
+
+:: B2A1_Pavilion_Rest [nobr]
+<<set $inScene = true>>
+<<set _core = setup.domain.getB2Act1CoreCount(State.variables)>>
+<p class="passage-kicker">Act I &middot; The Tithe-Knight's Pavilion</p>
+<h1>The Buttercup Tent</h1>
+<<if $flags.book2FlashpointFired>>
+  <p class="has-dropcap">Nessa has tied the pavilion flaps shut. Somebody threw a crust at the silk this morning, she says, and she's not having it. She pours you something hot and sits across from you with her elbows on the table.</p>
+  <p>"Funny town," she says. "Loves you on Monday. Wants a child walked up a hill on Tuesday. And all of it gold." She pushes a roll round her plate. "Ashmere paid in the dark. This lot pay in daylight and call it a party."</p>
+<<elseif _core === 0>>
+  <p class="has-dropcap">Nessa has made the pavilion into something halfway to an inn: a kettle, a trestle, three borrowed stools. She sets a cup by your hand and taps the map she's pinned to the tent-pole.</p>
+  <p>"Greenwood's where the hunt went. That Shrine's where they keep the names. And somebody at the bakery says a bright thing came down out of the sky over Old Harrow." She shrugs. "Pick one. I'll mind the tent."</p>
+<<else>>
+  <p class="has-dropcap">The kettle's on. Nessa listens while you tell her what you've found, and doesn't interrupt once, which you've learned means she's adding it up.</p>
+  <p>"Whatever's going on," she says at last, "it's going on faster than it's supposed to. You can feel it. Like a clock somebody's wound too tight."</p>
+<</if>>
+<div class="choices">
+  [[Back out into the sunlight|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_Greenwood [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "greenwood")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
+<h1>The Greenwood</h1>
+<<districtBanner "greenwood">>
+<<if _first>>
+  <p class="has-dropcap">The Greenwood starts all at once, at the edge of the last golden field, as if the trees had agreed on a line and kept to it. Under the leaves it's green and cool and full of small noises. Somewhere ahead a horn sounds, two short notes, and then doesn't sound again.</p>
+  <p>There are snares here if you know how to look: a loop of twine at ankle height, a bent sapling, a scatter of grain to bait something. Somebody lives in this wood, and somebody doesn't want visitors.</p>
+<<elseif $flags.book2CoreLeadWrenDone>>
+  <p class="has-dropcap">The wood seems quieter with Wren at your back. She moves without seeming to look where she's putting her feet. Once she stops, crouches, and quietly un-sets a snare that isn't hers.</p>
+<<else>>
+  <p class="has-dropcap">Birdsong, leaf-light, the creak of branches. Every so often, far off, a hound gives tongue and falls silent.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "greenwood">>
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_TitheStoneShrine [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "tithe-stone-shrine")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
+<h1>The Tithe-Stone Shrine</h1>
+<<districtBanner "tithe-stone-shrine">>
+<<if _first>>
+  <p class="has-dropcap">The Shrine is a ring of white columns on a rise east of town, open to the sky. In its centre stands the Tithe-Stone, taller than a man and pale as tallow. Names are cut into it in a long column, oldest at the top, worn almost smooth, newest at the bottom, still sharp.</p>
+  <p>Grey-robed priests of the Ring Chapter move between the columns, sweeping and murmuring. Nobody here is celebrating. They're keeping a vigil.</p>
+<<else>>
+  <p class="has-dropcap">Wind moves through the columns. A novice is laying fresh flowers at the foot of the Stone, one sprig under each name, all the way down.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "tithe-stone-shrine">>
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: Hub_OldHarrowManor [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "old-harrow-manor")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
+<h1>Old Harrow Manor</h1>
+<<districtBanner "old-harrow-manor">>
+<<if $flags.book2FlashpointFired>>
+  <p class="has-dropcap">At dusk the stubble out here goes the colour of ash, and something moves in it that isn't the wind. Lamps burn in the manor's upper windows. Nobody comes out to light the gate.</p>
+<<elseif _first>>
+  <p class="has-dropcap">Old Harrow was the first manor in the Marches, and its fields were the first to go gold. You can tell. Everywhere else the wheat shines. Here it's the colour of old straw, then of dust, and at the far edge, by the hedgerows, it's grey as cold hearth-ash. The grey is moving inward. It isn't fast, but you can see where it was last week.</p>
+  <p>The manor house watches it from the hill, all shut windows.</p>
+<<else>>
+  <p class="has-dropcap">A dry wind combs the grey stubble. Chaff lifts and turns and settles, as if the field were breathing out.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "old-harrow-manor">>
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>

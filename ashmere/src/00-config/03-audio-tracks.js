@@ -30,7 +30,11 @@
     "stinger-pillar-weight": { url: "assets/audio/web/stingers/stinger-pillar-weight.m4a", loop: false },
     "stinger-breakwater-gutter": { url: "assets/audio/web/stingers/stinger-breakwater-gutter.m4a", loop: false },
     "setpiece-bunker-governor": { url: "assets/audio/web/setpieces/setpiece-bunker-governor.m4a", loop: true },
-    "stinger-overpressure": { url: "assets/audio/web/stingers/stinger-overpressure.m4a", loop: false }
+    "stinger-overpressure": { url: "assets/audio/web/stingers/stinger-overpressure.m4a", loop: false },
+    "setpiece-wyrmtithe-title": { url: "assets/audio/wyrmtithe/web/setpieces/setpiece-wyrmtithe-title.m4a", loop: false },
+    "bed-wyrms-breath": { url: "assets/audio/wyrmtithe/web/beds/bed-wyrms-breath.m4a", loop: true },
+    "cue-wren-ashby": { url: "assets/audio/wyrmtithe/web/cues/cue-wren-ashby.m4a", loop: true },
+    "cue-grey-knight": { url: "assets/audio/wyrmtithe/web/cues/cue-grey-knight.m4a", loop: true }
   };
 
   if (typeof module === "object" && module.exports) {

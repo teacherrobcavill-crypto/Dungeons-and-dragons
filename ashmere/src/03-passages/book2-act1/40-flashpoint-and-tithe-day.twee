@@ -1,0 +1,215 @@
+:: B2A1_Stocks [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Flashpoint &middot; The Market Cross</p>
+<h1>The Stocks</h1>
+<p class="has-dropcap">The crowd at the market cross is the same crowd that cheered you out of the smoke. Same faces, same bunting, same golden bread. Somebody is throwing the bread now. The crusts are aimed at the stocks.</p>
+<p>A man and a woman are locked in them side by side, heads and hands through the boards. Farm folk, sunburnt, plain. Wren goes white beside you and doesn't make a sound. You don't need telling who they are.</p>
+<p>"They hid the named child!" a baker shouts. "The fields are greying because of them!" Gaunt's men stand by the stocks with their arms folded, letting it happen. A priest of the Ring Chapter is trying to push through to them, and can't.</p>
+<p>The whole square turns to see what the Tithe-Knight will do.</p>
+<div class="choices">
+  <a data-passage="B2A1_Stocks_Free"><span>Break the stocks open and set them loose <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A1_Stocks_Custody"><span>Order them into the Marshal's custody, out of the mob's reach <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A1_Stocks_Sanctuary"><span>Give them to the Shrine, under sanctuary <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+</div>
+
+:: B2A1_Stocks_Free [nobr]
+<<set $inScene = true>>
+<<set $pillars.W1 = "free">>
+<<set $flags.book2FlashpointFired = true>>
+<<run setup.domain.adjustFaction(State.variables, "council", -1)>>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<p class="passage-kicker">Flashpoint &middot; The Market Cross</p>
+<h1>Broken Boards</h1>
+<p class="has-dropcap">The pin on the stocks is iron, but the boards are old oak and the hinge is rusted. It takes you two blows. The crowd goes silent at the first one and starts to howl at the second.</p>
+<p>The Ashbys stumble free, rubbing their wrists. Wren is there before you can turn, hustling them toward the Greenwood lane, and Hedge-Brethren cloaks close round them and are gone. Gaunt's men don't stop them. They look at each other, then at you, and one of them walks away fast toward the Keep.</p>
+<p>That night somebody cuts the bunting off the Pavilion. Nessa ties it back up, every scrap of it, and doesn't say a word about it.</p>
+<div class="callout-box">Pillar Choice: the Ashbys freed. The Hedge-Brethren remember. The Banner Council does too.</div>
+<div class="choices">
+  [[Walk back through a quieter town|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A1_Stocks_Custody [nobr]
+<<set $inScene = true>>
+<<set $pillars.W1 = "custody">>
+<<set $flags.book2FlashpointFired = true>>
+<<run setup.domain.adjustFaction(State.variables, "council", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "brethren", -1)>>
+<p class="passage-kicker">Flashpoint &middot; The Market Cross</p>
+<h1>The Marshal's Keeping</h1>
+<p class="has-dropcap">You raise your hand, and the Knight's word carries. "Into the Marshal's keeping. Nobody lays a hand on them." Gaunt's men unlock the stocks with a brisk, practised efficiency that tells you they were waiting to be asked.</p>
+<p>The Ashbys are walked away up the Keep road between two guards. They're safe from the bread and the stones, at least. Safe is a word that's doing a lot of work.</p>
+<p>Wren doesn't speak to you for the rest of the day. When she finally does, all she says is, "He'll use them. You know he'll use them." She isn't wrong.</p>
+<div class="callout-box">Pillar Choice: the Ashbys taken into baronial custody. The Banner Council approves. The Hedge-Brethren do not.</div>
+<div class="choices">
+  [[Walk back through a quieter town|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A1_Stocks_Sanctuary [nobr]
+<<set $inScene = true>>
+<<set $pillars.W1 = "sanctuary">>
+<<set $flags.book2FlashpointFired = true>>
+<<run setup.domain.adjustFaction(State.variables, "chapter", 1)>>
+<p class="passage-kicker">Flashpoint &middot; The Market Cross</p>
+<h1>Under the Ring</h1>
+<p class="has-dropcap">You clear a path for the priest. "Sanctuary," you say, loud enough for the back of the square. "The Ring Chapter keeps them now." The priest throws a grey cloak over each of the Ashbys like a blessing, and even the baker lowers his arm.</p>
+<p>Nobody in the Marches lays a hand on someone under the Ring's cloak. Not even Gaunt. Not in daylight, anyway.</p>
+<p>They're led away east, toward the white columns of the Shrine. Wren watches them go. "Ambry's kind," she says at last. "Ambry also thinks the Hill is holy." She doesn't say anything else, but she stays close to you for the rest of the afternoon.</p>
+<div class="callout-box">Pillar Choice: the Ashbys given Shrine sanctuary. The Ring Chapter approves.</div>
+<div class="choices">
+  [[Walk back through a quieter town|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A1_Harrow_Approach [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Old Harrow Manor</p>
+<h1>The Lane at Dusk</h1>
+<p class="has-dropcap">The lane up to the manor house runs between two grey fields, and at dusk the fields aren't empty. Figures stand in the stubble at intervals, like scarecrows. Then one of them turns its head toward you, and you see they aren't scarecrows.</p>
+<p>They're made of straw and sacking and old harvest-rope, tied in the shape of men, and the grey has got into them. Chaff drifts off them as they move. They come down off the fields to block the lane, slow and certain, like a tide.</p>
+<p>Behind them, up at the house, something much bigger shifts in the dark of the barn door.</p>
+<div class="choices">
+  [[Draw and hold the lane|B2A1_Harrow_Skirmish]]
+  [[Not yet. Back to Wyrmsfoot|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A1_Harrow_Skirmish [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Old Harrow Manor</p>
+<h1>The Grounds-Keepers</h1>
+<p class="has-dropcap">The straw men close in. Where your blows land, chaff bursts out of them like breath on a cold day, and some of them don't stay down.</p>
+<<battleEncounter "book2:old-harrow-skirmish" "B2A1_Greyman" "B2A1_Harrow_Retry">>
+
+:: B2A1_Harrow_Retry [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Old Harrow Manor</p>
+<h1>Driven Back</h1>
+<p class="has-dropcap">The grounds-keepers push you back down the lane to the gate and then stop, exactly at the edge of the grey, as if a line had been drawn there. They stand and watch you, chaff lifting off their shoulders. They don't follow.</p>
+<p>Nessa binds a cut on your arm. Wren is already looking for another way up. There isn't one. It's the lane or nothing.</p>
+<div class="choices">
+  [[Go back up the lane|B2A1_Harrow_Skirmish]]
+</div>
+
+:: B2A1_Greyman [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Boss &middot; The Greyman of Old Harrow</p>
+<h1>The Greyman</h1>
+<p class="has-dropcap">The barn door opens, and the Greyman of Old Harrow walks out into the wind. He's twice the height of the straw men, built of a whole harvest's sheaves bound round a thresher's frame, with a reaping hook for one hand. Where he steps, the stubble goes from grey to white.</p>
+<p>The wind rises with him. Chaff whirls off the fields in a choking gale, and you can't see the house any more, only him.</p>
+<p>Something in the way he moves reminds you of the falcon's dulled gilt. Whatever runs the Marches' gold, this thing was made of it once, and it's running dry.</p>
+<<battleEncounter "book2:greyman-boss" "B2A1_Greyman_Falls" "B2A1_Greyman_Retry" 1 "chaff_gale">>
+
+:: B2A1_Greyman_Retry [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Boss &middot; The Greyman of Old Harrow</p>
+<h1>Chaff and Ash</h1>
+<p class="has-dropcap">The gale knocks you flat, and the reaping hook comes down. It stops a hand's breadth from your face. The Greyman stands over you for a long moment, his straw head tilted, as if he can't quite remember what he was going to do next.</p>
+<p>Then he turns, and walks back to stand in the barn door, and waits. You get up. Your squad gets up. Nobody's going anywhere else tonight.</p>
+<div class="choices">
+  [[Face him again|B2A1_Greyman]]
+</div>
+
+:: B2A1_Greyman_Falls [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Boss &middot; The Greyman of Old Harrow</p>
+<h1>Reseeding</h1>
+<p class="has-dropcap">He goes down once, and the gale drops with him. Then, as you're lowering your weapon, every loose straw on the field lifts and flies back into him, and he stands up again. It's slower this time, and something has gone out of him. The second time he falls, he stays down.</p>
+<p>What's left is a heap of sheaves and a rusted thresher-frame, and grey chaff blowing away across the fields. Underneath it all the ground is bare and white. It looks like nothing ever grew there. It looks like nothing ever will.</p>
+<p>Behind you, the manor's upper windows have all gone dark.</p>
+<div class="choices">
+  [[Look out over the grey fields|B2A1_GreyFields]]
+</div>
+
+:: B2A1_GreyFields [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Pillar Choice &middot; The Grey Fields</p>
+<h1>What to Do With the Grey</h1>
+<p class="has-dropcap">The grey fields stretch away under the moon. Wren crumbles a head of wheat between her fingers and it comes apart like ash. "This is what they're blaming us for," she says. "This."</p>
+<p>The commons want it burned: clean it with fire, start again, never look at it. Nessa wants it kept exactly as it is. "It's evidence," she says. "Whatever did this left marks. You don't burn the ledger." And by morning there's a priest at the gate, sent by Mother Ambry, offering to have the Chapter bless the fields and pray the gold back into them.</p>
+<p>All three are watching you.</p>
+<div class="choices">
+  <a data-passage="B2A1_Fields_Burn"><span>Burn the fields clean <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A1_Fields_Keep"><span>Keep them as they are, as evidence <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A1_Fields_Bless"><span>Let the Ring Chapter bless them <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+</div>
+
+:: B2A1_Fields_Burn [nobr]
+<<set $inScene = true>>
+<<set $pillars.W2 = "burn">>
+<<set $flags.book2FieldsChoice = "burn">>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<p class="passage-kicker">Pillar Choice &middot; The Grey Fields</p>
+<h1>Fire in the Stubble</h1>
+<p class="has-dropcap">The grey burns fast and strangely clean, with almost no smoke. By dawn Old Harrow is black earth from hedge to hedge, and the villagers who came out with torches go home lighter in the shoulders. The fields will be green again by spring. They won't be gold.</p>
+<p>Nessa watches the last of it go up with her arms folded. "Well," she says. "Whatever was written there, nobody's reading it now." You know she's right. Somewhere in that ash was a mark you'll never get back.</p>
+<div class="callout-box">Pillar Choice: the grey fields burned. One line of evidence is gone, though other roads remain.</div>
+<div class="choices">
+  [[Walk back to Wyrmsfoot for Tithe Day|B2A1_TitheDay]]
+</div>
+
+:: B2A1_Fields_Keep [nobr]
+<<set $inScene = true>>
+<<set $pillars.W2 = "keep">>
+<<set $flags.book2FieldsChoice = "keep">>
+<<run setup.domain.adjustFaction(State.variables, "council", -1)>>
+<p class="passage-kicker">Pillar Choice &middot; The Grey Fields</p>
+<h1>Evidence</h1>
+<p class="has-dropcap">You set a fence of hurdles round the worst of the grey and leave it exactly as it is. Nessa walks the edge of it with a notebook, mapping where it's spread. The villagers mutter. Who keeps a sickness?</p>
+<p>By the next morning the grey has crept another foot beyond your hurdles. Nessa measures it and writes the number down. "Faster than it was," she says. "It's getting faster." Somebody up at the Keep will hear that you're keeping it, and somebody up there won't like it at all.</p>
+<div class="callout-box">Pillar Choice: the grey fields kept as evidence. The Banner Council is uneasy.</div>
+<div class="choices">
+  [[Walk back to Wyrmsfoot for Tithe Day|B2A1_TitheDay]]
+</div>
+
+:: B2A1_Fields_Bless [nobr]
+<<set $inScene = true>>
+<<set $pillars.W2 = "bless">>
+<<set $flags.book2FieldsChoice = "bless">>
+<<run setup.domain.adjustFaction(State.variables, "chapter", 1)>>
+<p class="passage-kicker">Pillar Choice &middot; The Grey Fields</p>
+<h1>The Ring's Blessing</h1>
+<p class="has-dropcap">The priests come at dawn in a long grey line. They walk the fields singing and scattering water from silver bowls, and the villagers kneel along the hedgerows to watch. It's beautiful. It's honestly meant.</p>
+<p>When they've gone, you walk out into the middle of the field and crouch down. The grey is exactly as grey as it was. But the people of Old Harrow are smiling for the first time since you came, and a little of that is worth something too. Mother Ambry will hear that the Knight honoured the Chapter.</p>
+<div class="callout-box">Pillar Choice: the grey fields blessed by the Ring Chapter.</div>
+<div class="choices">
+  [[Walk back to Wyrmsfoot for Tithe Day|B2A1_TitheDay]]
+</div>
+
+:: B2A1_TitheDay [nobr]
+<<set $inScene = true>>
+<<set $location = "wyrmsfoot">>
+<p class="passage-kicker">Bottleneck &middot; Tithe Day</p>
+<h1>Tithe Day</h1>
+<p class="has-dropcap">Wyrmsfoot has turned out in its best for Tithe Day. There's bunting, and the bells are ringing, and there's a procession formed up at the foot of the Hill: priests and barons, banners and drums. Every face turns to you as you walk up.</p>
+<p>The procession has a space in it, right at the front, the size of a child. There's no child to fill it. You didn't bring one. Everybody can see you didn't bring one.</p>
+<p>The bells stop one by one. The drums stop. In the silence, Gaunt steps out of the line of barons with his face set and opens his mouth to speak.</p>
+<p>Before he can, the smoke round the foot of the Hill begins to move.</p>
+<div class="choices">
+  [[Turn and look|B2A1_TitheDay_Knight]]
+</div>
+
+:: B2A1_TitheDay_Knight [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "edric-gaunt")>>
+<<set $fieldStatus.wyrmsfoot = "greying">>
+<<if $pillars.W2 !== "burn">><<set $fieldStatus["old-harrow-manor"] = "ashen">><</if>>
+<p class="passage-kicker">Bottleneck &middot; Tithe Day</p>
+<h1>The Grey Knight</h1>
+<p class="has-dropcap">A knight walks out of the dragon's smoke. Grey armour, grey cloak, a grey visor shut over no face you can see. They walk the way you did, on the day you came: out of the Breath and down toward the crowd. This time, nobody cheers.</p>
+<p>They stop at the head of the procession, in the space where the child should be, and they speak. Their voice is dry as a turned page.</p>
+<p><em>"The tithe is owed. The tithe is due. The Hill remembers what it is promised."</em></p>
+<p>Lord Marshal Edric Gaunt takes off his helm, and in front of the whole of Wyrmsfoot, he kneels.</p>
+<p>The Grey Knight doesn't look at him. The visor turns, slowly, until it's looking at you.</p>
+<div class="choices">
+  [[Hold their gaze|B2A2_TitleCard]]
+</div>
+
+:: B2A2_TitleCard [nobr]
+<<set $act = 2>>
+<<set $inScene = true>>
+<p class="passage-kicker">The Wyrmtithe Marches</p>
+<h1>Act II: <em>Two Knights</em></h1>
+<p class="has-dropcap">The Marches have two Tithe-Knights now, and only one of them came down from the Hill. Wyrmsfoot's gold has begun to grey at the edges. In the Pavilion, Nessa lays out every tithe-roll she can find, and starts adding them up.</p>
+<div class="callout-box">Act II of Book II is still being written. Your progress so far is saved with this run.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Return to the title|Title]]
+</div>
