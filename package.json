@@ -8,7 +8,14 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "npm run test:node && npm run test:vitest",
+    "test:node": "node --test tests/*.test.js",
+    "test:vitest": "vitest run",
+    "voices:extract": "node scripts/extractVoiceScript.mjs",
+    "voices:pilot:dry": "node scripts/generateVoices.mjs --adventure=lost-mine --dry-run",
+    "voices:pilot": "node scripts/generateVoices.mjs --adventure=lost-mine",
+    "voices:all": "node scripts/generateVoices.mjs",
+    "voices:sync": "node scripts/generateVoices.mjs --sync-catalog"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
