@@ -41,6 +41,7 @@ A build-ready **Book 2 Act I Handoff Spec** at `ashmere/docs/book2/act1-handoff-
 - [Design Act I's locations, storylets and side quests](issues/05-act1-location-depth-and-side-quests.md): Greenwood/Shrine/Old Harrow open, Gaunt's Keep teased locked, Tourney Ground/Granary-Mill barred; 3 Core Leads hard-gate the Flashpoint; two free-standing non-combat side quests (*The Keeper's Doubt*, *Old Debts*); storylet surfacing reuses Ashmere's existing pip/rumor/bottleneck-tag UI as-is.
 - [Lock Act I's pacing, carry-over reactivity and Flashpoint trigger](issues/06-act1-pacing-and-reactivity.md): full beat sheet locked (free-roam windows, boss-to-Tithe-Day as one tight sequence, an Act II title card); all four ledger values (ending, Nessa's tier, Mark, wyrmling) now have a locked Act I payoff.
 - [Design Book 2's Act I combat slice](issues/03-book2-combat-slice.md): Mastery Rank I/II exposes the engine's existing `rank` dial; "Human" and "Beast" reuse existing families unchanged; Brass Automaton (*Wound-Spring*) and Harvest-Born (*Reseeding*) are the only net-new families, routed to AFK for the matrix extension; Chaff-Gale/Gilded Noon defined as plain weather data.
+- [Design Wren's and the brass falcon's combat kits](issues/04-wren-and-brass-falcon-kits.md): Wren's snare-then-execute kit and the falcon's mark-then-execute kit, both 5 moves, both joining with the full kit already known at the party's current (always Lv 7) level; Wren's ambush fight uses her real kit as a preview.
 
 ## Not yet specified
 

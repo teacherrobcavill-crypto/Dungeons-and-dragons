@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
-  - [Design Wren's and the brass falcon's combat kits](04-wren-and-brass-falcon-kits.md) (open)
+  - [Design Wren's and the brass falcon's combat kits](04-wren-and-brass-falcon-kits.md) (closed)
   - [Design Act I's four encounters and the Greyman boss fight](07-act1-encounters-and-greyman.md) (open)
 
 ## Question
