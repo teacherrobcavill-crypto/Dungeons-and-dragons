@@ -1,18 +1,4 @@
 :: Act2Widgets [widget]
-/* <<act2Battle "encounterId" "WinPassage" "LosePassage" [startHpPct] [startWeather]>>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|WinPassage]] [[Lose the fight|LosePassage]]</div><</if>> — mounts a Combat v2 encounter with a no-engine fallback. */
-<<widget "act2Battle">>
-  <div id="ab-mount" class="ab-mount"></div>
-  <<set _abOpts = { encounterId: _args[0], container: "#ab-mount", onWin: _args[1], onLose: _args[2] }>>
-  <<if typeof _args[3] === "number">><<set _abOpts.startHpPct = _args[3]>><</if>>
-  <<if _args[4]>><<set _abOpts.startWeather = _args[4]>><</if>>
-  <<if window.AshmereBattlefield>>
-    <<done>><<run setup.battle.startEncounter(_abOpts)>><</done>>
-  <<else>>
-    <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
-  <</if>>
-<</widget>>
-
 /* <<nessaLine "warm text" "guarded text" "strained text">> — trust-tiered Nessa interjection. */
 <<widget "nessaLine">>
   <<set _nt = $npcs["nessa-kestrel"].trust>>

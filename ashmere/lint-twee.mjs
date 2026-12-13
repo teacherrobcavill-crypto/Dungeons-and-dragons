@@ -276,6 +276,14 @@ export function extractReferences(passage) {
     });
   }
 
+  // 3b. <<battleEncounter "encounterId" "WinPassage" "LosePassage" ...>>
+  const battleEncounterRe = /<<battleEncounter\s+(?:'[^'\\]*'|"[^"\\]*")\s+(['"])([^'"\\]+)\1\s+(['"])([^'"\\]+)\3[^>]*>>/gi;
+  while ((m = battleEncounterRe.exec(cleaned)) !== null) {
+    const line = lineAtOffset(passage, m.index);
+    refs.push({ target: m[2].trim(), kind: "<<battleEncounter>>", line });
+    refs.push({ target: m[4].trim(), kind: "<<battleEncounter>>", line });
+  }
+
   // 4. HTML/SVG data-passage="..." and data-map-passage="..."
   const attrRe = /\b(data-(?:map-)?passage)\s*=\s*(['"])([^'"\\]+)\2/gi;
   while ((m = attrRe.exec(cleaned)) !== null) {
@@ -674,6 +682,23 @@ export function lintPassages(passages, options = {}) {
   }
 
   // 4. BFS reachability (orphan detection)
+  // Also scan 00-config/*.js for literal Story.get("Target") / Engine.play("Target") roots
+  const cfgRootDir = options.srcDir;
+  if (cfgRootDir) {
+    const cfgDir = path.join(cfgRootDir, '00-config');
+    if (fs.existsSync(cfgDir)) {
+      const jsFiles = fs.readdirSync(cfgDir).filter((f) => f.endsWith('.js'));
+      const jsNavRe = /\b(?:Story\.get|Engine\.play)\(\s*(['"])([^'"\\]+)\1\s*\)/g;
+      for (const jsFile of jsFiles) {
+        const jsText = fs.readFileSync(path.join(cfgDir, jsFile), 'utf8');
+        let jm;
+        while ((jm = jsNavRe.exec(jsText)) !== null) {
+          scriptRoots.add(jm[2].trim());
+        }
+      }
+    }
+  }
+
   const visited = new Set();
   const queue = [];
 
@@ -740,6 +765,23 @@ export function lintPassages(passages, options = {}) {
           message: `${p.file}:${use.line} Passage "${p.name}" references undeclared variable "$${use.name}" (not initialized in StoryInit).`,
         });
       }
+    }
+  }
+
+  // 5b. Ban raw window.AshmereBattlefield access inside .twee passages (must go through setup.battle / <<battleEncounter>>)
+  for (const p of passageMap.values()) {
+    if (p.tags.has('script')) continue;
+    const rawBfRe = /\bwindow\.AshmereBattlefield\b/g;
+    let bm;
+    while ((bm = rawBfRe.exec(p.body)) !== null) {
+      const line = lineAtOffset(p, bm.index);
+      errors.push({
+        code: 'RAW_BATTLEFIELD_LEAK',
+        file: p.file,
+        line,
+        passage: p.name,
+        message: `${p.file}:${line} Passage "${p.name}" accesses window.AshmereBattlefield directly; use setup.battle or <<battleEncounter>> instead.`,
+      });
     }
   }
 
@@ -924,7 +966,7 @@ export function lintTweeDirectory(srcDir, options = {}) {
   const context = options.context ?? loadProjectContext(absDir, options);
 
   return {
-    ...lintPassages(passages, { ...options, context }),
+    ...lintPassages(passages, { ...options, context, srcDir: absDir }),
     fileCount: files.length,
   };
 }

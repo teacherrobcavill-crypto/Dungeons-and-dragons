@@ -5,7 +5,8 @@ import { loadAshmereScripts } from "./test-harness.mjs";
 const { setup } = loadAshmereScripts([
   "src/00-config/01-domain.js",
   "src/00-config/03-audio-tracks.js",
-  "src/00-config/04-audio-resolver.js"
+  "src/00-config/04-audio-resolver.js",
+  "src/00-config/05-audio-adapter.js"
 ]);
 const domain = setup.domain;
 const resolver = setup.audioResolver;
@@ -110,5 +111,94 @@ describe("Soundscape resolver & audio HUD view-model", () => {
     assert.equal(playing.icon, "🔊");
     assert.equal(playing.label, "On");
     assert.equal(playing.volumeLabel, "80%");
+  });
+
+  it("cancels stale async buffer loads via channel sequence guard and honors surgeDuck timer", async () => {
+    const started = [];
+    const timers = [];
+    const deferred = {};
+    const makeParam = (init) => ({
+      value: init,
+      cancelScheduledValues() {},
+      setValueAtTime(v) { this.value = v; },
+      linearRampToValueAtTime(v) { this.value = v; },
+      exponentialRampToValueAtTime(v) { this.value = v; }
+    });
+    const fakeCtx = {
+      state: "running",
+      currentTime: 0,
+      destination: {},
+      resume() { return Promise.resolve(); },
+      createBuffer() { return {}; },
+      createGain() { return { gain: makeParam(1), connect() {} }; },
+      createBiquadFilter() { return { type: "lowpass", frequency: makeParam(20000), connect() {} }; },
+      createBufferSource() {
+        const src = {
+          buffer: null,
+          loop: false,
+          connect() {},
+          start() { started.push(src.buffer); },
+          stop() {}
+        };
+        return src;
+      }
+    };
+
+    const storageMap = new Map();
+    const ctrl = setup.createSoundscapeController({
+      storage: {
+        getItem: (k) => storageMap.get(k) ?? null,
+        setItem: (k, v) => storageMap.set(k, v)
+      },
+      createAudioContext: () => fakeCtx,
+      fetchBuffer: (url) => new Promise((resolve) => { deferred[url] = resolve; }),
+      scheduleTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
+      getTracks: () => setup.AUDIO_TRACKS,
+      getResolver: () => resolver,
+      getDomain: () => domain,
+      onSyncUI: () => {}
+    });
+
+    ctrl.unlock();
+    assert.equal(ctrl.unlocked, true);
+
+    // Trigger track A then immediately switch to track B before A finishes loading
+    ctrl.setChannelTrack("bed", "bed-lantern-square", 0.55, 20000, 1.0);
+    ctrl.setChannelTrack("bed", "bed-silt-docks", 0.55, 20000, 1.0);
+
+    // Resolve B first, then stale A -> stale A must NOT overwrite B
+    deferred[setup.AUDIO_TRACKS["bed-silt-docks"].url]({ id: "docks-buf" });
+    await Promise.resolve();
+    await Promise.resolve();
+    deferred[setup.AUDIO_TRACKS["bed-lantern-square"].url]({ id: "square-buf" });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    assert.equal(ctrl.channels.bed.id, "bed-silt-docks");
+    assert.equal(started.some((b) => b && b.id === "docks-buf"), true);
+    assert.equal(started.some((b) => b && b.id === "square-buf"), false);
+
+    // surgeDuck schedules 3200ms cue restore and only fires if lastSpec is unchanged
+    const surgeSpec = {
+      bed: "bed-silt-docks",
+      bedGain: 0.55,
+      bedFilter: 20000,
+      fogTrack: null,
+      fogGain: 0.22,
+      cue: "setpiece-p2-surge",
+      cueGain: 0.85,
+      cueFilter: 20000,
+      surgeDuck: true
+    };
+    ctrl.applySpec(surgeSpec, true);
+    assert.equal(timers.length, 1);
+    assert.equal(timers[0].ms, 3200);
+
+    // toggleMute restores non-zero default volume if muted at 0
+    ctrl.setVolume(0);
+    ctrl.setMuted(true);
+    ctrl.toggleMute();
+    assert.equal(ctrl.muted, false);
+    assert.equal(ctrl.volume, 0.75);
   });
 });

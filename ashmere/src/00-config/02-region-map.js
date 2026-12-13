@@ -151,22 +151,13 @@
     );
   }
 
-  function patchMapFooter($root, model) {
-    $root.find(".map-inspect-name").text(model.name);
-    $root.find(".map-inspect-ward").text(model.metaText).attr("data-ward", model.ward);
-    $root.find(".map-inspect-note").text(model.noteText);
-
-    var $action = $root.find(".map-inspect-action");
-    $action.empty();
-    if (model.canTravel) {
-      $("<button>", {
-        type: "button",
-        class: "map-travel-btn",
-        "data-map-travel": model.passage,
-        text: "Travel here"
-      }).appendTo($action);
+  function replaceMapFooter($root, model) {
+    var html = renderFooterHtml(model);
+    var $existing = $root.find(".map-inspect-card");
+    if ($existing.length) {
+      $existing.replaceWith(html);
     } else {
-      $("<span>", { class: "map-inspect-lock", text: model.lockText }).appendTo($action);
+      $root.append(html);
     }
   }
 
@@ -176,7 +167,7 @@
     getMapInspectorModel: getMapInspectorModel,
     buildRegionMapSvg: buildRegionMapSvg,
     renderFooterHtml: renderFooterHtml,
-    patchMapFooter: patchMapFooter
+    replaceMapFooter: replaceMapFooter
   };
 
   if (typeof module === "object" && module.exports) {
@@ -194,7 +185,41 @@
     };
     setup.renderMapFooter = function ($root, districtId) {
       var model = getMapInspectorModel(State.variables, districtId, setup.domain);
-      patchMapFooter($root, model);
+      replaceMapFooter($root, model);
     };
+    setup.openMapDialog = function () {
+      setup.uiSelectedDistrict = State.variables.location || "lantern-square";
+      Dialog.create("Ashmere — District Chart", "map-dialog");
+      Dialog.wiki(Story.get("RegionMap").processText());
+      Dialog.open();
+    };
+  }
+
+  // Browser-only Region Map dialog & node interaction events
+  if (typeof document !== "undefined" && typeof jQuery === "function") {
+    jQuery(document).on("click keydown", "[data-map-select]", function (ev) {
+      if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+      ev.preventDefault();
+      var $node = jQuery(this);
+      var districtId = $node.attr("data-map-select");
+      var $card = $node.closest(".map-card");
+      $card.find(".map-node").removeClass("is-selected");
+      $node.addClass("is-selected");
+      setup.uiSelectedDistrict = districtId;
+      setup.renderMapFooter($card, districtId);
+    });
+
+    jQuery(document).on("click", "[data-map-travel]", function (ev) {
+      ev.preventDefault();
+      var target = jQuery(this).attr("data-map-travel");
+      if (!target) return;
+      if (Dialog.isOpen()) Dialog.close();
+      Engine.play(target);
+    });
+
+    jQuery(document).on("click", "[data-open-map]", function (ev) {
+      ev.preventDefault();
+      setup.openMapDialog();
+    });
   }
 })();

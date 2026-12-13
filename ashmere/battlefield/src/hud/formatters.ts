@@ -13,6 +13,7 @@ import {
   isUnitAlive,
   previewAbilityDamage
 } from "../engine/queries.js";
+import { FAMILY_COLORS, formatPassiveLabel } from "../engine/families.js";
 import type { AbilitySlot, BattleState, TurnEvent } from "../engine/types.js";
 import type {
   AbilityButtonViewModel,
@@ -21,20 +22,9 @@ import type {
 } from "./types.js";
 
 /**
- * Shared family accent colors matching `stage/standee.ts`.
+ * Canonical family accent colors from `engine/families.ts`.
  */
-export const HUD_FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
-  humanoid: "#d4a65a",
-  mechanical: "#c7853a",
-  undead: "#7eb89a",
-  magic: "#a478e8",
-  aquatic: "#4ca8c9",
-  elemental: "#e86a3a",
-  beast: "#c45a4a",
-  critter: "#96a868",
-  flying: "#88c2d8",
-  dragonkin: "#d95b7a"
-};
+export const HUD_FAMILY_COLORS: Readonly<Record<FamilyId, string>> = FAMILY_COLORS;
 
 /**
  * Builds the 3 ability button view models for the player's active unit.
@@ -425,11 +415,4 @@ export function formatTurnEventsBatch(
   }
 
   return entries;
-}
-
-function formatPassiveLabel(passive: string): string {
-  return passive
-    .split("_")
-    .map((part) => (part ? part[0]!.toUpperCase() + part.slice(1) : ""))
-    .join(" ");
 }

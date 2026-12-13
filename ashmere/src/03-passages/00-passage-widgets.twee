@@ -33,3 +33,21 @@
 <<widget "vb">>
   <<= $pronouns.verbPlural ? _args[0] : _args[1]>>
 <</widget>>
+
+/* <<battleEncounter "encounterId" "WinPassage" "LosePassage" [startHpPct] [startWeather]>>
+   Unified encounter mounter for Acts I–IV with built-in no-engine fallback links. */
+<<widget "battleEncounter">>
+  <div id="ab-mount" class="ab-mount"></div>
+  <<set _abOpts = { encounterId: _args[0], container: "#ab-mount", onWin: _args[1], onLose: _args[2] }>>
+  <<if typeof _args[3] === "number">><<set _abOpts.startHpPct = _args[3]>><</if>>
+  <<if _args[4]>><<set _abOpts.startWeather = _args[4]>><</if>>
+  <<if setup.battle && setup.battle.isAvailable()>>
+    <<done>><<run setup.battle.startEncounter(_abOpts)>><</done>>
+  <<else>>
+    <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
+    <div class="choices">
+      <<link "Win the fight" _args[1]>><</link>>
+      <<link "Lose the fight" _args[2]>><</link>>
+    </div>
+  <</if>>
+<</widget>>

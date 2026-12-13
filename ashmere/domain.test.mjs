@@ -118,4 +118,51 @@ describe("Ashmere progression & state module", () => {
     assert.equal(domain.adjustStat(s, "resolve", 10), 5);
     assert.equal(domain.adjustStat(s, "resolve", -10), 1);
   });
+
+  it("drives Act II progression, stat overflow, ward rationing, and flashpoint/climax gates", () => {
+    const s = domain.createInitialState();
+    s.act = 2;
+    s.flags.curfewPatrol = "won";
+
+    // Side-quest stat reward increments below 5 and overflows to +1 Cinder-Salt at 5
+    s.stats.grit = 4;
+    const saltBefore = s.cinderSalt;
+    const r1 = domain.awardSideQuestStat(s, "grit");
+    assert.equal(r1.overflow, false);
+    assert.equal(s.stats.grit, 5);
+    const r2 = domain.awardSideQuestStat(s, "grit");
+    assert.equal(r2.overflow, true);
+    assert.equal(s.stats.grit, 5);
+    assert.equal(s.cinderSalt, saltBefore + 1);
+
+    // Vigil spoke prefers a dark spoke, else falls back to rationed spoke
+    s.wards["silt-docks"] = "rationed";
+    assert.equal(domain.getVigilSpoke(s), "silt-docks");
+    s.wards["watchtower"] = "dark";
+    assert.equal(domain.getVigilSpoke(s), "watchtower");
+
+    // rationNextLitSpoke steps one lit outer spoke down to rationed
+    const rationed = domain.rationNextLitSpoke(s);
+    assert.ok(rationed);
+    assert.equal(s.wards[rationed], "rationed");
+
+    // Nessa check-in unlocks at >=1 Core Lead; Climax gate unlocks only after 3 Core Leads + P3
+    s.leadsDone.act2_lead_tithe_ledger = true;
+    s.leadsDone.act2_lead_sabotage_plot = true;
+    assert.equal(domain.getAct2CoreCount(s), 2);
+    assert.ok(
+      domain.getAvailableStorylets(s, "lantern-square").some((x) => x.id === "act2_util_nessa")
+    );
+    assert.equal(
+      domain.getAvailableStorylets(s, "salt-refinery").some((x) => x.id === "act2_climax_gate"),
+      false
+    );
+
+    s.leadsDone.act2_lead_greaves_notebook = true;
+    s.pillars.P3 = "shutdown";
+    assert.equal(domain.getAct2CoreCount(s), 3);
+    assert.ok(
+      domain.getAvailableStorylets(s, "salt-refinery").some((x) => x.id === "act2_climax_gate")
+    );
+  });
 });

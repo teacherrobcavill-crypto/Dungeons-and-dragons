@@ -23,11 +23,10 @@ Ashmere
 <<set $secondaryStat = _init.secondaryStat>>
 <<set $cinderSalt = _init.cinderSalt>>
 <<set $stillness = _init.stillness>>
-<<set $stamina = 8 + _init.stats.grit>>
-<<set $combat = null>>
-<<set $campaign = null>>
-<<set $battleEncounterId = "ashmere:refinery-skirmish">>
-<<set $battleLastOutcome = null>>
+<<set $combat = _init.combat>>
+<<set $campaign = _init.campaign>>
+<<set $battleEncounterId = _init.battleEncounterId>>
+<<set $battleLastOutcome = _init.battleLastOutcome>>
 
 /* Progression & World State */
 <<set $act = _init.act>>
@@ -69,13 +68,6 @@ Config.passages.nobr = false;
 setup.uiSheetOpen = false;
 setup.uiSelectedDistrict = null;
 
-setup.openMapDialog = function () {
-  setup.uiSelectedDistrict = State.variables.location || "lantern-square";
-  Dialog.create("Ashmere — District Chart", "map-dialog");
-  Dialog.wiki(Story.get("RegionMap").processText());
-  Dialog.open();
-};
-
 // Tap-anywhere-to-close Artwork Lightbox
 setup.openLightbox = function (src, caption) {
   $("#art-lightbox").remove();
@@ -104,31 +96,6 @@ $(document).on("click", "[data-toggle-sheet]", function (ev) {
   if ($hud.length && Story.has("HudTop")) {
     $hud.empty().wiki(Story.get("HudTop").processText());
   }
-});
-
-$(document).on("click keydown", "[data-map-select]", function (ev) {
-  if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
-  ev.preventDefault();
-  var $node = $(this);
-  var districtId = $node.attr("data-map-select");
-  var $card = $node.closest(".map-card");
-  $card.find(".map-node").removeClass("is-selected");
-  $node.addClass("is-selected");
-  setup.uiSelectedDistrict = districtId;
-  setup.renderMapFooter($card, districtId);
-});
-
-$(document).on("click", "[data-map-travel]", function (ev) {
-  ev.preventDefault();
-  var target = $(this).attr("data-map-travel");
-  if (!target) return;
-  if (Dialog.isOpen()) Dialog.close();
-  Engine.play(target);
-});
-
-$(document).on("click", "[data-open-map]", function (ev) {
-  ev.preventDefault();
-  setup.openMapDialog();
 });
 
 $(document).on("click", "[data-lightbox-src]", function (ev) {

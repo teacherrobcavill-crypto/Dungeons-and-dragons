@@ -14,8 +14,7 @@
 <<set $inScene = true>>
 <p class="passage-kicker">Act II &middot; The High Terrace &middot; Skirmish</p>
 <h1>The Tithe-Cellars</h1>
-<<act2Battle "ashmere:terrace-cellars" "Act2_P3_Won" "Act2_P3_Lost">>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_P3_Won]] [[Lose the fight|Act2_P3_Lost]]</div><</if>>
+<<battleEncounter "ashmere:terrace-cellars" "Act2_P3_Won" "Act2_P3_Lost">>
 
 :: Act2_P3_Won [nobr]
 <<set $inScene = true>>

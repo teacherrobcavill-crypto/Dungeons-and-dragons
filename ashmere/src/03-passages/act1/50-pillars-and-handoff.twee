@@ -146,16 +146,7 @@
 <<set $inScene = true>>
 <p class="passage-kicker">Act I &middot; The Silt Docks &middot; Boss</p>
 <h1>Act I Boss: The Hull-Peeler</h1>
-<div id="ab-mount" class="ab-mount"></div>
-<<if window.AshmereBattlefield>>
-  <<done>><<run setup.battle.startEncounter({ encounterId: "ashmere:hull-peeler-boss", container: "#ab-mount", onWin: "Act1_Boss_Won", onLose: "Act1_Boss_Lost" })>><</done>>
-<<else>>
-  <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
-  <div class="choices">
-    [[Win the fight|Act1_Boss_Won]]
-    [[Lose the fight|Act1_Boss_Lost]]
-  </div>
-<</if>>
+<<battleEncounter "ashmere:hull-peeler-boss" "Act1_Boss_Won" "Act1_Boss_Lost">>
 
 :: Act1_Boss_Won [nobr]
 <<set $inScene = true>>

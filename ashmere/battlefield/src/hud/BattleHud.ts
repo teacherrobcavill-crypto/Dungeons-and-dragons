@@ -2,6 +2,7 @@
  * Ashmere 2.5D Pet Battle Combat Module — Self-Contained `.ab-` Battle HUD & Overlays (Milestone 5).
  */
 
+import { rotateLoadoutTuple } from "../bridge/campaign.js";
 import type { ContentPack } from "../data/types.js";
 import { getActiveUnit, getLegalActions } from "../engine/queries.js";
 import { xpToNextLevel, type XpAwardResult } from "../engine/stats.js";
@@ -473,14 +474,8 @@ export class BattleHud implements BattleHudController {
               pill.disabled = !isUnlocked;
               pill.addEventListener("click", () => {
                 if (!isUnlocked) return;
-                let next: string[];
-                if (isEquipped) {
-                  // Cannot drop below 3; tap an unequipped move to swap out the oldest slot
-                  return;
-                } else {
-                  next = [curLoadout[1], curLoadout[2], poolEntry.id];
-                }
-                const tuple: [string, string, string] = [next[0]!, next[1]!, next[2]!];
+                const tuple = rotateLoadoutTuple(curLoadout, poolEntry.id);
+                if (!tuple) return;
                 loadoutByUnit.set(entry.unitId, tuple);
                 this.callbacks.onLoadoutChange?.(entry.unitId, tuple);
                 noticeText = `${entry.name} equipped ${ab.name}.`;

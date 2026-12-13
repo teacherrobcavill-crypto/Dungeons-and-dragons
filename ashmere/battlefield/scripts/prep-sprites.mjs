@@ -580,13 +580,22 @@ export async function runCli(argv = process.argv.slice(2), ashmereRoot = DEFAULT
     }
 
     const slugFilter = opts.slugs.length > 0 ? new Set(opts.slugs) : null;
-    const entries = fs
+    const rawFiles = fs
       .readdirSync(rawDir)
-      .filter((name) => name.toLowerCase().endsWith(".png"))
+      .filter((name) => /\.(png|jpe?g)$/i.test(name))
       .sort();
 
-    for (const fileName of entries) {
+    // Prefer .png over .jpg/.jpeg when both exist for the same slug
+    const bySlug = new Map();
+    for (const fileName of rawFiles) {
+      const ext = path.extname(fileName).toLowerCase();
       const slug = path.basename(fileName, path.extname(fileName));
+      if (!bySlug.has(slug) || ext === ".png") {
+        bySlug.set(slug, fileName);
+      }
+    }
+
+    for (const [slug, fileName] of bySlug.entries()) {
       if (slugFilter && !slugFilter.has(slug)) continue;
       const inputPath = path.join(rawDir, fileName);
       const outputPath = path.join(ashmereRoot, "assets", "art", bookId, "units", `${slug}.webp`);

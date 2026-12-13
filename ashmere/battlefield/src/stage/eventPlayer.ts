@@ -6,6 +6,7 @@
  */
 
 import type { FamilyId } from "../data/types.js";
+import { formatPassiveLabel } from "../engine/families.js";
 import type { Side, TurnEvent } from "../engine/types.js";
 import type { FloatingCallout, PlayEventsContext, StageUnitSpec } from "./types.js";
 
@@ -300,32 +301,5 @@ export class TurnEventPlayer {
         resolve();
       }, ms);
     });
-  }
-}
-
-function formatPassiveLabel(passive: string): string {
-  switch (passive) {
-    case "humanoid_recovery":
-      return "Recovery";
-    case "dragonkin_execution":
-      return "Execution";
-    case "flying_swiftness":
-      return "Swiftness";
-    case "undead_damned":
-      return "Damned!";
-    case "critter_elusive":
-      return "Elusive";
-    case "magic_spellshield":
-      return "Spellshield";
-    case "elemental_weatherproof":
-      return "Weatherproof";
-    case "beast_enrage":
-      return "Enrage";
-    case "aquatic_purity":
-      return "Purity";
-    case "mechanical_failsafe":
-      return "Fail-Safe!";
-    default:
-      return passive;
   }
 }

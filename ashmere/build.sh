@@ -34,7 +34,7 @@ mkdir -p "$DIR/dist"
 ln -sfn "$DIR/assets" "$DIR/dist/assets"
 
 node "$DIR/battlefield/scripts/validate-data.mjs"
-(cd "$DIR/battlefield" && npm run build)
+(cd "$DIR/battlefield" && npm test && npm run build)
 
 node "$DIR/lint-twee.mjs" "$DIR/src"
 node --test "$DIR"/*.test.mjs

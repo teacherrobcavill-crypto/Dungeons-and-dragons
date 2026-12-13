@@ -5,21 +5,11 @@
 
 import * as THREE from "three";
 import { CANONICAL_FAMILY_NAMES, type FamilyId } from "../data/types.js";
+import { FAMILY_COLORS } from "../engine/families.js";
 import type { Side } from "../engine/types.js";
 import type { StageUnitSpec } from "./types.js";
 
-export const FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
-  humanoid: "#d4a65a",
-  mechanical: "#c7853a",
-  undead: "#7eb89a",
-  magic: "#a478e8",
-  aquatic: "#4ca8c9",
-  elemental: "#e86a3a",
-  beast: "#c45a4a",
-  critter: "#96a868",
-  flying: "#88c2d8",
-  dragonkin: "#d95b7a"
-};
+export { FAMILY_COLORS };
 
 export const STANDEE_POSITIONS: Readonly<Record<Side, { x: number; z: number }>> = {
   player: { x: -1.35, z: 0.35 },

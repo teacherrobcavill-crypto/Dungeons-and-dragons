@@ -22,6 +22,7 @@ import {
   importCampaignCode as decodeCampaignCode,
   recruitCompanion as recruitUnitIntoCampaign,
   restCompendium as healCompendium,
+  rotateUnitLoadout as rotateCampaignUnitLoadout,
   setUnitLoadout as updateUnitLoadout,
   startBattleSession,
   unlockTrinket as unlockCampaignTrinket,
@@ -51,6 +52,7 @@ export interface AshmereBattlefieldAPI {
   createStoryCampaign(bookId?: string): CampaignState;
   recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean;
   setUnitLoadout(campaign: unknown, unitId: string, loadout: [string, string, string]): boolean;
+  rotateUnitLoadout(campaign: unknown, unitId: string, abilityId: string): boolean;
   unlockTrinket(campaign: unknown, trinketId: string): boolean;
   equipTrinket(campaign: unknown, unitId: string, trinketId: string | null): { movedFromUnitId?: string };
   getPack(bookId?: string): ContentPack | undefined;
@@ -82,6 +84,17 @@ export function createBattlefieldAPI(loaderOptions?: ContentLoaderOptions): Ashm
     }
   }
 
+  const resolveCampaignContext = (
+    campaign?: unknown
+  ): { state: CampaignState; pack: ContentPack | undefined } | null => {
+    const target = campaign ?? readGlobalCampaign();
+    if (!target || typeof target !== "object") return null;
+    const state = target as CampaignState;
+    const bookId = typeof state.bookId === "string" ? state.bookId : "ashmere";
+    const pack = cachedPacks.get(bookId) ?? cachedPacks.get("ashmere");
+    return { state, pack };
+  };
+
   return {
     version: VERSION,
     async start(options: BattleStartOptions): Promise<void> {
@@ -112,12 +125,8 @@ export function createBattlefieldAPI(loaderOptions?: ContentLoaderOptions): Ashm
       return decodeCampaignCode(code);
     },
     restCompendium(campaign?: unknown): void {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return;
-      const obj = target as CampaignState;
-      const bookId = typeof obj.bookId === "string" ? obj.bookId : "ashmere";
-      const pack = cachedPacks.get(bookId) ?? cachedPacks.get("ashmere");
-      healCompendium(obj, pack);
+      const ctx = resolveCampaignContext(campaign);
+      if (ctx) healCompendium(ctx.state, ctx.pack);
     },
     createDefaultCampaign(bookId = "ashmere"): CampaignState {
       return createDefaultCampaign(cachedPacks.get(bookId), bookId);
@@ -126,51 +135,39 @@ export function createBattlefieldAPI(loaderOptions?: ContentLoaderOptions): Ashm
       return createStoryCampaign(cachedPacks.get(bookId), bookId);
     },
     recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return false;
-      const obj = target as CampaignState;
-      const bookId = typeof obj.bookId === "string" ? obj.bookId : "ashmere";
-      const pack = cachedPacks.get(bookId) ?? cachedPacks.get("ashmere");
-      return recruitUnitIntoCampaign(obj, unitId, pack, options);
+      const ctx = resolveCampaignContext(campaign);
+      return ctx ? recruitUnitIntoCampaign(ctx.state, unitId, ctx.pack, options) : false;
     },
     setUnitLoadout(campaign: unknown, unitId: string, loadout: [string, string, string]): boolean {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return false;
-      const obj = target as CampaignState;
-      const bookId = typeof obj.bookId === "string" ? obj.bookId : "ashmere";
-      const pack = cachedPacks.get(bookId) ?? cachedPacks.get("ashmere");
-      if (!pack) return false;
-      return updateUnitLoadout(obj, unitId, loadout, pack);
+      const ctx = resolveCampaignContext(campaign);
+      return ctx && ctx.pack ? updateUnitLoadout(ctx.state, unitId, loadout, ctx.pack) : false;
+    },
+    rotateUnitLoadout(campaign: unknown, unitId: string, abilityId: string): boolean {
+      const ctx = resolveCampaignContext(campaign);
+      return ctx && ctx.pack ? rotateCampaignUnitLoadout(ctx.state, unitId, abilityId, ctx.pack) : false;
     },
     unlockTrinket(campaign: unknown, trinketId: string): boolean {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return false;
-      return unlockCampaignTrinket(target as CampaignState, trinketId);
+      const ctx = resolveCampaignContext(campaign);
+      return ctx ? unlockCampaignTrinket(ctx.state, trinketId) : false;
     },
     equipTrinket(
       campaign: unknown,
       unitId: string,
       trinketId: string | null
     ): { movedFromUnitId?: string } {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return {};
-      return equipUnitTrinket(target as CampaignState, unitId, trinketId);
+      const ctx = resolveCampaignContext(campaign);
+      return ctx ? equipUnitTrinket(ctx.state, unitId, trinketId) : {};
     },
     getPack(bookId = "ashmere"): ContentPack | undefined {
       return cachedPacks.get(bookId);
     },
     getDownedCount(campaign?: unknown): number {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return 0;
-      return countDownedCompanions(target as CampaignState);
+      const ctx = resolveCampaignContext(campaign);
+      return ctx ? countDownedCompanions(ctx.state) : 0;
     },
     getRosterRows(campaign?: unknown): CampaignRosterRow[] {
-      const target = campaign ?? readGlobalCampaign();
-      if (!target || typeof target !== "object") return [];
-      const obj = target as CampaignState;
-      const bookId = typeof obj.bookId === "string" ? obj.bookId : "ashmere";
-      const pack = cachedPacks.get(bookId) ?? cachedPacks.get("ashmere");
-      return getCampaignRosterRows(obj, pack);
+      const ctx = resolveCampaignContext(campaign);
+      return ctx ? getCampaignRosterRows(ctx.state, ctx.pack) : [];
     }
   };
 }

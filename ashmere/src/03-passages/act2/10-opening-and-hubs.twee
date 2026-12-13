@@ -18,8 +18,7 @@
 <<set $inScene = true>>
 <p class="passage-kicker">Act II &middot; Lantern Square &middot; Skirmish</p>
 <h1>Curfew Patrol</h1>
-<<act2Battle "ashmere:curfew-patrol" "Act2_Curfew_Won" "Act2_Curfew_Lost">>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Curfew_Won]] [[Lose the fight|Act2_Curfew_Lost]]</div><</if>>
+<<battleEncounter "ashmere:curfew-patrol" "Act2_Curfew_Won" "Act2_Curfew_Lost">>
 
 :: Act2_Curfew_Won [nobr]
 <<set $inScene = true>>

@@ -14,7 +14,7 @@
 <<set _siltTier = setup.factionTierLabel($factions.siltBreakers)>>
 <<set _congTier = setup.factionTierLabel($factions.congregation)>>
 <<set _audioUi = setup.audioResolver.getAudioHudModel(setup.audio)>>
-<<set _rosterRows = (setup.battle && window.AshmereBattlefield) ? window.AshmereBattlefield.getRosterRows(setup.battle.ensureStoryCampaign(State.variables)) : []>>
+<<set _rosterRows = setup.battle ? setup.battle.getRosterRows(State.variables) : []>>
 
 <div class="topbar-inner">
   <span class="chapter-title">Act _actRoman &middot; _locName</span>

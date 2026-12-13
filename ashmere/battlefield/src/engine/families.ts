@@ -50,3 +50,37 @@ export function getTypeMultiplier(
   if (eff === "weak") return WEAK_MULTIPLIER;
   return NEUTRAL_MULTIPLIER;
 }
+
+export const FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
+  humanoid: "#d4a65a",
+  mechanical: "#c7853a",
+  undead: "#7eb89a",
+  magic: "#a478e8",
+  aquatic: "#4ca8c9",
+  elemental: "#e86a3a",
+  beast: "#c45a4a",
+  critter: "#96a868",
+  flying: "#88c2d8",
+  dragonkin: "#d95b7a"
+};
+
+const PASSIVE_LABELS: Readonly<Record<string, string>> = {
+  humanoid_recovery: "Recovery",
+  dragonkin_execution: "Execution",
+  flying_swiftness: "Swiftness",
+  undead_damned: "Damned!",
+  critter_elusive: "Elusive",
+  magic_spellshield: "Spellshield",
+  elemental_weatherproof: "Weatherproof",
+  beast_enrage: "Enrage",
+  aquatic_purity: "Purity",
+  mechanical_failsafe: "Fail-Safe!"
+};
+
+export function formatPassiveLabel(passive: string): string {
+  if (PASSIVE_LABELS[passive]) return PASSIVE_LABELS[passive];
+  return passive
+    .split("_")
+    .map((part) => (part ? part[0]!.toUpperCase() + part.slice(1) : ""))
+    .join(" ");
+}

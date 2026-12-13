@@ -100,16 +100,7 @@
 <<set $inScene = true>>
 <p class="passage-kicker">Act I &middot; The Salt-Refinery &middot; Skirmish</p>
 <h1>Salt-Refinery Skirmish</h1>
-<div id="ab-mount" class="ab-mount"></div>
-<<if window.AshmereBattlefield>>
-  <<done>><<run setup.battle.startEncounter({ encounterId: "ashmere:refinery-skirmish", container: "#ab-mount", onWin: "Act1_Refinery_SkirmishWon", onLose: "Act1_Refinery_SkirmishLost" })>><</done>>
-<<else>>
-  <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
-  <div class="choices">
-    [[Win the fight|Act1_Refinery_SkirmishWon]]
-    [[Lose the fight|Act1_Refinery_SkirmishLost]]
-  </div>
-<</if>>
+<<battleEncounter "ashmere:refinery-skirmish" "Act1_Refinery_SkirmishWon" "Act1_Refinery_SkirmishLost">>
 
 :: Act1_Refinery_SkirmishWon [nobr]
 <<set $inScene = true>>

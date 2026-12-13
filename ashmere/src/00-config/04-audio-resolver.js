@@ -203,10 +203,12 @@
     spec.fogGain = 0.22;
 
     if (spec.bed && spec.district) {
+      var districtMeta = domain && domain.DISTRICTS && domain.DISTRICTS[spec.district];
+      var defaultWard = (districtMeta && districtMeta.defaultWard) || "lit";
       if (wardStatus === "dark") {
         spec.bed = "bed-ward-fog-surge";
         spec.fogTrack = null;
-      } else if (wardStatus === "rationed" && spec.district !== "silt-docks") {
+      } else if (wardStatus === "rationed" && defaultWard !== "rationed") {
         spec.bedGain = 0.44;
         spec.bedFilter = 1400;
         spec.fogTrack = "bed-ward-fog-surge";

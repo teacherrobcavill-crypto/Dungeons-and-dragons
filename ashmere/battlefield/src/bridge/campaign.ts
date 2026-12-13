@@ -289,6 +289,18 @@ export function getEffectiveLoadout(
 }
 
 /**
+ * Pure 3-move rotation: replaces the oldest equipped slot when `abilityId` is not yet equipped.
+ * Returns null if `abilityId` is already equipped.
+ */
+export function rotateLoadoutTuple(
+  current: readonly [string, string, string],
+  abilityId: string
+): [string, string, string] | null {
+  if (current.includes(abilityId)) return null;
+  return [current[1], current[2], abilityId];
+}
+
+/**
  * Persists a 3-move loadout for a companion in `campaign.compendium`.
  */
 export function setUnitLoadout(
@@ -305,6 +317,22 @@ export function setUnitLoadout(
   }
   rec.loadout = [loadout[0], loadout[1], loadout[2]];
   return true;
+}
+
+/**
+ * Rotates an unlocked ability into a companion's active 3-move loadout.
+ */
+export function rotateUnitLoadout(
+  campaign: CampaignState,
+  unitId: string,
+  abilityId: string,
+  pack: ContentPack
+): boolean {
+  const rec = campaign.compendium.find((u) => u.unitId === unitId);
+  if (!rec) return false;
+  const next = rotateLoadoutTuple(getEffectiveLoadout(rec, pack), abilityId);
+  if (!next) return false;
+  return setUnitLoadout(campaign, unitId, next, pack);
 }
 
 /**
@@ -362,6 +390,68 @@ export function getDownedCount(campaign?: CampaignState | null): number {
   return count;
 }
 
+interface ProjectedCompendiumUnit {
+  unitId: string;
+  name: string;
+  family: FamilyId;
+  familyDisplayName: string;
+  level: number;
+  xp: number;
+  xpNext: number;
+  maxHp: number;
+  hp: number;
+  power: number;
+  speed: number;
+  rank: number;
+  downed: boolean;
+  sprite?: string;
+  loadout?: [string, string, string];
+  unlockedAbilities?: string[];
+  trinketId: string | null;
+}
+
+/**
+ * Single canonical projection of a `CampaignUnitRecord` into stats, clamped HP,
+ * Ability Loadout, and Field Trinket. Used by SugarCube Sheet rows, Team Select
+ * roster entries, and battle squad inputs.
+ */
+function projectCompendiumUnit(
+  record: CampaignUnitRecord,
+  hardMode: boolean,
+  pack?: ContentPack
+): ProjectedCompendiumUnit {
+  const hasPackUnit = Boolean(pack && pack.book.units[record.unitId]);
+  const def = hasPackUnit && pack ? pack.getUnit(record.unitId) : null;
+  const spec = def ?? resolveUnitSpec(record.unitId, pack);
+  const levelCap = pack?.getLevelCap() ?? MAX_LEVEL;
+  const level = clampLevel(record.level, levelCap);
+  const rank = record.rank ?? 1.0;
+  const stats = computeUnitStats(spec.baseStats, level, rank, spec.hpMultiplier ?? 1.0);
+  const hp = hardMode
+    ? Math.max(0, Math.min(stats.maxHp, Math.floor(record.hp)))
+    : stats.maxHp;
+
+  return {
+    unitId: def ? def.id : record.unitId,
+    name: spec.name,
+    family: spec.family,
+    familyDisplayName: pack ? pack.getFamilyDisplayName(spec.family) : CANONICAL_FAMILY_NAMES[spec.family],
+    level,
+    xp: Math.max(0, Math.floor(record.xp || 0)),
+    xpNext: xpToNextLevel(level, levelCap),
+    maxHp: stats.maxHp,
+    hp,
+    power: stats.power,
+    speed: stats.speed,
+    rank,
+    downed: Boolean(hardMode && hp <= 0),
+    sprite: def?.sprite,
+    loadout: hasPackUnit && pack ? getEffectiveLoadout(record, pack) : record.loadout,
+    unlockedAbilities: hasPackUnit && pack ? getUnlockedAbilities(record.unitId, level, pack) : undefined,
+    trinketId: record.trinketId ?? null
+  };
+}
+
 /**
  * Formats `campaign.compendium` into display-ready roster rows for SugarCube launchers.
  */
@@ -370,27 +460,21 @@ export function getCampaignRosterRows(
   pack?: ContentPack
 ): CampaignRosterRow[] {
   if (!campaign || !Array.isArray(campaign.compendium)) return [];
-  const levelCap = pack?.getLevelCap() ?? MAX_LEVEL;
   return campaign.compendium.map((u) => {
-    const spec = resolveUnitSpec(u.unitId, pack);
-    const level = clampLevel(u.level, levelCap);
-    const maxHp = getCompendiumUnitMaxHp(u, pack);
-    const displayHp = campaign.hardMode ? Math.max(0, Math.min(maxHp, Math.floor(u.hp))) : maxHp;
-    const xpNext = xpToNextLevel(level, levelCap);
-    const family = pack ? pack.getFamilyDisplayName(spec.family) : CANONICAL_FAMILY_NAMES[spec.family];
+    const p = projectCompendiumUnit(u, Boolean(campaign.hardMode), pack);
     return {
-      unitId: u.unitId,
-      name: spec.name,
-      family,
-      level,
-      xp: Math.max(0, Math.floor(u.xp || 0)),
-      xpNext,
-      hp: displayHp,
-      maxHp,
-      downed: Boolean(campaign.hardMode && displayHp <= 0),
-      loadout: pack && pack.book.units[u.unitId] ? getEffectiveLoadout(u, pack) : u.loadout,
-      unlockedAbilities: pack && pack.book.units[u.unitId] ? getUnlockedAbilities(u.unitId, level, pack) : undefined,
-      trinketId: u.trinketId ?? null
+      unitId: p.unitId,
+      name: p.name,
+      family: p.familyDisplayName,
+      level: p.level,
+      xp: p.xp,
+      xpNext: p.xpNext,
+      hp: p.hp,
+      maxHp: p.maxHp,
+      downed: p.downed,
+      loadout: p.loadout,
+      unlockedAbilities: p.unlockedAbilities,
+      trinketId: p.trinketId
     };
   });
 }
@@ -450,32 +534,24 @@ export function buildCompendiumRoster(
   pack: ContentPack
 ): CompendiumRosterEntry[] {
   const entries: CompendiumRosterEntry[] = [];
-  const levelCap = pack.getLevelCap();
   for (const record of campaign.compendium) {
     if (!pack.book.units[record.unitId]) continue;
-    const def = pack.getUnit(record.unitId);
-    const level = clampLevel(record.level, levelCap);
-    const rank = record.rank ?? 1.0;
-    const stats = computeUnitStats(def.baseStats, level, rank, def.hpMultiplier ?? 1.0);
-    const hp = campaign.hardMode
-      ? Math.max(0, Math.min(stats.maxHp, Math.floor(record.hp)))
-      : stats.maxHp;
-
+    const p = projectCompendiumUnit(record, Boolean(campaign.hardMode), pack);
     entries.push({
-      unitId: def.id,
-      name: def.name,
-      family: def.family,
-      level,
-      xp: Math.max(0, Math.floor(record.xp)),
-      maxHp: stats.maxHp,
-      hp,
-      power: stats.power,
-      speed: stats.speed,
-      rank,
-      sprite: def.sprite,
-      loadout: getEffectiveLoadout(record, pack),
-      unlockedAbilities: getUnlockedAbilities(record.unitId, level, pack),
-      trinketId: record.trinketId ?? null
+      unitId: p.unitId,
+      name: p.name,
+      family: p.family,
+      level: p.level,
+      xp: p.xp,
+      maxHp: p.maxHp,
+      hp: p.hp,
+      power: p.power,
+      speed: p.speed,
+      rank: p.rank,
+      sprite: p.sprite!,
+      loadout: p.loadout!,
+      unlockedAbilities: p.unlockedAbilities!,
+      trinketId: p.trinketId
     });
   }
   return entries;
@@ -495,20 +571,15 @@ export function buildPlayerSquadInputs(
   for (const unitId of selectedUnitIds.slice(0, 3)) {
     const rec = byId.get(unitId);
     if (!rec || !pack.book.units[unitId]) continue;
-    const maxHp = getCompendiumUnitMaxHp(rec, pack);
-    const startHp = campaign.hardMode
-      ? Math.max(0, Math.min(maxHp, Math.floor(rec.hp)))
-      : maxHp;
-
-    const levelCap = pack.getLevelCap();
+    const p = projectCompendiumUnit(rec, Boolean(campaign.hardMode), pack);
     squad.push({
-      unitId: rec.unitId,
-      level: clampLevel(rec.level, levelCap),
-      xp: Math.max(0, Math.floor(rec.xp)),
-      hp: startHp,
-      rank: rec.rank ?? 1.0,
-      loadout: getEffectiveLoadout(rec, pack),
-      trinketId: rec.trinketId ?? null
+      unitId: p.unitId,
+      level: p.level,
+      xp: p.xp,
+      hp: p.hp,
+      rank: p.rank,
+      loadout: p.loadout!,
+      trinketId: p.trinketId
     });
   }
 

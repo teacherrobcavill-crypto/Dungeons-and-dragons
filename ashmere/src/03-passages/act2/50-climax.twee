@@ -75,11 +75,9 @@
 <p class="passage-kicker">Act II &middot; Boss</p>
 <h1>The Bunker Governor</h1>
 <<if $pillars.P4 === "blast">>
-  <<act2Battle "ashmere:bunker-governor-boss" "Act2_Boss_Won" "Act2_Boss_Lost" 0.85 "scorched_earth">>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Boss_Won]] [[Lose the fight|Act2_Boss_Lost]]</div><</if>>
+  <<battleEncounter "ashmere:bunker-governor-boss" "Act2_Boss_Won" "Act2_Boss_Lost" 0.85 "scorched_earth">>
 <<else>>
-  <<act2Battle "ashmere:bunker-governor-boss" "Act2_Boss_Won" "Act2_Boss_Lost">>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Boss_Won]] [[Lose the fight|Act2_Boss_Lost]]</div><</if>>
+  <<battleEncounter "ashmere:bunker-governor-boss" "Act2_Boss_Won" "Act2_Boss_Lost">>
 <</if>>
 
 :: Act2_Boss_Won [nobr]

@@ -122,12 +122,10 @@
 <p class="passage-kicker">Act II &middot; The Silt Docks &middot; Skirmish</p>
 <<if $flags.hullPeeler === "lost">>
   <h1>Peeler-Spawn</h1>
-  <<act2Battle "ashmere:peeler-spawn" "Act2_Sabotage_Won" "Act2_Sabotage_Lost">>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Sabotage_Won]] [[Lose the fight|Act2_Sabotage_Lost]]</div><</if>>
+  <<battleEncounter "ashmere:peeler-spawn" "Act2_Sabotage_Won" "Act2_Sabotage_Lost">>
 <<else>>
   <h1>Bunker Ambush</h1>
-  <<act2Battle "ashmere:bunker-ambush" "Act2_Sabotage_Won" "Act2_Sabotage_Lost">>
-<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Sabotage_Won]] [[Lose the fight|Act2_Sabotage_Lost]]</div><</if>>
+  <<battleEncounter "ashmere:bunker-ambush" "Act2_Sabotage_Won" "Act2_Sabotage_Lost">>
 <</if>>
 
 :: Act2_Sabotage_Won [nobr]
