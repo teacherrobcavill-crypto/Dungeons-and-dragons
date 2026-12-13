@@ -127,6 +127,7 @@ Full detail, including every ready-to-paste prompt, lives in [08-asset-pack-draf
 - **Portraits** (no standee — speaking, non-combat): Lord Marshal Edric Gaunt, Mother Ysolde Ambry.
 - **Standees** (no portrait — combat-only): the Greyman of Old Harrow (boss, 768px), Hedge-Brethren Scout, Harrow Grounds-keeper.
 - **Woodland Cur**: reuses Ashmere's existing `pier-mastiff` asset — no new art.
+- **District banners** (4, added after implementation): Wyrmsfoot, the Greenwood, the Tithe-Stone Shrine, Old Harrow Manor. The Greenwood and Old Harrow files double as battle backdrops. Prompts: [`art-prompts/book2/03-act1-district-banners.md`](../../art-prompts/book2/03-act1-district-banners.md).
 - **The Ashby parents**: no art, following Pip Ashby's established no-art precedent (unnamed, one non-violent scene, prose carries them).
 
 ### New audio needed (7 tracks)
