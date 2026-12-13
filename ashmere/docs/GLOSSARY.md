@@ -47,6 +47,7 @@
 - **The Ring Chapter**: Book 2 faction of priests of the Tithe-Stone and scorched ring. They're true believers who don't know the dragon is dead. Pragmatist **Mother Ysolde Ambry** (Keeper of the Tithe-Stone); hardliner **Lector Cassian Dray** (preaches a double tithe).
 - **Book 2 Anatomy Families**: **Human**, **Brass Automaton** (*Wound-Spring*), **Harvest-Born** (*Reseeding*), **Hollowed Year** (*Borrowed Time*) and **Beast** (*Pack / Quarry*). They replace Ashmere's families, and there are no living dragons.
 - **Book 2 Weather States**: **Gilded Noon**, **Wyrm's Breath**, **Chaff-Gale**, **Summer Thunder** and **Scorch-Smoke** (the barons' staged dragon-smoke).
+- **Begin at Book II**: The always-available title-screen fresh start for Book 2. After character creation, the player fills in the closed Ashmere account on the Tallyman's ledger page (ending and Nessa's Trust tier; "Stamp as written" defaults to `renew` + Warm). They start at Lv 7 with a preset stat spread for their Calling, a default Trinket kit and only the wyrmling.
 
 ## Protagonist & Identity
 
