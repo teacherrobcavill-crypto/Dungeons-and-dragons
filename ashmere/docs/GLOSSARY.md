@@ -56,6 +56,8 @@
 - **The second column**: The column in the barons' tithe-ledgers that tallies each field's gold against a tithed child's name. It's found in Act II, before anyone knows what it means.
 - **The Smoke-Engine**: Book 2's Act III boss. It's the barons' brass dragon puppet that staged the dead Dragon's smoke and roars, fought under Scorch-Smoke.
 - **The flank breach**: A back way into the Hill, found in Act III by following the gilt-hare (or by Wren, later, if the hare was missed). It's how the party enters Act IV.
+- **The true Dragon's bones**: The real, long-dead Dragon's skeleton, coiled around the descent to the Living Hoard. It's seen first in Book 2's Act IV.
+- **Collection-lines**: The three golden chains of the Grey Knight's rite in the Living Hoard. The Surveyor breaks them in Book 2's objective-based finale.
 
 ## Protagonist & Identity
 
