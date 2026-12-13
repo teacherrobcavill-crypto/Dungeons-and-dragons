@@ -1,7 +1,7 @@
 # Design Act I's locations, storylets and side quests
 
 - **Label**: `wayfinder:grilling`
-- **Status**: Open (Unclaimed)
+- **Status**: Claimed (2026-12-13)
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
   - None (frontier)

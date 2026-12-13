@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [Book 2 Act I (*The Named Child*) — Handoff Spec](../map.md)
 - **Blocked by**: 
-  - [Audit the engine and data for Book 2 support](01-engine-and-data-audit.md) (open)
+  - [Audit the engine and data for Book 2 support](01-engine-and-data-audit.md) (closed)
 
 ## Question
 
