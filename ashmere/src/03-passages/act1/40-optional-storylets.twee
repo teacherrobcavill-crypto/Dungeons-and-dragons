@@ -1,0 +1,361 @@
+:: Act1_Docks_Barge [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>The Hold</h1>
+<p class="has-dropcap">The barge is called <em>Patience</em>, which Tamsin says was a joke when her grandmother named it and has been getting less funny ever since. Something in the fog stripped a strip of her hull plating last night, not tore it but <em>peeled</em> it, neat as an orange, and nobody on the dock wants to say what does that.</p>
+<p>"Two ways you can help, <<= $pronouns.honorific>>," Tamsin says, sloshing to the ladder. "I've a plate to haul back into place before the tide turns and I'm one back short. Or you can tell me what you see in that damage, since you're the one with the official eyes." She wipes her hands on her coat. "Or you can stand there looking official. Greaves did a lot of that, at first."</p>
+<div class="choices">
+  <a data-passage="Act1_Docks_Haul"><span>Take the line and haul <<checkTag "grit" 3>></span></a>
+  <a data-passage="Act1_Docks_Hull"><span>Read the damage in the hull <<checkTag "insight" 3>></span></a>
+  <<if !$flags.recruitedHound>>[[Crouch by the ladder where something is breathing|Act1_Docks_Hound]]<</if>>
+</div>
+
+:: Act1_Docks_Hound [nobr]
+<<set $inScene = true>>
+<<set $flags.recruitedHound = true>>
+<<run setup.battle.recruit("ashmere:brine-hound")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>Under the Ladder</h1>
+<p class="has-dropcap">There's a dog in the water under the <em>Patience</em>. Or something built along those lines: long in the leg, slick-coated, grey as the estuary, with webbing between its toes and gill-slits that flutter when it breathes. It has a strip of peeled hull plate clamped in its jaws, and it will not let go.</p>
+<p>"Brine-hound," Tamsin says. "Been guarding that plate since dawn. Went in after whatever took it and came back with the evidence." She doesn't sound surprised. "They pick a boat. Seems this one's picking you."</p>
+<p>You hold out a hand. The hound considers it, then drops the plate at your feet, wet and cold and very slightly warm where its teeth were. It sits. It shakes. You are now also wet.</p>
+<div class="callout-box is-success">Companion joined: <strong>Brine-Hound</strong> (Aquatic). Tamsin thinks a little better of you.</div>
+<div class="choices">
+  <a data-passage="Act1_Docks_Haul"><span>Take the line and haul <<checkTag "grit" 3>></span></a>
+  <a data-passage="Act1_Docks_Hull"><span>Read the damage in the hull <<checkTag "insight" 3>></span></a>
+</div>
+
+:: Act1_Docks_Haul [nobr]
+<<set $inScene = true>>
+<<set _pass = setup.domain.evaluateCheck(State.variables, "grit", 3).pass>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<<if !_pass>><<set $flags.dunked = true>><</if>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>Heave</h1>
+<<if _pass>>
+  <p class="has-dropcap">The line bites into your palms and the plate comes up out of the black water an inch at a time, streaming. Tamsin calls the rhythm, low and steady, and four dockhands and one Regency Surveyor lean into it together until the plate slaps home against the ribs.</p>
+  <p>Tamsin drives the first rivet herself. Then she looks at your hands, red-lined from the rope, and something in her face changes. "Right," she says. "You'll do."</p>
+<<else>>
+  <p class="has-dropcap">You take the line. The line takes you. For one long, wet moment you are in the estuary up to your chest, and the cold is so total it feels like a sound.</p>
+  <p>Six hands haul you out. The plate goes home anyway, because Tamsin's crew knew what they were doing even if you didn't. Tamsin drops a blanket over your head. "Well," she says, "Greaves never got wet. That's a point in your favour."</p>
+<</if>>
+<div class="choices">
+  [[Notice who's watching from the pilings|Act1_Docks_Garrick]]
+</div>
+
+:: Act1_Docks_Hull [nobr]
+<<set $inScene = true>>
+<<set _pass = setup.domain.evaluateCheck(State.variables, "insight", 3).pass>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>Peeled</h1>
+<<if _pass>>
+  <p class="has-dropcap">You run your fingers along the edge of the stripped plate. No tool marks. No scorch. The rivets haven't sheared; they've loosened, as if the iron simply forgot it was holding on. And there are layers here, of old repairs, of patched-over patches, and every one of them bears the stamp of a condemned Guild hull.</p>
+  <p>"These came off the condemned list," you say. "Both your barges." Tamsin's eyes go flat and careful. "You're quick," she says, and nothing else, which is answer enough. Somebody's quietly putting boats back together for a winter nobody's supposed to leave in.</p>
+<<else>>
+  <p class="has-dropcap">You stare at the damage until it stops making sense. The metal is just gone, edge clean, no scorch, no tool mark. Your best guess is that the iron simply let go.</p>
+  <p>"That's what the old hands say," Tamsin tells you. "The fog doesn't break things. It makes them forget how to hold." She pats the hull like a horse. "Thanks for looking. Most of your lot don't."</p>
+<</if>>
+<div class="choices">
+  [[Notice who's watching from the pilings|Act1_Docks_Garrick]]
+</div>
+
+:: Act1_Docks_Garrick [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_docks_union = true>>
+<<run setup.domain.meetNpc(State.variables, "garrick-fenner")>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "garrick-fenner", "Ex-sluice-diver on the Docks pilings. Warned you Greaves asked the same polite questions.")>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>On the Pilings</h1>
+<<npcChip "garrick-fenner">>
+<p class="has-dropcap">He's been sitting up there the whole time, a wiry man in a patched oilskin, legs dangling over the water, knuckles black with soot. A pale scar runs across his jaw in a straight line, the kind a grate leaves. When you look up, he doesn't pretend he wasn't watching.</p>
+<p>"Garrick Fenner," Tamsin says, without turning round. "Don't feed him."</p>
+<p>"Greaves asked her all the same polite questions, you know," Garrick calls down. "Helped with a plate, too. Very civic." He drops a stone into the water between you. "Then he went asking the burner, and the burner's got a big furnace, and here we all are with a new Surveyor." A thin grin. "Pleasure to meet you, <<= $pronouns.honorific>> $name. Try to last longer."</p>
+<div class="callout-box is-success">The Silt-Breakers think a little better of you.</div>
+<div class="choices">
+  <<if !$flags.dockRivals>>[[Ask Garrick who the crew on the next pier is|Act1_Docks_RivalsLeadIn]]<</if>>
+  [[Climb back up onto the wharf|Hub_SiltDocks]]
+</div>
+
+:: Act1_Docks_RivalsLeadIn [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>The Other Crew</h1>
+<p class="has-dropcap">Garrick follows your look to the fourth pier, where a flat-bottomed dredger is tied up with no lantern lit. A big man in a Guild-issue oilskin, no badge, is directing a dredge-automaton as it lowers a grab into the water beside the <em>Patience</em>.</p>
+<p>"Salvage crew. Terrace money, no Guild paperwork," Garrick says. "They strip condemned hulls for scrap. Tamsin's hulls, lately, since they're the only ones floating." The grab comes up streaming. Something is caught in it: a man, or the shape of one, barnacled and grey, eyes like two coins left too long in a fountain. The big man chains it to the automaton's leg as though he's done it before.</p>
+<p>"Drowned mariner. They use them to find the iron in the silt." Garrick spits. "Officially, you'd have to have a word."</p>
+<div class="choices">
+  [[Walk down the fourth pier and have a word|Act1_Docks_Rivals]]
+</div>
+
+:: Act1_Docks_Rivals [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Skirmish</p>
+<h1>Silt Docks Rival Crew</h1>
+<div id="ab-mount" class="ab-mount"></div>
+<<if window.AshmereBattlefield>>
+  <<done>><<run setup.battle.startEncounter({ encounterId: "ashmere:dock-rivals", container: "#ab-mount", onWin: "Act1_Docks_RivalsWon", onLose: "Act1_Docks_RivalsLost" })>><</done>>
+<<else>>
+  <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
+  <div class="choices">
+    [[Win the fight|Act1_Docks_RivalsWon]]
+    [[Lose the fight|Act1_Docks_RivalsLost]]
+  </div>
+<</if>>
+
+:: Act1_Docks_RivalsWon [nobr]
+<<set $inScene = true>>
+<<set $flags.dockRivals = "won">>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "garrick-fenner", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>Off the Fourth Pier</h1>
+<p class="has-dropcap">The automaton topples off the pier end with a noise like a dropped church bell. The big man follows it in, more or less on purpose, and swims for the dredger without looking back. The drowned mariner, free of its chain, simply stands there dripping. Then it walks into the estuary, unhurried, and doesn't come up.</p>
+<p>Garrick has climbed down off his pilings to watch. He looks at you differently now, the way you'd look at a tool that turned out to be sharper than the label said. "Huh," he says. "Greaves never hit anyone."</p>
+<p>Along the wharf, dockhands who were busy not watching go back to work, a little louder than before.</p>
+<div class="callout-box is-success">The Silt-Breakers think better of you. Garrick is paying attention now.</div>
+<div class="choices">
+  [[Climb back up onto the wharf|Hub_SiltDocks]]
+</div>
+
+:: Act1_Docks_RivalsLost [nobr]
+<<set $inScene = true>>
+<<set $flags.dockRivals = "lost">>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", -1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>A Word, Had</h1>
+<p class="has-dropcap">The pier boards are very close to your face, and they smell of fish. Somewhere above you, the big man is laughing. The dredger casts off with the <em>Patience</em>'s spare plating stacked on its deck and the drowned mariner standing at the bow like a figurehead.</p>
+<p>Garrick hauls you upright. He's not laughing, which is somehow worse. "That's the trouble with official words," he says. "Nobody has to listen to them." Tamsin's crew won't quite meet your eye as you limp past. You wanted to help. You've cost them a winter's worth of iron.</p>
+<div class="callout-box is-fail">The Silt-Breakers think less of you. You saw the dredger's name, though: <em>Terrace Endeavour</em>.</div>
+<div class="choices">
+  [[Climb back up onto the wharf|Hub_SiltDocks]]
+</div>
+
+:: Act1_Archive_Vane [nobr]
+<<set $inScene = true>>
+<<set $npcs["julian-vane"].met = true>>
+<p class="passage-kicker">Act I &middot; The Sunken Archive</p>
+<h1>The Preceptor</h1>
+<<npcChip "julian-vane">>
+<p class="has-dropcap">Preceptor Julian Vane holds the half-burned map so close to his lens that his eyelashes brush it. Up close, his eyes are the colour of fog through a window, both of them, and he's smiling slightly at something you can't hear.</p>
+<p>"Alistair's," he says. "He drew this glyph in my presence. I told him it was rude to write in their language without asking." He taps the brown mark in the margin. "It is old imperial sluice-cant. Two readings. A careful one, out of the books, which will take us some time. Or a quick one." His smile widens a fraction. "We could simply ask the water. It remembers better than the books."</p>
+<p>Below the walkway, the cistern moves once, as though it has been mentioned.</p>
+<div class="choices">
+  <a data-passage="Act1_Archive_Translate"><span>Work the glyph through the books with him <<checkTag "insight" 3 "archivist">></span></a>
+  <a data-passage="Act1_Archive_Listen"><span>Kneel at the grate and listen <<checkTag "resolve" 3>></span></a>
+</div>
+
+:: Act1_Archive_Translate [nobr]
+<<set $inScene = true>>
+<<set _pass = setup.domain.evaluateCheck(State.variables, "insight", 3, "archivist").pass>>
+<<set $leadsDone.act1_opt_archive_glyphs = true>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<if _pass>><<run setup.domain.adjustNpcTrust(State.variables, "julian-vane", 1)>><</if>>
+<p class="passage-kicker">Act I &middot; The Sunken Archive</p>
+<h1>The Ash Remembers</h1>
+<<if _pass>>
+  <p class="has-dropcap">You pull the lexicons yourself, which delights him. The glyph breaks apart under your pencil into three roots: <em>ash</em>, a verb that means both <em>to hold</em> and <em>to remember</em>, and a tense the empire used for debts. Not "the ash remembers." Closer to <em>the ash is still owed its remembering</em>.</p>
+  <p>Vane listens to you work it out with his eyes closed. "Yes," he says softly. "Alistair got as far as that, and it frightened him. You, I think, it only interests." That doesn't feel like a compliment, but he means it as one.</p>
+<<else>>
+  <p class="has-dropcap">The lexicons are water-stained and half in a script you've never learned. Vane lets you struggle for a while, then takes pity. "<em>The Ash Remembers</em>," he says. "That's the shape of it. The exact tense is a matter for later."</p>
+  <p>He rolls the map back up and hands it to you as if returning a borrowed hymnal. "Come back when you've learned to read it in the dark."</p>
+<</if>>
+<div class="choices">
+  [[Climb back up to the main walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act1_Archive_Listen [nobr]
+<<set $inScene = true>>
+<<set _pass = setup.domain.evaluateCheck(State.variables, "resolve", 3).pass>>
+<<set $leadsDone.act1_opt_archive_glyphs = true>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "julian-vane", 1)>>
+<<if !_pass>><<run setup.domain.adjustStillness(State.variables, 1)>><</if>>
+<p class="passage-kicker">Act I &middot; The Sunken Archive</p>
+<h1>At the Grate</h1>
+<p class="has-dropcap">The iron grate is cold as a coin. You put your ear to it, and for a while there's only water. Then, underneath, voices: not words, the shape of words, a crowd in a far room all saying the same thing at once. <em>The ash remembers. The ash remembers. Give it back.</em></p>
+<<if _pass>>
+  <p>You hold on to your own name while you listen, the way you'd hold a rail in a swell, and when you lift your head it comes up with you, intact. Vane is watching you with something like envy. "There," he says. "Now you've heard it said properly."</p>
+<<else>>
+  <p>When you lift your head, it takes you a moment to remember which way the stairs are, and a longer moment to remember why you came. Your own name arrives last, like a guest who missed the barge. Vane steadies your elbow with a cold, dry hand. "It gets easier," he says, and doesn't say whether that's good.</p>
+  <div class="callout-box is-fail">The Stillness has touched you.</div>
+<</if>>
+<div class="choices">
+  <<if !$flags.recruitedWisp>>[[Look at what followed you up through the grate|Act1_Archive_Wisp]]<</if>>
+  [[Climb back up to the main walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act1_Archive_Wisp [nobr]
+<<set $inScene = true>>
+<<set $flags.recruitedWisp = true>>
+<<run setup.battle.recruit("ashmere:ash-wisp")>>
+<p class="passage-kicker">Act I &middot; The Sunken Archive</p>
+<h1>What Came Up</h1>
+<p class="has-dropcap">A flake of ash has followed you up from the grate. Then another. They gather at eye level, a slow grey eddy no bigger than a fist, and there's a light in the middle of it, the dull orange of a lantern seen through fog.</p>
+<p>Vane goes very still. "An ash-wisp," he says. "A memory that came loose before the burners could press it into salt. They don't usually choose." He lifts a hand toward it. The wisp drifts sideways, out of his reach, and settles on your shoulder like a cat that has decided whose lap it is.</p>
+<<if $stillness > 0>><p>It is warm. It smells faintly of someone else's kitchen. You have the distinct impression it knows your name better than you do this afternoon.</p><<else>><p>It is warm. It smells faintly of someone else's kitchen, and for a moment you remember a song you have never heard.</p><</if>>
+<div class="callout-box is-success">Companion joined: <strong>Ash-Wisp</strong> (Magic).</div>
+<div class="choices">
+  [[Climb back up to the main walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act1_Cloister_Vigil [nobr]
+<<set $inScene = true>>
+<<set $npcs["olenna-marrow"].met = true>>
+<p class="passage-kicker">Act I &middot; The Cloister of Ash</p>
+<h1>The Vigil</h1>
+<<npcChip "olenna-marrow">>
+<p class="has-dropcap">The singer is a dockhand named Pell, propped up in a hospice cot with a blanket to his chin. He's singing a work song, the same two lines, over and over, because, Sister Olenna explains, they're the last two lines he has. "He walked the third pier at night. The lantern dipped. He came back without his wife's name, then without her face, and this morning without the rest of the song."</p>
+<p>She's older than you thought, silver-haired under the grey shawl, with laugh-lines that have outlasted plenty. "Sit with him, if you can stand it. It helps them to have someone who isn't afraid. Or sit with me, and I'll tell you what the fog actually does, which nobody on the Terrace will."</p>
+<div class="choices">
+  <a data-passage="Act1_Cloister_Tend"><span>Take Pell's hand and sing the next line with him <<checkTag "resolve" 3>></span></a>
+  <a data-passage="Act1_Cloister_Lore"><span>Sit with Olenna and ask what the Stillness does</span></a>
+</div>
+
+:: Act1_Cloister_Tend [nobr]
+<<set $inScene = true>>
+<<set _pass = setup.domain.evaluateCheck(State.variables, "resolve", 3).pass>>
+<<run setup.domain.adjustNpcTrust(State.variables, "olenna-marrow", 1)>>
+<<if !_pass>><<run setup.domain.adjustStillness(State.variables, 1)>><</if>>
+<p class="passage-kicker">Act I &middot; The Cloister of Ash</p>
+<h1>Two Lines</h1>
+<p class="has-dropcap">You don't know the song, so you learn it from him, the two lines, and on the third time through you go on past where he stops and make up a third line badly. Pell laughs, startled. It's a real laugh, from somewhere the fog hasn't reached yet.</p>
+<<if _pass>>
+  <p>You keep his hand until he sleeps. When you stand, your knees are stiff and your own head is entirely your own. Olenna lights a little clay lamp on an urn by the door and scratches a name on it: not Pell's, but his wife's, as best he could spell it before he lost it.</p>
+<<else>>
+  <p>But holding his hand is like holding a rope someone's paying out over a cliff. By the time he sleeps, you can't remember the name of the barge you came in on. Olenna looks at you sharply, then gently, and puts a cup of something bitter in your hands. "That's how it starts," she says. "You've only had a sip."</p>
+  <div class="callout-box is-fail">The Stillness has touched you.</div>
+<</if>>
+<div class="choices">
+  [[Sit with Olenna afterwards|Act1_Cloister_Lore]]
+</div>
+
+:: Act1_Cloister_Lore [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_cloister_vigil = true>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "olenna-marrow", "Keeper of the Cloister. Believes the Stillness is giving back, not taking.")>>
+<p class="passage-kicker">Act I &middot; The Cloister of Ash</p>
+<h1>What the Fog Wants</h1>
+<p class="has-dropcap">Olenna's cell has a window, a cot, and an extremely good teapot. "Everyone up the hill thinks the Stillness eats memory," she says, pouring. "It doesn't. It's <em>full</em> of memory. Hundreds of years of it, poured down there by people who didn't want to carry it. When it comes up, it's trying to hand some back, and it doesn't care whose head it puts it in."</p>
+<p>"So Pell didn't lose his wife's name," you say slowly. "Something else pushed it out."</p>
+<p>"Crowded it, yes." She looks at you over the cup with very clear eyes. "The Guild burns something to keep that crowd away. You'll want to ask what." A pause, and the dry flicker of a smile. "Politely, if you value your eyebrows."</p>
+<div class="callout-box is-success">The Quiet Congregation regards you more warmly.</div>
+<div class="choices">
+  [[Step back out into the courtyard|Hub_CloisterOfAsh]]
+</div>
+
+:: Act1_Nessa_Tea [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Lantern Square</p>
+<h1>By the Hearth</h1>
+<p class="has-dropcap">The Tallow &amp; Tin empties out after dark except for two old men playing a board game whose rules they've visibly stopped agreeing on. Nessa puts a chipped tin mug in front of you and sits down opposite without asking, copper hair-fork glinting.</p>
+<p>"So," she says. "Greaves came in every night with a face like yours. Like someone who'd found a hole in a boat and couldn't decide who to tell." She blows on her tea. "You can tell me what you've found, <<= $pronouns.honorific>> $name, and I'll tell you what the square makes of it. Or we can talk about the weather and who's sleeping with whom, which is also very important, in its way."</p>
+<p>The hearthstone in front of your room has a crack across it you hadn't noticed before. Nessa sees you notice, and says nothing.</p>
+<div class="choices">
+  [[Tell her the truth about what you've found|Act1_Nessa_Truth]]
+  [[Keep it light and ask about the town|Act1_Nessa_Gossip]]
+</div>
+
+:: Act1_Nessa_Truth [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_nessa_tea = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 2)>>
+<<set $flags.nessaConfided = true>>
+<<run setup.domain.setNpcNote(State.variables, "nessa-kestrel", "Runs The Tallow & Tin. Knew Greaves well. You told her the truth; she's weighing you.")>>
+<p class="passage-kicker">Act I &middot; Lantern Square</p>
+<h1>Plain Speaking</h1>
+<p class="has-dropcap">You tell her. Not all of it, but the shape of it: the gap in the ledger, the casks, the word <em>voluntary</em> doing a great deal of work. Nessa listens without interrupting, which you're learning is rarer in Ashmere than fair weather.</p>
+<p>When you've finished, she sits quietly for a while. "Greaves told me most of that," she says at last. "Then he asked if I thought the next one would be any different." She looks at you, properly, the way she looked at your writ the first night. "I'm starting to think so. Don't make me wrong."</p>
+<p>She gets up, takes your mug, and taps the cracked hearthstone once with her toe on the way past. You don't think it was an accident.</p>
+<div class="callout-box is-success">Nessa trusts you a good deal more.</div>
+<div class="choices">
+  [[Step back out into the square|Hub_LanternSquare]]
+</div>
+
+:: Act1_Nessa_Gossip [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_nessa_tea = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act I &middot; Lantern Square</p>
+<h1>Square Talk</h1>
+<p class="has-dropcap">Nessa is a born gossip and a better listener, and within half an hour you know more about Ashmere than any ledger could tell you. The Terrace has started hoarding lamp-oil. The Cloister took in three fog-touched last week and has no beds for a fourth. The wharf-lantern's been rationed since midsummer, and the Silt-Breakers have stopped asking nicely.</p>
+<p>"And the Master-Burner," she says, lowering her voice, "has been buying casks from places that don't make casks." She sips her tea. "Greaves used to sit just there, asking about it."</p>
+<p>When you get up to go, she says, "You're careful. That's good. Careful's how you stay alive here." She doesn't say what else it is.</p>
+<div class="choices">
+  [[Step back out into the square|Hub_LanternSquare]]
+</div>
+
+:: Act1_Calling_Seawall [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Watchtower &middot; Ex-Warden</p>
+<h1>The Old Wall</h1>
+<p class="has-dropcap">Below the tower, the imperial seawall runs out into the estuary like a stone arm. Nobody on the Watch walks it; you can tell from the gull-mess. You walk it anyway, because that is what you were trained to do with walls before you trust them.</p>
+<p>It's bad. Mortar gone to sand, a buttress cracked through, and in three places the facing stones have been prised out and carted off, recently, by people who knew which ones mattered least. Somebody has been quietly quarrying the wall that keeps the tide out of the lower town. Somebody with a cart and a reason.</p>
+<div class="choices">
+  [[Count the missing stones and work out where they went|Act1_Calling_SeawallEnd]]
+  [[Leave it for now and climb back up|Hub_Watchtower]]
+</div>
+
+:: Act1_Calling_SeawallEnd [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_calling_beat = true>>
+<<run setup.domain.adjustStat(State.variables, "resolve", 1)>>
+<p class="passage-kicker">Act I &middot; The Watchtower &middot; Ex-Warden</p>
+<h1>Where the Stones Went</h1>
+<p class="has-dropcap">You follow the cart ruts back along the shingle. They don't go to the Terrace or the Refinery. They go to the outer slipway beyond the Docks, where under a tarpaulin you find the missing facing stones stacked as ballast beside two condemned barges being patiently, illegally rebuilt.</p>
+<p>Someone is robbing the town's wall to float a way out of it. You stand there a long time in the wind, doing the old warden's sum: how many people the wall protects, how many the barges could carry. The numbers don't make you feel better. They do make you steadier. You know now what this town is weighing, even if it doesn't.</p>
+<div class="callout-box is-success">Milestone: <strong>+1 Resolve</strong>.</div>
+<div class="choices">
+  [[Climb back up to the Watchtower|Hub_Watchtower]]
+</div>
+
+:: Act1_Calling_Census [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Sunken Archive &middot; Archivist</p>
+<h1>The Census Plates</h1>
+<p class="has-dropcap">At the end of a side walkway, half out of the water, stand rows of slate plates in iron frames: the last imperial census of the drowned city, name after name chiselled small. No one has catalogued them. Vane says no one has wanted to.</p>
+<p>You understand why on the second row. Beside many of the names is a small notch, and beside the notch a weight in imperial stone. Not taxes. The notch is the same urn-mark you've seen in Ashmere. The empire wasn't only counting its people. It was counting what they'd yield.</p>
+<div class="choices">
+  [[Transcribe a full row before the lamp burns down|Act1_Calling_CensusEnd]]
+  [[Leave it for now and go back up|Hub_SunkenArchive]]
+</div>
+
+:: Act1_Calling_CensusEnd [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_calling_beat = true>>
+<<run setup.domain.adjustStat(State.variables, "insight", 1)>>
+<p class="passage-kicker">Act I &middot; The Sunken Archive &middot; Archivist</p>
+<h1>A Row of Names</h1>
+<p class="has-dropcap">It takes you two hours and most of a pencil. Forty names, forty notches, forty weights. When you total them in the margin, the sum is almost exactly what Ashmere's Great Lantern burns in a year.</p>
+<p>The empire built a lantern too, once. You sit back on the cold iron with your notebook on your knee and the black water lapping a foot below, and for the first time since the barge you feel the whole shape of the thing: a ledger that has been running for centuries, with the same entries, under different names. Somewhere in it is a column nobody has ever balanced.</p>
+<div class="callout-box is-success">Milestone: <strong>+1 Insight</strong>.</div>
+<div class="choices">
+  [[Climb back up to the main walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act1_Calling_Pinchers [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Fixer</p>
+<h1>Short Weight</h1>
+<p class="has-dropcap">The wharf-lantern gets its ration in a sealed Guild crate every third night. You watch the delivery from behind a stack of lobster pots. The crate goes up the ladder sealed. It comes back down sealed. But the lamplighter's pockets come down heavier, and he walks a little too casually toward the net sheds.</p>
+<p>It's a pinch operation, and not a clever one. Somebody's shaving cinder-salt off a ward that's already rationed and selling it by the pinch on Lantern Square, under a Guild grille. You know the shape of this trade. You used to run better ones.</p>
+<div class="choices">
+  [[Follow the lamplighter to the net sheds|Act1_Calling_PinchersEnd]]
+  [[Leave it for now|Hub_SiltDocks]]
+</div>
+
+:: Act1_Calling_PinchersEnd [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_opt_calling_beat = true>>
+<<run setup.domain.adjustStat(State.variables, "guile", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Fixer</p>
+<h1>The Net Sheds</h1>
+<p class="has-dropcap">The buyer in the net shed is a Guild grille-woman from the square, and she nearly drops her scales when you step out of the dark and name her price per pinch, accurately, to the copper. Then you name the Watchtower sergeant's beacon ration, which she's also buying, and her face goes the colour of tallow.</p>
+<p>You don't turn her in. You make her a small, friendly offer instead: that she'll remember your face, and remember that you didn't. It costs you nothing. It buys you a name in every corner of Ashmere's back trade. Old habits, sharpened on new stone.</p>
+<div class="callout-box is-success">Milestone: <strong>+1 Guile</strong>.</div>
+<div class="choices">
+  [[Walk back out onto the wharf|Hub_SiltDocks]]
+</div>

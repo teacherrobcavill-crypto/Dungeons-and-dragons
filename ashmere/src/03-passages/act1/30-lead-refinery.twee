@@ -1,0 +1,141 @@
+:: Act1_Refinery_Start [nobr]
+<<set $inScene = true>>
+<<set $npcs["corvin-hale"].met = true>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>The Master-Burner</h1>
+<<npcChip "corvin-hale">>
+<p class="has-dropcap">He comes out to the gate himself, which tells you somebody sent word up ahead. Corvin Hale is built like one of his own furnaces: wide, squat, scarred on one cheek where the heat once got the better of him. Brass goggles sit pushed up on his brow. Ash has greyed his beard more than age has.</p>
+<p>"Surveyor." He looks you over with no particular interest. <<if $flags.watchReported>>"Sergeant Brand sends her regards. In writing." <</if>>"You've seen Voss's books. You've seen my chimneys. That's the inspection. The inner floor is heat and acid and men who'd rather not be counted, and I'm not walking a Regency clerk through it so <<= $pronouns.subj>> can faint on my vats."</p>
+<p>Behind him, a handcart of casks rattles through the side gate. The carter keeps his eyes very carefully on his wheels.</p>
+<div class="choices">
+  <a data-passage="Act1_Refinery_Standoff"><span>Tell him you're not leaving until you've seen it <<checkTag "grit" 3 "ex-warden">></span></a>
+  <a data-passage="Act1_Refinery_Carters"><span>Fall back, then slip in with the cask carters <<checkTag "guile" 3 "fixer">></span></a>
+  <<if $items.includes("ledger-extract")>>
+    <a data-passage="Act1_Refinery_Figures"><span>Read him his own supplementary yield <<ctag "Ledger Extract">></span></a>
+  <</if>>
+</div>
+<<if !$items.includes("ledger-extract")>>
+  <p><em>If you had Maren Voss's figures in hand, you could make him answer for them. You don't, yet.</em></p>
+<</if>>
+
+:: Act1_Refinery_Standoff [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "grit", 3, "ex-warden")>>
+<<set _lens = _chk.lens>>
+<<set _pass = _chk.pass>>
+<<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", _pass ? 1 : -1)>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>Heat</h1>
+<<if _pass>>
+  <p class="has-dropcap"><<if _lens>>You've stood a wall in worse than this.<<else>>You don't step back.<</if>> When Hale moves in close enough that you can feel the furnace still coming off his apron, you simply stay where you are and let him decide what kind of man he is.</p>
+  <p>He grunts. It might be approval; it's hard to tell with men whose faces have been cooked. "Five minutes. You touch nothing, you breathe through a rag, and you walk where I walk." He pulls his goggles down. "Greaves wanted the tour too. He didn't faint either."</p>
+<<else>>
+  <p class="has-dropcap">You plant yourself in the gateway. Hale takes one step forward, and then another, and the heat off him is like standing in front of an open oven door. You don't remember deciding to step back. You just have.</p>
+  <p>"Good," he says. "Now walk." Two burners take your elbows and march you along the yard wall toward the street, the long way, past the cask shed.</p>
+<</if>>
+<div class="choices">
+  [[Look at the casks|Act1_Refinery_Casks]]
+</div>
+
+:: Act1_Refinery_Carters [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "guile", 3, "fixer")>>
+<<set _lens = _chk.lens>>
+<<set _pass = _chk.pass>>
+<<if !_pass>><<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", -1)>><</if>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>Through the Side Gate</h1>
+<<if _pass>>
+  <p class="has-dropcap">You let Hale win. You even thank him. Then you go round the block<<if _lens>>, buy a carter's cap off a carter for less than it's worth and more than he expected,<</if>> and fall in behind the next handcart as it rattles through the side gate, pushing like you were paid to.</p>
+  <p>Nobody looks at a person pushing a cart. You're in the cask shed before the gate swings shut, ash on your shoulders, and no one any the wiser.</p>
+<<else>>
+  <p class="has-dropcap">You fall in behind a handcart and push. You're doing well right up until the carter turns round, looks at your Regency boots, and says, loudly, "Who are you, then?"</p>
+  <p>Hale arrives at a trot that suggests he's been waiting for exactly this. But between the gate and the cask shed, you've had a long, clear look at the casks.</p>
+<</if>>
+<div class="choices">
+  [[Look at the casks|Act1_Refinery_Casks]]
+</div>
+
+:: Act1_Refinery_Figures [nobr]
+<<set $inScene = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", 1)>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>Supplementary Yield</h1>
+<p class="has-dropcap">You unfold the Ledger Extract and read him the numbers, week by week, in a flat voice. Barges in. Lantern burned. The gap. <em>Refinery yield, supplementary.</em> "The sluice beds are logged as dry in the same book. So where is it coming from, Master-Burner?"</p>
+<p>Hale listens to the whole thing without moving. When you're done, he takes the paper out of your hand, studies it, and gives it back with a care that surprises you. "Voss keeps a clean book," he says. "Cleaner than she should."</p>
+<p>Then he turns, and walks, and after three paces says over his shoulder, "Come on, then. If you're going to count it, count it properly." He leads you straight to the cask shed.</p>
+<div class="choices">
+  [[Look at the casks|Act1_Refinery_Casks]]
+</div>
+
+:: Act1_Refinery_Casks [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_lead_refinery = true>>
+<<run setup.domain.gainItem(State.variables, "cask-seal")>>
+<<run setup.domain.setNpcNote(State.variables, "corvin-hale", "Master-Burner. Guards the inner vats; the ash-casks he burns did not come from the sluice.")>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>The Ash-Casks</h1>
+<p class="has-dropcap">They're stacked three high under a lean-to roof: small oak casks, sealed in amber wax, faintly warm to the touch the way bread is warm. The ones from the imperial sluice are black with silt and stamped with a drowned eagle. There are maybe a dozen of those, at the back, under dust.</p>
+<p>The rest, the new ones, the ones rolling in on handcarts, are clean. Their seals carry a little pressed mark of an urn. <<if $visited["cloister-of-ash"]>>You've seen that mark today, scratched on the courtyard urns of the Cloister of Ash.<<else>>It's the mark of the Cloister of Ash, the carter mutters when you ask, and then wishes he hadn't.<</if>> Someone has chalked on one: <em>P. ward &mdash; vol.</em></p>
+<p>One seal is already cracked. You thumb the flake of wax into your pocket before anyone sees. <<if $items.includes("sluice-map")>>Greaves's margin note was right. <em>Ask the burner.</em><</if>></p>
+<div class="callout-box is-success">Key item gained: <strong>Cracked Cask Seal</strong>.</div>
+<div class="choices">
+  <<if !$flags.refinerySkirmish>>[[Follow the hissing from the runoff channel|Act1_Refinery_SkirmishLeadIn]]<</if>>
+  [[Leave the Refinery yard|Hub_SaltRefinery]]
+  [[Go straight back to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act1_Refinery_SkirmishLeadIn [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>The Runoff Channel</h1>
+<p class="has-dropcap">Behind the cask shed, a stone gutter carries the vats' runoff down to the estuary. Tonight it isn't running. Something has backed it up: a grey, quivering slick that climbs the gutter walls the way bread dough climbs a bowl, with crusted salt-rats riding its back like gulls on a log.</p>
+<p>Then the furnace door at the end of the yard swings open, and one of the burners walks out of it. Not a man. One of the slag-golems the night shift leaves to stoke the low vats, cinder-skinned, cracks glowing in its chest. It was not supposed to leave its post. It is walking toward the gutter, and toward you, and the ash on its shoulders is smoking.</p>
+<p>A carter drops his handcart and runs. <<if $npcs["corvin-hale"].trust > 0>>Somewhere behind you, Hale is bellowing your name.<<else>>Nobody bellows your name. Nobody here would.<</if>></p>
+<div class="choices">
+  [[Stand your ground|Act1_Refinery_Skirmish]]
+</div>
+
+:: Act1_Refinery_Skirmish [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery &middot; Skirmish</p>
+<h1>Salt-Refinery Skirmish</h1>
+<div id="ab-mount" class="ab-mount"></div>
+<<if window.AshmereBattlefield>>
+  <<done>><<run setup.battle.startEncounter({ encounterId: "ashmere:refinery-skirmish", container: "#ab-mount", onWin: "Act1_Refinery_SkirmishWon", onLose: "Act1_Refinery_SkirmishLost" })>><</done>>
+<<else>>
+  <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
+  <div class="choices">
+    [[Win the fight|Act1_Refinery_SkirmishWon]]
+    [[Lose the fight|Act1_Refinery_SkirmishLost]]
+  </div>
+<</if>>
+
+:: Act1_Refinery_SkirmishWon [nobr]
+<<set $inScene = true>>
+<<set $flags.refinerySkirmish = "won">>
+<<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", 1)>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>Clean Gutter</h1>
+<p class="has-dropcap">The slag-golem goes down in a hiss of steam, cracks dimming one by one like a street going to bed. The ooze slides back into the channel and away to the estuary, and the salt-rats scatter into the drains with their dignity in tatters.</p>
+<p>Hale arrives with a bucket, too late to throw it. He looks at the cooling golem, then at you, for long enough that a lesser person would start explaining. "It walked off its post," he says at last. "They don't do that." He nudges it with his boot. "Not unless something down the channel called it."</p>
+<p>He doesn't thank you. He does let you watch while he chalks a number on its back, and it's the same hand as <em>P. ward &mdash; vol.</em></p>
+<div class="callout-box is-success">Hale's respect for you grows, grudgingly.</div>
+<div class="choices">
+  [[Leave the Refinery yard|Hub_SaltRefinery]]
+  [[Go straight back to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act1_Refinery_SkirmishLost [nobr]
+<<set $inScene = true>>
+<<set $flags.refinerySkirmish = "lost">>
+<<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", -1)>>
+<p class="passage-kicker">Act I &middot; The Salt-Refinery</p>
+<h1>Hale's Bucket</h1>
+<p class="has-dropcap">You come round on wet flagstones with ash in your mouth. The golem is lying in the gutter, steaming, because Hale and four burners put it there with long iron hooks while you were busy being unconscious. The ooze is gone. One salt-rat sits on your chest, looks at you, and leaves.</p>
+<p>"Regency," Hale says, as though the word explains everything that went wrong. He hauls you up by the collar. "This is a working yard. Next time something walks out of my furnace, you walk the other way." He turns. "Greaves at least had the sense to faint <em>before</em> the trouble."</p>
+<div class="callout-box is-fail">Hale thinks less of you. You still saw where the golem was heading: down the channel, toward the sluice.</div>
+<div class="choices">
+  [[Limp out of the Refinery yard|Hub_SaltRefinery]]
+  [[Go straight back to Lantern Square|Hub_LanternSquare]]
+</div>

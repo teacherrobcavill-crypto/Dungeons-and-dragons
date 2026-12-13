@@ -1,0 +1,134 @@
+:: Act1_Watch_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>Property of the Watch</h1>
+<p class="has-dropcap">The sergeant's name is Ilse Brand, according to the board on the guardroom wall, and according to the set of her jaw it is the last thing she plans to give you. Behind her, on a shelf between a crate of lamp-wicks and a confiscated eel-spear, sits a battered iron box with a Regency crest scratched half off the lid.</p>
+<p>"Impounded," she says, before you've asked. "Left unattended on Watch premises. Belongs to the Guild now, pending claim." She folds her arms over her Guild clasp. "Claimant'd have to be the owner. Owner's not about."</p>
+<p>The beacon ticks overhead. Two watchmen at the dice table have stopped pretending to play.</p>
+<div class="choices">
+  <a data-passage="Act1_Watch_Lean"><span>Stand your ground and talk to her like a soldier <<checkTag "grit" 3 "ex-warden">></span></a>
+  <a data-passage="Act1_Watch_Talk"><span>Find out what the sergeant actually wants <<checkTag "guile" 3 "fixer">></span></a>
+  <a data-passage="Act1_Watch_Writ"><span>Read the writ aloud, every clause <<ctag "Regency Writ">></span></a>
+</div>
+
+:: Act1_Watch_Lean [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "grit", 3, "ex-warden")>>
+<<set _lens = _chk.lens>>
+<<set _pass = _chk.pass>>
+<<if !_pass>><<set $flags.watchReported = true>><</if>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>Chain of Command</h1>
+<<if _lens>>
+  <p class="has-dropcap">You glance at the rota pinned by the door. "Your night watch is doubled on the estuary side and nobody on the seawall. Who signed that?" Brand's eyes narrow, then flick to the rota, then back. Somebody on the Terrace did, and she's hated it for a month.</p>
+  <p>Old wardens know each other by what annoys them. Ten minutes later you're both leaning on the shelf, and she pushes the lockbox across with her boot. "Never saw you. Fix my rota if you get the chance."</p>
+<<elseif _pass>>
+  <p class="has-dropcap">You don't raise your voice. You just don't move, and you keep not moving while the dice players find somewhere else to be. Brand has the look of someone weighing whether you're worth the paperwork of being shoved down a hundred wet steps.</p>
+  <p>She decides you aren't. "Take it. Sign the chit. If anyone asks, you had a warrant, and I was outnumbered."</p>
+<<else>>
+  <p class="has-dropcap">You plant your feet. Brand plants hers better; she's been doing it on a wet floor for twenty years. One of the watchmen laughs, and doesn't quite stop.</p>
+  <p>In the end she hands the box over anyway, but slowly, with your name copied into the duty log in large clear letters. "Regency business," she says. "I'll be sure the Master-Burner hears how official it was."</p>
+<</if>>
+<div class="choices">
+  [[Open the lockbox|Act1_Watch_Lockbox]]
+</div>
+
+:: Act1_Watch_Talk [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "guile", 3, "fixer")>>
+<<set _lens = _chk.lens>>
+<<set _pass = _chk.pass>>
+<<if !_pass>><<set $flags.watchReported = true>><</if>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>Pending Claim</h1>
+<<if _lens>>
+  <p class="has-dropcap">There's a pinch of grey under her nails that isn't soot. Cinder-salt. Somebody in this tower is cutting the beacon ration and selling the difference, and from her face, Brand knows it isn't her and can't prove who.</p>
+  <p>You say a name you heard on the wharf. You don't say it loudly. Brand goes still, then takes the lockbox down herself. "We've a deal, then. You never heard it from me, and I never saw this box leave."</p>
+<<elseif _pass>>
+  <p class="has-dropcap">You ask about her shift, and her knees, and the steps, and she tells you more than she means to. What she wants, it turns out, is to never again be the one holding something that belonged to a vanished Regency man.</p>
+  <p>"Take it," she says. "Take the whole cursed thing. It hums at night."</p>
+<<else>>
+  <p class="has-dropcap">You try the friendly approach. Brand's been offered friendly by every smuggler on the estuary, and she's arrested most of them.</p>
+  <p>She hands the box over at last, because you are clearly not leaving, but she writes your name in the duty log first, in capitals. "So the Guild knows who to thank."</p>
+<</if>>
+<div class="choices">
+  [[Open the lockbox|Act1_Watch_Lockbox]]
+</div>
+
+:: Act1_Watch_Writ [nobr]
+<<set $inScene = true>>
+<<set $flags.watchReported = true>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>By Authority Of</h1>
+<p class="has-dropcap">You unfold the writ and read it. All of it. The preamble, the seventeen enumerated powers, the clause about the requisition of Watch property in support of a Regency inspection, and the bit at the end where the Regent's titles go on for a paragraph and a half.</p>
+<p>It takes eleven minutes. By minute six, both watchmen have left the room. By minute nine, Brand is rubbing her eyes. "Fine," she says. "Fine. It's yours." She hands down the lockbox and writes in the duty log, very deliberately: <em><<= $pronouns.honorific>> $name, by writ, over objection.</em> "The Guild reads that log," she adds. "Every word."</p>
+<div class="callout-box is-fail">You got the box, but word of it will reach the Guild.</div>
+<div class="choices">
+  [[Open the lockbox|Act1_Watch_Lockbox]]
+</div>
+
+:: Act1_Watch_Lockbox [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "sluice-map")>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>Greaves's Lockbox</h1>
+<p class="has-dropcap">It's not locked. That's the first odd thing. Inside, wrapped in oilcloth, is a chart of the drowned sluices beneath Ashmere, burned clean away down one edge, as though someone tried to put it in a stove and changed their mind halfway. Channels, gates, a chamber marked only with a ring.</p>
+<p>In the margin, in brown ink, someone has drawn a small glyph that isn't any alphabet you know, and beside it, in a Regency hand, three words: <em>ask the burner.</em></p>
+<p>The box is heavier than a map and some oilcloth. Its floor sits a finger's width higher than the outside would suggest.</p>
+<div class="callout-box is-success">Key item gained: <strong>Half-Burned Sluice Map</strong>.</div>
+<div class="choices">
+  <a data-passage="Act1_Watch_Lining"><span>Work the floor loose with care <<checkTag "insight" 3 "archivist">></span></a>
+  <a data-passage="Act1_Watch_Knife"><span>Borrow the sergeant's knife and prise it up</span></a>
+  <<if !$flags.recruitedJack>>[[Ask about the brass thing ticking on the shelf|Act1_Watch_Jack]]<</if>>
+</div>
+
+:: Act1_Watch_Jack [nobr]
+<<set $inScene = true>>
+<<set $flags.recruitedJack = true>>
+<<run setup.battle.recruit("ashmere:lantern-jack")>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>The Lantern-Jack</h1>
+<p class="has-dropcap">It's the size of a cat and made mostly of a ship's lamp: a brass housing on four jointed legs, a glass belly with a stub of wick, a clockwork key in its back that turns by itself in slow, patient quarter-turns. It has been sitting on the shelf above Greaves's lockbox, and it has been pointed at you since you walked in.</p>
+<p>"Guild lamp-tender," the sergeant says. "Walks the outer wards trimming wicks. Or did, before the rationing. Greaves wound it every morning. Nobody's had the heart since." The wick catches, all on its own, a small blue bead of flame. The thing clicks down off the shelf and stands by your boot.</p>
+<p>"Well," says the sergeant. "That's never done that for me."</p>
+<div class="callout-box is-success">Companion joined: <strong>Lantern-Jack</strong> (Mechanical).</div>
+<div class="choices">
+  <a data-passage="Act1_Watch_Lining"><span>Work the lockbox floor loose with care <<checkTag "insight" 3 "archivist">></span></a>
+  <a data-passage="Act1_Watch_Knife"><span>Borrow the sergeant's knife and prise it up</span></a>
+</div>
+
+:: Act1_Watch_Lining [nobr]
+<<set $inScene = true>>
+<<set _pass = setup.domain.evaluateCheck(State.variables, "insight", 3, "archivist").pass>>
+<<set $leadsDone.act1_lead_watchtower = true>>
+<<run setup.domain.gainItem(State.variables, "deputy-note")>>
+<<if !_pass>><<set $flags.sergeantSawNote = true>><</if>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>The False Bottom</h1>
+<<if _pass>>
+  <p class="has-dropcap">Regency strongboxes have a release; you've filed enough of them. You press two rivets at once and the floor lifts on a hinge. Underneath lies a single torn ledger page and a small brass key with no tag.</p>
+  <p>The page is a receipt. <em>Received from the paupers' ward of the Cloister, forty weight of ash, voluntary. For supplementary yield.</em> Initialled <em>M.V., deputy to the Surveyor.</em> Someone had already slipped the key in alongside it, more recently, by the look of the dust. Someone who wanted the next Surveyor to find this.</p>
+<div class="callout-box is-success">Key item gained: <strong>Greaves's Missing Deputy Note</strong>. Nobody saw what it says.</div>
+<<else>>
+  <p class="has-dropcap">You press and pry and swear, and in the end the floor gives with a crack loud enough that Brand leans over your shoulder to look. Under it: a torn ledger page and a small brass key.</p>
+  <p><em>Received from the paupers' ward of the Cloister, forty weight of ash, voluntary.</em> Initialled <em>M.V., deputy to the Surveyor.</em> Brand reads it upside down. Her mouth goes thin. "I didn't see that," she says, which means she did.</p>
+  <div class="callout-box is-fail">Key item gained: <strong>Greaves's Missing Deputy Note</strong>. The sergeant read it too.</div>
+<</if>>
+<div class="choices">
+  [[Pocket everything and climb down|Hub_Watchtower]]
+</div>
+
+:: Act1_Watch_Knife [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_lead_watchtower = true>>
+<<run setup.domain.gainItem(State.variables, "deputy-note")>>
+<<set $flags.sergeantSawNote = true>>
+<p class="passage-kicker">Act I &middot; The Watchtower</p>
+<h1>The Sergeant's Knife</h1>
+<p class="has-dropcap">Brand's knife is the kind used for gutting fish and arguments. She hands it over handle-first and watches you use it, which is fair; it's her knife. The false floor comes up in two pieces. Under it: a torn ledger page and a small brass key.</p>
+<p>The page is a receipt. <em>Received from the paupers' ward of the Cloister, forty weight of ash, voluntary. For supplementary yield.</em> Initialled <em>M.V., deputy to the Surveyor.</em></p>
+<p>Brand takes her knife back and wipes it on her sleeve, though it's clean. "Ash from the paupers' ward," she says. "Funny thing to burn in a lantern." She says nothing else, which is somehow worse.</p>
+<div class="callout-box is-fail">Key item gained: <strong>Greaves's Missing Deputy Note</strong>. The sergeant read it too.</div>
+<div class="choices">
+  [[Pocket everything and climb down|Hub_Watchtower]]
+</div>

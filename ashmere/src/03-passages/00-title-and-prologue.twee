@@ -1,0 +1,92 @@
+:: Title [nobr]
+<<set $inScene = true>>
+<<plate "plates/title-ashmere.webp" "Ashmere">>
+<p class="passage-kicker">Interactive Fiction &middot; Four Acts</p>
+<h1>Ashmere</h1>
+<p class="has-dropcap">Every autumn the sea-fog rolls in off the estuary and stays until spring, and every autumn one last barge pushes through before it closes. This year that barge is carrying you.</p>
+<p>Ashmere is a salt town built on top of an older, drowned one. Its lanterns are what keep the fog out of the streets, and somebody in the Regency has noticed the lanterns are burning through more fuel than the books allow. The last Surveyor they sent to check never wrote home.</p>
+<p>You have a writ, two vials of cinder-salt, and roughly one hour of daylight. Someone down there is going to ask you to sign something.</p>
+<div class="choices">
+  [[Begin the Survey|PrologueSetup]]
+  [[Battle Test Arena (2.5D Pet Combat)|ProtoCombat_Launcher]]
+</div>
+
+:: PrologueSetup [nobr]
+<<set $inScene = true>>
+<<run setup.battle.resetStoryCampaign(State.variables)>>
+<p class="passage-kicker">Prologue &middot; The Last Autumn Barge</p>
+<h1>The Surveyor's Papers</h1>
+<p class="has-dropcap">The Regency clerk who drew up your commission left the identity lines blank, which is either trust or laziness. Fill them in before the barge docks. Ashmere will read these papers more than once, and it will call you what they say.</p>
+<p>Your Calling is the trade you had before the Regency found a use for you. Your secondary strength is whatever else you picked up along the way.</p>
+<div class="setup-form">
+  <div class="setup-field">
+    <label for="surveyor-name">Chosen Name</label>
+    <<textbox "$name" $name>>
+  </div>
+  <div class="setup-field">
+    <label for="surveyor-calling">Calling (+2 Primary Stat)</label>
+    <<listbox "$calling" autoselect>>
+      <<option "Ex-Warden (+2 Grit)" "ex-warden">>
+      <<option "Archivist (+2 Insight)" "archivist">>
+      <<option "Fixer (+2 Guile)" "fixer">>
+    <</listbox>>
+  </div>
+  <div class="setup-field">
+    <label for="surveyor-secondary">Secondary Strength (+1 Stat)</label>
+    <<listbox "$secondaryStat" autoselect>>
+      <<option "Resolve (+1)" "resolve">>
+      <<option "Grit (+1)" "grit">>
+      <<option "Insight (+1)" "insight">>
+      <<option "Guile (+1)" "guile">>
+    <</listbox>>
+  </div>
+</div>
+<div class="choices">
+  [[Seal the papers and go up on deck|PrologueBarge]]
+</div>
+
+:: PrologueBarge [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applySurveyorSetup(State.variables)>>
+<<run setup.domain.meetNpc(State.variables, "tamsin-rook")>>
+<p class="passage-kicker">Prologue &middot; The Last Autumn Barge</p>
+<h1>The Estuary Bar</h1>
+<<npcChip "tamsin-rook">>
+<p class="has-dropcap">The fog comes up the barge's sides like a tide that forgot to stop. Ahead, through it, a smear of amber: Ashmere's Great Lantern, high on its iron mast, the only fixed point in a grey world.</p>
+<p>The captain hands you a tin cup of something that was coffee once. She's broad, salt-creased, with a coil of hemp rope worn over one shoulder like a sash of office. "Tamsin Rook. You'll be the Regency." She squints at your writ. "<<= $pronouns.honorific>> $name. Right. Last one of you was Greaves. Polite man. Asked a lot of questions." She takes the cup back before you've finished. "Here's one for you. When that wharf lantern gutters &mdash; and it will &mdash; whose side of the ledger are my people on?"</p>
+<p>Somewhere ahead, a bell on the breakwater counts you in.</p>
+<div class="choices">
+  <<if !$flags.recruitedCrow>>[[Look up at the bird on the mast|Prologue_Crow]]<</if>>
+  <a data-passage="PrologueArrival"><span>"On the side that adds up. I'll check."</span></a>
+  <a data-passage="PrologueArrival"><span>"Ask me again when I've seen the books."</span></a>
+</div>
+
+:: Prologue_Crow [nobr]
+<<set $inScene = true>>
+<<set $flags.recruitedCrow = true>>
+<<run setup.battle.recruit("ashmere:sluice-crow")>>
+<p class="passage-kicker">Prologue &middot; The Last Autumn Barge</p>
+<h1>The Passenger</h1>
+<p class="has-dropcap">It's been on the masthead since the river mouth: a crow, lean and tar-black, a ring of tarnished brass round one leg. It watches you the way a customs man watches luggage.</p>
+<p>"Sluice-crow," Tamsin says. "They nest in the old gate-housings under the town. That one rode out with Greaves on the last barge and back in on this one. Hasn't paid either fare." The crow drops onto the rail beside your hand and taps the brass ring once, deliberately, against your writ-case. It has been scratched with a Regency survey mark.</p>
+<p>"Looks like it's picked you," Tamsin says. "Congratulations. They steal."</p>
+<div class="callout-box is-success">Companion joined: <strong>Sluice-Crow</strong> (Flying).</div>
+<div class="choices">
+  <a data-passage="PrologueArrival"><span>"On the side that adds up. I'll check."</span></a>
+  <a data-passage="PrologueArrival"><span>"Ask me again when I've seen the books."</span></a>
+</div>
+
+:: PrologueArrival [nobr]
+<<set $inScene = true>>
+<<set $npcs["nessa-kestrel"].met = true>>
+<<set _callNote = $calling === "ex-warden" ? "You stand like you used to carry a pike. Don't break my bannisters." : ($calling === "archivist" ? "Ink on your cuffs already. You'll get on with the damp; it eats paper too." : "And you counted my exits on the way in. Good. Saves me a speech.")>>
+<<plate "plates/act-1-missing-ledger.webp" "Act I — The Missing Ledger">>
+<p class="passage-kicker">Act I &middot; The Missing Ledger</p>
+<h1>The Tallow &amp; Tin</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">Tamsin points you uphill with her chin. The Silt Docks give way to steep wet cobbles, and the cobbles open into Lantern Square, where the Great Lantern hums overhead like a kettle that never boils. The warmest window on the square belongs to The Tallow &amp; Tin.</p>
+<p>The woman behind the counter has a copper hair-fork stabbed through her curls and a ledger of her own open beside the till. She reads your writ upside down, faster than most people read right way up. "Nessa Kestrel. Room's on the left, hearth draws badly, breakfast is whatever I burned." She writes in the guest book: <em><<= $pronouns.honorific>> $name.</em> "Spelled right? Good." A glance at you. "_callNote"</p>
+<p>She slides a key across. "Greaves had the same room. Try to leave it the way you found it."</p>
+<div class="choices">
+  [[Drop your bag and step out into Lantern Square|Hub_LanternSquare]]
+</div>

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "bookId": "ashmere",
+  "title": "Ashmere",
+  "levelCap": 6,
+  "weatherDisplayNames": {
+    "darkness": "Sea-Fog",
+    "sandstorm": "Salt-Squall",
+    "scorched_earth": "Furnace Ash",
+    "cleansing_rain": "Estuary Deluge",
+    "arcane_winds": "Lantern Gale"
+  },
+  "trinkets": {
+    "breakwater-rivet": {
+      "id": "breakwater-rivet",
+      "name": "Breakwater Rivet",
+      "shortEffect": "Endure 1 lethal hit at 1 HP",
+      "description": "Once per battle, this companion endures a lethal hit at 1 HP."
+    },
+    "archive-reading-lens": {
+      "id": "archive-reading-lens",
+      "name": "Archive Reading-Lens",
+      "shortEffect": "+20% dmg vs debuffed/DoT",
+      "description": "Deals +20% damage against targets suffering any active debuff or DoT."
+    },
+    "tarnished-tally-pin": {
+      "id": "tarnished-tally-pin",
+      "name": "Tarnished Tally-Pin",
+      "shortEffect": "+2 Speed on Rd 1 & swap-in",
+      "description": "Grants +2 Speed on Round 1 and on the round after this companion swaps in."
+    },
+    "cloister-ash-beads": {
+      "id": "cloister-ash-beads",
+      "name": "Cloister Ash-Beads",
+      "shortEffect": "+25% heal; Draught cleanses 1",
+      "description": "Increases healing dealt and received by +25%. Field Draught also clears 1 active debuff or DoT."
+    }
+  },
+  "arenas": {
+    "salt-refinery": {
+      "id": "salt-refinery",
+      "name": "The Salt-Refinery",
+      "backdrop": "assets/art/districts/salt-refinery.webp"
+    },
+    "silt-docks": {
+      "id": "silt-docks",
+      "name": "The Silt Docks",
+      "backdrop": "assets/art/districts/silt-docks.webp"
+    },
+    "lantern-square": {
+      "id": "lantern-square",
+      "name": "Lantern Square",
+      "backdrop": "assets/art/districts/lantern-square.webp"
+    },
+    "high-terrace": {
+      "id": "high-terrace",
+      "name": "The High Terrace",
+      "backdrop": "assets/art/districts/high-terrace.webp"
+    }
+  },
+  "units": {
+    "ashmere:surveyor": {
+      "id": "ashmere:surveyor",
+      "name": "The Surveyor",
+      "family": "humanoid",
+      "baseStats": { "hp": 8, "power": 8, "speed": 8 },
+      "hpMultiplier": 2.0,
+      "abilities": ["strike", "deflection", "concuss"],
+      "abilityPool": [
+        { "id": "strike", "unlockLevel": 1 },
+        { "id": "deflection", "unlockLevel": 1 },
+        { "id": "concuss", "unlockLevel": 1 },
+        { "id": "mend", "unlockLevel": 3 },
+        { "id": "howl", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/surveyor.webp"
+    },
+    "ashmere:lantern-jack": {
+      "id": "ashmere:lantern-jack",
+      "name": "Lantern-Jack",
+      "family": "mechanical",
+      "baseStats": { "hp": 9, "power": 9, "speed": 6 },
+      "abilities": ["zap", "scorched_earth", "conflagrate"],
+      "abilityPool": [
+        { "id": "zap", "unlockLevel": 1 },
+        { "id": "scorched_earth", "unlockLevel": 1 },
+        { "id": "conflagrate", "unlockLevel": 1 },
+        { "id": "immolate", "unlockLevel": 3 },
+        { "id": "deflection", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/lantern-jack.webp"
+    },
+    "ashmere:ash-wisp": {
+      "id": "ashmere:ash-wisp",
+      "name": "Ash-Wisp",
+      "family": "magic",
+      "baseStats": { "hp": 7, "power": 9, "speed": 8 },
+      "abilities": ["arcane_bolt", "darkness", "nocturnal_strike"],
+      "abilityPool": [
+        { "id": "arcane_bolt", "unlockLevel": 1 },
+        { "id": "darkness", "unlockLevel": 1 },
+        { "id": "nocturnal_strike", "unlockLevel": 1 },
+        { "id": "arcane_surge", "unlockLevel": 3 },
+        { "id": "arcane_winds", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/ash-wisp.webp"
+    },
+    "ashmere:brine-hound": {
+      "id": "ashmere:brine-hound",
+      "name": "Brine-Hound",
+      "family": "aquatic",
+      "baseStats": { "hp": 9, "power": 8, "speed": 7 },
+      "abilities": ["water_jet", "cleansing_rain", "tidal_salve"],
+      "abilityPool": [
+        { "id": "water_jet", "unlockLevel": 1 },
+        { "id": "cleansing_rain", "unlockLevel": 1 },
+        { "id": "tidal_salve", "unlockLevel": 1 },
+        { "id": "whirlpool", "unlockLevel": 3 },
+        { "id": "regenerate", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/brine-hound.webp"
+    },
+    "ashmere:sluice-crow": {
+      "id": "ashmere:sluice-crow",
+      "name": "Sluice-Crow",
+      "family": "flying",
+      "baseStats": { "hp": 6, "power": 8, "speed": 10 },
+      "abilities": ["pecking_strike", "flurry", "sandstorm"],
+      "abilityPool": [
+        { "id": "pecking_strike", "unlockLevel": 1 },
+        { "id": "flurry", "unlockLevel": 1 },
+        { "id": "sandstorm", "unlockLevel": 1 },
+        { "id": "rend", "unlockLevel": 3 },
+        { "id": "nocturnal_strike", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/sluice-crow.webp"
+    },
+    "ashmere:nessa-kestrel": {
+      "id": "ashmere:nessa-kestrel",
+      "name": "Nessa Kestrel",
+      "family": "humanoid",
+      "baseStats": { "hp": 7, "power": 8, "speed": 9 },
+      "abilities": ["strike", "apotheca_poultice", "salt_vial"],
+      "abilityPool": [
+        { "id": "strike", "unlockLevel": 1 },
+        { "id": "apotheca_poultice", "unlockLevel": 1 },
+        { "id": "salt_vial", "unlockLevel": 1 },
+        { "id": "deflection", "unlockLevel": 3 },
+        { "id": "concuss", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
+    },
+    "ashmere:tallow-moth": {
+      "id": "ashmere:tallow-moth",
+      "name": "Tallow-Moth",
+      "family": "elemental",
+      "baseStats": { "hp": 6, "power": 10, "speed": 9 },
+      "abilities": ["ember_lash", "immolate", "conflagrate"],
+      "abilityPool": [
+        { "id": "ember_lash", "unlockLevel": 1 },
+        { "id": "immolate", "unlockLevel": 1 },
+        { "id": "conflagrate", "unlockLevel": 1 },
+        { "id": "scorched_earth", "unlockLevel": 3 },
+        { "id": "arcane_winds", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/tallow-moth.webp"
+    },
+    "ashmere:pier-mastiff": {
+      "id": "ashmere:pier-mastiff",
+      "name": "Pier-Mastiff",
+      "family": "beast",
+      "baseStats": { "hp": 10, "power": 9, "speed": 6 },
+      "abilities": ["bite", "rend", "howl"],
+      "abilityPool": [
+        { "id": "bite", "unlockLevel": 1 },
+        { "id": "rend", "unlockLevel": 1 },
+        { "id": "howl", "unlockLevel": 1 },
+        { "id": "deflection", "unlockLevel": 3 },
+        { "id": "flurry", "unlockLevel": 5 }
+      ],
+      "sprite": "assets/art/ashmere/units/pier-mastiff.webp"
+    },
+    "ashmere:cinder-burner": {
+      "id": "ashmere:cinder-burner",
+      "name": "Cinder-Burner",
+      "family": "elemental",
+      "baseStats": { "hp": 8, "power": 9, "speed": 7 },
+      "abilities": ["ember_lash", "immolate", "conflagrate"],
+      "sprite": "assets/art/ashmere/units/cinder-burner.webp"
+    },
+    "ashmere:brine-ooze": {
+      "id": "ashmere:brine-ooze",
+      "name": "Brine-Ooze",
+      "family": "aquatic",
+      "baseStats": { "hp": 10, "power": 7, "speed": 7 },
+      "abilities": ["water_jet", "regenerate", "whirlpool"],
+      "sprite": "assets/art/ashmere/units/brine-ooze.webp"
+    },
+    "ashmere:salt-rat": {
+      "id": "ashmere:salt-rat",
+      "name": "Salt-Rat",
+      "family": "critter",
+      "baseStats": { "hp": 6, "power": 8, "speed": 10 },
+      "abilities": ["scratch", "flurry", "rend"],
+      "sprite": "assets/art/ashmere/units/salt-rat.webp"
+    },
+    "ashmere:dock-enforcer": {
+      "id": "ashmere:dock-enforcer",
+      "name": "Dock-Enforcer",
+      "family": "humanoid",
+      "baseStats": { "hp": 9, "power": 8, "speed": 7 },
+      "abilities": ["strike", "mend", "concuss"],
+      "sprite": "assets/art/ashmere/units/dock-enforcer.webp"
+    },
+    "ashmere:dredge-automaton": {
+      "id": "ashmere:dredge-automaton",
+      "name": "Dredge-Automaton",
+      "family": "mechanical",
+      "baseStats": { "hp": 10, "power": 9, "speed": 5 },
+      "abilities": ["zap", "sandstorm", "deflection"],
+      "sprite": "assets/art/ashmere/units/dredge-automaton.webp"
+    },
+    "ashmere:drowned-mariner": {
+      "id": "ashmere:drowned-mariner",
+      "name": "Drowned Mariner",
+      "family": "undead",
+      "baseStats": { "hp": 8, "power": 9, "speed": 7 },
+      "abilities": ["shadow_slash", "darkness", "howl"],
+      "sprite": "assets/art/ashmere/units/drowned-mariner.webp"
+    },
+    "ashmere:hull-peeler": {
+      "id": "ashmere:hull-peeler",
+      "name": "The Hull-Peeler",
+      "family": "undead",
+      "baseStats": { "hp": 10, "power": 9, "speed": 5 },
+      "abilities": ["shadow_slash", "darkness", "nocturnal_strike"],
+      "sprite": "assets/art/ashmere/units/hull-peeler.webp",
+      "scale": 1.35
+    },
+    "ashmere:curfew-warden": {
+      "id": "ashmere:curfew-warden",
+      "name": "Curfew Warden",
+      "family": "humanoid",
+      "baseStats": { "hp": 9, "power": 8, "speed": 7 },
+      "abilities": ["strike", "deflection", "concuss"],
+      "sprite": "assets/art/ashmere/units/curfew-warden.webp"
+    },
+    "ashmere:clockwork-bell-ringer": {
+      "id": "ashmere:clockwork-bell-ringer",
+      "name": "Clockwork Bell-Ringer",
+      "family": "mechanical",
+      "baseStats": { "hp": 7, "power": 8, "speed": 9 },
+      "abilities": ["zap", "concuss", "arcane_winds"],
+      "sprite": "assets/art/ashmere/units/clockwork-bell-ringer.webp"
+    },
+    "ashmere:peeler-spawn": {
+      "id": "ashmere:peeler-spawn",
+      "name": "Peeler-Spawn",
+      "family": "undead",
+      "baseStats": { "hp": 7, "power": 9, "speed": 9 },
+      "abilities": ["shadow_slash", "darkness", "nocturnal_strike"],
+      "sprite": "assets/art/ashmere/units/peeler-spawn.webp"
+    },
+    "ashmere:tithe-collector": {
+      "id": "ashmere:tithe-collector",
+      "name": "Tithe-Collector",
+      "family": "humanoid",
+      "baseStats": { "hp": 9, "power": 8, "speed": 7 },
+      "abilities": ["strike", "howl", "mend"],
+      "sprite": "assets/art/ashmere/units/tithe-collector.webp"
+    },
+    "ashmere:vault-sentinel": {
+      "id": "ashmere:vault-sentinel",
+      "name": "Vault-Sentinel",
+      "family": "magic",
+      "baseStats": { "hp": 10, "power": 9, "speed": 6 },
+      "abilities": ["arcane_bolt", "arcane_surge", "deflection"],
+      "sprite": "assets/art/ashmere/units/vault-sentinel.webp"
+    },
+    "ashmere:bunker-governor": {
+      "id": "ashmere:bunker-governor",
+      "name": "The Bunker Governor",
+      "family": "mechanical",
+      "baseStats": { "hp": 11, "power": 10, "speed": 5 },
+      "abilities": ["zap", "scorched_earth", "conflagrate"],
+      "isBoss": true,
+      "sprite": "assets/art/ashmere/units/bunker-governor.webp",
+      "scale": 1.4
+    }
+  },
+  "encounters": {
+    "ashmere:refinery-skirmish": {
+      "id": "ashmere:refinery-skirmish",
+      "title": "Salt-Refinery Skirmish",
+      "arenaId": "salt-refinery",
+      "aiProfile": "wild",
+      "xpReward": 180,
+      "enemies": [
+        { "unitId": "ashmere:cinder-burner", "level": 1, "rank": 1.0 },
+        { "unitId": "ashmere:brine-ooze", "level": 1, "rank": 1.0 },
+        { "unitId": "ashmere:salt-rat", "level": 2, "rank": 1.0 }
+      ]
+    },
+    "ashmere:dock-rivals": {
+      "id": "ashmere:dock-rivals",
+      "title": "Silt Docks Rival Crew",
+      "arenaId": "silt-docks",
+      "aiProfile": "tactical",
+      "xpReward": 270,
+      "enemies": [
+        { "unitId": "ashmere:dock-enforcer", "level": 2, "rank": 1.1 },
+        { "unitId": "ashmere:dredge-automaton", "level": 2, "rank": 1.1 },
+        { "unitId": "ashmere:drowned-mariner", "level": 2, "rank": 1.1 }
+      ]
+    },
+    "ashmere:hull-peeler-boss": {
+      "id": "ashmere:hull-peeler-boss",
+      "title": "Act I Boss: The Hull-Peeler",
+      "arenaId": "silt-docks",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.5,
+      "xpReward": 450,
+      "enemies": [
+        {
+          "unitId": "ashmere:hull-peeler",
+          "level": 3,
+          "rank": 1.3,
+          "aiProfile": "scripted",
+          "script": [
+            { "when": { "turn": 1 }, "action": { "type": "ABILITY", "abilityId": "darkness" } },
+            { "when": { "turnMod": 3, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "nocturnal_strike" } },
+            { "when": { "weatherNot": "darkness" }, "action": { "type": "ABILITY", "abilityId": "darkness" } }
+          ]
+        }
+      ]
+    },
+    "ashmere:curfew-patrol": {
+      "id": "ashmere:curfew-patrol",
+      "title": "Lantern Square Curfew Patrol",
+      "arenaId": "lantern-square",
+      "aiProfile": "tactical",
+      "xpReward": 320,
+      "enemies": [
+        { "unitId": "ashmere:curfew-warden", "level": 2, "rank": 1.0 },
+        { "unitId": "ashmere:cinder-burner", "level": 2, "rank": 1.0 },
+        { "unitId": "ashmere:clockwork-bell-ringer", "level": 3, "rank": 1.05 }
+      ]
+    },
+    "ashmere:peeler-spawn": {
+      "id": "ashmere:peeler-spawn",
+      "title": "Flooded Slipway: Peeler-Spawn",
+      "arenaId": "silt-docks",
+      "aiProfile": "tactical",
+      "xpReward": 400,
+      "enemies": [
+        { "unitId": "ashmere:peeler-spawn", "level": 3, "rank": 1.1 },
+        { "unitId": "ashmere:drowned-mariner", "level": 3, "rank": 1.05 },
+        { "unitId": "ashmere:brine-ooze", "level": 3, "rank": 1.05 }
+      ]
+    },
+    "ashmere:bunker-ambush": {
+      "id": "ashmere:bunker-ambush",
+      "title": "Silt Docks Bunker Ambush",
+      "arenaId": "silt-docks",
+      "aiProfile": "tactical",
+      "xpReward": 400,
+      "enemies": [
+        { "unitId": "ashmere:curfew-warden", "level": 3, "rank": 1.1 },
+        { "unitId": "ashmere:cinder-burner", "level": 3, "rank": 1.05 },
+        { "unitId": "ashmere:dredge-automaton", "level": 3, "rank": 1.05 }
+      ]
+    },
+    "ashmere:terrace-cellars": {
+      "id": "ashmere:terrace-cellars",
+      "title": "High Terrace Tithe-Cellars",
+      "arenaId": "high-terrace",
+      "aiProfile": "tactical",
+      "xpReward": 460,
+      "enemies": [
+        { "unitId": "ashmere:tithe-collector", "level": 3, "rank": 1.1 },
+        { "unitId": "ashmere:cinder-burner", "level": 3, "rank": 1.1 },
+        { "unitId": "ashmere:vault-sentinel", "level": 4, "rank": 1.15 }
+      ]
+    },
+    "ashmere:bunker-governor-boss": {
+      "id": "ashmere:bunker-governor-boss",
+      "title": "Act II Boss: The Bunker Governor",
+      "arenaId": "salt-refinery",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.5,
+      "xpReward": 650,
+      "enemies": [
+        {
+          "unitId": "ashmere:bunker-governor",
+          "level": 4,
+          "rank": 1.35,
+          "aiProfile": "scripted",
+          "script": [
+            { "when": { "weatherNot": "scorched_earth" }, "action": { "type": "ABILITY", "abilityId": "scorched_earth" } },
+            { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "conflagrate" } }
+          ],
+          "phases": [
+            {
+              "id": "overpressure",
+              "hpBelowPct": 50,
+              "banner": "OVERPRESSURE — BOILER RUPTURE!",
+              "purgeDebuffs": true,
+              "ensureWeather": "scorched_earth",
+              "script": [
+                {
+                  "when": { "turnMod": 3, "remainder": 0 },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "steam_furnace_discharge",
+                    "label": "Steam-Furnace Discharge"
+                  }
+                },
+                { "when": { "weatherNot": "scorched_earth" }, "action": { "type": "ABILITY", "abilityId": "scorched_earth" } },
+                { "when": { "turnMod": 2, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "conflagrate" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

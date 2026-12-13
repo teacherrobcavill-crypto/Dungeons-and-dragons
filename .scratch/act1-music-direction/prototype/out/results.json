@@ -1,0 +1,50 @@
+[
+  {
+    "id": "01-lantern-square-bed",
+    "title": "Lantern Square \u2014 Strictly Instrumental Steady-State Bed (D Dorian)",
+    "lane": "Atmosphere Bed \u00b7 Warm Amber + Solo Muted Violin Tucked Inside",
+    "checks": [
+      "Zero folk-music drift (no fiddle jig, acoustic guitar, or rustic rhythm)",
+      "Zero vocal/lyric leakage (verify both audio and output_text)",
+      "Solo muted violin sits INSIDE the tape-weathered synth bed, not solo concerto",
+      "Flat, non-climaxing energy suitable for seamless looping"
+    ],
+    "prompt": "Atmospheric dark ambient electronica underscore with warm tape-weathered analog synth pads, deep sub-bass drones, and sparse solo traditional instruments tucked inside the mix, recorded in an intimate damp stone-and-timber acoustic space with natural decay and chamber-scale restraint. In D Dorian at 66 BPM, low chamber dynamic (pp to p). A warm, amber-glowing slow-breathing analog synth pad resting over a low salt-damp estuary sub-bass drone, subtle low warm kettle-hum resonance, and an ultra-sparse solo muted violin breathing single sustained open-fifth tones tucked deep inside the synthesized bed. Continuous steady-state ambient underscore bed maintaining uniform low energy, consistent instrumentation, and unbroken harmonic texture from start to finish. No melody, no intro build, no chorus, no dramatic climax, no sudden silence, no fade-out. Designed for seamless background looping. No folk music, no acoustic guitar, no banjo, no fiddle jigs, no EDM beats, no synthwave arpeggios, no epic orchestral brass walls, no trailer drums. Instrumental only, no vocals, no singing, no lyrics, no spoken words.",
+    "model": "lyria-3-clip-preview",
+    "rel_audio": "out/01-lantern-square-bed.mp3",
+    "output_text": "<instrumental>",
+    "error": null
+  },
+  {
+    "id": "02-maren-audit-cue",
+    "title": "Maren Voss / Guild Audit \u2014 Strictly Instrumental Score Cue (D minor)",
+    "lane": "Faction Score Cue \u00b7 Dry Ticking Analog Pulse + Solo Muted French Horn",
+    "checks": [
+      "Solo muted horn feels chamber-scale & guarded (no epic brass wall / trailer swell)",
+      "Ticking analog pulse stays dry and subtle (no EDM / synthwave beat)",
+      "Zero vocal/lyric leakage (verify both audio and output_text)",
+      "Distinct faction color vs. Lantern Square while clearly same sonic world"
+    ],
+    "prompt": "Atmospheric dark ambient electronica underscore with warm tape-weathered analog synth pads, deep sub-bass drones, and sparse solo traditional instruments tucked inside the mix, recorded in an intimate damp stone-and-timber acoustic space with natural decay and chamber-scale restraint. In D minor gently softening toward D Dorian at 74 BPM, chamber dynamic (p to mf). A tight, dry, quietly ticking analog modular pulse and dark low synth bed with a sparse solo muted French horn tucked inside the mix, playing restrained, guarded short phrases with crisp breath and dry stone-room decay. Continuous steady-state underscore cue maintaining uniform restrained energy and consistent instrumentation from start to finish. No intro build, no chorus, no dramatic climax, no fade-out. Designed for seamless background looping. No folk music, no acoustic guitar, no banjo, no fiddle jigs, no EDM beats, no synthwave arpeggios, no epic orchestral brass walls, no trailer drums. Instrumental only, no vocals, no singing, no lyrics, no spoken words.",
+    "model": "lyria-3-clip-preview",
+    "rel_audio": "out/02-maren-audit-cue.mp3",
+    "output_text": "<instrumental>",
+    "error": null
+  },
+  {
+    "id": "03-vane-stillness-cue",
+    "title": "Julian Vane / Stillness \u2014 Wordless-Vocalise Override (D minor / Phrygian)",
+    "lane": "Quiet Congregation / Stillness \u00b7 Cavernous Stone Hall + Bass Clarinet + Unison Vocalise",
+    "checks": [
+      "Wordless unison vocalise only \u2014 ZERO intelligible lyrics or lead singer",
+      "Cavernous stone-hall reverb audibly hollower than Tests 1 & 2 (test if Slot 1 damp-room text fights the override)",
+      "Memory-weight & eerie serenity rather than generic horror screeches",
+      "Bass clarinet sits inside the cistern drone with flat, hypnotic energy"
+    ],
+    "prompt": "Atmospheric dark ambient electronica underscore with warm tape-weathered analog synth pads, deep sub-bass drones, and sparse solo traditional instruments tucked inside the mix, recorded in an intimate damp stone-and-timber acoustic space with natural decay and chamber-scale restraint. Acoustic space shift: cavernous stone-hall reverberation with long hollow decay. In D minor with Phrygian flat-second tension at 60 BPM, low chamber dynamic (pp to p). A deep, slightly detuned cistern-water hollow-fifth synth drone and sparse resonant water-drop echo, with a hollow solo bass clarinet playing slow, unhurried, unresolved fragments tucked deep inside the cavernous pad. Continuous steady-state ambient underscore maintaining uniform hypnotic stillness from start to finish. No intro build, no chorus, no dramatic climax, no fade-out. Distant, reverb-soaked wordless unison vocalise blended deep in the stone-hall synth pad like an atmospheric instrument. Strictly wordless vocalise only \u2014 no lyrics, no intelligible words, no lead singer. No folk music, no acoustic guitar, no EDM beats, no epic brass walls.",
+    "model": "lyria-3-clip-preview",
+    "rel_audio": "out/03-vane-stillness-cue.mp3",
+    "output_text": "[4.0:12.0] (Ooh...)\n[16.0:24.0] (Aah...)",
+    "error": null
+  }
+]

@@ -1,0 +1,195 @@
+/* Ashmere Battle Test Arena — Standalone Launcher & Stage Host Styles (Milestone 6)
+ * In-battle HUD styles (.ab-*) are self-contained inside ashmere-battlefield.js.
+ */
+
+.ba-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-accent);
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ba-controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.ba-controls-row button {
+  min-height: 44px;
+}
+
+.ba-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.ba-roster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.ba-mode-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+  background: #1b1713;
+  color: var(--text-primary);
+}
+
+.ba-mode-pill.is-hard {
+  border-color: var(--accent-crimson);
+  background: rgba(199, 107, 92, 0.18);
+  color: #f4aca0;
+}
+
+.ba-roster-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #171411;
+  border: 1px solid #2b241d;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+.ba-roster-row.is-downed {
+  opacity: 0.6;
+  border-color: rgba(199, 107, 92, 0.45);
+}
+
+.ba-unit-title {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ba-unit-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ba-unit-stats {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+
+.ba-downed-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(199, 107, 92, 0.25);
+  color: #f7b0a5;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Campaign Code Export / Import Box (Launcher Only) */
+#battle-arena-launcher {
+  padding-bottom: 44px;
+}
+
+.ba-code-box {
+  margin: 14px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.ba-code-box summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.ba-code-textarea {
+  width: 100%;
+  min-height: 70px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #3a3127;
+  background: #12100e;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.ba-code-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ba-code-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ba-code-status {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ba-code-status.is-ok {
+  color: var(--accent-emerald);
+}
+
+.ba-code-status.is-err {
+  color: var(--accent-crimson);
+}
+
+/* Standalone & Story 2.5D Battle Stage Host */
+.ba-mount,
+.ab-mount {
+  width: 100%;
+  min-height: 520px;
+  margin: 4px 0 8px;
+}

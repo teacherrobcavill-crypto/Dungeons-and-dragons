@@ -1,0 +1,376 @@
+/**
+ * Headless Combat Engine Types — State, Actions, and TurnEvent[] Discriminated Union.
+ * Zero DOM or Three.js imports.
+ */
+
+import type {
+  AbilityStyle,
+  AiProfile,
+  BaseStats,
+  BossPhaseDef,
+  FamilyId,
+  ScriptRule
+} from "../data/types.js";
+import type { Effectiveness } from "./families.js";
+import type { SeededRng } from "./rng.js";
+import type { XpAwardResult } from "./stats.js";
+
+export type Side = "player" | "enemy";
+
+export type AbilitySlot = 0 | 1 | 2;
+
+export type BattleAction =
+  | { type: "ABILITY"; abilityIndex: AbilitySlot; allyTargetIndex?: number }
+  | { type: "SCRIPT_ABILITY"; abilityId: string }
+  | { type: "TELEGRAPH"; abilityId: string; label: string }
+  | { type: "SWAP"; targetIndex: number }
+  | { type: "HEAL" }
+  | { type: "PASS" };
+
+export interface ActiveStatus {
+  id: string;
+  duration: number;
+  /** For DoTs/HoTs */
+  base?: number;
+  healPct?: number;
+  family?: FamilyId;
+  sourcePower?: number;
+  sourceUnitId?: string;
+  /** For undead_immortal: expires at end of this round number */
+  expiresAfterRound?: number;
+}
+
+export interface DelayedStrike {
+  id: string;
+  abilityId: string;
+  abilityName: string;
+  family: FamilyId;
+  base: number;
+  sourcePower: number;
+  sourceSide: Side;
+  sourceUnitId: string;
+  targetSide: Side;
+  roundsRemaining: number;
+}
+
+export interface ActiveWeather {
+  id: string;
+  name: string;
+  roundsRemaining: number;
+}
+
+export interface CombatantState {
+  /** Unique runtime slot identifier, e.g. "player:0" or "enemy:0" */
+  slotId: string;
+  side: Side;
+  teamIndex: number;
+  unitId: string;
+  name: string;
+  family: FamilyId;
+  level: number;
+  xp: number;
+  rank: number;
+  hpMultiplier: number;
+  baseStats: BaseStats;
+  maxHp: number;
+  hp: number;
+  power: number;
+  speed: number;
+  abilities: [string, string, string];
+  cooldowns: [number, number, number];
+  /** Per-companion cooldown for universal Field Draught self-heal */
+  healCooldown: number;
+  statuses: ActiveStatus[];
+  isBoss: boolean;
+  bossDamageReduction: number;
+  aiProfile?: AiProfile;
+  script?: ScriptRule[];
+  phases?: BossPhaseDef[];
+  triggeredPhaseIds: string[];
+  pendingTelegraph: { abilityId: string; label: string } | null;
+  firedScriptRules: number[];
+  /** Equipped Field Trinket ID (passive) */
+  trinketId?: string | null;
+  usedTrinketEndure: boolean;
+  tallyPinBoostRound: number;
+  /** Passive tracking */
+  usedMechanicalRevive: boolean;
+  usedUndeadPassive: boolean;
+  dealtDamageThisRound: boolean;
+  actedThisRound: boolean;
+  /** Dragonkin Execution passive: pending becomes active next round */
+  dragonkinBuffPending: boolean;
+  dragonkinBuffActive: boolean;
+  /** Consecutive ramp ability tracking */
+  lastRampAbilityId: string | null;
+  rampStacks: number;
+  /** Sprite & scale metadata (passthrough for stage/HUD) */
+  sprite?: string;
+  scale?: number;
+}
+
+export interface TeamState {
+  side: Side;
+  units: CombatantState[];
+  activeIndex: number;
+}
+
+export type BattlePhase = "AWAITING_ACTION" | "AWAITING_FORCED_SWAP" | "FINISHED";
+
+export interface BattleState {
+  encounterId: string;
+  encounterTitle: string;
+  arenaId: string;
+  aiProfile: AiProfile;
+  xpReward: number;
+  isBoss: boolean;
+  bossDamageReduction: number;
+  seed: number;
+  rng: SeededRng;
+  round: number;
+  phase: BattlePhase;
+  winner: Side | null;
+  weather: ActiveWeather | null;
+  delayedStrikes: DelayedStrike[];
+  player: TeamState;
+  enemy: TeamState;
+  lastEnemySwapRound: number;
+}
+
+export interface PlayerSquadMemberInput {
+  unitId: string;
+  level: number;
+  xp?: number;
+  /** Optional current HP (for Hard Mode persistence). Defaults to maxHp. */
+  hp?: number;
+  rank?: number;
+  /** Optional 3-move loadout override (defaults to unitDef.abilities). */
+  loadout?: [string, string, string];
+  /** Optional equipped Field Trinket ID. */
+  trinketId?: string | null;
+}
+
+export interface CreateBattleOptions {
+  encounterId: string;
+  playerSquad: readonly PlayerSquadMemberInput[];
+  seed?: number;
+  /** Optional starting HP fraction (0..1] for enemies, e.g. 0.85 after P4 furnace blast. */
+  startHpPct?: number;
+  /** Optional starting weather ID on Round 1, e.g. "scorched_earth" after P4 furnace blast. */
+  startWeather?: string;
+}
+
+export interface LegalActionsInfo {
+  canUseAbility: [boolean, boolean, boolean];
+  canHeal: boolean;
+  legalSwapIndices: number[];
+  canPass: boolean;
+  isStunned: boolean;
+  /** True when active unit is stunned with no legal swaps (engine auto-skips). */
+  autoSkip: boolean;
+}
+
+export type PassiveName =
+  | "humanoid_recovery"
+  | "dragonkin_execution"
+  | "flying_swiftness"
+  | "undead_damned"
+  | "critter_elusive"
+  | "magic_spellshield"
+  | "elemental_weatherproof"
+  | "beast_enrage"
+  | "aquatic_purity"
+  | "mechanical_failsafe";
+
+export type TurnEvent =
+  | {
+      type: "ROUND_START";
+      round: number;
+      firstSide: Side;
+      speedTie: boolean;
+    }
+  | {
+      type: "UNIT_SWAPPED";
+      side: Side;
+      fromIndex: number;
+      toIndex: number;
+      unitId: string;
+      unitName: string;
+      forced: boolean;
+    }
+  | {
+      type: "ABILITY_USED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      abilityId: string;
+      abilityName: string;
+      family: FamilyId;
+      style?: AbilityStyle;
+    }
+  | {
+      type: "TURN_PASSED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+    }
+  | {
+      type: "TURN_SKIPPED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      reason: "stunned";
+    }
+  | {
+      type: "ATTACK_MISSED";
+      attackerSide: Side;
+      attackerId: string;
+      targetSide: Side;
+      targetId: string;
+      abilityId: string;
+      reason: "accuracy" | "deflected";
+    }
+  | {
+      type: "DAMAGE";
+      sourceSide: Side;
+      sourceId: string;
+      targetSide: Side;
+      targetId: string;
+      targetName: string;
+      amount: number;
+      effectiveness: Effectiveness;
+      sourceKind: "ability" | "dot" | "weather" | "delayed";
+      abilityId?: string;
+      statusId?: string;
+      hitIndex?: number;
+      totalHits?: number;
+      cappedByMagic?: boolean;
+      reducedByBoss?: boolean;
+      reducedBySandstorm?: boolean;
+      amplifiedByHowl?: boolean;
+      targetHpAfter: number;
+      targetMaxHp: number;
+    }
+  | {
+      type: "HEAL";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      amount: number;
+      sourceKind: "ability" | "hot" | "passive";
+      abilityId?: string;
+      statusId?: string;
+      hpAfter: number;
+      maxHp: number;
+    }
+  | {
+      type: "STATUS_APPLIED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      statusId: string;
+      statusName: string;
+      duration: number;
+    }
+  | {
+      type: "STATUS_EXPIRED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      statusId: string;
+      statusName: string;
+    }
+  | {
+      type: "STATUS_IMMUNE";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      statusId: string;
+      reason: "boss" | "critter" | "weather" | "stun_immune";
+    }
+  | {
+      type: "WEATHER_CHANGED";
+      weatherId: string;
+      weatherName: string;
+      duration: number;
+      sourceSide: Side;
+    }
+  | {
+      type: "WEATHER_EXPIRED";
+      weatherId: string;
+      weatherName: string;
+    }
+  | {
+      type: "DELAYED_STRIKE_QUEUED";
+      sourceSide: Side;
+      targetSide: Side;
+      abilityId: string;
+      abilityName: string;
+      roundsRemaining: number;
+    }
+  | {
+      type: "PASSIVE_TRIGGERED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      passive: PassiveName;
+      detail?: string;
+    }
+  | {
+      type: "TRINKET_TRIGGERED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      trinketId: string;
+      trinketName: string;
+      detail: string;
+    }
+  | {
+      type: "PHASE_CHANGED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      phaseId: string;
+      banner: string;
+    }
+  | {
+      type: "TELEGRAPH_STARTED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      abilityId: string;
+      label: string;
+    }
+  | {
+      type: "TELEGRAPH_CANCELLED";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      abilityId: string;
+      label: string;
+      reason: "stunned";
+    }
+  | {
+      type: "UNIT_KO";
+      side: Side;
+      unitId: string;
+      unitName: string;
+      reason: "damage" | "undead_expired";
+    }
+  | {
+      type: "FORCED_SWAP_REQUIRED";
+      side: Side;
+      legalSwapIndices: number[];
+    }
+  | {
+      type: "BATTLE_END";
+      winner: Side;
+      round: number;
+      xpResults: XpAwardResult[];
+    };
+
+export interface RoundResolution {
+  events: TurnEvent[];
+  phase: BattlePhase;
+  winner: Side | null;
+}

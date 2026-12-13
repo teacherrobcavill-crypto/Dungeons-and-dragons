@@ -1,0 +1,200 @@
+/* Ashmere — Region Map Inspector & SVG Module (Pure JS, dual SugarCube + Node)
+ *
+ * Single source of truth for:
+ *  - SVG district map generation (roads derived from DISTRICTS[].connections & x/y)
+ *  - Tap-to-inspect footer view-model (fixes Sealed Sluice label drift)
+ *  - Initial footer HTML & live jQuery DOM patcher
+ */
+(function () {
+  "use strict";
+
+  function escapeText(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getVisibleDistrictIds(v, domain) {
+    var ids = domain.DISTRICT_ORDER.slice();
+    if (v && (v.vaultsUnlocked || v.act >= 3)) {
+      ids.push("drowned-vaults");
+    }
+    return ids;
+  }
+
+  function getMapInspectorModel(v, districtId, domain) {
+    var did = districtId || (v && v.location) || "lantern-square";
+    var d = domain.DISTRICTS[did] || domain.DISTRICTS["lantern-square"];
+    did = d.id;
+
+    var isCurrent = v.location === did;
+    var isVault = Boolean(d.isVault);
+    var ward = isVault ? "dark" : ((v.wards && v.wards[did]) || "lit");
+    var lead = domain.getActiveLead(v, did);
+    var canTravel = !isCurrent && !v.inScene && (v.act || 1) < 4 && (!isVault || Boolean(v.vaultsUnlocked));
+
+    var metaText = isVault
+      ? (v.vaultsUnlocked ? "Sealed Sluice · Open" : "Sealed Sluice · Barred")
+      : ("Ward Lantern: " + domain.wardLabel(ward));
+
+    var noteText = "";
+    if (isCurrent) {
+      noteText = lead || "You are here.";
+    } else if (ward === "dark" && !isVault) {
+      noteText = "Lantern out — entering risks Stillness Exposure (or 1 Cinder-Salt)." + (lead ? " " + lead : "");
+    } else {
+      noteText = lead || d.rumor;
+    }
+
+    var lockText = "";
+    if (!canTravel) {
+      if (isCurrent) {
+        lockText = "Current location";
+      } else if ((v.act || 1) >= 4) {
+        lockText = "The way back is sealed.";
+      } else if (v.inScene) {
+        lockText = "Finish what's before you first.";
+      } else {
+        lockText = "Way barred.";
+      }
+    }
+
+    return {
+      id: did,
+      name: d.name,
+      passage: d.passage,
+      isCurrent: isCurrent,
+      isVault: isVault,
+      ward: ward,
+      lead: lead,
+      metaText: metaText,
+      noteText: noteText,
+      canTravel: canTravel,
+      lockText: lockText
+    };
+  }
+
+  function buildRegionMapSvg(v, selectedDistrictId, domain) {
+    var selId = selectedDistrictId || (v && v.location) || "lantern-square";
+    var ids = getVisibleDistrictIds(v, domain);
+    var visibleSet = {};
+    for (var k = 0; k < ids.length; k++) {
+      visibleSet[ids[k]] = true;
+    }
+
+    var parts = [
+      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="Clickable map of Ashmere districts">'
+    ];
+
+    // Derive road lines directly from canonical district coordinates & connections
+    for (var r = 0; r < ids.length; r++) {
+      var from = domain.DISTRICTS[ids[r]];
+      if (!from || !Array.isArray(from.connections)) continue;
+      for (var c = 0; c < from.connections.length; c++) {
+        var toId = from.connections[c];
+        if (!visibleSet[toId]) continue;
+        var to = domain.DISTRICTS[toId];
+        if (!to) continue;
+        var roadCls = "map-road" + (to.isVault || from.isVault ? " is-vault" : "");
+        parts.push(
+          '<line x1="' + from.x + '" y1="' + from.y + '" x2="' + to.x + '" y2="' + to.y + '" class="' + roadCls + '" />'
+        );
+      }
+    }
+
+    for (var i = 0; i < ids.length; i++) {
+      var did = ids[i];
+      var d = domain.DISTRICTS[did];
+      if (!d) continue;
+      var w = d.isVault ? "dark" : ((v.wards && v.wards[did]) || "lit");
+      var hasLead = domain.getActiveLead(v, did) !== "";
+      var cls = "map-node ward-" + w +
+        (v.location === did ? " is-current" : "") +
+        (selId === did ? " is-selected" : "") +
+        (!(v.visited && v.visited[did]) ? " is-unvisited" : "");
+      var labelY = d.y + 26;
+      var pipX = d.x + 11;
+      var pipY = d.y - 11;
+      var safeName = escapeText(d.name);
+
+      parts.push(
+        '<g class="' + cls + '" role="button" tabindex="0" data-map-select="' + did + '" aria-label="' + safeName + '">' +
+          '<circle cx="' + d.x + '" cy="' + d.y + '" r="24" class="node-hitbox" />' +
+          '<circle cx="' + d.x + '" cy="' + d.y + '" r="13" class="node-ring" />' +
+          '<circle cx="' + d.x + '" cy="' + d.y + '" r="5.5" class="node-core" />' +
+          (hasLead ? '<circle cx="' + pipX + '" cy="' + pipY + '" r="4" class="node-lead-pip" />' : "") +
+          '<text x="' + d.x + '" y="' + labelY + '" text-anchor="middle" class="node-label">' + safeName + '</text>' +
+        '</g>'
+      );
+    }
+
+    parts.push("</svg>");
+    return parts.join("");
+  }
+
+  function renderFooterHtml(model) {
+    var actionHtml = model.canTravel
+      ? '<button type="button" class="map-travel-btn" data-map-travel="' + escapeText(model.passage) + '">Travel here</button>'
+      : '<span class="map-inspect-lock">' + escapeText(model.lockText) + "</span>";
+
+    return (
+      '<div class="map-inspect-card" aria-live="polite">' +
+        '<div class="map-inspect-head">' +
+          '<span class="map-inspect-name">' + escapeText(model.name) + "</span>" +
+          '<span class="map-inspect-ward" data-ward="' + escapeText(model.ward) + '">' + escapeText(model.metaText) + "</span>" +
+        "</div>" +
+        '<p class="map-inspect-note">' + escapeText(model.noteText) + "</p>" +
+        '<div class="map-inspect-action">' + actionHtml + "</div>" +
+      "</div>"
+    );
+  }
+
+  function patchMapFooter($root, model) {
+    $root.find(".map-inspect-name").text(model.name);
+    $root.find(".map-inspect-ward").text(model.metaText).attr("data-ward", model.ward);
+    $root.find(".map-inspect-note").text(model.noteText);
+
+    var $action = $root.find(".map-inspect-action");
+    $action.empty();
+    if (model.canTravel) {
+      $("<button>", {
+        type: "button",
+        class: "map-travel-btn",
+        "data-map-travel": model.passage,
+        text: "Travel here"
+      }).appendTo($action);
+    } else {
+      $("<span>", { class: "map-inspect-lock", text: model.lockText }).appendTo($action);
+    }
+  }
+
+  var regionMap = {
+    escapeSvgText: escapeText,
+    getVisibleDistrictIds: getVisibleDistrictIds,
+    getMapInspectorModel: getMapInspectorModel,
+    buildRegionMapSvg: buildRegionMapSvg,
+    renderFooterHtml: renderFooterHtml,
+    patchMapFooter: patchMapFooter
+  };
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = regionMap;
+  }
+  if (typeof setup !== "undefined") {
+    setup.regionMap = regionMap;
+    setup.escapeSvgText = escapeText;
+    setup.buildRegionMapSvg = function () {
+      return buildRegionMapSvg(State.variables, setup.uiSelectedDistrict, setup.domain);
+    };
+    setup.renderMapFooterHtml = function (districtId) {
+      var model = getMapInspectorModel(State.variables, districtId || setup.uiSelectedDistrict, setup.domain);
+      return renderFooterHtml(model);
+    };
+    setup.renderMapFooter = function ($root, districtId) {
+      var model = getMapInspectorModel(State.variables, districtId, setup.domain);
+      patchMapFooter($root, model);
+    };
+  }
+})();

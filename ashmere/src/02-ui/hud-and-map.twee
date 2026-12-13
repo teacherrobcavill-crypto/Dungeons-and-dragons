@@ -1,0 +1,170 @@
+:: HudTop [nobr]
+<<set _locName = setup.getDistrictLabel($location)>>
+<<set _sheetOpen = setup.uiSheetOpen ? "true" : "false">>
+<<set _drawerClass = "sheet-drawer" + (setup.uiSheetOpen ? " is-open" : "")>>
+<<set _actRoman = setup.actRoman($act)>>
+<<set _stillLabel = setup.stillnessLabel($stillness)>>
+<<set _callingLabel = setup.callingLabel($calling)>>
+<<set _displayName = $name ? ($pronouns.honorific + " " + $name) : "The Surveyor">>
+<<set _gritPips = setup.statPips($stats.grit)>>
+<<set _insightPips = setup.statPips($stats.insight)>>
+<<set _guilePips = setup.statPips($stats.guile)>>
+<<set _resolvePips = setup.statPips($stats.resolve)>>
+<<set _guildTier = setup.factionTierLabel($factions.guild)>>
+<<set _siltTier = setup.factionTierLabel($factions.siltBreakers)>>
+<<set _congTier = setup.factionTierLabel($factions.congregation)>>
+<<set _audioUi = setup.audioResolver.getAudioHudModel(setup.audio)>>
+<<set _rosterRows = (setup.battle && window.AshmereBattlefield) ? window.AshmereBattlefield.getRosterRows(setup.battle.ensureStoryCampaign(State.variables)) : []>>
+
+<div class="topbar-inner">
+  <span class="chapter-title">Act _actRoman &middot; _locName</span>
+  <div class="topbar-actions">
+    <button type="button" @class="_audioUi.btnClass" data-toggle-audio="true" @aria-pressed="_audioUi.ariaPressed" @aria-label="_audioUi.ariaLabel">
+      <span class="audio-icon" aria-hidden="true">_audioUi.icon</span>
+      <span class="audio-label">_audioUi.label</span>
+    </button>
+    <button type="button" class="sheet-toggle" data-toggle-sheet="true" @aria-expanded="_sheetOpen">
+      <span>Sheet</span>
+      <span class="sheet-summary">Salt $cinderSalt &middot; _stillLabel</span>
+    </button>
+  </div>
+</div>
+
+<div @class="_drawerClass" id="sheet-drawer">
+  <!-- Block 1: Surveyor Header -->
+  <div class="sheet-block">
+    <div class="sheet-surveyor-row">
+      <span class="sheet-surveyor-name">_displayName</span>
+      <span class="stillness-badge" @data-tier="$stillness">Stillness: _stillLabel</span>
+    </div>
+    <div class="sheet-surveyor-sub">_callingLabel &middot; Act _actRoman</div>
+  </div>
+
+  <!-- Block 2: Stats & Cinder-Salt -->
+  <div class="sheet-block">
+    <p class="sheet-block-title">Capabilities &amp; Cinder-Salt</p>
+    <div class="sheet-stats-grid">
+      <div class="sheet-stat-row"><span>Grit</span><span class="sheet-stat-pips">_gritPips</span></div>
+      <div class="sheet-stat-row"><span>Insight</span><span class="sheet-stat-pips">_insightPips</span></div>
+      <div class="sheet-stat-row"><span>Guile</span><span class="sheet-stat-pips">_guilePips</span></div>
+      <div class="sheet-stat-row"><span>Resolve</span><span class="sheet-stat-pips">_resolvePips</span></div>
+    </div>
+    <div class="sheet-salt-row">
+      <span>Cinder-Salt Vials</span>
+      <span class="sheet-salt-val">$cinderSalt / 5</span>
+    </div>
+  </div>
+
+  <!-- Block 3: Factions -->
+  <div class="sheet-block">
+    <p class="sheet-block-title">Faction Standing</p>
+    <div class="sheet-factions">
+      <div class="sheet-faction-row"><span>Lamplighters' Guild</span><span class="faction-tier">_guildTier</span></div>
+      <div class="sheet-faction-row"><span>Silt-Breakers</span><span class="faction-tier">_siltTier</span></div>
+      <div class="sheet-faction-row"><span>Quiet Congregation</span><span class="faction-tier">_congTier</span></div>
+    </div>
+  </div>
+
+  <!-- Block 4: Satchel & Contacts -->
+  <div class="sheet-block">
+    <details class="sheet-details">
+      <summary>Key Items &amp; Clues ($items.length)</summary>
+      <div class="sheet-item-list">
+        <<for _i = 0; _i < $items.length; _i++>>
+          <<set _itemId = $items[_i]>>
+          <<set _itemDef = setup.ITEMS[_itemId] || { name: _itemId, note: "" }>>
+          <div class="sheet-item-card">
+            <div class="sheet-item-name">_itemDef.name</div>
+            <<if _itemDef.note>><div class="sheet-item-note">_itemDef.note</div><</if>>
+          </div>
+        <</for>>
+      </div>
+    </details>
+
+    <details class="sheet-details">
+      <summary>Known Contacts</summary>
+      <div class="sheet-npc-list">
+        <<set _metCount = 0>>
+        <<for _npcId, _npcState range $npcs>>
+          <<if _npcState.met>>
+            <<set _metCount = _metCount + 1>>
+            <<set _npcMeta = setup.NPCS[_npcId]>>
+            <div class="sheet-npc-card">
+              <img class="sheet-npc-avatar art-img" @src="_npcMeta.portrait" @alt="_npcMeta.name" @data-lightbox-src="_npcMeta.portrait" @data-lightbox-caption="_npcMeta.name" />
+              <div class="sheet-npc-info">
+                <div>
+                  <span class="sheet-npc-name">_npcMeta.name</span>
+                  <span class="sheet-npc-faction">_npcMeta.faction</span>
+                </div>
+                <div class="sheet-npc-note">_npcState.note</div>
+              </div>
+            </div>
+          <</if>>
+        <</for>>
+        <<if _metCount === 0>>
+          <div class="sheet-item-note">No contacts recorded yet.</div>
+        <</if>>
+      </div>
+    </details>
+
+    <details class="sheet-details">
+      <summary>Companions &amp; Loadouts (_rosterRows.length)</summary>
+      <div class="sheet-item-list">
+        <<print setup.battle.renderSheetRosterHtml(State.variables)>>
+      </div>
+    </details>
+  </div>
+
+  <!-- Block 5: Audio Controls -->
+  <div class="sheet-block sheet-audio-block">
+    <div class="sheet-audio-row">
+      <label class="sheet-block-title sheet-audio-label" for="ashmere-audio-vol">Soundscape</label>
+      <span class="sheet-audio-val" data-audio-volume-label="true">_audioUi.volumeLabel</span>
+    </div>
+    <input id="ashmere-audio-vol" class="sheet-audio-slider" type="range" min="0" max="100" step="5" @value="_audioUi.volumePct" data-audio-volume="true" aria-label="Master audio volume" />
+  </div>
+</div>
+
+:: HudBottom [nobr]
+<<set _inCombat = !!($combat && $combat.active)>>
+<div class="hud-bottom-inner">
+  <<if _inCombat>>
+    <span class="hud-btn-wrap is-disabled" id="btn-undo-wrap">
+      <button type="button" disabled aria-label="Locked during combat">&#128274; Undo</button>
+    </span>
+  <<elseif State.activeIndex > 0>>
+    <span class="hud-btn-wrap" id="btn-undo-wrap">
+      <<button "&#8617; Undo">><<run Engine.backward()>><</button>>
+    </span>
+  <<else>>
+    <span class="hud-btn-wrap is-disabled" id="btn-undo-wrap">
+      <button type="button" disabled aria-label="Undo unavailable">&#8617; Undo</button>
+    </span>
+  <</if>>
+
+  <<if !_inCombat && State.activeIndex < State.length - 1>>
+    <span class="hud-btn-wrap" id="btn-redo-wrap">
+      <<button "Redo &#8618;">><<run Engine.forward()>><</button>>
+    </span>
+  <</if>>
+
+  <<if _inCombat>>
+    <span class="hud-btn-wrap is-disabled" id="btn-map-wrap">
+      <button type="button" disabled aria-label="Map unavailable during combat">&#9678; Map</button>
+    </span>
+  <<else>>
+    <span class="hud-btn-wrap" id="btn-map-wrap">
+      <<button "&#9678; Map">><<run setup.openMapDialog()>><</button>>
+    </span>
+  <</if>>
+
+  <span class="hud-btn-wrap" id="btn-saves-wrap">
+    <<button "&#9733; Saves">><<run UI.saves()>><</button>>
+  </span>
+</div>
+
+:: RegionMap [nobr]
+<div class="map-card">
+  <<print setup.buildRegionMapSvg()>>
+  <<print setup.renderMapFooterHtml()>>
+</div>

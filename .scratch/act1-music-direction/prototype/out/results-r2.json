@@ -1,0 +1,50 @@
+[
+  {
+    "id": "r2-01-lantern-square-bed",
+    "title": "R2: Lantern Square \u2014 Beatless Evolving Dark Ambient Bed (D Dorian)",
+    "lane": "Evolving Ambient Texture + Expressive Sparse Muted Violin",
+    "checks": [
+      "Feels like moody, evolving ambient (Eno-like shifting textures), NOT synth-pop",
+      "Completely beatless \u2014 zero drums, zero pop groove, zero basic lead synth",
+      "Genuine melodic/timbral movement & organic warmth",
+      "Zero vocal/lyric leakage (verify both audio and output_text)"
+    ],
+    "prompt": "Beatless generative dark ambient soundscape with slowly evolving tape-loop textures, warm drifting harmonic clouds, subtle analog tape warmth and pitch drift, and shifting timbral overtones, woven with sparse, expressive solo acoustic instruments drifting through the haze. Acoustic space: warm, moody damp stone-and-timber room with lush natural decay and soft high-frequency roll-off. In D Dorian, quiet contemplative mood (pp to p). Warm amber-toned evolving ambient textures and slow-breathing low cello-register drones that gently morph in timbre and filter color over time, with a sparse, mournful solo muted violin drifting in and out of the mist with slow, expressive, unhurried bowed phrases and open fifths. Organic, meditative, continuously evolving atmosphere with gentle swelling and receding movement, never static and never building into a beat or climax. Completely beatless, free time, unmeasured rubato. No drums, no percussion, no beat, no rhythmic pulse, no pop structure, no synth-pop, no EDM, no arpeggios, no folk music, no acoustic guitar, no epic orchestral brass. Instrumental only, no vocals, no singing, no lyrics, no spoken words.",
+    "model": "lyria-3-clip-preview",
+    "rel_audio": "out/r2-01-lantern-square-bed.mp3",
+    "output_text": "<instrumental>",
+    "error": null
+  },
+  {
+    "id": "r2-02-maren-audit-cue",
+    "title": "R2: Maren Voss / Guild Audit \u2014 Beatless Moody Brass Ambient (D minor)",
+    "lane": "Evolving Dark Ambient + Lonely Muted French Horn",
+    "checks": [
+      "Zero beat / zero pop groove (completely fixed from Round 1)",
+      "Solo muted horn feels lonely, expressive, and chamber-scale (not basic synth or epic brass)",
+      "Rich evolving ambient texture underneath with real timbral movement",
+      "Zero vocal/lyric leakage"
+    ],
+    "prompt": "Beatless generative dark ambient soundscape with slowly evolving tape-loop textures, warm drifting harmonic clouds, subtle analog tape warmth and pitch drift, and shifting timbral overtones, woven with sparse, expressive solo acoustic instruments drifting through the haze. Acoustic space: warm, moody damp stone-and-timber room with lush natural decay and soft high-frequency roll-off. In D minor gently warming toward D Dorian, restrained introspective mood (p to mf). Dark, slowly shifting low-pass tape-loop drones and muted felt-piano harmonic shadows drifting in free time, paired with a lonely, deeply expressive solo muted French horn playing sparse, unhurried, guarded melodic phrases with long breathing pauses and soft natural room decay. Moody, restrained, slowly evolving chamber ambient \u2014 never rhythmic, never pop, never epic or bombastic. Completely beatless, free time, unmeasured rubato. No drums, no percussion, no beat, no rhythmic pulse, no pop structure, no synth-pop, no EDM, no arpeggios, no folk music, no acoustic guitar, no epic orchestral brass. Instrumental only, no vocals, no singing, no lyrics, no spoken words.",
+    "model": "lyria-3-clip-preview",
+    "rel_audio": "out/r2-02-maren-audit-cue.mp3",
+    "output_text": "<instrumental>",
+    "error": null
+  },
+  {
+    "id": "r2-03-vane-stillness-cue",
+    "title": "R2: Julian Vane / Stillness \u2014 Cavernous Ambient + Submerged Choral Wash",
+    "lane": "Vast Stone Cathedral Reverb + Hollow Bass Clarinet + Distant Ghostly Choir",
+    "checks": [
+      "Choral wash is truly distant, wet, and submerged (NOT dry/upfront like Round 1)",
+      "Zero intelligible lyrics or solo lead voice",
+      "Audibly vast/cavernous space contrasting with R2-01 and R2-02",
+      "Haunting, evolving, beatless Stillness atmosphere"
+    ],
+    "prompt": "Beatless generative dark ambient soundscape with slowly evolving tape-loop textures, warm drifting harmonic clouds, subtle analog tape warmth and pitch drift, and shifting timbral overtones, woven with sparse, expressive solo acoustic instruments drifting through the haze. Acoustic space: vast, distant cavernous stone cathedral reverberation with long ghostly decay tails, everything wet and recessed in the far distance. In D minor with subtle Phrygian tension, hushed uncanny stillness (pp to p). Deep, slowly morphing detuned sub-bass cistern drones and cold, shimmering tape-echo overtones drifting through vast stone reverberation, with a hollow solo bass clarinet emerging briefly from the mist in slow, haunting, unresolved melodic fragments before dissolving back into reverb tails. An extremely distant, heavily reverbed ghostly wordless choral wash buried deep in the background haze like a misty cathedral resonance \u2014 very quiet, wet, and far away, never upfront, never dry, no solo singer, no lead vocal, no lyrics, no intelligible words. Completely beatless, free time, no drums, no percussion, no beat, no rhythmic pulse, no synth-pop, no folk music.",
+    "model": "lyria-3-clip-preview",
+    "rel_audio": "out/r2-03-vane-stillness-cue.mp3",
+    "output_text": "[0.0:30.0] (Aah...)",
+    "error": null
+  }
+]

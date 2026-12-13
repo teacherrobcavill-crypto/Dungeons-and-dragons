@@ -1,0 +1,71 @@
+:: Act1_Audit_Start [nobr]
+<<set $inScene = true>>
+<<set $npcs["maren-voss"].met = true>>
+<p class="passage-kicker">Act I &middot; The High Terrace</p>
+<h1>The Warden-Clerk</h1>
+<<npcChip "maren-voss">>
+<p class="has-dropcap">She reads the whole writ, seal to signature, before she looks at you. "Maren Voss. Warden-Clerk." Ink stains both cuffs; a brass tally-pin holds her hair back like a bolt. "<<= $pronouns.honorific>> $name. The Regency's very prompt this year."</p>
+<p>The Great Lantern ledger lies open between you: fuel in, fuel burned, ward by ward, in a clerk's hand so neat it looks engraved. "Everything you need is here. Certify it, take the barge back before the fog closes, and write that Ashmere is in good order." She sets a pen beside the book with a small, deliberate click. "It would save us both a winter."</p>
+<p>You notice she hasn't offered you a chair. You also notice the last three months are in fresher ink than the rest.</p>
+<div class="choices">
+  <a data-passage="Act1_Audit_Weights"><span>Cross-check the fuel weights against the barge manifests <<checkTag "insight" 3 "archivist">></span></a>
+  <a data-passage="Act1_Audit_Press"><span>Ask her why Greaves never signed it <<checkTag "guile" 3 "fixer">></span></a>
+</div>
+
+:: Act1_Audit_Weights [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 3, "archivist")>>
+<<set _pass = _chk.pass>>
+<<if !_pass>><<run setup.domain.adjustNpcTrust(State.variables, "maren-voss", -1)>><</if>>
+<p class="passage-kicker">Act I &middot; The High Terrace</p>
+<h1>Columns That Lie Neatly</h1>
+<<if _pass>>
+  <p class="has-dropcap">You ask for the manifests, and to her credit she fetches them without a sigh. Then you sit on the floor, since no one has offered you a chair, and run two columns side by side with your finger.</p>
+  <p>It takes twenty minutes. The barges brought in less cinder-salt than the Lantern burned, every week for three months, and the difference has been balanced with a line labelled <em>Refinery yield, supplementary</em>. Supplementary from where? The sluice beds are logged as exhausted in the same hand, on the facing page.</p>
+  <p>Maren watches you find it. She doesn't move to stop you. If anything, her shoulders come down half an inch, like someone setting down a heavy box.</p>
+  <div class="callout-box is-success">The figures don't balance, and you've found exactly where they were fudged.</div>
+<<else>>
+  <p class="has-dropcap">The manifests are in four different hands, two of them illiterate, and the fuel weights switch between imperial stone and Guild pounds without warning. You lose an hour. Maren goes back to her work and pointedly does not help.</p>
+  <p>In the end you find it more by stubbornness than skill: a line labelled <em>Refinery yield, supplementary</em> filling the gap every week for three months. You still couldn't say where it comes from.</p>
+  <p>"Finished?" Maren asks, in the tone of someone who would like the lamp oil back.</p>
+  <div class="callout-box is-fail">You found the gap the slow way. Maren's patience with you has thinned.</div>
+<</if>>
+<div class="choices">
+  [[Ask what happened to Greaves's signature|Act1_Audit_Signature]]
+</div>
+
+:: Act1_Audit_Press [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "guile", 3, "fixer")>>
+<<set _pass = _chk.pass>>
+<<run setup.domain.adjustNpcTrust(State.variables, "maren-voss", _pass ? 1 : -1)>>
+<p class="passage-kicker">Act I &middot; The High Terrace</p>
+<h1>The Empty Line</h1>
+<<if _pass>>
+  <p class="has-dropcap">You don't ask it like an accusation. You ask it the way you'd ask a colleague why the night shift keeps leaving the stove on: tired, a bit sympathetic, already half on her side.</p>
+  <p>It works better than it should. "Because he could add," Maren says, and then looks as though she would like those words back. She turns three months forward and taps a column. <em>Refinery yield, supplementary.</em> "The barges don't bring enough. The sluice beds are dry. And yet the Lantern burns." A pause. "Don't ask me where it comes from. Ask the man who makes it."</p>
+  <div class="callout-box is-success">Maren pointed you straight at the false entry, and toward Corvin Hale.</div>
+<<else>>
+  <p class="has-dropcap">You lean on it too hard. Maren's face closes like a ledger. "Surveyor Greaves," she says, "kept irregular hours and an irregular mind. I'm not responsible for what he did or didn't sign."</p>
+  <p>But she's a clerk, and your writ is a writ, and she can't refuse a direct request for the record. She turns the book toward you with two fingers, as though it were faintly damp. A line labelled <em>Refinery yield, supplementary</em> fills the shortfall every week for three months. She lets you find it yourself.</p>
+  <div class="callout-box is-fail">You found the false entry, but Maren won't be confiding in you soon.</div>
+<</if>>
+<div class="choices">
+  [[Turn to the last page|Act1_Audit_Signature]]
+</div>
+
+:: Act1_Audit_Signature [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act1_lead_audit = true>>
+<<run setup.domain.gainItem(State.variables, "ledger-extract")>>
+<<run setup.domain.setNpcNote(State.variables, "maren-voss", "Warden-Clerk. Showed you the falsified fuel weights; wants you gone before winter.")>>
+<p class="passage-kicker">Act I &middot; The High Terrace</p>
+<h1>Unsigned</h1>
+<p class="has-dropcap">At the bottom of last quarter's accounts is a certification block, the same one waiting for you. <em>Examined and found in good order by the Regency Surveyor.</em> Beneath it, a signature line. Greaves didn't sign. He didn't scratch it out either. He just left it there, blank and patient, like a held-open door.</p>
+<p>"He sat in that chair you weren't offered," Maren says quietly, "for four nights. Then he went to the Watchtower, and then he was gone." She picks up the pen she set out for you, looks at it, and puts it back in its tray. "Copy what you need. I'll stamp it. It's a true copy of a false book; that's not my problem."</p>
+<p>She stamps it with more force than strictly necessary. You fold the copy into your satchel beside the writ, where it weighs nothing and yet seems to drag.</p>
+<div class="callout-box is-success">Key item gained: <strong>Ledger Extract</strong>.</div>
+<div class="choices">
+  [[Step back out onto the Terrace|Hub_HighTerrace]]
+  [[Head down to Lantern Square|Hub_LanternSquare]]
+</div>

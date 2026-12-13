@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "weathers": {
+    "darkness": {
+      "id": "darkness",
+      "name": "Call Darkness",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "healingMod": -0.5,
+      "description": "All units are Blinded (-10% Accuracy) and receive -50% healing. Empowers Darkness finishers."
+    },
+    "sandstorm": {
+      "id": "sandstorm",
+      "name": "Sandstorm",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "flatDamageReduction": true,
+      "description": "Reduces incoming damage per hit by a flat amount and lowers Accuracy by 10% (ignored by Elementals)."
+    },
+    "scorched_earth": {
+      "id": "scorched_earth",
+      "name": "Scorched Earth",
+      "duration": 9,
+      "endOfRoundDamage": { "family": "dragonkin", "base": 8 },
+      "countsAsStatus": "burning",
+      "description": "Deals Dragonkin damage to active units each round; all units count as Burning (nullified on Elementals)."
+    },
+    "cleansing_rain": {
+      "id": "cleansing_rain",
+      "name": "Cleansing Rain",
+      "duration": 9,
+      "shortenHostileDotsBy": 1,
+      "familyDamageBonus": { "aquatic": 0.25 },
+      "description": "Shortens hostile DoT durations by 1 round and boosts Aquatic abilities by +25%."
+    },
+    "arcane_winds": {
+      "id": "arcane_winds",
+      "name": "Arcane Storm",
+      "duration": 9,
+      "preventStunAndRoot": true,
+      "description": "Units cannot be stunned or rooted while Arcane Storm rages."
+    }
+  },
+  "statuses": {
+    "stunned": {
+      "id": "stunned",
+      "name": "Stunned",
+      "kind": "debuff",
+      "preventsAbilities": true,
+      "description": "Cannot use abilities this round. Recovering grants 2 rounds of Stun Immunity."
+    },
+    "stun_immune": {
+      "id": "stun_immune",
+      "name": "Resilient",
+      "kind": "buff",
+      "immuneToStun": true,
+      "description": "Immune to Stun effects."
+    },
+    "bleeding": {
+      "id": "bleeding",
+      "name": "Bleeding",
+      "kind": "dot",
+      "description": "Takes periodic Beast damage at the end of each round."
+    },
+    "burning": {
+      "id": "burning",
+      "name": "Burning",
+      "kind": "dot",
+      "description": "Takes periodic Elemental damage at the end of each round."
+    },
+    "regenerating": {
+      "id": "regenerating",
+      "name": "Regenerating",
+      "kind": "hot",
+      "description": "Restores health at the end of each round."
+    },
+    "howl_amp": {
+      "id": "howl_amp",
+      "name": "Shattered Guard",
+      "kind": "debuff",
+      "damageTakenMult": 2.0,
+      "description": "Takes 2x damage from all attacks."
+    },
+    "deflecting": {
+      "id": "deflecting",
+      "name": "Deflecting",
+      "kind": "buff",
+      "avoidsAllAttacks": true,
+      "description": "Avoids all incoming attacks for this round."
+    },
+    "undead_immortal": {
+      "id": "undead_immortal",
+      "name": "Damned",
+      "kind": "buff",
+      "immortal": true,
+      "description": "Cannot die until the end of the round, when it collapses."
+    },
+    "braced": {
+      "id": "braced",
+      "name": "Braced",
+      "kind": "buff",
+      "damageTakenMult": 0.5,
+      "description": "Reduces incoming attack damage by 50% on the swap-in round."
+    },
+    "tidal_salve": {
+      "id": "tidal_salve",
+      "name": "Tidal Salve",
+      "kind": "hot",
+      "description": "Restores 18% max HP at the end of each round, even while on the backline."
+    }
+  },
+  "abilities": {
+    "strike": {
+      "id": "strike",
+      "name": "Strike",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "A disciplined strike dealing Humanoid damage."
+    },
+    "breath": {
+      "id": "breath",
+      "name": "Dragon Breath",
+      "family": "dragonkin",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Breathes searing energy dealing Dragonkin damage."
+    },
+    "arcane_bolt": {
+      "id": "arcane_bolt",
+      "name": "Arcane Bolt",
+      "family": "magic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Launches a focused bolt of Magic damage."
+    },
+    "pecking_strike": {
+      "id": "pecking_strike",
+      "name": "Swoop Strike",
+      "family": "flying",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Dives at the target for Flying damage."
+    },
+    "water_jet": {
+      "id": "water_jet",
+      "name": "Brine Jet",
+      "family": "aquatic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Blasts the target with pressurized Aquatic damage."
+    },
+    "ember_lash": {
+      "id": "ember_lash",
+      "name": "Ember Lash",
+      "family": "elemental",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Whips the target with Elemental flame."
+    },
+    "zap": {
+      "id": "zap",
+      "name": "Arc Zap",
+      "family": "mechanical",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Discharges a jolt of Mechanical damage."
+    },
+    "bite": {
+      "id": "bite",
+      "name": "Savage Bite",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Lunges forward with a vicious Beast attack."
+    },
+    "scratch": {
+      "id": "scratch",
+      "name": "Gnaw",
+      "family": "critter",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Scratches and gnaws the target for Critter damage."
+    },
+    "shadow_slash": {
+      "id": "shadow_slash",
+      "name": "Grave Slash",
+      "family": "undead",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "damage", "base": 20 }],
+      "description": "Carves through the target for Undead damage."
+    },
+    "darkness": {
+      "id": "darkness",
+      "name": "Call Darkness",
+      "family": "undead",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        { "kind": "damage", "base": 25 },
+        { "kind": "setWeather", "weatherId": "darkness", "duration": 5 }
+      ],
+      "description": "Deals Undead damage and shrouds the field in Darkness for 5 rounds (-10% Accuracy, -50% Healing)."
+    },
+    "sandstorm": {
+      "id": "sandstorm",
+      "name": "Sandstorm",
+      "family": "flying",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        { "kind": "damage", "base": 25 },
+        { "kind": "setWeather", "weatherId": "sandstorm", "duration": 5 }
+      ],
+      "description": "Deals Flying damage and summons Sandstorm for 5 rounds (flat damage reduction, -10% Accuracy)."
+    },
+    "scorched_earth": {
+      "id": "scorched_earth",
+      "name": "Scorched Earth",
+      "family": "dragonkin",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        { "kind": "damage", "base": 20 },
+        { "kind": "setWeather", "weatherId": "scorched_earth", "duration": 9 }
+      ],
+      "description": "Deals Dragonkin damage and ignites Scorched Earth for 9 rounds (all units count as Burning)."
+    },
+    "cleansing_rain": {
+      "id": "cleansing_rain",
+      "name": "Cleansing Rain",
+      "family": "aquatic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        { "kind": "damage", "base": 15 },
+        { "kind": "setWeather", "weatherId": "cleansing_rain", "duration": 9 }
+      ],
+      "description": "Deals Aquatic damage and summons Cleansing Rain for 9 rounds (+25% Aquatic damage, shortens DoTs)."
+    },
+    "arcane_winds": {
+      "id": "arcane_winds",
+      "name": "Arcane Storm",
+      "family": "magic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        { "kind": "damage", "base": 20 },
+        { "kind": "setWeather", "weatherId": "arcane_winds", "duration": 9 }
+      ],
+      "description": "Deals Magic damage and conjures Arcane Storm for 9 rounds (prevents Stuns and Roots)."
+    },
+    "flurry": {
+      "id": "flurry",
+      "name": "Flurry",
+      "family": "critter",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "multiHit", "base": 8, "minHits": 2, "maxHits": 3 }],
+      "description": "Strikes 2–3 times for Critter damage (bypasses Magic 35% cap)."
+    },
+    "rend": {
+      "id": "rend",
+      "name": "Rend",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        { "kind": "damage", "base": 12 },
+        { "kind": "dot", "base": 10, "duration": 3, "statusId": "bleeding" }
+      ],
+      "description": "Deals Beast damage and inflicts Bleeding for 3 rounds."
+    },
+    "immolate": {
+      "id": "immolate",
+      "name": "Immolate",
+      "family": "elemental",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        { "kind": "damage", "base": 10 },
+        { "kind": "dot", "base": 12, "duration": 3, "statusId": "burning" }
+      ],
+      "description": "Deals Elemental damage and sets the target Burning for 3 rounds."
+    },
+    "mend": {
+      "id": "mend",
+      "name": "Field Mend",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [{ "kind": "heal", "base": 30 }],
+      "description": "Restores health to the active unit."
+    },
+    "regenerate": {
+      "id": "regenerate",
+      "name": "Regenerate",
+      "family": "aquatic",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [{ "kind": "hot", "base": 12, "duration": 4, "statusId": "regenerating" }],
+      "description": "Applies Regenerating, healing at the end of each round for 4 rounds."
+    },
+    "deflection": {
+      "id": "deflection",
+      "name": "Deflection",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [{ "kind": "deflect" }],
+      "description": "Priority +1. Avoids all incoming attacks for the current round."
+    },
+    "concuss": {
+      "id": "concuss",
+      "name": "Concuss",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        { "kind": "damage", "base": 15 },
+        { "kind": "applyStatus", "statusId": "stunned", "target": "enemy", "duration": 1 }
+      ],
+      "description": "Deals Humanoid damage and Stuns the target for 1 round."
+    },
+    "howl": {
+      "id": "howl",
+      "name": "Howl",
+      "family": "beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [{ "kind": "applyStatus", "statusId": "howl_amp", "target": "enemy", "duration": 2 }],
+      "description": "Shatters the enemy's guard, causing it to take 2x damage for 2 rounds."
+    },
+    "arcane_surge": {
+      "id": "arcane_surge",
+      "name": "Arcane Surge",
+      "family": "magic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [{ "kind": "ramp", "base": 14, "stepBase": 6, "maxStacks": 3 }],
+      "description": "Deals Magic damage that increases with each consecutive cast (up to 3 stacks)."
+    },
+    "whirlpool": {
+      "id": "whirlpool",
+      "name": "Whirlpool",
+      "family": "aquatic",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [{ "kind": "delayedHit", "base": 38, "delayRounds": 2 }],
+      "description": "Summons a whirlpool that erupts in 2 rounds for heavy Aquatic damage."
+    },
+    "nocturnal_strike": {
+      "id": "nocturnal_strike",
+      "name": "Nocturnal Strike",
+      "family": "flying",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 50,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 25,
+          "bonusBase": 25,
+          "requires": { "weather": "darkness" }
+        }
+      ],
+      "description": "50% base Accuracy (always hits in Darkness). Deals double damage when Darkness is active."
+    },
+    "conflagrate": {
+      "id": "conflagrate",
+      "name": "Conflagrate",
+      "family": "elemental",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 24,
+          "bonusBase": 24,
+          "requires": { "targetStatus": "burning" }
+        }
+      ],
+      "description": "Deals Elemental damage, dealing double damage if the target is Burning."
+    },
+    "field_draught": {
+      "id": "field_draught",
+      "name": "Field Draught",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [{ "kind": "heal", "base": 35, "healPct": 0.35 }],
+      "description": "Universal self-heal. Restores 35% of the active companion's max HP (3-turn cooldown per companion)."
+    },
+    "tidal_salve": {
+      "id": "tidal_salve",
+      "name": "Tidal Salve",
+      "family": "aquatic",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "targetAlly": true,
+      "effects": [{ "kind": "hot", "base": 16, "healPct": 0.18, "duration": 3, "statusId": "tidal_salve" }],
+      "description": "Coats any living companion (active or benched) in restorative brine, healing 18% max HP per round for 3 rounds."
+    },
+    "apotheca_poultice": {
+      "id": "apotheca_poultice",
+      "name": "Apotheca Poultice",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "targetAlly": true,
+      "effects": [
+        { "kind": "heal", "base": 28, "healPct": 0.28 },
+        { "kind": "cleanse", "count": 1 }
+      ],
+      "description": "Restores 28% max HP to any living companion (active or benched) and clears 1 active debuff or DoT."
+    },
+    "salt_vial": {
+      "id": "salt_vial",
+      "name": "Salt-Vial",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        { "kind": "damage", "base": 14 },
+        { "kind": "dot", "base": 10, "duration": 2, "statusId": "burning" }
+      ],
+      "description": "Hurls an ignited apotheca vial for light Humanoid damage and inflicts Burning for 2 rounds."
+    },
+    "steam_furnace_discharge": {
+      "id": "steam_furnace_discharge",
+      "name": "Steam-Furnace Discharge",
+      "family": "mechanical",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        { "kind": "damage", "base": 38 },
+        { "kind": "dot", "base": 10, "duration": 2, "statusId": "burning" }
+      ],
+      "description": "Unleashes a superheated boiler blast for heavy Mechanical damage and inflicts Burning for 2 rounds."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+dist/
+.publish/
+.DS_Store
+assets/audio/_raw/
+assets/audio/beds/
+assets/audio/cues/
+assets/audio/setpieces/
+assets/audio/stingers/
+battlefield/node_modules/
+__pycache__/
+*.pyc

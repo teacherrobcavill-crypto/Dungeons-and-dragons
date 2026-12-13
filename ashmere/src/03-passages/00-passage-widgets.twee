@@ -1,0 +1,35 @@
+:: PassageWidgets [widget nobr]
+/* Prose-side helpers (no state mutation). */
+
+/* <<checkTag "grit" 3 "ex-warden">> — Calling lens if it matches, else deterministic stat cue. */
+<<widget "checkTag">>
+  <<set _ctRes = setup.domain.evaluateCheck(State.variables, _args[0], _args[1], _args[2] || "")>>
+  <<set _ctCls = "choice-tag" + (_ctRes.uncertain ? " is-uncertain" : "")>>
+  <span @class="_ctCls"><<= _ctRes.label>></span>
+<</widget>>
+
+/* <<hubStorylets "watchtower">> — Renders available Storylets for a district from the canonical catalog. */
+<<widget "hubStorylets">>
+  <<set _hsList = setup.domain.getAvailableStorylets(State.variables, _args[0])>>
+  <<for _hsI = 0; _hsI < _hsList.length; _hsI++>>
+    <<set _hs = _hsList[_hsI]>>
+    <<set _hsTagCls = "choice-tag" + (_hs.isBottleneck ? " is-bottleneck" : "")>>
+    <<set _hsHtml = "<span>" + _hs.choiceText + ' <span class="' + _hsTagCls + '">[' + _hs.tag + "]</span></span>">>
+    <<link _hsHtml _hs.passage>><</link>>
+  <</for>>
+<</widget>>
+
+/* <<ctag "Core Lead">> — plain inline tag. */
+<<widget "ctag">>
+  <span class="choice-tag"><<= "[" + _args[0] + "]">></span>
+<</widget>>
+
+/* <<They>> — capitalised subject pronoun. */
+<<widget "They">>
+  <<= $pronouns.subj.toUpperFirst()>>
+<</widget>>
+
+/* <<vb "are" "is">> — verb agreement with the Surveyor's pronouns. */
+<<widget "vb">>
+  <<= $pronouns.verbPlural ? _args[0] : _args[1]>>
+<</widget>>

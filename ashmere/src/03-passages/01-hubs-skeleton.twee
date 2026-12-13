@@ -1,0 +1,205 @@
+:: Hub_LanternSquare [nobr]
+<<if $act === 2 && setup.domain.getAct2CoreCount(State.variables) >= 2 && !$pillars.P3>><<goto "Act2_P3_Raid">><</if>>
+<<set _first = setup.domain.enterHub(State.variables, "lantern-square")>>
+<<set _coreCount = setup.domain.getAct1CoreCount(State.variables)>>
+<<set _optLeft = setup.domain.getAct1OptionalRemaining(State.variables)>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Central Hub</p>
+<h1>Lantern Square</h1>
+<<districtBanner "lantern-square">>
+<<if $act === 2>>
+  <<include "Act2_HubText_LanternSquare">>
+<<elseif _first>>
+  <p class="has-dropcap">The Great Lantern stands on a mast of riveted iron at the centre of the square, a glass lung the size of a chapel breathing amber light down onto the cobbles. Under it, the dusk market is packing up: eel-sellers, a man mending nets for money, a woman selling cinder-salt by the pinch from behind a Guild-stamped grille, and charging accordingly.</p>
+  <p>The fog stops at the alley mouths like a dog that knows it isn't allowed in. Every street out of here runs downhill into it, except the steps to the High Terrace, which climb up and out. Behind you, The Tallow &amp; Tin's window glows. Nessa is watching you through it, pretending not to.</p>
+  <p>Six districts. One lantern. One missing Surveyor. You may as well start somewhere.</p>
+<<elseif $act === 1 && _coreCount === 3>>
+  <p class="has-dropcap">The market has gone quiet. Down the hill, the breakwater bell is ringing the short, flat rhythm Tamsin warned you about, and the fog at the Docks alley has stopped behaving.</p>
+<<elseif $act === 1 && _coreCount > 0>>
+  <p class="has-dropcap">The Great Lantern hums on. A few faces in the market know yours now, and turn away a beat slower than strangers would.</p>
+<<else>>
+  <p class="has-dropcap">The square smells of tallow, wet stone and eel. Above it all, the Great Lantern hums as though nothing in Ashmere could ever be wrong.</p>
+<</if>>
+<<if $act === 1 && _coreCount === 3 && !$pillars.P2 && _optLeft > 0>>
+  <p><em>There are still threads you haven't pulled. Whatever happens on the water tonight, some of them won't be there tomorrow.</em></p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "lantern-square">>
+  [[Take a room at The Tallow & Tin and rest|Hub_TallowRest]]
+  [[Climb to The High Terrace|Hub_HighTerrace]]
+  [[Walk to The Watchtower|Hub_Watchtower]]
+  [[Walk down to The Silt Docks|Hub_SiltDocks]]
+  [[Walk to The Salt-Refinery|Hub_SaltRefinery]]
+  [[Walk to The Sunken Archive|Hub_SunkenArchive]]
+  [[Walk to The Cloister of Ash|Hub_CloisterOfAsh]]
+  <<if $vaultsUnlocked>>
+    [[Descend to The Drowned Vaults|Act4_DrownedVaults]]
+  <</if>>
+</div>
+
+:: Hub_TallowRest [nobr]
+<<set $inScene = true>>
+<<set _downed = setup.battle.downedCount()>>
+<<run setup.battle.restAll()>>
+<p class="passage-kicker">Lantern Square &middot; The Tallow &amp; Tin</p>
+<h1>A Bed That Doesn't Move</h1>
+<p class="has-dropcap">Nessa puts a bowl of something in front of you without asking what you wanted, which is just as well, because you would have asked for whatever this is. Eel, probably. Barley, certainly. The hearth draws badly and smokes a little, and it is the warmest you have been since the barge.</p>
+<p><<if $flags.recruitedCrow>>The crow takes the curtain rail. <</if>><<if $flags.recruitedHound>>The hound takes the doorway. <</if>><<if $flags.recruitedJack>>The brass lamp-tender trims its own wick by the fire. <</if>><<if $flags.recruitedWisp>>The wisp settles in the hearth-smoke and hums. <</if>>Upstairs, the bed doesn't move with the tide. You sleep like a dropped anchor.</p>
+<<if _downed > 0>><p>Nessa watches you carry the hurt ones in. "Greaves came home like that too, near the end," she says. "Every night a little more of him in bandages." She doesn't look away. "Rest them properly. The fog's patient. You don't have to be."</p><</if>>
+<div class="callout-box is-success">Your companions are fully rested. Any Downed companions are back on their feet.</div>
+<div class="choices">
+  [[Step back out into Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Hub_Watchtower [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "watchtower")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke District</p>
+<h1>The Watchtower</h1>
+<<districtBanner "watchtower">>
+<<if $act === 2>>
+  <<include "Act2_HubText_Watchtower">>
+<<elseif _first>>
+  <p class="has-dropcap">The Watchtower leans out over the estuary on a knuckle of black rock, its iron beacon-cage burning amber at the top of a hundred and some wet steps. Somebody has counted them; the number is chalked on the doorframe and crossed out twice.</p>
+  <p>The garrison is six watchmen and a sergeant, all wearing Guild clasps on Watch coats. Below the tower, pilings march out into the water, and a seawall, older than anything else here, holds back the tide with the weary air of a thing that has been doing it alone for too long.</p>
+  <p>Greaves's lockbox is supposed to be in here. The sergeant looks like a woman who knows exactly where.</p>
+<<elseif $leadsDone.act1_lead_watchtower>>
+  <p class="has-dropcap">Sergeant Brand nods at you from the guardroom door, the way you'd nod at weather you've decided to put up with. The empty shelf where the lockbox sat is already collecting dust.</p>
+<<else>>
+  <p class="has-dropcap">The beacon ticks as it heats. The sergeant is on the steps again, pretending to inspect the rail and actually inspecting you.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "watchtower">>
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Hub_SunkenArchive [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "sunken-archive")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke District</p>
+<h1>The Sunken Archive</h1>
+<<districtBanner "sunken-archive">>
+<<if $act === 2>>
+  <<include "Act2_HubText_SunkenArchive">>
+<<elseif _first>>
+  <p class="has-dropcap">The Archive was the empire's counting-house once, before the empire went under. Half of it still is under: iron walkways run above black cistern water, and the shelves go down into it, ledger after ledger, until the lamp-light gives up.</p>
+  <p>It is very quiet, and the quiet has texture. Every so often the water moves when nothing has touched it. A gaunt man in a faded cassock sits at a reading desk at the end of the main walkway, a silver lens on a chain held up to one milky eye. He doesn't look up. "Mind the third plank," he says. "It's honest, but it isn't strong."</p>
+<<elseif $leadsDone.act1_opt_archive_glyphs>>
+  <p class="has-dropcap">Preceptor Vane is murmuring to the cistern again. When you pass, he stops, as though the water told him to wait until you'd gone.</p>
+<<else>>
+  <p class="has-dropcap">The lamps hang perfectly still over the black water. Somewhere below the walkway, a ledger turns its own page.</p>
+<</if>>
+<<if !$items.includes("sluice-map") && !$leadsDone.act1_opt_archive_glyphs>>
+  <p><em>Vane mentions, to nobody in particular, that Greaves used to bring him papers. He seems to be waiting for someone to bring more.</em></p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "sunken-archive">>
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Hub_SaltRefinery [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "salt-refinery")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke District</p>
+<h1>The Salt-Refinery</h1>
+<<districtBanner "salt-refinery">>
+<<if $act === 2>>
+  <<include "Act2_HubText_SaltRefinery">>
+<<elseif _first>>
+  <p class="has-dropcap">You hear the Refinery before you see it: a deep, steady hiss, like the whole building is trying to keep a secret through its teeth. Then the chimneys come out of the fog, four of them, soot-black, venting amber heat into the grey.</p>
+  <p>Pale ash drifts down over the yard and settles on everything, including the carters, who've stopped noticing. Casks roll in on handcarts through the side gate. Nothing rolls out except sealed crates of finished cinder-salt under Guild guard. The inner doors are iron, and shut, and someone has painted <em>BURNERS ONLY</em> across them in letters the height of a child.</p>
+<<elseif $leadsDone.act1_lead_refinery>>
+  <p class="has-dropcap">The gate-guards watch you with Hale's own expression, which is to say, as though you were a draught. The casks keep coming.</p>
+<<else>>
+  <p class="has-dropcap">The hiss never changes. The ash settles on your coat and you brush it off, and it settles again.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "salt-refinery">>
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Hub_SiltDocks [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "silt-docks")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke District</p>
+<h1>The Silt Docks</h1>
+<<districtBanner "silt-docks">>
+<<if $act === 2>>
+  <<include "Act2_HubText_SiltDocks">>
+<<elseif _first>>
+  <p class="has-dropcap">You came through here off the barge, but it looks different with time to stand still in it. The wharves are slick timber patched with older timber. Iron-hulled barges knock at their moorings. Over it all hangs a single wharf-lantern, rationed down to a sulky orange, and the fog leans on its light like a crowd on a fence.</p>
+  <p>The dockhands work fast and close together, and nobody walks alone past the end of the third pier. Tamsin Rook is up to her knees in a hold, swearing at a hull. She sees you and lifts a hand, which here counts as a parade.</p>
+<<elseif $wards["silt-docks"] === "dark">>
+  <p class="has-dropcap">The wharf-lantern is dead glass. The fog walks the piers freely now, and the dockhands do not.</p>
+<<elseif $leadsDone.act1_opt_docks_union>>
+  <p class="has-dropcap">The patched barge rides a little higher than it did. Tamsin's crew nods to you now. Up on the pilings, Garrick Fenner is not quite watching you.</p>
+<<else>>
+  <p class="has-dropcap">The wharf-lantern sputters and recovers, sputters and recovers. Every time it dips, every head on the dock turns up toward it.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "silt-docks">>
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Hub_CloisterOfAsh [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "cloister-of-ash")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke District</p>
+<h1>The Cloister of Ash</h1>
+<<districtBanner "cloister-of-ash">>
+<<if $act === 2>>
+  <<include "Act2_HubText_CloisterOfAsh">>
+<<elseif _first>>
+  <p class="has-dropcap">The Cloister sits out on a spit of rock where the tide-mist comes in soft and low. It's a squat slate-roofed abbey, unglamorous as a bread oven, with a courtyard full of ash-urns, and on every urn a little clay oil-lamp burning no brighter than a held breath.</p>
+  <p>Each urn has a name scratched on it. Some have two names, and one of them crossed out. Inside, someone is singing very quietly, not well, and not stopping. A sister in a grey shawl crosses the courtyard with a basin, sees you, and says, "You'll be the new one. Wipe your feet, the dead don't like grit."</p>
+<<elseif $leadsDone.act1_opt_cloister_vigil>>
+  <p class="has-dropcap">Sister Olenna lifts her basin to you in greeting. Pell's urn-lamp, the one she lit for what he lost, is still burning.</p>
+<<else>>
+  <p class="has-dropcap">The lamps on the urns burn low and patient. The singing inside hasn't stopped.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "cloister-of-ash">>
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Hub_HighTerrace [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "high-terrace")>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke District</p>
+<h1>The High Terrace</h1>
+<<districtBanner "high-terrace">>
+<<if $act === 2>>
+  <<include "Act2_HubText_HighTerrace">>
+<<elseif _first>>
+  <p class="has-dropcap">Two hundred stone steps take you up out of the fog, and at the top the air is simply dry, as if the weather were something the people up here had paid to have removed. Iron railings. Carriage-lamps. Townhouses with their shutters freshly painted. A boy is sweeping ash off a doorstep that has no ash on it.</p>
+  <p>The Guild Hall sits at the end of the Terrace like a full stop: grey stone, a brass lantern-clasp over the door, and a clerk's window lit late. Through it you can see a woman in a heavy wool coat bent over a ledger the size of a door, dark hair pinned back with a tally-pin, working as though she has been expecting you for weeks and resents the delay.</p>
+<<elseif $leadsDone.act1_lead_audit>>
+  <p class="has-dropcap">Maren Voss's window is lit again. She doesn't look up, but she turns the next page more slowly, which may be the same thing.</p>
+<<else>>
+  <p class="has-dropcap">Up here the fog is something that happens to other people. The Guild Hall clerk's window is lit.</p>
+<</if>>
+<<mapTrigger>>
+<div class="choices">
+  <<hubStorylets "high-terrace">>
+  [[Return to Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act4_DrownedVaults
+<<set $act = 4>>
+<<set $location = "drowned-vaults">>
+<<set $inScene = true>>
+<<plate "plates/act-4-drowned-vaults.webp" "Act IV — The Drowned Vaults">>
+<p class="passage-kicker">Act IV &middot; The Drowned Vaults</p>
+<h1>The Sealed Sluice</h1>
+<p class="has-dropcap">[TODO: Opus Act IV descent prose.]</p>
+<div class="choices">
+  [[Proceed to the Surveyor's Final Ledger|Ending_FinalLedger]]
+</div>
+
+:: Ending_FinalLedger
+<<set $inScene = true>>
+<p class="passage-kicker">Survey Complete</p>
+<h1>The Surveyor's Final Ledger</h1>
+<p>[TODO: Opus spoiler-free Final Ledger recap — Core Ending, Ashmere's Ward toll, Final Faction Standings, Stillness tier, and key Pillar Choices.]</p>
+<div class="choices">
+  [[Begin a New Survey|Title]]
+</div>

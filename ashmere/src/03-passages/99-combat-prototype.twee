@@ -1,0 +1,151 @@
+/* Ashmere 2.5D Pet Battle — Standalone Battle Test Arena (Milestone 6) */
+
+:: ProtoCombat_Launcher [nobr]
+<<set $inScene = false>>
+<<set $combat = null>>
+<<run setup.battleArena.ensureCampaign(State.variables)>>
+<<set _roster = setup.battleArena.getRosterRows(State.variables)>>
+<<set _isHard = !!$campaign.hardMode>>
+<<set _modeLabel = _isHard ? "Hard Mode (Persistent HP)" : "Normal Mode (Auto-Heal)">>
+<<set _modePillCls = "ba-mode-pill" + (_isHard ? " is-hard" : "")>>
+<<set _toggleLabel = _isHard ? "Switch to Normal Mode" : "Switch to Hard Mode">>
+
+<div id="battle-arena-launcher">
+  <span class="ba-badge">2.5D Pet Battle Module &middot; Test Arena</span>
+  <h1>Ashmere Battle Test Arena</h1>
+  <p>Standalone sandbox for verifying the 10-family tactical combat engine, Three.js 2.5D diorama stage, portrait-first HUD, XP progression, and Hard Mode persistence.</p>
+
+  <div class="ba-roster">
+    <div class="ba-roster-head">
+      <span>Compendium Roster (5)</span>
+      <span @class="_modePillCls">_modeLabel</span>
+    </div>
+    <<for _i = 0; _i < _roster.length; _i++>>
+      <<set _u = _roster[_i]>>
+      <<set _rowCls = "ba-roster-row" + (_u.downed ? " is-downed" : "")>>
+      <div @class="_rowCls">
+        <div>
+          <div class="ba-unit-title">_u.name<<if _u.downed>><span class="ba-downed-tag">Downed</span><</if>></div>
+          <div class="ba-unit-meta">_u.family &middot; Lv _u.level (XP _u.xp<<if _u.xpNext > 0>>/_u.xpNext<</if>>)</div>
+        </div>
+        <div class="ba-unit-stats">_u.hp / _u.maxHp HP</div>
+      </div>
+    <</for>>
+  </div>
+
+  <div class="ba-controls-row">
+    <<button _toggleLabel>>
+      <<run setup.battleArena.toggleHardMode(State.variables)>>
+      <<goto "ProtoCombat_Launcher">>
+    <</button>>
+    <<button "Rest Compendium (Heal All)">>
+      <<run setup.battleArena.restAll(State.variables)>>
+      <<goto "ProtoCombat_Launcher">>
+    <</button>>
+  </div>
+
+  <div class="choices">
+    <<button "1. Salt-Refinery Skirmish (3v3 · Wild AI · 180 XP)">>
+      <<set $battleEncounterId = "ashmere:refinery-skirmish">>
+      <<goto "ProtoCombat_Arena">>
+    <</button>>
+
+    <<button "2. Silt Docks Rival Crew (3v3 · Tactical AI · 270 XP)">>
+      <<set $battleEncounterId = "ashmere:dock-rivals">>
+      <<goto "ProtoCombat_Arena">>
+    <</button>>
+
+    <<button "3. Act I Boss: The Hull-Peeler (1v3 · Scripted · 450 XP)">>
+      <<set $battleEncounterId = "ashmere:hull-peeler-boss">>
+      <<goto "ProtoCombat_Arena">>
+    <</button>>
+
+    <<button "Reset Test Compendium to Level 1">>
+      <<run setup.battleArena.resetCampaign(State.variables)>>
+      <<goto "ProtoCombat_Launcher">>
+    <</button>>
+
+    [[Back to Ashmere Title|Title]]
+  </div>
+
+  <details class="ba-code-box">
+    <summary>Campaign Code (Copy / Paste Transfer)</summary>
+    <textarea id="ba-campaign-code" class="ba-code-textarea" placeholder="Click Export to generate a code, or paste an ASHMERE1:... code here to import."></textarea>
+    <div class="ba-code-actions">
+      <button type="button" class="ba-code-btn" data-ba-export="1">Copy / Export Code</button>
+      <button type="button" class="ba-code-btn" data-ba-import="1">Import Code</button>
+    </div>
+    <p id="ba-code-status" class="ba-code-status"></p>
+  </details>
+</div>
+
+:: ProtoCombat_Arena [nobr]
+<<set $inScene = true>>
+<<run setup.battleArena.ensureCampaign(State.variables)>>
+<div id="battle-arena-mount" class="ba-mount"></div>
+
+:: ProtoCombat_Win [nobr orphan-ok]
+<<set $inScene = false>>
+<<set $battleLastOutcome = "victory">>
+<<run setup.battleArena.ensureCampaign(State.variables)>>
+<<set _roster = setup.battleArena.getRosterRows(State.variables)>>
+<<set _isHard = !!$campaign.hardMode>>
+
+<span class="ba-badge">Battle Complete &middot; Victory</span>
+<h1>Encounter Cleared</h1>
+<p>Your squad prevailed. XP, level-ups, and <<if _isHard>>remaining Hard Mode HP<<else>>full Normal Mode recovery<</if>> have been saved to your compendium.</p>
+
+<div class="ba-roster">
+  <div class="ba-roster-head">
+    <span>Post-Battle Compendium</span>
+  </div>
+  <<for _i = 0; _i < _roster.length; _i++>>
+    <<set _u = _roster[_i]>>
+    <<set _rowCls = "ba-roster-row" + (_u.downed ? " is-downed" : "")>>
+    <div @class="_rowCls">
+      <div>
+        <div class="ba-unit-title">_u.name<<if _u.downed>><span class="ba-downed-tag">Downed</span><</if>></div>
+        <div class="ba-unit-meta">_u.family &middot; Lv _u.level (XP _u.xp<<if _u.xpNext > 0>>/_u.xpNext<</if>>)</div>
+      </div>
+      <div class="ba-unit-stats">_u.hp / _u.maxHp HP</div>
+    </div>
+  <</for>>
+</div>
+
+<div class="choices">
+  [[Return to Battle Test Arena|ProtoCombat_Launcher]]
+  [[Back to Ashmere Title|Title]]
+</div>
+
+:: ProtoCombat_Lose [nobr orphan-ok]
+<<set $inScene = false>>
+<<set $battleLastOutcome = "defeat">>
+<<run setup.battleArena.ensureCampaign(State.variables)>>
+<<set _roster = setup.battleArena.getRosterRows(State.variables)>>
+<<set _isHard = !!$campaign.hardMode>>
+
+<span class="ba-badge">Battle Complete &middot; Defeat</span>
+<h1>Squad Forced Back</h1>
+<p>Your squad was driven from the field. <<if _isHard>>In Hard Mode, fallen companions remain Downed until you Rest Compendium (entering with 0 standing units will auto-rally 3 companions at 1 HP).<<else>>In Normal Mode, your companions recover to full HP automatically.<</if>></p>
+
+<div class="ba-roster">
+  <div class="ba-roster-head">
+    <span>Post-Battle Compendium</span>
+  </div>
+  <<for _i = 0; _i < _roster.length; _i++>>
+    <<set _u = _roster[_i]>>
+    <<set _rowCls = "ba-roster-row" + (_u.downed ? " is-downed" : "")>>
+    <div @class="_rowCls">
+      <div>
+        <div class="ba-unit-title">_u.name<<if _u.downed>><span class="ba-downed-tag">Downed</span><</if>></div>
+        <div class="ba-unit-meta">_u.family &middot; Lv _u.level (XP _u.xp<<if _u.xpNext > 0>>/_u.xpNext<</if>>)</div>
+      </div>
+      <div class="ba-unit-stats">_u.hp / _u.maxHp HP</div>
+    </div>
+  <</for>>
+</div>
+
+<div class="choices">
+  [[Return to Battle Test Arena|ProtoCombat_Launcher]]
+  [[Back to Ashmere Title|Title]]
+</div>

@@ -1,0 +1,8 @@
+:: StoryInterface
+<div id="app-shell">
+  <header id="hud-top" data-passage="HudTop" aria-label="Surveyor status"></header>
+  <main id="reader-main">
+    <div id="passages" role="main"></div>
+  </main>
+  <nav id="hud-bottom" data-passage="HudBottom" aria-label="Story controls"></nav>
+</div>

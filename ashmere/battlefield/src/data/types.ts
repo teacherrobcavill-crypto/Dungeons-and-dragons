@@ -1,0 +1,229 @@
+/**
+ * Ashmere 2.5D Pet Battle Combat Module — Data Pack Types
+ *
+ * Mirrors the schema validated by `battlefield/scripts/validate-data.mjs`
+ * for `assets/data/core.json` and `assets/data/<bookId>.json`.
+ */
+
+export const CANONICAL_FAMILY_IDS = [
+  "humanoid",
+  "mechanical",
+  "undead",
+  "magic",
+  "aquatic",
+  "elemental",
+  "beast",
+  "critter",
+  "flying",
+  "dragonkin"
+] as const;
+
+export type FamilyId = (typeof CANONICAL_FAMILY_IDS)[number];
+
+export const CANONICAL_FAMILY_NAMES: Readonly<Record<FamilyId, string>> = {
+  humanoid: "Humanoid",
+  mechanical: "Mechanical",
+  undead: "Undead",
+  magic: "Magic",
+  aquatic: "Aquatic",
+  elemental: "Elemental",
+  beast: "Beast",
+  critter: "Critter",
+  flying: "Flying",
+  dragonkin: "Dragonkin"
+};
+
+export type AbilityStyle = "melee" | "spell" | "buff";
+export type StatusKind = "buff" | "debuff" | "dot" | "hot";
+export type AiProfile = "wild" | "tactical" | "scripted";
+export type EffectTarget = "self" | "enemy";
+
+export interface WeatherEndOfRoundDamage {
+  family: FamilyId;
+  base: number;
+}
+
+export interface WeatherDef {
+  id: string;
+  name: string;
+  duration: number;
+  description: string;
+  accuracyMod?: number;
+  healingMod?: number;
+  flatDamageReduction?: boolean;
+  endOfRoundDamage?: WeatherEndOfRoundDamage;
+  countsAsStatus?: string;
+  shortenHostileDotsBy?: number;
+  familyDamageBonus?: Partial<Record<FamilyId, number>>;
+  preventStunAndRoot?: boolean;
+}
+
+export interface StatusDef {
+  id: string;
+  name: string;
+  kind: StatusKind;
+  description: string;
+  preventsAbilities?: boolean;
+  immuneToStun?: boolean;
+  damageTakenMult?: number;
+  avoidsAllAttacks?: boolean;
+  immortal?: boolean;
+}
+
+export type AbilityEffect =
+  | { kind: "damage"; base: number }
+  | { kind: "heal"; base: number; healPct?: number }
+  | { kind: "multiHit"; base: number; minHits: number; maxHits: number }
+  | { kind: "dot"; base: number; duration: number; statusId: string }
+  | { kind: "hot"; base: number; duration: number; statusId: string; healPct?: number }
+  | { kind: "deflect" }
+  | { kind: "setWeather"; weatherId: string; duration: number }
+  | { kind: "applyStatus"; statusId: string; target: EffectTarget; duration: number }
+  | { kind: "ramp"; base: number; stepBase: number; maxStacks: number }
+  | { kind: "delayedHit"; base: number; delayRounds: number }
+  | { kind: "cleanse"; count: number }
+  | {
+      kind: "conditionalBonus";
+      base: number;
+      bonusBase: number;
+      requires: {
+        weather?: string;
+        targetStatus?: string;
+      };
+    };
+
+export interface AbilityDef {
+  id: string;
+  name: string;
+  family: FamilyId;
+  style: AbilityStyle;
+  priority: number;
+  accuracy: number;
+  cooldown: number;
+  targetAlly?: boolean;
+  isBossOnly?: boolean;
+  effects: AbilityEffect[];
+  description: string;
+}
+
+export interface CoreData {
+  schemaVersion: 1;
+  weathers: Record<string, WeatherDef>;
+  statuses: Record<string, StatusDef>;
+  abilities: Record<string, AbilityDef>;
+}
+
+export interface BaseStats {
+  hp: number;
+  power: number;
+  speed: number;
+}
+
+export interface ArenaDef {
+  id: string;
+  name: string;
+  backdrop: string;
+}
+
+export interface AbilityPoolEntry {
+  id: string;
+  unlockLevel: number;
+}
+
+export interface TrinketDef {
+  id: string;
+  name: string;
+  shortEffect: string;
+  description: string;
+}
+
+export interface UnitDef {
+  id: string;
+  name: string;
+  family: FamilyId;
+  baseStats: BaseStats;
+  hpMultiplier?: number;
+  abilities: [string, string, string];
+  abilityPool?: AbilityPoolEntry[];
+  isBoss?: boolean;
+  sprite?: string;
+  scale?: number;
+}
+
+export interface ScriptCondition {
+  turn?: number;
+  turnMod?: number;
+  remainder?: number;
+  hpBelowPct?: number;
+  once?: boolean;
+  weather?: string;
+  weatherNot?: string;
+}
+
+export type ScriptAction =
+  | { type: "ABILITY"; abilityId: string }
+  | { type: "TELEGRAPH"; abilityId: string; label?: string }
+  | { type: "SWAP"; targetIndex?: number }
+  | { type: "PASS" };
+
+export interface ScriptRule {
+  when: ScriptCondition;
+  action: ScriptAction;
+}
+
+export interface BossPhaseDef {
+  id: string;
+  hpBelowPct: number;
+  banner: string;
+  purgeDebuffs?: boolean;
+  ensureWeather?: string;
+  script?: ScriptRule[];
+}
+
+export interface EncounterEnemyDef {
+  unitId: string;
+  level: number;
+  rank: number;
+  aiProfile?: AiProfile;
+  script?: ScriptRule[];
+  phases?: BossPhaseDef[];
+}
+
+export interface EncounterDef {
+  id: string;
+  title: string;
+  arenaId: string;
+  aiProfile: AiProfile;
+  xpReward: number;
+  isBoss?: boolean;
+  bossDamageReduction?: number;
+  enemies: EncounterEnemyDef[];
+}
+
+export interface BookData {
+  schemaVersion: 1;
+  bookId: string;
+  title: string;
+  levelCap?: number;
+  weatherDisplayNames?: Record<string, string>;
+  familyDisplayNames?: Partial<Record<FamilyId, string>>;
+  trinkets?: Record<string, TrinketDef>;
+  arenas: Record<string, ArenaDef>;
+  units: Record<string, UnitDef>;
+  encounters: Record<string, EncounterDef>;
+}
+
+export interface ContentPack {
+  readonly core: CoreData;
+  readonly book: BookData;
+  getUnit(unitId: string): UnitDef;
+  getAbility(abilityId: string): AbilityDef;
+  getStatus(statusId: string): StatusDef;
+  getWeather(weatherId: string): WeatherDef;
+  getArena(arenaId: string): ArenaDef;
+  getEncounter(encounterId: string): EncounterDef;
+  getTrinket(trinketId: string): TrinketDef | undefined;
+  getLevelCap(): number;
+  getWeatherDisplayName(weatherId: string): string;
+  getFamilyDisplayName(family: FamilyId): string;
+}

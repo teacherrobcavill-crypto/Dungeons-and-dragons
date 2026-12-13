@@ -1,0 +1,261 @@
+/* Ashmere — Pure Soundscape Resolver & Audio HUD View-Model (Pure JS, dual SugarCube + Node)
+ *
+ * Owns:
+ *  - Act I passage spotting table
+ *  - Dynamic narrative pivots (reading Core Stats & Active Lead state from setup.domain)
+ *  - Ward Lantern Status filter/overlay rules (Lit -> Rationed -> Dark)
+ *  - Audio HUD presentation view-model (shared by HudTop and syncUI)
+ */
+(function () {
+  "use strict";
+
+  var SPOTTING = {
+    // 1. Title & Prologue
+    "Title": { bed: null, cue: "setpiece-title-prologue" },
+    "PrologueSetup": { bed: null, cue: "setpiece-title-prologue" },
+    "PrologueBarge": { bed: null, cue: "setpiece-title-prologue" },
+    "Prologue_Crow": { bed: null, cue: "setpiece-title-prologue" },
+    "PrologueArrival": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+
+    // 2. District Hubs (Bed Solo)
+    "Hub_LanternSquare": { bed: "bed-lantern-square", district: "lantern-square", cue: null },
+    "Hub_TallowRest": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+    "Hub_Watchtower": { bed: "bed-watchtower", district: "watchtower", cue: null },
+    "Hub_SunkenArchive": { bed: "bed-sunken-archive", district: "sunken-archive", cue: null },
+    "Hub_SaltRefinery": { bed: "bed-salt-refinery", district: "salt-refinery", cue: null },
+    "Hub_SiltDocks": { bed: "bed-silt-docks", district: "silt-docks", cue: null },
+    "Hub_CloisterOfAsh": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: null },
+    "Hub_HighTerrace": { bed: "bed-high-terrace", district: "high-terrace", cue: null },
+
+    // 3. Core Lead 1: Guild Hall Audit
+    "Act1_Audit_Start": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act1_Audit_Weights": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act1_Audit_Press": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act1_Audit_Signature": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit", stinger: "stinger-clue-discovery" },
+
+    // 4. Core Lead 2: Watchtower Lockbox
+    "Act1_Watch_Start": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act1_Watch_Lean": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act1_Watch_Talk": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act1_Watch_Writ": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act1_Watch_Lockbox": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation", stinger: "stinger-clue-discovery" },
+    "Act1_Watch_Jack": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation", stinger: "stinger-clue-discovery" },
+    // Pivot #2: Hard silence cut + dread stinger
+    "Act1_Watch_Lining": { bed: "bed-watchtower", district: "watchtower", cue: null, hardCutCue: true, stinger: "stinger-dread-reveal" },
+    "Act1_Watch_Knife": { bed: "bed-watchtower", district: "watchtower", cue: null, hardCutCue: true, stinger: "stinger-dread-reveal" },
+
+    // 5. Core Lead 3: Salt-Refinery
+    "Act1_Refinery_Start": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act1_Refinery_Standoff": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act1_Refinery_Carters": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    // Pivot #3: Duck sharply (-10 dB + low-pass) to taut pp sub-bass quiet
+    "Act1_Refinery_Figures": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", cueDuck: "subbass" },
+    "Act1_Refinery_Casks": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-dread-reveal" },
+    "Act1_Refinery_SkirmishLeadIn": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act1_Refinery_Skirmish": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act1_Refinery_SkirmishWon": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-clue-discovery" },
+    "Act1_Refinery_SkirmishLost": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-dread-reveal" },
+
+    // 6. Optional Storylets & Calling Beats
+    "Act1_Docks_Barge": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act1_Docks_Hound": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+    "Act1_Docks_Haul": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act1_Docks_Hull": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act1_Docks_Garrick": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-dread-reveal" },
+    "Act1_Docks_RivalsLeadIn": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act1_Docks_Rivals": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act1_Docks_RivalsWon": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+    "Act1_Docks_RivalsLost": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-dread-reveal" },
+    "Act1_Archive_Vane": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness" },
+    "Act1_Archive_Translate": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-clue-discovery" },
+    "Act1_Archive_Listen": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness" },
+    "Act1_Archive_Wisp": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-clue-discovery" },
+    "Act1_Cloister_Vigil": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+    "Act1_Cloister_Tend": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+    "Act1_Cloister_Lore": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+    "Act1_Nessa_Tea": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+    // Pivot #4: Strip cue down to bare warm hearth stillness
+    "Act1_Nessa_Truth": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth", cueDuck: "strip" },
+    "Act1_Nessa_Gossip": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+    "Act1_Calling_Seawall": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    "Act1_Calling_SeawallEnd": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-greaves-investigation", stinger: "stinger-clue-discovery" },
+    "Act1_Calling_Census": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness" },
+    "Act1_Calling_CensusEnd": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-clue-discovery" },
+    "Act1_Calling_Pinchers": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act1_Calling_PinchersEnd": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+
+    // 7. Pillars (P1, P2) & Act II Handoff
+    "Act1_P1_DeputyNote": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+    // Pivot #5: Drop cue to dry room stillness + pillar weight stinger
+    "Act1_P1_Maren": { bed: "bed-high-terrace", district: "high-terrace", cue: null, hardCutCue: true, stinger: "stinger-pillar-weight" },
+    "Act1_P1_Tamsin": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-pillar-weight" },
+    "Act1_P1_Sealed": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
+    // Pivot #6: Breakwater gutter stinger + looping crisis set-piece over fog surge
+    "Act1_P2_Surge": { bed: "bed-silt-docks", district: "silt-docks", fogOverlay: true, cue: "setpiece-p2-surge", stinger: "stinger-breakwater-gutter", surgeDuck: true },
+    "Act1_P2_Divert": { bed: "bed-silt-docks", district: "silt-docks", cue: "setpiece-p2-divert" },
+    "Act1_P2_Hold": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-hold" },
+    "Act1_P2_Rite": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-rite", stinger: "stinger-stillness-exposure" },
+    "Act1_Boss_LeadIn": { bed: "bed-ward-fog-surge", district: "silt-docks", fogOverlay: true, cue: "setpiece-p2-surge" },
+    "Act1_Boss_HullPeeler": { bed: "bed-ward-fog-surge", district: "silt-docks", fogOverlay: true, cue: "setpiece-p2-surge" },
+    "Act1_Boss_Won": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-pillar-weight" },
+    "Act1_Boss_Lost": { bed: "bed-ward-fog-surge", district: "silt-docks", cue: "setpiece-p2-hold", stinger: "stinger-stillness-exposure" },
+    "Act2_Start": { bed: "bed-lantern-square", fogOverlay: true, cue: "setpiece-act2-handoff" },
+
+    // Act II: Opening & Utility
+    "Act2_Curfew_Catalyst": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-maren-audit", stinger: "stinger-breakwater-gutter" },
+    "Act2_Curfew_Battle": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-maren-audit" },
+    "Act2_Curfew_Won": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth", stinger: "stinger-clue-discovery" },
+    "Act2_Curfew_Lost": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth", stinger: "stinger-dread-reveal" },
+    "Act2_Nessa_CheckIn": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+    "Act2_Sanctuary": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+
+    // Act II: Core Leads
+    "Act2_Ledger_Start": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act2_Ledger_Writ": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act2_Ledger_Cart": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act2_Ledger_Floor": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-dread-reveal" },
+    "Act2_Notebook_Handoff": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-nessa-hearth" },
+    "Act2_Notebook_Decode": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness", stinger: "stinger-clue-discovery" },
+    "Act2_Sabotage_Start": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act2_Sabotage_Battle": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", fogOverlay: true },
+    "Act2_Sabotage_Won": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+    "Act2_Sabotage_Lost": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks", stinger: "stinger-dread-reveal" },
+    "Act2_Sabotage_Watchtower": { bed: "bed-watchtower", district: "watchtower", cue: "cue-greaves-investigation" },
+
+    // Act II: Side Quests
+    "Act2_Hulls_Salvage": { bed: "bed-silt-docks", district: "silt-docks", cue: "cue-tamsin-docks" },
+    "Act2_Hulls_Breakout": { bed: "bed-watchtower", district: "watchtower", cue: "cue-tamsin-docks", stinger: "stinger-clue-discovery" },
+    "Act2_Census_Plates": { bed: "bed-sunken-archive", district: "sunken-archive", cue: "cue-vane-stillness" },
+    "Act2_Census_Records": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-clue-discovery" },
+    "Act2_Quiet_Maren": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act2_Quiet_Tally": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-maren-audit", stinger: "stinger-clue-discovery" },
+    "Act2_Vigil_Olenna": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister" },
+    "Act2_Vigil_Ward": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-olenna-cloister", stinger: "stinger-clue-discovery" },
+
+    // Act II: Mid-Act Flashpoint (P3)
+    "Act2_P3_Raid": { bed: "bed-high-terrace", district: "high-terrace", cue: "setpiece-p2-surge", fogOverlay: true, stinger: "stinger-breakwater-gutter" },
+    "Act2_P3_Battle": { bed: "bed-high-terrace", district: "high-terrace", cue: "setpiece-p2-surge", fogOverlay: true },
+    "Act2_P3_Won": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act2_P3_Lost": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit", stinger: "stinger-stillness-exposure" },
+    "Act2_P3_Verdict": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit" },
+    "Act2_P3_Shutdown": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit", stinger: "stinger-pillar-weight" },
+    "Act2_P3_Quota": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-maren-audit", stinger: "stinger-pillar-weight" },
+    "Act2_P3_Smuggle": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-olenna-cloister", stinger: "stinger-pillar-weight" },
+
+    // Act II: Refinery Climax (P4 -> Boss -> P5) & Act III handoff
+    "Act2_Climax_Gate": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act2_Climax_P4": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery" },
+    "Act2_P4_Surgical": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-pillar-weight" },
+    "Act2_P4_Detain": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-pillar-weight" },
+    "Act2_P4_Blast": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-surge", stinger: "stinger-breakwater-gutter" },
+    "Act2_Boss_Battle": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "setpiece-bunker-governor", fogOverlay: true },
+    "Act2_Boss_Won": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-hale-refinery", stinger: "stinger-pillar-weight" },
+    "Act2_Boss_Lost": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-hold", stinger: "stinger-stillness-exposure" },
+    "Act2_P5_Choice": { bed: "bed-salt-refinery", district: "salt-refinery", cue: "cue-greaves-investigation" },
+    "Act2_P5_Publish": { bed: "bed-lantern-square", district: "lantern-square", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
+    "Act2_P5_Suppress": { bed: "bed-high-terrace", district: "high-terrace", cue: "cue-hale-refinery", stinger: "stinger-pillar-weight" },
+    "Act2_P5_Congregation": { bed: "bed-cloister-of-ash", district: "cloister-of-ash", cue: "cue-olenna-cloister", stinger: "stinger-pillar-weight" },
+    "Act3_Start": { bed: "bed-ward-fog-surge", district: "lantern-square", fogOverlay: true, cue: "setpiece-p2-hold", stinger: "stinger-dread-reveal" }
+  };
+
+  function resolveDistrictBed(districtId, domain) {
+    var d = domain && domain.DISTRICTS && domain.DISTRICTS[districtId];
+    return (d && d.bed) || "bed-lantern-square";
+  }
+
+  function resolvePassageAudio(passageName, state, domain) {
+    var v = state || {};
+    var base = SPOTTING[passageName];
+    var spec = base ? Object.assign({}, base) : {
+      bed: resolveDistrictBed(v.location, domain),
+      district: v.location,
+      cue: null
+    };
+
+    var coreCount = domain.getAct1CoreCount(v);
+
+    // Dynamic Hub_LanternSquare pre-climax alarm (all 3 Core Leads complete)
+    if (passageName === "Hub_LanternSquare" && coreCount === 3 && !(v.pillars && v.pillars.P2)) {
+      spec.fogOverlay = true;
+      spec.stinger = "stinger-breakwater-gutter";
+    }
+
+    // Dynamic Pivot #1: Act1_Audit_Press pass drops cue-maren-audit to dry Terrace stillness
+    if (passageName === "Act1_Audit_Press") {
+      if (domain.evaluateCheck(v, "guile", 3, "fixer").pass) {
+        spec.cue = null;
+        spec.hardCutCue = true;
+      }
+    }
+
+    // Dynamic Stillness Exposure stingers on failed Resolve checks
+    if (passageName === "Act1_Archive_Listen" || passageName === "Act1_Cloister_Tend") {
+      if (!domain.evaluateCheck(v, "resolve", 3).pass) {
+        spec.stinger = "stinger-stillness-exposure";
+      }
+    }
+
+    // Ward Lantern Status Shift Rules (Lit -> Rationed -> Dark)
+    var wardStatus = (spec.district && v.wards && v.wards[spec.district]) || "lit";
+    spec.bedGain = 0.55;
+    spec.bedFilter = 20000;
+    spec.fogTrack = spec.fogOverlay ? "bed-ward-fog-surge" : null;
+    spec.fogGain = 0.22;
+
+    if (spec.bed && spec.district) {
+      if (wardStatus === "dark") {
+        spec.bed = "bed-ward-fog-surge";
+        spec.fogTrack = null;
+      } else if (wardStatus === "rationed" && spec.district !== "silt-docks") {
+        spec.bedGain = 0.44;
+        spec.bedFilter = 1400;
+        spec.fogTrack = "bed-ward-fog-surge";
+      }
+    }
+
+    // Cue mix & Pivot #3 / #4 ducks
+    spec.cueGain = 0.85;
+    spec.cueFilter = 20000;
+    if (spec.cueDuck === "subbass") {
+      spec.cueGain = 0.27;
+      spec.cueFilter = 420;
+    } else if (spec.cueDuck === "strip") {
+      spec.cueGain = 0.18;
+      spec.cueFilter = 650;
+    }
+
+    return spec;
+  }
+
+  function getAudioHudModel(audio) {
+    var audible = Boolean(audio && typeof audio.isAudible === "function" ? audio.isAudible() : (audio && audio.audible));
+    var muted = Boolean(audio && audio.muted);
+    var vol = audio && typeof audio.volume === "number" ? audio.volume : 0.75;
+    var volumePct = Math.round(Math.max(0, Math.min(1, vol)) * 100);
+
+    return {
+      audible: audible,
+      volumePct: volumePct,
+      btnClass: "audio-toggle " + (audible ? "is-playing" : "is-muted"),
+      ariaPressed: audible ? "true" : "false",
+      ariaLabel: audible ? "Mute sound" : "Enable sound",
+      icon: audible ? "🔊" : "🔇",
+      label: audible ? "On" : "Off",
+      volumeLabel: audible ? (volumePct + "%") : (muted ? "Muted" : "Tap to enable")
+    };
+  }
+
+  var resolver = {
+    SPOTTING: SPOTTING,
+    resolveDistrictBed: resolveDistrictBed,
+    resolvePassageAudio: resolvePassageAudio,
+    getAudioHudModel: getAudioHudModel
+  };
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = resolver;
+  }
+  if (typeof setup !== "undefined") {
+    setup.audioResolver = resolver;
+  }
+})();

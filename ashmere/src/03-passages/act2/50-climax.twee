@@ -1,0 +1,179 @@
+:: Act2_Climax_Gate [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery &middot; Point of No Return</p>
+<h1>The Furnace Room</h1>
+<p class="has-dropcap">Everything points here now: Hale's ledger, Greaves's last entry, Garrick's circled valve. Tonight the Refinery doors stand open and unguarded, which is the most frightening thing you've seen in Ashmere.</p>
+<p>Once you go in, there's no coming back out the same way. Whatever you haven't finished in the city will have to stay unfinished.</p>
+<div class="callout-box is-fail">Point of No Return: any unfinished Act II Side Quests and favours will be lost.</div>
+<div class="choices">
+  [[Go in|Act2_Climax_P4]]
+  [[Not yet. There's still work in the city|Hub_SaltRefinery]]
+</div>
+
+:: Act2_Climax_P4 [nobr]
+<<set $inScene = true>>
+<<set $flags.act2Climax = true>>
+<p class="passage-kicker">Act II &middot; Pillar Choice</p>
+<h1>Garrick's Sabotage</h1>
+<p class="has-dropcap">The furnace room roars like surf. Garrick Fenner stands on the gantry above the main boiler with the valve-key already seated, both hands on the bar. Below him, Hale is shouting at burners to bank the fires, and nobody is listening to anyone.</p>
+<p>"One turn," Garrick shouts down to you. "That's all. One turn and it's over." Behind the boiler, something huge and iron shifts on its mounts. Hale has seen you too. He reaches for a lever of his own.</p>
+<<nessaLine "&quot;Talk to him,&quot; Nessa says. &quot;He'll listen to you. Please.&quot;" "&quot;Whatever you do,&quot; Nessa says, &quot;do it now.&quot;" "Nessa grips her hearth-bar and waits to see what kind of person you are.">>
+<div class="choices">
+  [[Talk Garrick into a slow, surgical shutoff|Act2_P4_Surgical]]
+  [[Signal Brand's watchmen to take him|Act2_P4_Detain]]
+  [[Let him turn the key|Act2_P4_Blast]]
+</div>
+
+:: Act2_P4_Surgical [nobr]
+<<set $inScene = true>>
+<<set $pillars.P4 = "surgical">>
+<<set $flags.garrickFate = "free">>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "garrick-fenner", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>Quarter Turns</h1>
+<p class="has-dropcap">You climb the gantry with your hands open and talk the whole way up: about his brother, about the people asleep on the inner floor who'd burn with the boiler. Garrick listens. Then, a quarter-turn at a time, with you counting, he bleeds the pressure off instead of blowing it. The roar drops to a growl.</p>
+<p>Below, Hale throws his lever anyway. Iron shrieks. Out from behind the boiler, on legs like pistons, walks the thing that guards his inner vats.</p>
+<div class="choices">
+  [[Face the Bunker Governor|Act2_Boss_Battle]]
+</div>
+
+:: Act2_P4_Detain [nobr]
+<<set $inScene = true>>
+<<set $pillars.P4 = "detain">>
+<<set $flags.garrickFate = "detained">>
+<<run setup.domain.adjustFaction(State.variables, "guild", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", -2)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>The Signal</h1>
+<p class="has-dropcap">You raise your arm. Brand's watchmen come up both gantry ladders at once and take Garrick down hard against the rail. The valve-key clatters through the grating. He doesn't fight. He just looks at you, the whole time they're putting the irons on.</p>
+<p>Hale doesn't thank you either. He pulls his lever. Iron shrieks. Out from behind the boiler, on legs like pistons, walks the thing that seals his inner floor against your writ.</p>
+<div class="choices">
+  [[Face the Bunker Governor|Act2_Boss_Battle]]
+</div>
+
+:: Act2_P4_Blast [nobr]
+<<set $inScene = true>>
+<<set $pillars.P4 = "blast">>
+<<set $flags.garrickFate = "fugitive">>
+<<set $wards["salt-refinery"] = "dark">>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", -1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>One Turn</h1>
+<p class="has-dropcap">You don't move. Garrick turns the key. For a heartbeat nothing happens. Then the main boiler splits along its seam with a sound like the sky tearing, and the room fills with white steam and black ash. You're on the floor. Somebody is screaming. Garrick is gone.</p>
+<p>Out of the wreckage, wreathed in burning ash, something huge and iron drags itself upright, plating buckled, firebox blazing through the cracks.</p>
+<div class="callout-box is-fail">The Refinery goes dark. The Bunker Governor enters the fight damaged, but in Furnace Ash.</div>
+<div class="choices">
+  [[Face the Bunker Governor|Act2_Boss_Battle]]
+</div>
+
+:: Act2_Boss_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Boss</p>
+<h1>The Bunker Governor</h1>
+<<if $pillars.P4 === "blast">>
+  <<act2Battle "ashmere:bunker-governor-boss" "Act2_Boss_Won" "Act2_Boss_Lost" 0.85 "scorched_earth">>
+<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Boss_Won]] [[Lose the fight|Act2_Boss_Lost]]</div><</if>>
+<<else>>
+  <<act2Battle "ashmere:bunker-governor-boss" "Act2_Boss_Won" "Act2_Boss_Lost">>
+<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Boss_Won]] [[Lose the fight|Act2_Boss_Lost]]</div><</if>>
+<</if>>
+
+:: Act2_Boss_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.bunkerGovernor = "won">>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery</p>
+<h1>Cold Iron</h1>
+<p class="has-dropcap">The Governor's firebox gutters, flares once, and goes out. It sinks to its knees with a long hiss of escaping steam and stays there, a cooling iron hulk in the middle of the floor.</p>
+<p>Behind it, the door to the inner floor hangs open. Hale is sitting on the bottom step of the gantry with his goggles pushed up, looking older than you've ever seen him. "Go on, then," he says. "It's all in there. All of it. Do what you like with it."</p>
+<div class="callout-box is-success">The Bunker Governor is defeated. The inner ledger room is yours.</div>
+<div class="choices">
+  [[Go into the ledger room|Act2_P5_Choice]]
+</div>
+
+:: Act2_Boss_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.bunkerGovernor = "lost">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery</p>
+<h1>Through the Steam-Vent</h1>
+<p class="has-dropcap">The Governor's fist takes you off your feet and through a ruptured steam-vent into the yard. You lie in the ash, and for a while you don't know where you are, or why there's a woman shouting your name. Nessa. Her name is Nessa.</p>
+<p>You get in anyway, through the back, while Hale's men are busy with the fire. Not to the vats. Just to the ledger room, where the proof is, with Guild boots already on the stairs. You have minutes, not hours.</p>
+<div class="callout-box is-fail">The Stillness takes a little more of you. You reach the proof, but under pressure.</div>
+<div class="choices">
+  [[Grab what you can from the ledger room|Act2_P5_Choice]]
+</div>
+
+:: Act2_P5_Choice [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Pillar Choice</p>
+<h1>The Fuel Truth</h1>
+<p class="has-dropcap">The ledger room is lined floor to ceiling with intake books going back to the empire. Every name ever burned to keep the Lantern lit. Your hands are shaking. You have Hale's own book, and Greaves's notebook, and the city outside is waiting to find out what it's been breathing.</p>
+<<if $flags.bunkerGovernor === "lost">><p>Guild boots on the stairs. Decide now.</p><</if>>
+<div class="choices">
+  [[Read it aloud in Lantern Square. Everyone should know|Act2_P5_Publish]]
+  [[Give it to the Guild. The city can't survive knowing|Act2_P5_Suppress]]
+  [[Give it to the Quiet Congregation to keep|Act2_P5_Congregation]]
+</div>
+
+:: Act2_P5_Publish [nobr]
+<<set $inScene = true>>
+<<set $pillars.P5 = "publish">>
+<<set $wards["high-terrace"] = "rationed">>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>Read Aloud</h1>
+<p class="has-dropcap">You stand on the fountain rim at dawn with the intake book open and read names. Nobody stops you. After the first twenty, people start calling out names of their own. By noon the Terrace has barricaded its steps, and the square has stopped queuing for salt.</p>
+<p>Nobody knows what happens next. But everybody knows.</p>
+<div class="choices">
+  [[The Great Lantern flickers|Act3_Start]]
+</div>
+
+:: Act2_P5_Suppress [nobr]
+<<set $inScene = true>>
+<<set $pillars.P5 = "suppress">>
+<<run setup.domain.adjustFaction(State.variables, "guild", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", -1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>Under Seal</h1>
+<p class="has-dropcap">You hand the books to the Warden-Clerk in a closed carriage and watch them go up the Terrace under guard. By evening a new proclamation is read in the square: martial rationing, double curfew, the outer wards closed after dark. It doesn't say why.</p>
+<p>The Lantern keeps burning. The city keeps breathing it. Only you, and a few people who will never forgive you, know what it costs.</p>
+<div class="choices">
+  [[The Great Lantern flickers|Act3_Start]]
+</div>
+
+:: Act2_P5_Congregation [nobr]
+<<set $inScene = true>>
+<<set $pillars.P5 = "congregation">>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>Into the Ash</h1>
+<p class="has-dropcap">Olenna receives the books at the Cloister gate as if they were the dead themselves. That night her sisters carry them through the lower wards in procession, saying names, and the fog follows the procession like a dog follows a funeral.</p>
+<p>By morning, the Cloister's grey rites are being sung on every corner of the Docks. It is beautiful, and you can't stop shivering.</p>
+<div class="choices">
+  [[The Great Lantern flickers|Act3_Start]]
+</div>
+
+:: Act3_Start [nobr]
+<<set $act = 3>>
+<<set $inScene = true>>
+<<plate "plates/act-3-the-long-dark.webp" "Act III — The Long Dark">>
+<p class="passage-kicker">Act III &middot; The Long Dark</p>
+<h1>The Lantern Cracks</h1>
+<p class="has-dropcap">At midnight the Great Lantern makes a sound no one in Ashmere has ever heard: a single high note, like a wet finger round the rim of a glass. Then a crack runs up its glass lung from base to crown, and the amber light inside it shudders.</p>
+<p><<if $pillars.P5 === "publish">>In the square below, the crowd that stopped queuing watches in silence.<<elseif $pillars.P5 === "suppress">>Wardens run to the base with buckets, as if it were a fire.<<else>>On the Cloister roof, Olenna's sisters stop singing.<</if>> Far out over the water, where the Sealed Sluice lies under the fog, a light answers: small, steady, blinking in Regency signal-code. <em>G. Alive. Bring the writ.</em></p>
+<<nessaLine "Nessa takes your hand and doesn't let go." "Nessa reads the signal before you do, and laughs out loud." "&quot;He's alive,&quot; Nessa says. &quot;Of course he is.&quot;">>
+<<backupNudge>>
+<div class="callout-box is-success">End of Act II. Act III continues in the next update.</div>
+<div class="choices">
+  [[Return to the title|Title]]
+</div>

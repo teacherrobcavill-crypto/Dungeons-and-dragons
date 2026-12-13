@@ -1,0 +1,200 @@
+:: Act1_P1_DeputyNote [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Watchtower &middot; Pillar Choice</p>
+<h1>Greaves's Missing Deputy Note</h1>
+<p class="has-dropcap">You sit on the top step of the Watchtower with the beacon ticking behind you and read the page again. <em>Forty weight of ash, voluntary, from the paupers' ward.</em> Initialled <em>M.V., deputy to the Surveyor.</em> Greaves tore it out of the book and hid it. Somebody else put a key beside it so you'd find it.</p>
+<p>A page like this is a lever. Hand it to Maren Voss and you hand her back her own neck; she'll owe you, and the Guild will close ranks around you instead of against you. Give it to Tamsin Rook and every dockhand in Ashmere will know by morning what the Lantern burns. Or keep it in your satchel, sealed, until you understand what it's worth.</p>
+<p>Whichever you choose, someone in this town will remember it.</p>
+<div class="choices">
+  [[Return the page to Maren Voss|Act1_P1_Maren]]
+  [[Share it with Tamsin Rook|Act1_P1_Tamsin]]
+  [[Keep it sealed in your Regency satchel|Act1_P1_Sealed]]
+  [[Not yet — climb down|Hub_Watchtower]]
+</div>
+
+:: Act1_P1_Maren [nobr]
+<<set $inScene = true>>
+<<set $pillars.P1 = "maren">>
+<<run setup.domain.consumeItem(State.variables, "deputy-note")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "maren-voss", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "maren-voss", "Warden-Clerk. You returned her signed tithe receipt. She owes you, and knows it.")>>
+<p class="passage-kicker">Act I &middot; The High Terrace &middot; Pillar Choice</p>
+<h1>A Debt in Good Order</h1>
+<<npcChip "maren-voss">>
+<p class="has-dropcap">Maren is alone in the clerk's office when you lay the page on her ledger. She looks at her own initials for a long moment. Then she folds the page once, twice, and holds it over the lamp until it catches, and lets it burn down to her fingertips before dropping it in the tray.</p>
+<p>"Hale brought me the first order," she says, to the ash. "He said it was that or the outer wards go dark. I believed him. I still believe him." She looks up, and for the first time there's nothing clerkly in her face at all. "Thank you, <<= $pronouns.honorific>> $name. I won't forget it. I'm not sure yet whether that's good news for you."</p>
+<div class="callout-box is-success">Maren and the Guild owe you. The evidence is ash.</div>
+<div class="choices">
+  [[Go back down into the fog|Hub_HighTerrace]]
+</div>
+
+:: Act1_P1_Tamsin [nobr]
+<<set $inScene = true>>
+<<set $pillars.P1 = "tamsin">>
+<<run setup.domain.consumeItem(State.variables, "deputy-note")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "tamsin-rook", "Barge-captain. You gave her proof of the pauper ash-tithe. The Docks know.")>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Pillar Choice</p>
+<h1>Word on the Water</h1>
+<<npcChip "tamsin-rook">>
+<p class="has-dropcap">Tamsin reads it standing in the bow of <em>Patience</em>, lips moving slightly over <em>voluntary</em>. Then she reads it again. Then she very carefully does not throw it into the estuary.</p>
+<p>"My aunt went to the paupers' ward," she says. "Came back with her eyes all smoothed over. We thought it was the fog." She folds the page into the inside of her coat, over her heart, like a letter from someone she loves. "You've just made a lot of trouble, <<= $pronouns.honorific>>. Good trouble, I think. Ask me in a month."</p>
+<p>Up on the pilings, Garrick Fenner has stopped grinning.</p>
+<div class="callout-box is-success">The Silt-Breakers have their proof. Tamsin trusts you deeply.</div>
+<div class="choices">
+  [[Climb back up onto the wharf|Hub_SiltDocks]]
+</div>
+
+:: Act1_P1_Sealed [nobr]
+<<set $inScene = true>>
+<<set $pillars.P1 = "sealed">>
+<p class="passage-kicker">Act I &middot; The Watchtower &middot; Pillar Choice</p>
+<h1>Sealed</h1>
+<p class="has-dropcap">You fold the page into an oilcloth packet, drip candle wax over the fold, and press your Regency seal into it. Now it's evidence: not Maren's, not Tamsin's, not anyone's but the Crown's, which here means yours.</p>
+<p>It feels like the right thing and the cowardly thing at once, which is usually how you know you're doing your job. Greaves held onto it too, in the end. You put it in your satchel beside the writ and climb down the hundred and some steps with the weight of it bumping against your hip, every single one.</p>
+<div class="callout-box is-success">You keep Greaves's Missing Deputy Note under Regency seal.</div>
+<div class="choices">
+  [[Return to the Watchtower yard|Hub_Watchtower]]
+</div>
+
+:: Act1_P2_Surge [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Bottleneck</p>
+<h1>The Sputtering Wharf</h1>
+<p class="has-dropcap">By the time you reach the Docks, the wharf-lantern is down to a red coal in the glass. The fog has come in off the estuary all at once, a solid grey wall, and it's walking up the piers. Dockhands are backing toward the light in a tight knot, children in the middle. Somebody is crying. Somebody else is singing two lines of a work song, over and over.</p>
+<p>Tamsin grabs your sleeve. "There's reserve salt in the Guild bunker up the hill. Your writ can open it." Maren Voss is already here, breathless from the Terrace steps: "If you divert that reserve, the Terrace goes on ration, and the Great Lantern runs thin all winter." And out of the grey, unhurried, comes Sister Olenna with a clay lamp in her hands. "There's an older way," she says. "It isn't free."</p>
+<p>The lantern gutters. Everyone looks at you.</p>
+<div class="choices">
+  <a data-passage="Act1_P2_Divert"><span>Break open the Guild reserve for the Docks <span class="choice-tag is-bottleneck">[Advances to Act II]</span></span></a>
+  <a data-passage="Act1_P2_Hold"><span>Hold the reserve for the Great Lantern <span class="choice-tag is-bottleneck">[Advances to Act II]</span></span></a>
+  <a data-passage="Act1_P2_Rite"><span>Let Sister Olenna perform the rite <span class="choice-tag is-bottleneck">[Advances to Act II]</span></span></a>
+</div>
+
+:: Act1_P2_Divert [nobr]
+<<set $inScene = true>>
+<<set $pillars.P2 = "divert">>
+<<set $wards["silt-docks"] = "lit">>
+<<set $wards["high-terrace"] = "rationed">>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "maren-voss", -1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Pillar Choice</p>
+<h1>Reserve</h1>
+<p class="has-dropcap">The Guild bunker's lock looks at your writ and gives up. Tamsin's crew forms a chain up the hill in the dark, passing sealed crates hand to hand, and you're in the middle of it, arms aching. The first crate goes into the wharf-lantern at the worst possible moment, and for a second nothing happens, and then the glass flares gold so bright the fog flinches back off the piers like a scalded cat.</p>
+<p>The dockhands cheer. Up the hill, one by one, the carriage-lamps on the High Terrace dim to half. Maren watches them go down and says nothing at all, which is worse than anything she could have said.</p>
+<div class="callout-box is-success">Silt Docks: <strong>Lit</strong>. High Terrace: <strong>Rationed</strong>. The Silt-Breakers warm to you; the Guild cools.</div>
+<div class="choices">
+  [[Something is still out there on the water|Act1_Boss_LeadIn]]
+</div>
+
+:: Act1_P2_Hold [nobr]
+<<set $inScene = true>>
+<<set $pillars.P2 = "hold">>
+<<set $wards["silt-docks"] = "dark">>
+<<run setup.domain.adjustFaction(State.variables, "guild", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", -2)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "maren-voss", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Pillar Choice</p>
+<h1>The Arithmetic</h1>
+<p class="has-dropcap">You do the sum out loud, because they deserve to hear it. One wharf against a whole town's winter. Maren closes her eyes. Tamsin lets go of your sleeve as if it's burned her.</p>
+<p>The wharf-lantern goes out with a small, tired click. The fog comes up the piers, and the dockhands retreat before it, up the hill, carrying what they can. Nobody is lost tonight; Tamsin makes sure of that, shouting names into the grey until every one answers. But the Silt Docks are dark, and the people who live there will remember who decided it.</p>
+<p>Behind you, high on its mast, the Great Lantern hums on, steady and well-fed.</p>
+<div class="callout-box is-fail">Silt Docks: <strong>Dark</strong>. The Guild approves; the Silt-Breakers will not forgive this easily.</div>
+<div class="choices">
+  [[Something is still out there on the water|Act1_Boss_LeadIn]]
+</div>
+
+:: Act1_P2_Rite [nobr]
+<<set $inScene = true>>
+<<set $pillars.P2 = "rite">>
+<<set $wards["silt-docks"] = "rationed">>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "olenna-marrow", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Pillar Choice</p>
+<h1>The Older Way</h1>
+<p class="has-dropcap">Olenna walks to the very end of the third pier with her little clay lamp and asks you to come with her, because the rite needs a witness who isn't from here. You go. The fog closes around you both. It's full of voices, closer than at the Archive grate, and Olenna speaks back to them, quietly, like someone settling an account.</p>
+<p>When you come back up the pier, the wharf-lantern is burning again at its old sulky orange. The fog has pulled back to the waterline and sits there, watchful, polite. Maren Voss is white with anger. "You've just taught the whole Docks they don't need the Guild," she says. You can't quite remember the colour of your own front door at home, and you're not sure when you stopped being able to.</p>
+<div class="callout-box is-fail">Silt Docks: <strong>Rationed</strong>, uncannily. The Congregation warms; the Guild is furious. The Stillness has touched you.</div>
+<div class="choices">
+  [[Something is still out there on the water|Act1_Boss_LeadIn]]
+</div>
+
+:: Act1_Boss_LeadIn [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Bottleneck</p>
+<h1>The Hull-Peeler</h1>
+<<if $pillars.P2 === "hold">>
+  <p class="has-dropcap">With the wharf lantern dark, there's nothing to hold it back. It comes up the third pier out of the fog.</p>
+<<elseif $pillars.P2 === "rite">>
+  <p class="has-dropcap">Olenna's rite has pushed the fog back to the waterline. One thing in it refuses to go. It comes up the third pier.</p>
+<<else>>
+  <p class="has-dropcap">The diverted salt has the wharf lantern burning hot and white, and the light has made something angry. It comes up the third pier.</p>
+<</if>>
+<p>It is the size of a barge-cabin, and most of it is other ships: plating, keel-ribs, a figurehead's carved face where a face should be, all held together by a grey drowned thing in the middle that wears them like a hermit crab wears a shell. Where it drags itself, the pier's iron nails let go of the boards with small, polite pops.</p>
+<p>Tamsin is behind you with a boathook. "That's my hull plating," she says, flat. "That's three winters of my hull plating." The fog thickens around it.</p>
+<div class="choices">
+  [[Meet it on the pier|Act1_Boss_HullPeeler]]
+</div>
+
+:: Act1_Boss_HullPeeler [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Silt Docks &middot; Boss</p>
+<h1>Act I Boss: The Hull-Peeler</h1>
+<div id="ab-mount" class="ab-mount"></div>
+<<if window.AshmereBattlefield>>
+  <<done>><<run setup.battle.startEncounter({ encounterId: "ashmere:hull-peeler-boss", container: "#ab-mount", onWin: "Act1_Boss_Won", onLose: "Act1_Boss_Lost" })>><</done>>
+<<else>>
+  <div class="callout-box is-fail">The battle engine failed to load. Choose an outcome to continue.</div>
+  <div class="choices">
+    [[Win the fight|Act1_Boss_Won]]
+    [[Lose the fight|Act1_Boss_Lost]]
+  </div>
+<</if>>
+
+:: Act1_Boss_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.hullPeeler = "won">>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>Plating, Returned</h1>
+<p class="has-dropcap">It comes apart the way it was put together, one stolen ship at a time. Plates slough off into the estuary. The figurehead's face goes over last, still smiling. What's left in the middle is small and grey and looks, for a moment, like a man in a Guild diver's harness. Then it's only fog, and the fog thins.</p>
+<p>Tamsin wades into the shallows and comes back with a plate under each arm, stamped with condemned-hull marks. "These go back on the <em>Patience</em>," she says. She looks at you over them. "Greaves never did that."</p>
+<p>On the pier boards, where it fell, lies a diver's tag on a rotted cord: <em>A. G. &mdash; sluice detail</em>.</p>
+<div class="callout-box is-success">The Hull-Peeler is broken. Tamsin will not forget it.</div>
+<div class="choices">
+  [[Morning comes|Act2_Start]]
+</div>
+
+:: Act1_Boss_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.hullPeeler = "lost">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act I &middot; The Silt Docks</p>
+<h1>Low Tide</h1>
+<p class="has-dropcap">The last thing you remember is the fog closing over you like water over a dropped coin. The next thing is Tamsin's boathook in your collar and the cold of the pier under your back. The Hull-Peeler is gone. So is the end of the third pier, and the <em>Patience</em>'s new plating, and twenty feet of good iron rail.</p>
+<p>"It went back down," Tamsin says. "Took what it came for." She sits on the boards next to you and doesn't say anything else for a while. You try to remember what you had for breakfast and can't, and decide not to mention it.</p>
+<div class="callout-box is-fail">The Hull-Peeler escaped into the estuary. The Stillness has touched you.</div>
+<div class="choices">
+  [[Morning comes|Act2_Start]]
+</div>
+
+:: Act2_Start [nobr]
+<<set $act = 2>>
+<<set $inScene = true>>
+<<if !$pillars.P1>><<set $pillars.P1 = "sealed">><</if>>
+<<plate "plates/act-2-the-rationing.webp" "Act II — The Rationing">>
+<p class="passage-kicker">Act II &middot; The Rationing</p>
+<h1>The Rationing</h1>
+<p class="has-dropcap">The fog does not lift in the morning. It does not lift the next morning either. On the third day, a Guild crier walks the square ringing a handbell and reading out a proclamation: curfew at dusk, cinder-salt by ration-chit only, and all outer wards to report their lantern consumption to the Warden-Clerk daily.</p>
+<p><<if $pillars.P2 === "divert">>The Terrace has not forgiven you for its dimmed carriage-lamps, and the Docks have not stopped thanking you.<<elseif $pillars.P2 === "hold">>The Docks sit dark at the bottom of the hill, and dockhands sleep in doorways on Lantern Square now, watching you pass.<<else>>Down at the Docks the lantern burns, and the fog sits at the waterline like a dog waiting to be let in, and the dockhands have started leaving small clay lamps at the Cloister gate.<</if>> Nessa has pushed the tables of The Tallow &amp; Tin against the walls to make room for bedrolls.</p>
+<p>The last barge is long gone. Whatever Greaves found, you are going to have to finish finding it here.</p>
+<<backupNudge>>
+<div class="choices">
+  [[Someone is shouting outside The Tallow & Tin|Act2_Curfew_Catalyst]]
+</div>

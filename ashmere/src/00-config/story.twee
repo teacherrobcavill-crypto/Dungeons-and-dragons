@@ -1,0 +1,158 @@
+:: StoryTitle
+Ashmere
+
+:: StoryData
+{
+  "ifid": "A4F1C820-9B3E-4D6A-8F12-6C5E2D9A041B",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Title"
+}
+
+:: StoryInit
+<<set _init = setup.domain.createInitialState()>>
+/* Identity & Calling */
+<<set $name = _init.name>>
+<<set $pronouns = _init.pronouns>>
+<<set $calling = _init.calling>>
+/* Optional custom pronouns / honorific (applied at the barge if filled in) */
+<<set $customPronouns = _init.customPronouns>>
+
+/* Core Stats (1-5) & Resources */
+<<set $stats = _init.stats>>
+<<set $secondaryStat = _init.secondaryStat>>
+<<set $cinderSalt = _init.cinderSalt>>
+<<set $stillness = _init.stillness>>
+<<set $stamina = 8 + _init.stats.grit>>
+<<set $combat = null>>
+<<set $campaign = null>>
+<<set $battleEncounterId = "ashmere:refinery-skirmish">>
+<<set $battleLastOutcome = null>>
+
+/* Progression & World State */
+<<set $act = _init.act>>
+<<set $location = _init.location>>
+<<set $inScene = _init.inScene>>
+<<set $visited = _init.visited>>
+<<set $wards = _init.wards>>
+<<set $vaultsUnlocked = _init.vaultsUnlocked>>
+
+/* Factions (-2=Hostile, -1=Wary, 0=Neutral, 1=Trusted, 2=Devoted) */
+<<set $factions = _init.factions>>
+<<set $commitment = _init.commitment>>
+
+/* Inventory, Cast, Leads & Pillar Choices */
+<<set $items = _init.items>>
+<<set $npcs = _init.npcs>>
+<<set $leadsDone = _init.leadsDone>>
+<<set $pillars = _init.pillars>>
+/* Misc. local storylet flags (single-scene callbacks, not Pillars) */
+<<set $flags = _init.flags>>
+
+:: StoryScript [script]
+// SugarCube v2.37.3+ Saves & History Configuration
+Config.saves.maxSlotSaves = 8;
+Config.saves.maxAutoSaves = 1;
+Config.saves.tryDiskOnMobile = true;
+Config.saves.descriptions = function () {
+  var v = State.variables;
+  var actLabel = setup.actRoman(v.act || 1);
+  var loc = setup.getDistrictLabel(v.location) || passage();
+  return "Act " + actLabel + " · " + loc;
+};
+
+Config.history.controls = true;
+Config.history.maxStates = 40;
+Config.passages.nobr = false;
+
+// View-only UI state (never mutates SugarCube History/Autosave)
+setup.uiSheetOpen = false;
+setup.uiSelectedDistrict = null;
+
+setup.openMapDialog = function () {
+  setup.uiSelectedDistrict = State.variables.location || "lantern-square";
+  Dialog.create("Ashmere — District Chart", "map-dialog");
+  Dialog.wiki(Story.get("RegionMap").processText());
+  Dialog.open();
+};
+
+// Tap-anywhere-to-close Artwork Lightbox
+setup.openLightbox = function (src, caption) {
+  $("#art-lightbox").remove();
+  var $overlay = $("<div>", {
+    id: "art-lightbox",
+    class: "art-lightbox",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": caption || "Artwork preview"
+  });
+  var $inner = $("<div>", { class: "art-lightbox-inner" });
+  $("<img>", { src: src, alt: caption || "" }).appendTo($inner);
+  if (caption) {
+    $("<p>", { class: "art-lightbox-caption", text: caption }).appendTo($inner);
+  }
+  $("<p>", { class: "art-lightbox-hint", text: "Tap anywhere to close" }).appendTo($inner);
+  $overlay.append($inner).appendTo("body");
+  $overlay.on("click", function () { $overlay.remove(); });
+};
+
+// Delegated Event Handlers
+$(document).on("click", "[data-toggle-sheet]", function (ev) {
+  ev.preventDefault();
+  setup.uiSheetOpen = !setup.uiSheetOpen;
+  var $hud = $("#hud-top");
+  if ($hud.length && Story.has("HudTop")) {
+    $hud.empty().wiki(Story.get("HudTop").processText());
+  }
+});
+
+$(document).on("click keydown", "[data-map-select]", function (ev) {
+  if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+  ev.preventDefault();
+  var $node = $(this);
+  var districtId = $node.attr("data-map-select");
+  var $card = $node.closest(".map-card");
+  $card.find(".map-node").removeClass("is-selected");
+  $node.addClass("is-selected");
+  setup.uiSelectedDistrict = districtId;
+  setup.renderMapFooter($card, districtId);
+});
+
+$(document).on("click", "[data-map-travel]", function (ev) {
+  ev.preventDefault();
+  var target = $(this).attr("data-map-travel");
+  if (!target) return;
+  if (Dialog.isOpen()) Dialog.close();
+  Engine.play(target);
+});
+
+$(document).on("click", "[data-open-map]", function (ev) {
+  ev.preventDefault();
+  setup.openMapDialog();
+});
+
+$(document).on("click", "[data-lightbox-src]", function (ev) {
+  ev.preventDefault();
+  var $el = $(this);
+  var src = $el.attr("data-lightbox-src");
+  var cap = $el.attr("data-lightbox-caption") || "";
+  if (src) setup.openLightbox(src, cap);
+});
+
+// Close Sheet drawer automatically on passage transition
+$(document).on(":passagestart", function () {
+  setup.uiSheetOpen = false;
+});
+
+// Silent missing-image hiding (so ungenerated Nano Banana art never shows broken icons)
+document.addEventListener("error", function (ev) {
+  var target = ev.target;
+  if (target && target.tagName === "IMG" && target.classList.contains("art-img")) {
+    var wrapper = target.closest(".art-hide-on-error");
+    if (wrapper) {
+      wrapper.style.display = "none";
+    } else {
+      target.style.display = "none";
+    }
+  }
+}, true);

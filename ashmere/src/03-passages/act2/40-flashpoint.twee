@@ -1,0 +1,113 @@
+:: Act2_P3_Raid [nobr]
+<<set $inScene = true>>
+<<set $location = "lantern-square">>
+<p class="passage-kicker">Act II &middot; Mid-Act Flashpoint</p>
+<h1>The Pauper Tithe Raid</h1>
+<p class="has-dropcap">You come back into Lantern Square to the sound of every curfew bell in Ashmere going at once. Burner-wardens in leather aprons are moving through the lower streets in a line, door to door, chit-books open. They are not taking salt. They are taking people: the indebted, the old, the ones on the list. They are marching them up the Terrace steps.</p>
+<p>"The tithe-cellars," Nessa says. Her voice is very flat. "Under the Terrace. That's where they keep them till the carts come." She is already moving. "Wil's mother is on that list."</p>
+<<nessaLine "She doesn't wait to see if you're coming. She knows." "She glances back once to see if you're coming." "She doesn't look back. You follow anyway.">>
+<div class="choices">
+  [[Follow the line up to the tithe-cellars|Act2_P3_Battle]]
+</div>
+
+:: Act2_P3_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The High Terrace &middot; Skirmish</p>
+<h1>The Tithe-Cellars</h1>
+<<act2Battle "ashmere:terrace-cellars" "Act2_P3_Won" "Act2_P3_Lost">>
+<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_P3_Won]] [[Lose the fight|Act2_P3_Lost]]</div><</if>>
+
+:: Act2_P3_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.terraceCellars = "won">>
+<p class="passage-kicker">Act II &middot; The High Terrace</p>
+<h1>The Cellar Door</h1>
+<p class="has-dropcap">The Vault-Sentinel cracks down the middle and its sigils gutter out one by one. The Tithe-Collector drops his mace and sits down on the steps, quite suddenly, as if his legs have made a decision without him.</p>
+<p>Behind the iron cellar door, forty people sit on straw with chit-numbers chalked on their foreheads. They look up at you. Hale's master-list hangs on a nail by the door, and the key is in your hand. What happens to it now is up to you.</p>
+<div class="choices">
+  [[Decide what happens to the tithe list|Act2_P3_Verdict]]
+</div>
+
+:: Act2_P3_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.terraceCellars = "lost">>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act II &middot; The High Terrace</p>
+<h1>Driven Back</h1>
+<p class="has-dropcap">You are thrown out of the cellar mouth and down six steps onto cold stone. The sentinel's light washes over you, and for a moment you forget the word for <em>door</em>. Then Nessa's hand is on your collar, hauling.</p>
+<p>The wardens have locked themselves in with the prisoners. But you got close enough to see the master-list on its nail, and the Terrace knows you did. You can still bargain, or smuggle, or force the issue, if you're willing to pay for it.</p>
+<div class="callout-box is-fail">The Stillness touches you. Shutting the list down cleanly will now cost you.</div>
+<div class="choices">
+  [[Decide what happens to the tithe list|Act2_P3_Verdict]]
+</div>
+
+:: Act2_P3_Verdict [nobr]
+<<set $inScene = true>>
+<<set _free = $flags.terraceCellars === "won" || ($pillars.P1 === "sealed" && setup.domain.hasItem(State.variables, "deputy-note"))>>
+<<set _canShut = _free || $cinderSalt >= 1>>
+<p class="passage-kicker">Act II &middot; Pillar Choice</p>
+<h1>The Tithe List</h1>
+<p class="has-dropcap">Corvin Hale arrives at a run, apron still smoking, and stops dead when he sees the cellar. Behind him, a Guild clerk unrolls an order with the Warden-Clerk's seal on it. Everybody looks at you, because you have the Regency writ, and for once that means something.</p>
+<<if $pillars.P1 === "maren">><p>Maren Voss is there too, at the back, white-faced. She catches your eye and nods: she'll back a compromise if you offer one.</p><</if>>
+<div class="choices">
+  <<if _free>>
+    [[Shut the tithe list down under Regency authority|Act2_P3_Shutdown]]
+  <<elseif _canShut>>
+    [[Shut the tithe list down under Regency authority (costs 1 Cinder-Salt)|Act2_P3_Shutdown]]
+  <</if>>
+  [[Broker a reduced quota with Hale|Act2_P3_Quota]]
+  [[Smuggle the listed families out to Olenna and Tamsin|Act2_P3_Smuggle]]
+</div>
+
+:: Act2_P3_Shutdown [nobr]
+<<set $inScene = true>>
+<<set _free = $flags.terraceCellars === "won" || ($pillars.P1 === "sealed" && setup.domain.hasItem(State.variables, "deputy-note"))>>
+<<if !_free>><<set $cinderSalt = Math.max(0, $cinderSalt - 1)>><</if>>
+<<set $pillars.P3 = "shutdown">>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<<set _squeezed = setup.domain.rationNextLitSpoke(State.variables)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>Clause Nine, Again</h1>
+<p class="has-dropcap">You read the writ aloud on the cellar steps, every word, while the clerk's order hangs limp in his hand. Then you take the master-list off its nail and tear it in half, and in half again, and drop the pieces into the brazier by the door.</p>
+<p>The prisoners file out past you. Nobody cheers. Wil's mother stops long enough to rub the chalk number off her forehead with her thumb and press it, white, onto your sleeve. Up on the Terrace, a shutter bangs closed. The Guild will remember this.</p>
+<<nessaLine "Nessa is crying and pretending she isn't." "Nessa lets out a breath she seems to have been holding for a week." "Nessa looks at you for a long moment. &quot;All right,&quot; she says. &quot;All right.&quot;">>
+<div class="callout-box is-success">The tithe list is destroyed. The Guild turns against you. <<if _squeezed>>In retaliation, <<print setup.getDistrictLabel(_squeezed)>> is put on ration.<</if>></div>
+<div class="choices">
+  [[Walk back down into a tighter city|Hub_LanternSquare]]
+</div>
+
+:: Act2_P3_Quota [nobr]
+<<set $inScene = true>>
+<<set $pillars.P3 = "quota">>
+<<run setup.domain.adjustFaction(State.variables, "guild", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", -1)>>
+<<set _squeezed = setup.domain.rationNextLitSpoke(State.variables)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>A Third Less</h1>
+<p class="has-dropcap">You haggle with Hale on the cellar steps like a fishwife, with Maren whispering figures in your ear. In the end, a third of the list walks free tonight. The rest stay, and go to the vats in smaller weights, less often. Hale says it's the best anyone will get. You think he's probably right, and you hate that.</p>
+<p>The clerk rolls up his order, satisfied. The Lantern will keep burning. Wil's mother is in the third that walks free. The woman next to her isn't.</p>
+<<nessaLine "Nessa says nothing on the walk down. That is worse than anything she could say." "&quot;It's something,&quot; Nessa says, without believing it." "Nessa won't look at you.">>
+<div class="callout-box is-fail">A reduced quota. The Guild approves. Nessa doesn't. <<if _squeezed>><<print setup.getDistrictLabel(_squeezed)>> is put on ration to make up the shortfall.<</if>></div>
+<div class="choices">
+  [[Walk back down into a tighter city|Hub_LanternSquare]]
+</div>
+
+:: Act2_P3_Smuggle [nobr]
+<<set $inScene = true>>
+<<set $pillars.P3 = "smuggle">>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<<set _squeezed = setup.domain.rationNextLitSpoke(State.variables)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice &middot; Resolved</p>
+<h1>Out the Back</h1>
+<p class="has-dropcap">You agree to everything the clerk says, loudly, and while he's reading his order back to Hale, Nessa takes the prisoners out through the coal-chute at the back of the cellar, ten at a time. Olenna's sisters are waiting in the alley with grey cloaks. Tamsin has a cart.</p>
+<p>By the time the clerk notices, the cellar is empty and the list is a list of nobody. Half of them will hide in the Cloister. Half will sleep in the holds of barges the Guild thinks are condemned. None of them will be fed to anything tonight.</p>
+<<nessaLine "Nessa laughs out loud in the alley, and then claps her hand over her mouth." "Nessa squeezes your arm as the last of them goes." "&quot;That,&quot; says Nessa, &quot;I can live with.&quot;">>
+<div class="callout-box is-success">The families vanish into the Cloister and the Docks. <<if _squeezed>>The Guild puts <<print setup.getDistrictLabel(_squeezed)>> on ration in revenge.<</if>></div>
+<div class="choices">
+  [[Walk back down into a tighter city|Hub_LanternSquare]]
+</div>

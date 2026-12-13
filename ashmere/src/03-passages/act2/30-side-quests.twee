@@ -1,0 +1,118 @@
+:: Act2_Hulls_Salvage [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_hulls_1 = true>>
+<<set $flags.recruitedPierMastiff = true>>
+<<run setup.battle.recruit("ashmere:pier-mastiff", { minLevel: 2, scaleToMedian: true })>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<p class="passage-kicker">Act II &middot; The Silt Docks &middot; Side Quest</p>
+<h1>The Condemned Hulls</h1>
+<p class="has-dropcap">The Guild has painted a red cross on four of Tamsin's barges: <em>CONDEMNED &mdash; FUEL WASTAGE</em>. Tamsin has other ideas. You spend the afternoon stripping brass fittings and stowing water-casks, while her crew fills the holds with bedrolls from Nessa's.</p>
+<p>In the bilge of the last hull you find a dog. A big grey dockyard mastiff with a broken chain on its collar, guarding a corner full of rats it has already killed. It looks at you. It looks at the rats. It decides you are the less interesting problem and follows you up the ladder.</p>
+<p>"Wharf dog," Tamsin says. "Guild put the old pack down when the lamps went short. Missed one." She scratches its ears. "He's yours now."</p>
+<div class="callout-box is-success">Pier-Mastiff joins your squad. Next step: the boom-chain at the Watchtower.</div>
+<div class="choices">
+  [[Back to the wharf|Hub_SiltDocks]]
+</div>
+
+:: Act2_Hulls_Breakout [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_hulls = true>>
+<<set _res = setup.domain.awardSideQuestStat(State.variables, "grit")>>
+<<run setup.battle.unlockTrinket("breakwater-rivet")>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<p class="passage-kicker">Act II &middot; The Watchtower &middot; Side Quest</p>
+<h1>The Boom-Chain</h1>
+<p class="has-dropcap">The boom-chain winch is older than the tower and twice as stubborn. You and two of Brand's watchmen lean on the capstan bar until your shoulders crack, and link by rusted link the chain sinks below the waterline.</p>
+<p>Out in the fog, four dark shapes slide past the breakwater, heavy with sleeping families, and are gone. Brand watches them from the rail. "Didn't see that," she says. "Neither did you." She tosses you something small and heavy: a rivet as long as your thumb, prised from the original seawall. "For luck. That wall's never given way yet."</p>
+<<if _res.overflow>><div class="callout-box is-success">Grit is already at its peak: +1 Cinder-Salt instead. You gain the Breakwater Rivet (Field Trinket).</div><<else>><div class="callout-box is-success">+1 Grit. You gain the Breakwater Rivet (Field Trinket).</div><</if>>
+<div class="choices">
+  [[Back to the guardroom|Hub_Watchtower]]
+</div>
+
+:: Act2_Census_Plates [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_census_1 = true>>
+<<run setup.domain.meetNpc(State.variables, "julian-vane")>>
+<p class="passage-kicker">Act II &middot; The Sunken Archive &middot; Side Quest</p>
+<h1>The Drowned Census</h1>
+<p class="has-dropcap">Vane has a hook on a long pole and a plate he can't reach. Together you drag it up from the cistern: a census slate, black with silt, a column of imperial names scored into it. Beside one name someone has scratched a little hooked glyph, like a fishhook through a circle.</p>
+<p>"I've seen that mark before," Vane says. "Not here. On the Refinery's intake casks." He rubs the slate clean with his sleeve. The name beside the glyph is <em>Ilse Hale</em>.</p>
+<div class="callout-box is-success">Next step: match the glyph against the Refinery intake rolls.</div>
+<div class="choices">
+  [[Back to the walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act2_Census_Records [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_census = true>>
+<<set _res = setup.domain.awardSideQuestStat(State.variables, "insight")>>
+<<run setup.battle.unlockTrinket("archive-reading-lens")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", 1)>>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery &middot; Side Quest</p>
+<h1>Ilse</h1>
+<p class="has-dropcap">The intake rolls are kept in a cupboard by the cask shed, and the oldest are in Hale's own hand. You find the glyph on a page twenty years old. <em>I. Hale. Debt: father's. Weight: 9. Returned.</em> Then again, a year later. Then nothing.</p>
+<p>Hale finds you reading it. For a long time he says nothing at all. Then he takes a scratched brass lens from his apron pocket and puts it in your hand. "She read with this. Saw things in small print other people missed." He goes back to his furnace without another word.</p>
+<<if _res.overflow>><div class="callout-box is-success">Insight is already at its peak: +1 Cinder-Salt instead. You gain the Archive Reading-Lens (Field Trinket).</div><<else>><div class="callout-box is-success">+1 Insight. You gain the Archive Reading-Lens (Field Trinket).</div><</if>>
+<div class="choices">
+  [[Leave the cask shed|Hub_SaltRefinery]]
+</div>
+
+:: Act2_Quiet_Maren [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_ledger_1 = true>>
+<<run setup.domain.meetNpc(State.variables, "maren-voss")>>
+<p class="passage-kicker">Act II &middot; The High Terrace &middot; Side Quest</p>
+<h1>The Quiet Ledger</h1>
+<p class="has-dropcap">Maren Voss receives you in a counting-room with the curtains drawn. She looks as though she hasn't slept since you last saw her. On the desk is a ration-tally, the one the chit-booths use, and a second copy in her own hand.</p>
+<p>"The booth tally shorts the outer wards by a third," she says. "I wrote it. I was told to." She pushes the honest copy across the desk. "I can't be seen carrying it. You can."</p>
+<<if $pillars.P1 === "maren">><p>"You kept my name out of it before," she adds. "I haven't forgotten."</p><</if>>
+<div class="callout-box is-success">Next step: swap the tally at the Lantern Square chit-booth.</div>
+<div class="choices">
+  [[Go back down the Terrace steps|Hub_HighTerrace]]
+</div>
+
+:: Act2_Quiet_Tally [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_ledger = true>>
+<<set _res = setup.domain.awardSideQuestStat(State.variables, "guile")>>
+<<run setup.battle.unlockTrinket("tarnished-tally-pin")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "maren-voss", 1)>>
+<p class="passage-kicker">Act II &middot; Lantern Square &middot; Side Quest</p>
+<h1>Sleight of Hand</h1>
+<p class="has-dropcap">The chit-clerk is bored and cold and has been there since dawn. You queue, you complain about the weather, you drop your chit, and when he bends to pick it up the tally on his board isn't the one he'll be counting from tonight.</p>
+<p>Tomorrow the outer wards get their full pinch. Nobody will know why. Pinned to the back of Maren's honest copy you find a small tarnished pin, the kind clerks wear to show their grade. A note in her hand: <em>For quick fingers.</em></p>
+<<if _res.overflow>><div class="callout-box is-success">Guile is already at its peak: +1 Cinder-Salt instead. You gain the Tarnished Tally-Pin (Field Trinket).</div><<else>><div class="callout-box is-success">+1 Guile. You gain the Tarnished Tally-Pin (Field Trinket).</div><</if>>
+<div class="choices">
+  [[Walk away before anyone counts|Hub_LanternSquare]]
+</div>
+
+:: Act2_Vigil_Olenna [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_vigil_1 = true>>
+<<run setup.domain.meetNpc(State.variables, "olenna-marrow")>>
+<<set _spoke = setup.getDistrictLabel(setup.domain.getVigilSpoke(State.variables))>>
+<p class="passage-kicker">Act II &middot; The Cloister of Ash &middot; Side Quest</p>
+<h1>The Dark-Ward Vigil</h1>
+<p class="has-dropcap">Olenna hands you a clay lamp, a twist of cinder-salt, and a list of names. "When a ward goes dark, the fog comes in and starts taking. Not people. What's in them. We sit with them and say their names so there's something left to take home."</p>
+<p>She looks at you as though measuring how much of you there is. "<<print _spoke>> is failing worst. Go tonight. Don't go alone, and don't stop talking."</p>
+<div class="callout-box is-success">Next step: keep the vigil in <<print _spoke>>.</div>
+<div class="choices">
+  [[Back to the Cloister yard|Hub_CloisterOfAsh]]
+</div>
+
+:: Act2_Vigil_Ward [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_side_vigil = true>>
+<<set _res = setup.domain.awardSideQuestStat(State.variables, "resolve")>>
+<<run setup.battle.unlockTrinket("cloister-ash-beads")>>
+<<set $flags.recruitedTallowMoth = true>>
+<<run setup.battle.recruit("ashmere:tallow-moth", { minLevel: 2, scaleToMedian: true })>>
+<<run setup.domain.adjustFaction(State.variables, "congregation", 1)>>
+<p class="passage-kicker">Act II &middot; The Dark Ward &middot; Side Quest</p>
+<h1>Saying Names</h1>
+<p class="has-dropcap">You sit in a doorway with a lamp between your knees and read Olenna's list into the fog, name after name, until your voice cracks and Nessa takes over. Around three in the morning the fog thins. People come out of their houses blinking, and most of them remember who they are.</p>
+<p>When you pinch out the lamp, something stays behind: a moth the size of your hand, wings veined with glowing wax, sitting on the wick as if it owned it. It won't leave. Olenna, when you show her, just laughs, and gives you a string of ash-beads for the trouble.</p>
+<<if _res.overflow>><div class="callout-box is-success">Resolve is already at its peak: +1 Cinder-Salt instead. Tallow-Moth joins your squad. You gain the Cloister Ash-Beads (Field Trinket).</div><<else>><div class="callout-box is-success">+1 Resolve. Tallow-Moth joins your squad. You gain the Cloister Ash-Beads (Field Trinket).</div><</if>>
+<div class="choices">
+  [[Walk home as the fog lifts|Hub_LanternSquare]]
+</div>

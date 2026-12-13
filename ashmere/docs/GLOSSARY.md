@@ -1,0 +1,64 @@
+# Glossary — Ashmere (Long-Form Interactive Fiction)
+
+## World & Lore
+
+- **Ashmere**: An isolated estuary town built atop drowned imperial sluices and vaults, sealed off from the mainland each winter by sea-fog.
+- **Ash-Lanterns**: The network of ward-lamps (and central Great Lantern) that hold back the Stillness across Ashmere's districts.
+- **Cinder-Salt (Echo-Ash)**: The rare lantern fuel that feeds the Ash-Lanterns—secretly distilled from crystallized memories harvested from the drowned imperial dead and, more recently, quiet tithes from the town's dying and indebted.
+- **The Stillness**: A creeping, memory-erasing fog and rot rising from the Drowned Vaults—the accumulated weight of unburied and harvested memory rather than a mindless monster.
+
+## Protagonist & Identity
+
+- **The Surveyor**: The protagonist's fixed role—an outside Regency auditor and investigator dispatched on the last autumn barge to inspect Ashmere's failing Lanterns and account for a vanished predecessor. Addressed using the player's chosen name, gender, pronouns, and honorifics.
+- **Calling**: One of three starting past backgrounds (**Ex-Warden**, **Archivist**, **Fixer**) that flavors the Surveyor's starting capabilities and unique narrative lenses.
+
+## Factions
+
+- **The Lamplighters' Guild**: Keepers of the Great Lantern and sluices; committed to order and preservation at brutal cost, rationing outer wards and concealing the true source of cinder-salt.
+- **The Silt-Breakers**: Dockworkers, barge-hands, and scavengers bearing the brunt of rationing; pushing to break the Guild's monopoly or force an evacuation.
+- **The Quiet Congregation**: Archivists and caretakers of the old faith who view the Stillness as a broken compact with what lies below, seeking to unseal and renegotiate the Drowned Vaults.
+
+## Recurring Cast
+
+- **Maren Voss**: Warden-Clerk of the Lamplighters' Guild (pragmatist); exhausted keeper of the Great Lantern ledgers.
+- **Corvin Hale**: Master-Burner of the Salt-Refinery (Guild hardliner); oversees the quiet cinder-salt memory-tithes.
+- **Tamsin Rook**: Barge-captain at the Silt Docks (Silt-Breakers pragmatist); organizes for an orderly evacuation before winter fog seals the estuary.
+- **Garrick Fenner**: Former sluice-diver turned saboteur (Silt-Breakers hardliner); pushes to shatter the Guild's lantern monopoly by force.
+- **Sister Olenna Marrow**: Keeper of the Cloister of Ash (Quiet Congregation pragmatist); seeks a careful compact with the Stillness.
+- **Preceptor Julian Vane**: Fog-touched visionary at the Sunken Archive (Quiet Congregation hardliner); seeks to unseal the Drowned Vaults completely.
+- **Nessa Kestrel**: Neutral proprietor of *The Tallow & Tin* boarding-house and apotheca on Lantern Square; dry-humored rumor hub with an old debt to the vanished predecessor who steps into the field in Act II as the Surveyor's playable human companion.
+- **Surveyor Alistair Greaves**: The player's vanished predecessor; fled into the Sealed Sluice with the master seal and is found half-dissolved into the Stillness in Act IV.
+
+## Geography & Structure
+
+- **Hub (Lantern Square)**: Ashmere's central, evolving home district that visibly transforms across Acts I–III.
+- **Spoke**: One of six revisit-able districts connected to Lantern Square on the region map (**The Watchtower**, **The Sunken Archive**, **The Salt-Refinery**, **The Silt Docks**, **The Cloister of Ash**, **The High Terrace**), plus the seventh unlockable endgame node (**The Sealed Sluice / Drowned Vaults**).
+- **Act Bottleneck**: A signposted, milestone-driven turning point at the end of an Act where diverging investigations reconverge and permanently reshape Ashmere for the next Act.
+- **Mid-Act Flashpoint**: A triggered mid-Act escalation set-piece (firing after a threshold of Core Leads) that forces a high-stakes Pillar Choice and visibly tightens town conditions for the back half of the Act.
+- **Storylet**: A self-contained, state-gated scene set in Lantern Square or a spoke district that unlocks when specific world conditions (Act, leads, standing, or items) are met and retires when completed or when the Act turns.
+- **Active Lead**: An open investigation thread or rumor pointing to an available storylet in a district, surfaced via a map pip and a 1-line rumor note.
+- **Side Quest**: A multi-step optional Act arc spanning paired districts (surfaced via map pips and a 1-line "Next step" note in the Sheet drawer) that awards a themed Core Stat boost and a unique Field Trinket, retiring cleanly when the Act turns.
+- **Pillar Choice**: One of ~2–3 major cross-act decisions per Act (~7–9 across Acts I–III) whose consequences visibly reshape Ashmere in later Acts and echo in the Final Ledger and Act IV epilogues.
+- **Ward Lantern Status**: The lighting and safety state of a district on the Ashmere region map across three tiers — **Lit** (safe), **Rationed** (dimming under scarcity), and **Dark** (lantern extinguished; still enterable, but risks Stillness Exposure unless warded with Cinder-Salt).
+
+## Capabilities & Standing
+
+- **Core Stats**: The Surveyor's four numeric capabilities on a small 1–5 scale — **Grit** (physical toughness, threats, hazards), **Insight** (ledgers, runes, deduction), **Guile** (persuasion, streetwise, reading motives), and **Resolve** (nerve against the Stillness and fear).
+- **Key Items & Clues**: Unique narrative evidence, keys, writs, and ciphers carried by the Surveyor that unlock discoveries or choices without currency or shop systems.
+- **Faction Standing**: The Surveyor's visible political relationship with each of Ashmere's three factions, expressed in five qualitative tiers (**Hostile → Wary → Neutral → Trusted → Devoted**) rather than raw numbers.
+- **Stillness Exposure**: The Surveyor's personal toll from lingering in the fog or suffering harm, tracked across four double-edged tiers (**Clear → Touched → Frayed → Hollowed**) that alter prose, nerve/memory checks, uncanny insights, combat tells, and Act IV endings rather than causing mid-campaign death or combat roll penalties.
+- **Stamina / Combat Stats (Health, Power, Speed)**: Each combatant's three turn-based battle attributes—**Health** (endurance pool persisting across a district visit and refilling at *The Tallow & Tin*), **Power** (linear ability damage/healing scaling), and **Speed** (round-by-round turn initiative, bypassed only by Priority defensive moves).
+- **Ashmere Squad**: The player's active 3-combatant battle roster (the Surveyor plus up to two recruited allies, constructs, or bound echoes), enabling mid-battle swapping with backline cooldown ticking.
+- **Backline**: The staggered reserve positions behind each side's active combatant on the battlefield, where living reserve companions and foes wait in full view until swapped forward.
+- **Braced**: A one-round defensive stance granted automatically to a companion upon voluntarily swapping into the frontline, cutting incoming attack damage in half for that round.
+- **Field Draught**: A universal restorative tonic available to any active companion during battle, healing a chunk of health on a per-companion cooldown.
+- **Tidal Salve**: The Brine-Hound's restorative brine-coating ability, placing a multi-round heal-over-time on any living companion—active or on the Backline.
+- **Ability Loadout**: A combatant's 3 equipped battle abilities (free-picked outside combat in Team Select or the Sheet drawer from a 5-move pool: 3 at Lv 1, #4 at Lv 3, #5 at Lv 5), featuring cooldowns, priority blocks, multi-hit attacks, and combo setups.
+- **Field Trinket**: A unique, reusable passive combat charm or piece of gear earned from side quests (1 slot per companion, reassigned in 1 tap via Team Select or the Sheet drawer) that grants a passive battle effect without adding extra in-battle HUD buttons.
+- **Anatomy Family**: One of five physical foe/ally categories (**Human**, **Brine-Ooze**, **Drowned Husk**, **Iron/Salt Construct**, **Fog-Specter**), each granting an innate combat passive and participating in a decoupled ability-type vs. defender-family effectiveness matrix (`+50%` Strong / `-33%` Weak).
+- **Weather State**: A single active battlefield climate (**Sea-Fog Surge**, **Cinder-Light**, **Salt-Squall**, **Estuary Deluge**, **Furnace Ash**) that modifies accuracy, healing, DoTs, or family damage until overwritten by another weather ability.
+- **Skirmish**: A brief, story-woven turn-based combat encounter against town guards, burners, dock toughs, or Stillness creatures, where defeat or yielding always fails forward.
+- **Act Final Boss**: A climactic solo or multi-phase combat encounter anchoring the end of an Act against the player's full squad, with an optional retry on defeat.
+- **Fail-Forward Defeat**: A combat loss (or tactical *Break Off / Yield* in a skirmish) that advances the story with narrative and resource consequences rather than ending the run.
+- **Calling Gear**: Each Calling's signature weapon and ash-ward focus (Ex-Warden's iron-shod truncheon, Archivist's brass survey-rod and glyph-chalk, Fixer's weighted dock-knife) that shapes the Surveyor's combat identity and ability flavor.
+- **Field Bestiary**: A collapsible record inside the Sheet drawer that logs encountered foes with their portrait, Anatomy Family, passive, and a brief Surveyor field note.

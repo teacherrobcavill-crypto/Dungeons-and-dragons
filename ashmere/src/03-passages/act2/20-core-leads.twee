@@ -1,0 +1,177 @@
+:: Act2_Ledger_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "corvin-hale")>>
+<<set _insight = setup.domain.evaluateCheck(State.variables, "insight", 3, "archivist")>>
+<<set _guile = setup.domain.evaluateCheck(State.variables, "guile", 3, "fixer")>>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery &middot; Core Lead</p>
+<h1>Burners Only</h1>
+<p class="has-dropcap">The iron doors marked <em>BURNERS ONLY</em> open twice an hour now, to let in a handcart covered with sacking and let out a burner with a wet rag over his face. Whatever goes in doesn't come out. Whatever comes out has been rinsed.</p>
+<p>Hale is up on the gantry, goggles down, watching the yard like a heron watches a ditch. He has seen you. He hasn't decided what to do about it.</p>
+<<nessaLine "Nessa touches your sleeve. &quot;Those carts came from the paupers' ward,&quot; she says quietly. &quot;I know the barrows.&quot;" "Nessa watches the carts and says nothing. Her jaw is tight." "&quot;Whatever you're about to do,&quot; Nessa mutters, &quot;do it quickly.&quot;">>
+<p class="choice-hint">Writ: _insight.label &middot; Cart: _guile.label</p>
+<div class="choices">
+  [[Quote the Regency writ's inspection clause at him|Act2_Ledger_Writ]]
+  [[Slip in under the next cart's sacking|Act2_Ledger_Cart]]
+</div>
+
+:: Act2_Ledger_Writ [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 3, "archivist")>>
+<<if !_chk.pass>><<run setup.domain.adjustNpcTrust(State.variables, "corvin-hale", -1)>><</if>>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery</p>
+<h1>Clause Nine</h1>
+<<if _chk.pass>>
+  <p class="has-dropcap">You find the line you want without looking: <em>no furnace, vat, nor store within the Regency shall be closed to the Surveyor's eye.</em> You read it aloud, slowly, so the burners in the yard can hear. Hale comes down the ladder one rung at a time. "Clause nine," he says. "Greaves liked that one too." He opens the door himself.</p>
+<<else>>
+  <p class="has-dropcap">You start reading the writ aloud and lose the clause halfway down the page. Hale lets you hunt for it. Then he takes the parchment out of your hand, folds it, and hands it back. "You've got a minute," he says, "because I want you to see it. Not because of that."</p>
+<</if>>
+<div class="choices">
+  [[Go through the iron doors|Act2_Ledger_Floor]]
+</div>
+
+:: Act2_Ledger_Cart [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "guile", 3, "fixer")>>
+<<if !_chk.pass>><<run setup.domain.adjustStillness(State.variables, 1)>><</if>>
+<p class="passage-kicker">Act II &middot; The Salt-Refinery</p>
+<h1>Under the Sacking</h1>
+<<if _chk.pass>>
+  <p class="has-dropcap">You wait until the carter stops to cough, roll under the sacking, and lie very still on top of whatever is in the cart. It is soft. It is wrapped. It is cold. You do not think about it, and you keep not thinking about it all the way through the iron doors.</p>
+<<else>>
+  <p class="has-dropcap">You get under the sacking. You get through the doors. Then the cart tips you out onto a grating, and something rises from the vents below, warm and sweet, and for a long moment you don't know whose hands those are on the grating. They're yours. You're nearly sure.</p>
+<</if>>
+<div class="choices">
+  [[Look at the distillation floor|Act2_Ledger_Floor]]
+</div>
+
+:: Act2_Ledger_Floor [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_lead_tithe_ledger = true>>
+<<run setup.domain.gainItem(State.variables, "distillation-ledger")>>
+<p class="passage-kicker">Act II &middot; The Inner Floor</p>
+<h1>What the Lantern Burns</h1>
+<p class="has-dropcap">The inner floor is a cathedral of copper. Rows of glass alembics, each the height of a man, drip amber into troughs. Under each one is a low iron cot. On three of the cots lie people from the paupers' ward, asleep, breathing slowly, a fine grey ash gathering on their lips.</p>
+<p>Hale's intake book sits open on a lectern. Names, ages, debts. A weight of ash beside each. Some of the names have a second entry, months later, smaller. Then nothing.</p>
+<p>"They come back lighter," Hale says behind you. "Every time, a bit less of them. The empire did it with its dead. We ran out of dead." He doesn't sound proud. He sounds like a man reading out a bill.</p>
+<<nessaLine "Nessa kneels by the nearest cot and says the sleeper's name, twice, until his eyelids move." "Nessa has gone very white. She doesn't look away." "Nessa looks at you as if you'd put them there.">>
+<div class="callout-box is-success">Core Lead complete. You take Hale's Distillation Ledger.</div>
+<div class="choices">
+  [[Get out into clean air|Hub_SaltRefinery]]
+</div>
+
+:: Act2_Notebook_Handoff [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "greaves-notebook")>>
+<<set _early = $npcs["nessa-kestrel"].trust > 0 && setup.domain.getAct2CoreCount(State.variables) === 0>>
+<p class="passage-kicker">Act II &middot; The Tallow &amp; Tin &middot; Core Lead</p>
+<h1>Under the Hearthstone</h1>
+<<if _early>>
+  <p class="has-dropcap">Nessa kneels at the hearth before you've finished asking, works a poker under the third stone, and levers it up. "You stood up for the Docks," she says. "He told me to wait for someone who would." She lifts out a bundle wrapped in oilcloth.</p>
+<<else>>
+  <p class="has-dropcap">Nessa looks at you for a long time. "I watched you come back from the Refinery, or the Docks, or wherever it was. You looked sick. Good. A Guild man wouldn't have." She kneels and prises up the third hearthstone with a poker.</p>
+<</if>>
+<p>The notebook is water-swollen and every page is cipher: small, slanted, written left-handed. "He said if he didn't come back, it wasn't for me to read," Nessa says. "He said Vane would know where to start."</p>
+<div class="callout-box is-success">You receive Greaves's Ciphered Notebook.</div>
+<div class="choices">
+  [[Take it to the Sunken Archive|Hub_SunkenArchive]]
+  [[Back out into Lantern Square|Hub_LanternSquare]]
+</div>
+
+:: Act2_Notebook_Decode [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_lead_greaves_notebook = true>>
+<<run setup.domain.meetNpc(State.variables, "julian-vane")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "julian-vane", 1)>>
+<<set _self = $calling === "archivist" || $stats.insight >= 3>>
+<p class="passage-kicker">Act II &middot; The Sunken Archive &middot; Core Lead</p>
+<h1>Left-Handed</h1>
+<<if _self>>
+  <p class="has-dropcap">You see it on the second page: Greaves wrote mirror-backwards and dropped every third letter. Vane watches you work it out with his silver lens raised, and for once he looks pleased about something. "He'd have liked you," he says. "He disliked most people."</p>
+<<else>>
+  <p class="has-dropcap">Vane holds the notebook up to a mirror, turns it sideways, and starts reading aloud in a dry, even voice, as though it were a laundry list. "Mirror-hand. Every third letter dropped. He thought he was clever." He sounds fond.</p>
+<</if>>
+<p>The last entry is dated the night Greaves vanished. <em>The Lantern can be fed or it can be freed. Hale feeds it. The Master Seal opens the Sluice. I am taking it down there, where no one can be fed to anything.</em></p>
+<p>Vane closes the book. "The Sealed Sluice," he says. "Nobody has been down there since the empire drowned."</p>
+<div class="callout-box is-success">Core Lead complete. Greaves took the Master Seal into the Sealed Sluice.</div>
+<div class="choices">
+  [[Climb back up to the walkway|Hub_SunkenArchive]]
+</div>
+
+:: Act2_Sabotage_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "tamsin-rook")>>
+<<set _branch = $flags.hullPeeler === "lost" ? "spawn" : "ambush">>
+<p class="passage-kicker">Act II &middot; The Silt Docks &middot; Core Lead</p>
+<h1>The Missing Key</h1>
+<<if $pillars.P1 === "tamsin">>
+  <p class="has-dropcap">Tamsin doesn't make you ask. "You gave me Maren's note when you could've sold it," she says. "So. Garrick's got the Refinery's main valve-key, and a stash of blasting powder down the old slipway. He's going to blow the furnace." She looks out at the water. "I haven't decided if I'm stopping him."</p>
+<<else>>
+  <p class="has-dropcap">Tamsin takes a long time to answer. "Garrick Fenner," she says at last. "He's got the Refinery valve-key and a stash down the old slipway. Don't ask me what for. You'll find out, and then you'll wish you hadn't asked."</p>
+<</if>>
+<<if _branch === "spawn">>
+  <p>The slipway is flooded. Things the Hull-Peeler left behind are nesting in the hull timbers, and they are hungry.</p>
+<<else>>
+  <p>When you get to the slipway, a Guild patrol is already there, levering open Garrick's crates. They turn round.</p>
+<</if>>
+<div class="choices">
+  [[Go down the slipway|Act2_Sabotage_Battle]]
+</div>
+
+:: Act2_Sabotage_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Silt Docks &middot; Skirmish</p>
+<<if $flags.hullPeeler === "lost">>
+  <h1>Peeler-Spawn</h1>
+  <<act2Battle "ashmere:peeler-spawn" "Act2_Sabotage_Won" "Act2_Sabotage_Lost">>
+<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Sabotage_Won]] [[Lose the fight|Act2_Sabotage_Lost]]</div><</if>>
+<<else>>
+  <h1>Bunker Ambush</h1>
+  <<act2Battle "ashmere:bunker-ambush" "Act2_Sabotage_Won" "Act2_Sabotage_Lost">>
+<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Sabotage_Won]] [[Lose the fight|Act2_Sabotage_Lost]]</div><</if>>
+<</if>>
+
+:: Act2_Sabotage_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.sabotageSkirmish = "won">>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<p class="passage-kicker">Act II &middot; The Silt Docks</p>
+<h1>The Stash</h1>
+<p class="has-dropcap">The slipway is quiet again, apart from the water. Behind a false bulkhead you find what's left of Garrick's stash: three kegs of blasting powder, a length of fuse, and a chalk map of the Refinery's furnace room with one valve circled twice.</p>
+<p>Scratched into the bulkhead, fresh: <em>Watchtower. Beacon-cage. Midnight.</em> Garrick wanted someone to find it. Or he wanted someone to follow.</p>
+<div class="callout-box is-success">You know where Garrick is waiting.</div>
+<div class="choices">
+  [[Head for the Watchtower|Hub_Watchtower]]
+  [[Back to the wharf|Hub_SiltDocks]]
+</div>
+
+:: Act2_Sabotage_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.sabotageSkirmish = "lost">>
+<<if $flags.hullPeeler === "lost">><<run setup.domain.adjustStillness(State.variables, 1)>><<else>><<run setup.domain.adjustFaction(State.variables, "guild", -1)>><</if>>
+<p class="passage-kicker">Act II &middot; The Silt Docks</p>
+<h1>Dragged Out</h1>
+<<if $flags.hullPeeler === "lost">>
+  <p class="has-dropcap">Tamsin's crew hauls you out of the flooded slipway on a rope. You're cold to the bone, and for a while you can't remember why you went down there. Then you see the chalk on the bulkhead: <em>Watchtower. Beacon-cage. Midnight.</em></p>
+<<else>>
+  <p class="has-dropcap">The patrol leaves you in the mud and takes half the kegs. They miss the chalk scratched behind the bulkhead, because you're lying in front of it: <em>Watchtower. Beacon-cage. Midnight.</em></p>
+<</if>>
+<div class="callout-box is-fail">You lost the fight, but not the trail.</div>
+<div class="choices">
+  [[Head for the Watchtower|Hub_Watchtower]]
+</div>
+
+:: Act2_Sabotage_Watchtower [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_lead_sabotage_plot = true>>
+<<run setup.domain.meetNpc(State.variables, "garrick-fenner")>>
+<p class="passage-kicker">Act II &middot; The Watchtower &middot; Core Lead</p>
+<h1>The Beacon-Cage</h1>
+<p class="has-dropcap">Garrick Fenner sits inside the iron beacon-cage with his back to the flame, a big man gone thin, turning the Refinery valve-key over in his scarred hands. Brand's watchmen are two floors down and have not seen him, or have decided not to.</p>
+<p>"My brother went in on the tithe," he says. "Came back three times. Fourth time he didn't know my name, so they kept him." He holds up the key. "One turn of this and that furnace goes up like a barrel of pitch. No more Lantern. No more feeding it."</p>
+<p>"And the fog?" you ask.</p>
+<p>He looks out at it, grey to the horizon. "I'll take my chances with the fog."</p>
+<<nessaLine "&quot;He's not wrong,&quot; Nessa says quietly, on the stairs. &quot;That's what scares me.&quot;" "Nessa says nothing at all on the way down." "&quot;You could have taken that key off him,&quot; Nessa says. You could have.">>
+<div class="callout-box is-success">Core Lead complete. Garrick will be at the Refinery when it ends.</div>
+<div class="choices">
+  [[Climb back down|Hub_Watchtower]]
+</div>

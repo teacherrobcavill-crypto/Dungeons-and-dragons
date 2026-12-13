@@ -1,0 +1,53 @@
+:: AshmereWidgets [widget nobr]
+
+/* Full-width 16:9 Milestone Plate (Title, Act I-IV, Core Endings) */
+<<widget "plate">>
+  <<set _src = "assets/art/" + _args[0]>>
+  <<set _cap = _args[1] || "Ashmere">>
+  <figure class="art-plate art-hide-on-error">
+    <img class="art-img" @src="_src" @alt="_cap" @data-lightbox-src="_src" @data-lightbox-caption="_cap" />
+  </figure>
+<</widget>>
+
+/* Slim 21:9 District Hub Banner with dynamic Ward Lantern CSS mood filter */
+<<widget "districtBanner">>
+  <<set _did = _args[0]>>
+  <<set _d = setup.DISTRICTS[_did]>>
+  <<set _ward = $wards[_did] || "lit">>
+  <<set _src = "assets/art/districts/" + _did + ".webp">>
+  <<set _cap = (_d ? _d.name : _did) + " (" + setup.wardLabel(_ward) + ")">>
+  <<set _cls = "art-district-banner art-hide-on-error ward-" + _ward>>
+  <div @class="_cls" @data-lightbox-src="_src" @data-lightbox-caption="_cap">
+    <img class="art-img" @src="_src" @alt="_cap" />
+  </div>
+<</widget>>
+
+/* Compact ~52px inline NPC Portrait Chip for first-meeting / key dialogue beats */
+<<widget "npcChip">>
+  <<set _nid = _args[0]>>
+  <<set _npc = setup.NPCS[_nid]>>
+  <<if _npc>>
+    <div class="art-portrait-chip art-hide-on-error" @data-lightbox-src="_npc.portrait" @data-lightbox-caption="_npc.name">
+      <img class="art-img" @src="_npc.portrait" @alt="_npc.name" />
+      <div class="art-chip-meta">
+        <span class="art-chip-name">_npc.name</span>
+        <span class="art-chip-role">_npc.faction</span>
+      </div>
+    </div>
+  <</if>>
+<</widget>>
+
+/* Quiet one-line inline Map trigger for Hub passages */
+<<widget "mapTrigger">>
+  <button type="button" class="map-trigger-banner" data-open-map="true">
+    <span class="map-trigger-title">Ashmere Chart</span>
+    <span class="map-trigger-sub">Inspect districts &amp; leads &rsaquo;</span>
+  </button>
+<</widget>>
+
+/* Non-blocking Act-break iOS Safari save backup reminder */
+<<widget "backupNudge">>
+  <div class="backup-nudge">
+    <strong>Act Break:</strong> On iPhone Safari, consider opening <em>Saves &rarr; Export</em> to back up your <code>.save</code> file to Files.
+  </div>
+<</widget>>

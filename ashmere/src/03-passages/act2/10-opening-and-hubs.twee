@@ -1,0 +1,131 @@
+:: Act2_Curfew_Catalyst [nobr]
+<<set $inScene = true>>
+<<set $location = "lantern-square">>
+<<run setup.domain.meetNpc(State.variables, "nessa-kestrel")>>
+<<set $flags.recruitedNessa = true>>
+<<run setup.battle.recruit("ashmere:nessa-kestrel", { minLevel: 2, scaleToMedian: true })>>
+<p class="passage-kicker">Act II &middot; Lantern Square &middot; Curfew</p>
+<h1>The Shakedown</h1>
+<p class="has-dropcap">Three wardens in rain-black oilskins are dragging bedrolls out of The Tallow &amp; Tin and into the gutter. A clockwork bell-ringer clanks behind them, striking curfew at nobody in particular. One warden has a dockhand's boy by the collar and is reading his name off a chit.</p>
+<p>Nessa comes out of the kitchen door with her sleeves rolled and an iron hearth-bar in her fist. She tosses her apron to the pot-boy. "Keep the fire in, Wil. Don't let anyone take the soup." Then she stands next to you, satchel clinking with little glass vials, and doesn't look at you at all.</p>
+<p>"Greaves never asked me to help," she says. "I'd have said yes."</p>
+<div class="callout-box is-success">Nessa Kestrel joins your squad.</div>
+<div class="choices">
+  [[Step between the wardens and the boy|Act2_Curfew_Battle]]
+</div>
+
+:: Act2_Curfew_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Lantern Square &middot; Skirmish</p>
+<h1>Curfew Patrol</h1>
+<<act2Battle "ashmere:curfew-patrol" "Act2_Curfew_Won" "Act2_Curfew_Lost">>
+<<if !window.AshmereBattlefield>><div class="choices">[[Win the fight|Act2_Curfew_Won]] [[Lose the fight|Act2_Curfew_Lost]]</div><</if>>
+
+:: Act2_Curfew_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.curfewPatrol = "won">>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "siltBreakers", 1)>>
+<p class="passage-kicker">Act II &middot; Lantern Square</p>
+<h1>Bedrolls Back Inside</h1>
+<p class="has-dropcap">The bell-ringer lies on its side in the gutter, striking the cobbles in slow, stupid time. The last warden backs off up the Terrace steps, holding his chit-book to his chest like it might save him.</p>
+<p>Nessa is already carrying bedrolls back in, two at a time. The dockhand's boy follows her with a third, dragging it. "You'll have the Guild on you now," she says, not stopping. "Good. Means they'll be looking at you and not at my kitchen."</p>
+<<nessaLine "She bumps your shoulder on her way past. It might be an accident." "She nods, once, as if a sum has come out right." "She doesn't thank you. She doesn't need to.">>
+<div class="callout-box is-success">The shelter holds. The Silt-Breakers hear what you did.</div>
+<div class="choices">
+  [[Go out into the rationed city|Hub_LanternSquare]]
+</div>
+
+:: Act2_Curfew_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.curfewPatrol = "lost">>
+<<run setup.domain.adjustFaction(State.variables, "guild", -1)>>
+<p class="passage-kicker">Act II &middot; Lantern Square</p>
+<h1>Scattered</h1>
+<p class="has-dropcap">You wake up in the alley behind the kitchen with Nessa pressing a cold cloth to your eyebrow and swearing softly at it. The bell-ringer is still going, out in the square. The bedrolls are gone, and so are most of the people who slept in them.</p>
+<p>"They took names," Nessa says. "Not people. Just names. That's worse, isn't it?" She wrings out the cloth. "Right. On your feet. They'll be back at dusk, and I want to know who's giving the orders before they are."</p>
+<div class="callout-box is-fail">The shelter is broken up. The Guild has marked your face.</div>
+<div class="choices">
+  [[Go out into the rationed city|Hub_LanternSquare]]
+</div>
+
+:: Act2_Nessa_CheckIn [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_util_nessa = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>>
+<p class="passage-kicker">Act II &middot; The Tallow &amp; Tin</p>
+<h1>After Closing</h1>
+<p class="has-dropcap">The last bowl is scraped. Nessa sits on the hearth-step with a ledger of her own: bedrolls, barley, lamp-oil, all in a cramped hand with a lot of crossings-out. She shifts over to make room without being asked.</p>
+<p>"He used to sit there," she says. "Greaves. Always wrote with his left hand when he didn't want me reading over his shoulder. Like I couldn't read backwards." She smiles at the fire. "I could, mind."</p>
+<<nessaLine "&quot;You're not him,&quot; she says. &quot;I'm glad. He'd have gone alone.&quot;" "&quot;Don't make me sit here waiting for you too,&quot; she says, and means it." "&quot;Just tell me the truth when it comes,&quot; she says. &quot;Even if I won't like it.&quot;">>
+<div class="callout-box is-success">Nessa trusts you a little more.</div>
+<div class="choices">
+  [[Get some sleep, then back to work|Hub_LanternSquare]]
+</div>
+
+:: Act2_Sanctuary [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.act2_util_sanctuary = true>>
+<<set _paidSalt = $cinderSalt >= 1>>
+<<if _paidSalt>><<set $cinderSalt = $cinderSalt - 1>><<else>><<run setup.domain.adjustFaction(State.variables, "congregation", -1)>><</if>>
+<<run setup.domain.adjustStillness(State.variables, -1)>>
+<<run setup.domain.meetNpc(State.variables, "olenna-marrow")>>
+<p class="passage-kicker">Act II &middot; The Cloister of Ash</p>
+<h1>Drawn Out</h1>
+<p class="has-dropcap">Olenna sits you on a cold bench and holds a pinch of grey ash under your nose. "Breathe in. Now tell me your mother's name." You do. She makes you say it three more times, slower each time, until it stops sounding like a word you read somewhere.</p>
+<p>Afterwards the edges of things are sharper. You can remember the barge, and what you ate on it, and the colour of the river. Olenna sweeps the spent ash into a jar and labels it in chalk.</p>
+<<if _paidSalt>><div class="callout-box is-success">You spend 1 Cinder-Salt. The Stillness loosens its grip.</div><<else>><div class="callout-box is-success">You spend the Congregation's goodwill. The Stillness loosens its grip.</div><</if>>
+<div class="choices">
+  [[Step back out into the Cloister yard|Hub_CloisterOfAsh]]
+</div>
+
+:: Act2_HubText_LanternSquare [orphan-ok]
+<<set _p3done = !!$pillars.P3>>
+<<if _p3done>>
+  <p class="has-dropcap">Since the raid, the square empties an hour before dusk. Wardens stand in pairs under the Great Lantern with chit-books open. Somebody has chalked a list of names on the fountain rim, and nobody will wash it off.</p>
+<<elseif $flags.curfewPatrol === "lost">>
+  <p class="has-dropcap">A Guild chit-booth has gone up beside the fountain. People queue for their pinch of salt in silence and do not look at The Tallow &amp; Tin's broken shutters, or at you.</p>
+<<else>>
+  <p class="has-dropcap">A Guild chit-booth has gone up beside the fountain, and the queue for salt runs right round the Great Lantern. Nessa's window is full of bedrolls. The Lantern hums on, a shade dimmer than it was last week.</p>
+<</if>>
+<<if $stillness >= 2>><p><em>For a moment you can't remember which street you came in by. Then you can.</em></p><</if>>
+
+:: Act2_HubText_Watchtower [orphan-ok]
+<<if $wards["watchtower"] === "rationed">>
+  <p class="has-dropcap">The beacon-cage burns at half height now, by order. Sergeant Brand has started keeping a lantern of her own on the guardroom table, unrationed, and dares you with a look to mention it.</p>
+<<else>>
+  <p class="has-dropcap">The beacon still burns full at the top of its wet steps. Brand's watchmen check every face that climbs them against a list nailed to the door. Yours is on it. They let you up anyway.</p>
+<</if>>
+
+:: Act2_HubText_SunkenArchive [orphan-ok]
+<<if $wards["sunken-archive"] === "rationed">>
+  <p class="has-dropcap">With half the lamps put out, the cistern is darker and louder. Vane works by a single candle and talks to the water more than he used to.</p>
+<<else>>
+  <p class="has-dropcap">Clerks from the Terrace come and go with armfuls of drowned ledgers, copying ration-rolls by lamp-light. Vane watches them from his desk with the face of a man watching burglars.</p>
+<</if>>
+
+:: Act2_HubText_SaltRefinery [orphan-ok]
+<<if $wards["salt-refinery"] === "dark">>
+  <p class="has-dropcap">The Refinery is a black shell, venting pale ash into a sky that can't decide whether it's day. Burners pick through the slag with hooks, not talking.</p>
+<<else>>
+  <p class="has-dropcap">The chimneys never stop now. Handcarts queue at the side gate after curfew under Guild escort, loaded with something covered in sacking. The hiss has dropped half a note lower, like the building is working harder.</p>
+<</if>>
+
+:: Act2_HubText_SiltDocks [orphan-ok]
+<<if $wards["silt-docks"] === "dark">>
+  <p class="has-dropcap">The wharf-lantern is out. Dockhands work by tallow stubs in jam-jars, and nobody goes past the second pier. Out on the water, something knocks against a hull at long, patient intervals.</p>
+<<elseif $wards["silt-docks"] === "rationed">>
+  <p class="has-dropcap">The wharf-lantern burns low and sulky. Fog lies along the waterline as far as the first bollards and no further, like a crowd held back by a rope. Tamsin's crews work in threes now.</p>
+<<else>>
+  <p class="has-dropcap">The wharf-lantern burns bright, and the Docks are busier than you've seen them: barges loading, nets drying, a fiddle somewhere. Dockhands nod at you. The fog keeps its distance, sulking.</p>
+<</if>>
+
+:: Act2_HubText_CloisterOfAsh [orphan-ok]
+<p class="has-dropcap">The Cloister gate is heaped with little clay lamps, most of them out. Inside, Olenna's sisters move between cots of fog-touched sleepers, saying names to them, over and over, so they won't forget their own.</p>
+
+:: Act2_HubText_HighTerrace [orphan-ok]
+<<if $wards["high-terrace"] === "rationed">>
+  <p class="has-dropcap">The Terrace carriage-lamps burn at half wick, and the fine houses have shuttered their upper windows. A Guild clerk stands at the top of the steps with a tally-board, counting who comes up.</p>
+<<else>>
+  <p class="has-dropcap">The Terrace is lit like a party. Behind the bright windows, nobody is laughing. A Guild clerk stands at the top of the steps with a tally-board, counting who comes up.</p>
+<</if>>

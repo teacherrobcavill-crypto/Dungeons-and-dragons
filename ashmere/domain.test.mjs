@@ -1,0 +1,121 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { loadAshmereScripts } from "./test-harness.mjs";
+
+const { setup } = loadAshmereScripts(["src/00-config/01-domain.js"]);
+const domain = setup.domain;
+
+describe("Ashmere progression & state module", () => {
+  it("creates backward-compatible initial SugarCube state", () => {
+    const s = domain.createInitialState();
+    assert.equal(s.act, 1);
+    assert.equal(s.location, "lantern-square");
+    assert.equal(s.cinderSalt, 2);
+    assert.equal(s.stillness, 0);
+    assert.deepEqual(s.items, ["regency-writ"]);
+    assert.equal(s.wards["silt-docks"], "rationed");
+    assert.equal(s.wards["lantern-square"], "lit");
+    assert.equal(Object.keys(s.npcs).length, Object.keys(domain.NPCS).length);
+    assert.equal(s.npcs["maren-voss"].met, false);
+  });
+
+  it("normalizes Surveyor setup (default name, pronouns, custom honorific, calling & secondary stat)", () => {
+    const s = domain.createInitialState();
+    s.name = "   ";
+    s.pronouns.preset = "she";
+    s.customPronouns.honorific = "Auditor";
+    s.calling = "ex-warden";
+    s.secondaryStat = "resolve";
+    domain.applySurveyorSetup(s);
+
+    assert.equal(s.name, "Rowan");
+    assert.equal(s.pronouns.subj, "she");
+    assert.equal(s.pronouns.verbPlural, false);
+    assert.equal(s.pronouns.honorific, "Auditor");
+    assert.deepEqual(s.stats, { grit: 3, insight: 1, guile: 1, resolve: 2 });
+
+    // Custom pronouns + unknown calling fallback
+    const c = domain.createInitialState();
+    c.name = "  Vesper ";
+    c.pronouns.preset = "custom";
+    c.customPronouns = { subj: "Xe", obj: "Xem", poss: "Xyr", refl: "Xemself", verbs: "singular", honorific: "" };
+    c.calling = "invalid";
+    c.secondaryStat = "insight";
+    domain.applySurveyorSetup(c);
+
+    assert.equal(c.name, "Vesper");
+    assert.equal(c.calling, "archivist");
+    assert.equal(c.pronouns.subj, "xe");
+    assert.equal(c.pronouns.verbPlural, false);
+    assert.equal(c.pronouns.honorific, "Surveyor");
+    assert.deepEqual(c.stats, { grit: 1, insight: 4, guile: 1, resolve: 1 });
+  });
+
+  it("evaluates Core Stats & Calling checks consistently", () => {
+    const s = domain.createInitialState();
+    s.calling = "fixer";
+    s.stats = { grit: 1, insight: 3, guile: 2, resolve: 1 };
+
+    const lensHit = domain.evaluateCheck(s, "guile", 3, "fixer");
+    assert.equal(lensHit.pass, true);
+    assert.equal(lensHit.lens, true);
+    assert.equal(lensHit.label, "[Fixer]");
+
+    const statHit = domain.evaluateCheck(s, "insight", 3, "archivist");
+    assert.equal(statHit.pass, true);
+    assert.equal(statHit.lens, false);
+    assert.equal(statHit.label, "[Insight]");
+
+    const miss = domain.evaluateCheck(s, "grit", 3, "ex-warden");
+    assert.equal(miss.pass, false);
+    assert.equal(miss.uncertain, true);
+    assert.equal(miss.label, "[Grit · Uncertain]");
+  });
+
+  it("drives Hub Storylets and Map Active Leads from one catalog", () => {
+    const s = domain.createInitialState();
+    s.calling = "ex-warden";
+
+    // Before any core leads: Nessa tea is locked, Watchtower has lockbox + seawall
+    assert.equal(domain.getActiveLead(s, "lantern-square"), "");
+    assert.equal(domain.getAvailableStorylets(s, "watchtower").length, 2);
+    assert.match(domain.getActiveLead(s, "watchtower"), /lockbox/i);
+
+    // Complete 1 core lead: Nessa tea unlocks on Lantern Square
+    s.leadsDone.act1_lead_audit = true;
+    assert.equal(domain.getAct1CoreCount(s), 1);
+    assert.match(domain.getActiveLead(s, "lantern-square"), /Nessa/i);
+
+    // Complete all 3 core leads: P2 Surge takes top Active Lead priority
+    s.leadsDone.act1_lead_watchtower = true;
+    s.leadsDone.act1_lead_refinery = true;
+    assert.equal(domain.getAct1CoreCount(s), 3);
+    assert.match(domain.getActiveLead(s, "lantern-square"), /bell is ringing/i);
+
+    // Deputy note unlocks P1 at Watchtower
+    domain.gainItem(s, "deputy-note");
+    const wt = domain.getAvailableStorylets(s, "watchtower").map((x) => x.id);
+    assert.ok(wt.includes("act1_p1_deputy_note"));
+  });
+
+  it("enforces clamps and deduplication on state mutators", () => {
+    const s = domain.createInitialState();
+    assert.equal(domain.enterHub(s, "watchtower"), true);
+    assert.equal(domain.enterHub(s, "watchtower"), false);
+    assert.equal(s.location, "watchtower");
+    assert.equal(s.inScene, false);
+
+    assert.equal(domain.gainItem(s, "sluice-map"), true);
+    assert.equal(domain.gainItem(s, "sluice-map"), false);
+    assert.equal(s.items.filter((x) => x === "sluice-map").length, 1);
+    assert.equal(domain.consumeItem(s, "sluice-map"), true);
+    assert.equal(domain.hasItem(s, "sluice-map"), false);
+
+    assert.equal(domain.adjustFaction(s, "guild", 10), 2);
+    assert.equal(domain.adjustFaction(s, "guild", -10), -2);
+    assert.equal(domain.adjustStillness(s, 5), 3);
+    assert.equal(domain.adjustStillness(s, -5), 0);
+    assert.equal(domain.adjustStat(s, "resolve", 10), 5);
+    assert.equal(domain.adjustStat(s, "resolve", -10), 1);
+  });
+});
