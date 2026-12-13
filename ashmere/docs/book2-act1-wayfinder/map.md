@@ -1,0 +1,49 @@
+# Map: Book 2 Act I (*The Named Child*) — Handoff Spec
+
+- **Label**: `wayfinder:map`
+
+## Destination
+
+A build-ready **Book 2 Act I Handoff Spec** at `ashmere/docs/book2/act1-handoff-spec.md`, in three parts:
+1. **Engineering milestones**: the Book 2 combat and engine slice that Act I needs.
+2. **A narrative blueprint for Opus**, with no prose: beat sheet, state flags, storylets, side quests and carry-over reactivity.
+3. **An asset and audio prompt pack**: standees, portraits, plates and music.
+
+## Notes
+
+- **Canon**: The [Book 2 Story Bible](../book2/book2-bible.md) is locked, especially §13 Act I. Don't re-litigate it.
+- **Writer**: Opus writes all finished prose, so everything this map produces stays prose-free.
+- **How players get in**: Only through **"Begin at Book II"** (the fresh start). Save carry-over from Ashmere's epilogue comes in a later map. Carried-over choices still reach Act I through the values set on the Tallyman's ledger page.
+- **Combat scope**: Build **only what Act I uses**:
+  - the Lv 7–8 band, plus Mastery Rank II if Act I reaches it;
+  - the families Human, Brass Automaton, Harvest-Born and Beast;
+  - the weathers Chaff-Gale and Gilded Noon.
+
+  Hollowed Year, Wyrm's Breath and the other weathers wait for later acts.
+- **Encounter and recruit budget**:
+  - **4 encounters**:
+    1. Wren's ambush (fails forward);
+    2. a hunt skirmish against Gaunt's huntsmen and their hounds;
+    3. a Harvest-Born skirmish at Old Harrow;
+    4. the **Greyman of Old Harrow** boss.
+  - **Recruits**: Wren and the brass falcon.
+  - **Present from the start**: Nessa and the wyrmling.
+- **Baseline to keep**: Ashmere's SugarCube 2 and mobile-first iPhone UX, the 4-button combat dock, fail-forward defeats, the Normal/Hard toggle, and the `./serve.sh` / `./deploy.sh` workflow.
+- **Deployment**: The game is a static site on GitHub Pages. It has no accounts and no server, and stores no data beyond local saves.
+- **Skills to consult**: `grilling`, `domain-modeling`, `research`, `prototype`.
+- **Standing design rule**: HITL grilling covers only product behaviour, UX and player-visible edge cases. Internal plumbing goes to AFK tickets, using the flattest working option. A plain-English guardrail audit runs before the spec is assembled.
+
+## Decisions so far
+
+<!-- One line per resolved ticket: [Ticket Title](issues/NN-slug.md): one-line gist -->
+
+## Not yet specified
+
+*(Everything currently known is ticketed.)*
+
+## Out of scope
+
+- **Carrying a save over from Ashmere's epilogue**: left to a later map.
+- **Act II–IV content**, and the families and weathers they introduce.
+- **Finished prose**: handed to Opus after the spec.
+- **Changes to the Book 2 Story Bible or to Ashmere's Acts I–IV.**
