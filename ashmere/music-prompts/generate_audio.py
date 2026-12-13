@@ -49,13 +49,21 @@ def resolve_ashmere_path(rel_str: str) -> Path:
 
 
 def web_rel_for_track(track: TrackSpec) -> str:
-    return f"assets/audio/web/{track.category}/{track.asset_id}.m4a"
+    # The web copy sits under the same book audio root as the master:
+    # assets/audio/<category>/x.wav -> assets/audio/web/<category>/x.m4a
+    # assets/audio/wyrmtithe/<category>/x.wav -> assets/audio/wyrmtithe/web/<category>/x.m4a
+    master = resolve_ashmere_path(track.target_rel).relative_to(ASHMERE_DIR)
+    book_root = master.parent.parent
+    return f"{book_root.as_posix()}/web/{track.category}/{track.asset_id}.m4a"
 
+# (book, sheet) — each book's sheets share one "## N." index sequence.
 PROMPT_FILES = [
-    ("beds", PROMPTS_DIR / "02-atmospheres.md"),
-    ("cues_and_setpieces", PROMPTS_DIR / "03-themes-and-cues.md"),
-    ("stingers", PROMPTS_DIR / "04-stingers-and-spotting.md"),
+    ("ashmere", PROMPTS_DIR / "02-atmospheres.md"),
+    ("ashmere", PROMPTS_DIR / "03-themes-and-cues.md"),
+    ("ashmere", PROMPTS_DIR / "04-stingers-and-spotting.md"),
+    ("book2", PROMPTS_DIR / "book2" / "02-first-batch.md"),
 ]
+BOOK_ORDER = ["ashmere", "book2"]
 
 LOOPABLE_CATEGORIES = {"beds", "cues"}
 LOOPABLE_IDS = {"setpiece-p2-surge", "setpiece-bunker-governor"}
@@ -63,6 +71,7 @@ LOOPABLE_IDS = {"setpiece-p2-surge", "setpiece-bunker-governor"}
 
 @dataclass
 class TrackSpec:
+    book: str
     index: int
     asset_id: str
     title: str
@@ -79,7 +88,7 @@ def parse_prompt_sheets() -> list[TrackSpec]:
     tracks: list[TrackSpec] = []
     section_re = re.compile(r"^#{2,3}\s+(\d+)\.\s+(.+)$", re.MULTILINE)
 
-    for _, md_path in PROMPT_FILES:
+    for book, md_path in PROMPT_FILES:
         text = md_path.read_text(encoding="utf-8")
         matches = list(section_re.finditer(text))
         for i, m in enumerate(matches):
@@ -134,6 +143,7 @@ def parse_prompt_sheets() -> list[TrackSpec]:
 
             tracks.append(
                 TrackSpec(
+                    book=book,
                     index=idx,
                     asset_id=asset_id,
                     title=title,
@@ -147,7 +157,7 @@ def parse_prompt_sheets() -> list[TrackSpec]:
                 )
             )
 
-    tracks.sort(key=lambda t: t.index)
+    tracks.sort(key=lambda t: (BOOK_ORDER.index(t.book), t.index))
     return tracks
 
 

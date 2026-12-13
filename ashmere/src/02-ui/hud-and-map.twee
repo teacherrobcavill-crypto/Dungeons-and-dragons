@@ -6,13 +6,18 @@
 <<set _stillLabel = setup.stillnessLabel($stillness)>>
 <<set _callingLabel = setup.callingLabel($calling)>>
 <<set _displayName = $name ? ($pronouns.honorific + " " + $name) : "The Surveyor">>
-<<set _gritPips = setup.statPips($stats.grit)>>
-<<set _insightPips = setup.statPips($stats.insight)>>
-<<set _guilePips = setup.statPips($stats.guile)>>
-<<set _resolvePips = setup.statPips($stats.resolve)>>
+<<set _isBook2 = $book === "book2">>
+<<set _statCap = setup.domain.getStatCap(State.variables)>>
+<<set _gritPips = setup.statPips($stats.grit, _statCap)>>
+<<set _insightPips = setup.statPips($stats.insight, _statCap)>>
+<<set _guilePips = setup.statPips($stats.guile, _statCap)>>
+<<set _resolvePips = setup.statPips($stats.resolve, _statCap)>>
 <<set _guildTier = setup.factionTierLabel($factions.guild)>>
 <<set _siltTier = setup.factionTierLabel($factions.siltBreakers)>>
 <<set _congTier = setup.factionTierLabel($factions.congregation)>>
+<<set _councilTier = setup.factionTierLabel($factions.council || 0)>>
+<<set _brethrenTier = setup.factionTierLabel($factions.brethren || 0)>>
+<<set _chapterTier = setup.factionTierLabel($factions.chapter || 0)>>
 <<set _audioUi = setup.audioResolver.getAudioHudModel(setup.audio)>>
 <<set _rosterRows = setup.battle ? setup.battle.getRosterRows(State.variables) : []>>
 
@@ -25,7 +30,11 @@
     </button>
     <button type="button" class="sheet-toggle" data-toggle-sheet="true" @aria-expanded="_sheetOpen">
       <span>Sheet</span>
-      <span class="sheet-summary">Salt $cinderSalt &middot; _stillLabel</span>
+      <<if _isBook2>>
+        <span class="sheet-summary">_stillLabel</span>
+      <<else>>
+        <span class="sheet-summary">Salt $cinderSalt &middot; _stillLabel</span>
+      <</if>>
     </button>
   </div>
 </div>
@@ -42,26 +51,43 @@
 
   <!-- Block 2: Stats & Cinder-Salt -->
   <div class="sheet-block">
-    <p class="sheet-block-title">Capabilities &amp; Cinder-Salt</p>
+    <<if _isBook2>>
+      <p class="sheet-block-title">Capabilities</p>
+    <<else>>
+      <p class="sheet-block-title">Capabilities &amp; Cinder-Salt</p>
+    <</if>>
     <div class="sheet-stats-grid">
       <div class="sheet-stat-row"><span>Grit</span><span class="sheet-stat-pips">_gritPips</span></div>
       <div class="sheet-stat-row"><span>Insight</span><span class="sheet-stat-pips">_insightPips</span></div>
       <div class="sheet-stat-row"><span>Guile</span><span class="sheet-stat-pips">_guilePips</span></div>
       <div class="sheet-stat-row"><span>Resolve</span><span class="sheet-stat-pips">_resolvePips</span></div>
     </div>
-    <div class="sheet-salt-row">
-      <span>Cinder-Salt Vials</span>
-      <span class="sheet-salt-val">$cinderSalt / 5</span>
-    </div>
+    <<if _isBook2>>
+      <div class="sheet-salt-row">
+        <span><<= setup.domain.reconciliationMarkName($ending)>></span>
+        <span class="sheet-salt-val">Mark</span>
+      </div>
+    <<else>>
+      <div class="sheet-salt-row">
+        <span>Cinder-Salt Vials</span>
+        <span class="sheet-salt-val">$cinderSalt / 5</span>
+      </div>
+    <</if>>
   </div>
 
   <!-- Block 3: Factions -->
   <div class="sheet-block">
     <p class="sheet-block-title">Faction Standing</p>
     <div class="sheet-factions">
-      <div class="sheet-faction-row"><span>Lamplighters' Guild</span><span class="faction-tier">_guildTier</span></div>
-      <div class="sheet-faction-row"><span>Silt-Breakers</span><span class="faction-tier">_siltTier</span></div>
-      <div class="sheet-faction-row"><span>Quiet Congregation</span><span class="faction-tier">_congTier</span></div>
+      <<if _isBook2>>
+        <div class="sheet-faction-row"><span>The Banner Council</span><span class="faction-tier">_councilTier</span></div>
+        <div class="sheet-faction-row"><span>The Hedge-Brethren</span><span class="faction-tier">_brethrenTier</span></div>
+        <div class="sheet-faction-row"><span>The Ring Chapter</span><span class="faction-tier">_chapterTier</span></div>
+      <<else>>
+        <div class="sheet-faction-row"><span>Lamplighters' Guild</span><span class="faction-tier">_guildTier</span></div>
+        <div class="sheet-faction-row"><span>Silt-Breakers</span><span class="faction-tier">_siltTier</span></div>
+        <div class="sheet-faction-row"><span>Quiet Congregation</span><span class="faction-tier">_congTier</span></div>
+      <</if>>
     </div>
   </div>
 

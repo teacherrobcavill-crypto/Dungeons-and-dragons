@@ -1,5 +1,6 @@
 :: Ending_FinalLedger [nobr]
 <<set $inScene = true>>
+<<run setup.domain.recordAshmereCompletion(State.variables)>>
 <<set _endTitles = { renew: "The Compact Renewed", break: "The Seal Broken", seat: "The New Auditor", merge: "Into the Stillness" }>>
 <<set _endSummaries = { renew: "You renewed the drowned compact on honest terms. The dead keep the Stillness down; Ashmere keeps their names.", break: "You shattered the Master Seal. The drowned dead went free, and Ashmere learned to live without stolen light.", seat: "You relieved Greaves and took his place on the plinth, holding the compact alone in the dark.", merge: "You stepped into the Stillness and rewrote the compact in your own memory." }>>
 <<set _ward = { lit: 0, rationed: 0, dark: 0 }>>

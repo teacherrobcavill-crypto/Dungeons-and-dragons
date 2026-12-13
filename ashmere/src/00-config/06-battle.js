@@ -55,7 +55,9 @@
       var createFn =
         mode === "arena"
           ? function () { return bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell(); }
-          : function () { return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell(); };
+          : vars && vars.book === "book2"
+            ? function () { return bf && bf.createBook2FreshStartCampaign ? bf.createBook2FreshStartCampaign() : createEmptyShell(); }
+            : function () { return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell(); };
 
       if (!vars) return createFn();
       if (!vars.campaign || !Array.isArray(vars.campaign.compendium) || vars.campaign.compendium.length === 0) {
@@ -78,6 +80,16 @@
       var vars = getVars(v);
       var bf = getBattlefield();
       var fresh = bf ? bf.createStoryCampaign("ashmere") : createEmptyShell();
+      if (vars) vars.campaign = fresh;
+      return fresh;
+    }
+
+    function resetBook2Campaign(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      var fresh = bf && bf.createBook2FreshStartCampaign
+        ? bf.createBook2FreshStartCampaign()
+        : createEmptyShell();
       if (vars) vars.campaign = fresh;
       return fresh;
     }
@@ -175,7 +187,7 @@
       if (!rows || rows.length === 0) {
         return '<div class="sheet-item-note">No companions recruited yet.</div>';
       }
-      var pack = bf.getPack ? bf.getPack("ashmere") : null;
+      var pack = bf.getPack ? bf.getPack(c.bookId || "ashmere") : null;
       var unlockedTrinkets = Array.isArray(c.unlockedTrinkets) ? c.unlockedTrinkets : [];
       var html = '<div class="sheet-roster-list" data-sheet-roster="true">';
       for (var i = 0; i < rows.length; i++) {
@@ -323,6 +335,7 @@
       isAvailable: isAvailable,
       ensureStoryCampaign: ensureStoryCampaign,
       resetStoryCampaign: resetStoryCampaign,
+      resetBook2Campaign: resetBook2Campaign,
       recruit: recruit,
       unlockTrinket: unlockTrinket,
       equipTrinket: equipTrinket,
@@ -462,6 +475,7 @@
 
   if (typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.preload) {
     window.AshmereBattlefield.preload("ashmere").catch(function () {});
+    window.AshmereBattlefield.preload("book2").catch(function () {});
   }
 
   if (typeof setup !== "undefined") {

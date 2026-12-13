@@ -24,6 +24,23 @@ export function clampLevel(level: number, levelCap = MAX_LEVEL): number {
   return Math.max(MIN_LEVEL, Math.min(cap, Math.floor(level)));
 }
 
+/**
+ * Mastery Rank: the player-facing tier built on the `rank` multiplier.
+ * Rank I unlocks at Lv 7 (rank 1.1), Rank II at Lv 8 (rank 1.2). 0 below Lv 7.
+ */
+export function getMasteryRankTier(level: number): 0 | 1 | 2 {
+  if (level >= 8) return 2;
+  if (level >= 7) return 1;
+  return 0;
+}
+
+export function getMasteryRankMultiplier(level: number): number {
+  const tier = getMasteryRankTier(level);
+  if (tier === 2) return 1.2;
+  if (tier === 1) return 1.1;
+  return 1.0;
+}
+
 export function computeUnitStats(
   baseStats: BaseStats,
   level: number,

@@ -1,0 +1,81 @@
+:: B2A1_Doubt_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "ysolde-ambry")>>
+<p class="passage-kicker">Side Quest &middot; The Keeper's Doubt</p>
+<h1>A Private Word</h1>
+<<npcChip "ysolde-ambry">>
+<p class="has-dropcap">The novice leads you round behind the columns to a little stone vestry stacked with tithe-rolls. Mother Ambry is waiting there. She shuts the door, which you get the feeling she doesn't often do.</p>
+<p>"It's nothing to do with the Hill," she says at once. "Nothing holy. It's only that I've kept these rolls for thirty years, and there's a line in this one that sits wrong with me, and I can't say why." She unrolls it on the table. "The Ferrow farm. Every harvest they tithe forty bushels to the Granary-Mill. Every harvest the roll says forty. This year it says forty too. But Goodwife Ferrow came to me in tears. She says they gave sixty."</p>
+<p>She looks at you anxiously. "I'm not accusing anyone."</p>
+<div class="choices">
+  <a data-passage="B2A1_Doubt_Roll"><span>Go through the roll line by line <<checkTag "insight" 4 "archivist">></span></a>
+</div>
+
+:: B2A1_Doubt_Roll [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 4, "archivist")>>
+<<set $leadsDone.b2a1_side_doubt = true>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "insight")>>
+<<run setup.battle.unlockTrinket("tithe-scale-coin")>>
+<p class="passage-kicker">Side Quest &middot; The Keeper's Doubt</p>
+<h1>The Second Hand</h1>
+<<if _chk.lens>>
+  <p class="has-dropcap">You see it before she's finished smoothing the roll flat. The <em>forty</em> is in Ambry's careful hand. But the tally-marks beside it, the ones the Mill clerk makes when the grain comes in, add up to sixty, and someone has scratched through twenty of them so lightly it looks like a crease.</p>
+<<elseif _chk.pass>>
+  <p class="has-dropcap">It takes an hour and a borrowed lamp. The <em>forty</em> is in Ambry's hand, all right. But the Mill clerk's tally-marks beside it come to sixty, and someone has scored through twenty of them, faint as a crease in the vellum.</p>
+<<else>>
+  <p class="has-dropcap">You go through it three times and find nothing, and you're about to give up when the lamp shifts. In the raking light, twenty of the Mill clerk's tally-marks show a fine scratch through them, faint as a crease. Sixty came in. Forty got written down.</p>
+<</if>>
+<p>Ambry stares at the marks for a long moment. "Twenty bushels," she says. "Where do twenty bushels go?" You don't know yet. But two columns that should match don't, and that's always where the story is.</p>
+<p>She presses a worn coin into your hand, stamped with a tiny pair of scales. "My mother's. For honest weights."</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Insight is already at its peak. Field Trinket: Tithe-Scale Coin.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Insight. Field Trinket: Tithe-Scale Coin.</div>
+<</if>>
+<div class="choices">
+  [[Leave the vestry|Hub_TitheStoneShrine]]
+</div>
+
+:: B2A1_Debts_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Side Quest &middot; Old Debts</p>
+<h1>The Pig in the Snare</h1>
+<p class="has-dropcap">The smallholder is a broad, red-faced man named Dunny Pell, and he's flapping his hat at you over a hedge like a man warning off a bull. Then he sees who you are, goes pale, and tries to pretend he wasn't.</p>
+<p>It comes out in a rush. His sow has got loose and run into the wood, and she's caught in an old snare up past the stream, squealing her head off. That snare's a Brethren snare, and the hunt's working the next valley over. "If Gaunt's men find my pig in a poacher's loop, they'll say I've been feeding the Ashbys," he says miserably. "I haven't. Mostly haven't."</p>
+<p>He twists his hat. "You'll not tell them, Knight?"</p>
+<div class="choices">
+  <a data-passage="B2A1_Debts_Pig"><span>Slip past the hunt and fetch the sow back quietly <<checkTag "guile" 4 "fixer">></span></a>
+</div>
+
+:: B2A1_Debts_Pig [nobr]
+<<set $inScene = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "guile", 4, "fixer")>>
+<<set $leadsDone.b2a1_side_debts = true>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "guile")>>
+<<run setup.battle.unlockTrinket("poachers-twine")>>
+<<set _markAside = {
+  renew: "You re-tie the snare's slip-knot properly before you leave it, out of habit. A bargain mended stays mended. Dunny watches you do it and says nothing, but his face changes.",
+  break: "You cut the snare's loop clean through before you leave it, and kick the stake out of the ground. Some knots aren't worth keeping. Dunny watches you and grins, slow and wide.",
+  seat: "You find yourself standing guard at the stream while Dunny leads the sow home, very still, watching the trees. You've stood a longer watch than this. Dunny gives you an odd look over his shoulder.",
+  merge: "For a moment, in the green gloom, you remember the trees here as they were a hundred years ago, though you've never been here. Then it's gone. Dunny asks if you're well."
+}[$ending]>>
+<p class="passage-kicker">Side Quest &middot; Old Debts</p>
+<h1>Quiet as a Poacher</h1>
+<<if _chk.lens>>
+  <p class="has-dropcap">You know a hunt's habits like your own: where the beaters go, and where they never think to look. You're in and out between two horn-calls, with the sow trotting at your heels, muddy and offended.</p>
+<<elseif _chk.pass>>
+  <p class="has-dropcap">You go upstream through the water to hide your scent, and lie flat in the ferns while two of Gaunt's huntsmen argue past. The sow, mercifully, has stopped squealing long enough for you to free her.</p>
+<<else>>
+  <p class="has-dropcap">The sow squeals the whole way back, and the hunt hears. You spend a breathless half-hour behind a fallen oak with a pig in your arms, but the huntsmen go the wrong way in the end.</p>
+<</if>>
+<p>_markAside</p>
+<p>Before you go, he presses a hank of greased twine into your hand. "Poacher's twine. Don't ask whose."</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Guile is already at its peak. Field Trinket: Poacher's Twine.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Guile. Field Trinket: Poacher's Twine.</div>
+<</if>>
+<div class="choices">
+  [[Back to the edge of the wood|Hub_Greenwood]]
+</div>

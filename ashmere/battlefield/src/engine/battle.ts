@@ -108,6 +108,7 @@ export function createBattle(
       tallyPinBoostRound: 0,
       usedMechanicalRevive: false,
       usedUndeadPassive: false,
+      usedHarvestBornReseeding: false,
       dealtDamageThisRound: false,
       actedThisRound: false,
       dragonkinBuffPending: false,
@@ -191,6 +192,7 @@ export function createBattle(
       tallyPinBoostRound: 0,
       usedMechanicalRevive: false,
       usedUndeadPassive: false,
+      usedHarvestBornReseeding: false,
       dealtDamageThisRound: false,
       actedThisRound: false,
       dragonkinBuffPending: false,
@@ -954,6 +956,15 @@ function executeAbilityByDef(
         roundsRemaining: eff.delayRounds
       });
     } else if (eff.kind === "applyStatus") {
+      if (eff.target === "enemy" && eff.hitsAllEnemies) {
+        const opponentTeam = getTeam(state, opponentSide);
+        for (const unit of opponentTeam.units) {
+          if (isUnitAlive(unit)) {
+            tryApplyStatus(state, unit, eff.statusId, eff.duration, pack, events);
+          }
+        }
+        continue;
+      }
       const recipient = eff.target === "self" ? actor : target;
       if (!isUnitAlive(recipient)) continue;
       tryApplyStatus(state, recipient, eff.statusId, eff.duration, pack, events);
@@ -1002,6 +1013,39 @@ function applyAttackDamage(
     });
   }
 
+  if (raw.woundSpringTriggered) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      passive: "brass_automaton_wound_spring",
+      detail: "+25% damage below 50% HP"
+    });
+  }
+
+  if (raw.markedBonusTriggered) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      passive: "marked_prey",
+      detail: "+15% damage vs. a Marked target"
+    });
+  }
+
+  if (raw.dragonsSignTriggered) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      passive: "dragons_sign",
+      detail: "+20% damage from the rallying roar"
+    });
+  }
+
   if (raw.archiveLensTriggered) {
     const tDef = pack.getTrinket("archive-reading-lens");
     events.push({
@@ -1038,6 +1082,45 @@ function applyAttackDamage(
       trinketId: "silt-wyrm-scale",
       trinketName: tDef?.name ?? "Silt-Wyrm Scale",
       detail: "+15% vs Boss/Dragon/Undead"
+    });
+  }
+
+  if (raw.chalkMarkTriggered) {
+    const tDef = pack.getTrinket("tallymans-chalk-mark");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      trinketId: "tallymans-chalk-mark",
+      trinketName: tDef?.name ?? "Tallyman's Chalk-Mark",
+      detail: "+10% vs debuffed target"
+    });
+  }
+
+  if (raw.titheScaleCoinTriggered) {
+    const tDef = pack.getTrinket("tithe-scale-coin");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      trinketId: "tithe-scale-coin",
+      trinketName: tDef?.name ?? "Tithe-Scale Coin",
+      detail: "+20% vs Marked/Snared target"
+    });
+  }
+
+  if (raw.poachersTwineTriggered) {
+    const tDef = pack.getTrinket("poachers-twine");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      trinketId: "poachers-twine",
+      trinketName: tDef?.name ?? "Poacher's Twine",
+      detail: "+20% vs a wounded target"
     });
   }
 
@@ -1274,6 +1357,21 @@ function handleLethalDamage(
       unitName: unit.name,
       passive: "undead_damned",
       detail: "Returns to unlife for 1 bonus round"
+    });
+    return;
+  }
+
+  // Harvest-Born Reseeding: once per battle, survive a lethal hit at 1 HP
+  if (unit.family === "harvest_born" && !unit.usedHarvestBornReseeding) {
+    unit.usedHarvestBornReseeding = true;
+    unit.hp = 1;
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: unit.side,
+      unitId: unit.unitId,
+      unitName: unit.name,
+      passive: "harvest_born_reseeding",
+      detail: "Reseeds and endures at 1 HP"
     });
     return;
   }

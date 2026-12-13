@@ -27,7 +27,10 @@ class GenerateAudioPipelineTests(unittest.TestCase):
         tracks = ga.parse_prompt_sheets()
         for t in tracks:
             rel = ga.web_rel_for_track(t)
-            self.assertEqual(rel, f"assets/audio/web/{t.category}/{t.asset_id}.m4a")
+            if "/wyrmtithe/" in t.target_rel:
+                self.assertEqual(rel, f"assets/audio/wyrmtithe/web/{t.category}/{t.asset_id}.m4a")
+            else:
+                self.assertEqual(rel, f"assets/audio/web/{t.category}/{t.asset_id}.m4a")
 
     def test_rendered_tracks_js_matches_checked_in_manifest(self):
         tracks = ga.parse_prompt_sheets()

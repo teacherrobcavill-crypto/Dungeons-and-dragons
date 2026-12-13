@@ -8,6 +8,7 @@
 <p>You have a writ, two vials of cinder-salt, and roughly one hour of daylight. Someone down there is going to ask you to sign something.</p>
 <div class="choices">
   [[Begin the Survey|PrologueSetup]]
+  [[Begin at Book II|PrologueSetup_Book2]]
   [[Battle Test Arena (2.5D Pet Combat)|ProtoCombat_Launcher]]
 </div>
 

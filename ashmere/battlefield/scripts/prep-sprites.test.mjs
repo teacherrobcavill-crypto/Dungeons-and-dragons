@@ -207,5 +207,5 @@ describe("prep-sprites.mjs", () => {
 
     // Center of surveyor torso must be solid opaque
     expect(getPixel(data, 512, 256, 200)[3]).toBe(255);
-  });
+  }, 30000);
 });

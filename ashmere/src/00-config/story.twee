@@ -11,6 +11,8 @@ Ashmere
 
 :: StoryInit
 <<set _init = setup.domain.createInitialState()>>
+/* Which Book this run is in ("ashmere" | "book2") */
+<<set $book = _init.book>>
 /* Identity & Calling */
 <<set $name = _init.name>>
 <<set $pronouns = _init.pronouns>>
@@ -34,6 +36,7 @@ Ashmere
 <<set $inScene = _init.inScene>>
 <<set $visited = _init.visited>>
 <<set $wards = _init.wards>>
+<<set $fieldStatus = _init.fieldStatus>>
 <<set $vaultsUnlocked = _init.vaultsUnlocked>>
 
 /* Factions (-2=Hostile, -1=Wary, 0=Neutral, 1=Trusted, 2=Devoted) */
@@ -47,6 +50,12 @@ Ashmere
 <<set $pillars = _init.pillars>>
 /* Misc. local storylet flags (single-scene callbacks, not Pillars) */
 <<set $flags = _init.flags>>
+
+/* Book 2: Ashmere's closed account carried onto the Tallyman's ledger page */
+<<set $ending = _init.ending>>
+<<set $reconciliationMark = _init.reconciliationMark>>
+<<set $fragment1 = _init.fragment1>>
+<<set $ledgerNessa = _init.ledgerNessa>>
 
 :: StoryScript [script]
 // SugarCube v2.37.3+ Saves & History Configuration

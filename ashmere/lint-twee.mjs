@@ -848,12 +848,13 @@ export function lintPassages(passages, options = {}) {
               message: `${p.file}:${ref.line} Passage "${p.name}" references unknown district "${ref.id}".`,
             });
           } else if (assetsDir) {
-            const bannerFile = path.join(assetsDir, 'art', 'districts', `${ref.id}.webp`);
+            const bannerRel = registries.districts[ref.id].art || `assets/art/districts/${ref.id}.webp`;
+            const bannerFile = path.join(path.dirname(assetsDir), bannerRel);
             if (!fs.existsSync(bannerFile)) {
               warnMissingAsset(
                 'MISSING_ART_ASSET',
                 bannerFile,
-                `Missing district banner art: assets/art/districts/${ref.id}.webp`
+                `Missing district banner art: ${bannerRel}`
               );
             }
           }

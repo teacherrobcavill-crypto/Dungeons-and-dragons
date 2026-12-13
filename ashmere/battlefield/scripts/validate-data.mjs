@@ -13,7 +13,9 @@ export const CANONICAL_FAMILIES = new Set([
   "beast",
   "critter",
   "flying",
-  "dragonkin"
+  "dragonkin",
+  "brass_automaton",
+  "harvest_born"
 ]);
 
 const ABILITY_STYLES = new Set(["melee", "spell", "buff"]);

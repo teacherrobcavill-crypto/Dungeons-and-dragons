@@ -118,6 +118,11 @@ export function getEffectiveAccuracy(
     }
   }
 
+  // Clockwork Shriek (Book 2): -10% Accuracy for the shrieked unit's own attacks
+  if (hasStatus(attacker, "shrieked")) {
+    acc -= 10;
+  }
+
   return Math.max(0, Math.min(100, acc));
 }
 

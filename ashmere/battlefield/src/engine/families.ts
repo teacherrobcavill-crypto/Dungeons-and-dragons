@@ -28,7 +28,9 @@ export const FAMILY_MATRIX: Readonly<Record<FamilyId, FamilyMatchup>> = {
   elemental: { strongAgainst: "mechanical", weakAgainst: "critter" },
   beast: { strongAgainst: "critter", weakAgainst: "flying" },
   aquatic: { strongAgainst: "elemental", weakAgainst: "magic" },
-  mechanical: { strongAgainst: "beast", weakAgainst: "elemental" }
+  mechanical: { strongAgainst: "beast", weakAgainst: "elemental" },
+  brass_automaton: { strongAgainst: "beast", weakAgainst: "elemental" },
+  harvest_born: { strongAgainst: "mechanical", weakAgainst: "critter" }
 };
 
 export function getEffectiveness(
@@ -61,7 +63,9 @@ export const FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
   beast: "#c45a4a",
   critter: "#96a868",
   flying: "#88c2d8",
-  dragonkin: "#d95b7a"
+  dragonkin: "#d95b7a",
+  brass_automaton: "#b8860b",
+  harvest_born: "#cbb26a"
 };
 
 const PASSIVE_LABELS: Readonly<Record<string, string>> = {
@@ -74,7 +78,9 @@ const PASSIVE_LABELS: Readonly<Record<string, string>> = {
   elemental_weatherproof: "Weatherproof",
   beast_enrage: "Enrage",
   aquatic_purity: "Purity",
-  mechanical_failsafe: "Fail-Safe!"
+  mechanical_failsafe: "Fail-Safe!",
+  brass_automaton_wound_spring: "Wound-Spring",
+  harvest_born_reseeding: "Reseeding"
 };
 
 export function formatPassiveLabel(passive: string): string {

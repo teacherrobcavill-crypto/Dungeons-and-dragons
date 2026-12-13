@@ -17,6 +17,9 @@
   }
 
   function getVisibleDistrictIds(v, domain) {
+    if (v && v.book === "book2" && domain.DISTRICT_ORDER_BOOK2) {
+      return domain.DISTRICT_ORDER_BOOK2.slice();
+    }
     var ids = domain.DISTRICT_ORDER.slice();
     if (v && (v.vaultsUnlocked || v.act >= 3)) {
       ids.push("drowned-vaults");
@@ -24,10 +27,51 @@
     return ids;
   }
 
+  // Book 2 districts have no Ward Lantern: their mood comes from Field Status.
+  function getNodeMood(v, d, domain) {
+    if (d.book) {
+      var field = (v.fieldStatus && v.fieldStatus[d.id]) || d.defaultField || "gilded";
+      return domain.fieldStatusMood ? domain.fieldStatusMood(field) : "lit";
+    }
+    return d.isVault ? "dark" : ((v.wards && v.wards[d.id]) || "lit");
+  }
+
+  function getBookDistrictInspectorModel(v, d, domain) {
+    var did = d.id;
+    var isCurrent = v.location === did;
+    var field = (v.fieldStatus && v.fieldStatus[did]) || d.defaultField || "gilded";
+    var lead = domain.getActiveLead(v, did);
+    var barred = Boolean(d.barred) || !d.passage;
+    var canTravel = !isCurrent && !v.inScene && !barred;
+
+    var lockText = "";
+    if (!canTravel) {
+      if (isCurrent) lockText = "Current location";
+      else if (barred) lockText = d.barred || "Way barred.";
+      else lockText = "Finish what's before you first.";
+    }
+
+    return {
+      id: did,
+      name: d.name,
+      passage: d.passage,
+      isCurrent: isCurrent,
+      isVault: false,
+      ward: getNodeMood(v, d, domain),
+      lead: lead,
+      metaText: "Field Status: " + domain.fieldStatusLabel(field),
+      noteText: isCurrent ? (lead || "You are here.") : (lead ? "Next step: " + lead : d.rumor),
+      canTravel: canTravel,
+      lockText: lockText
+    };
+  }
+
   function getMapInspectorModel(v, districtId, domain) {
-    var did = districtId || (v && v.location) || "lantern-square";
-    var d = domain.DISTRICTS[did] || domain.DISTRICTS["lantern-square"];
+    var home = domain.getBook ? domain.getBook(v).home : "lantern-square";
+    var did = districtId || (v && v.location) || home;
+    var d = domain.DISTRICTS[did] || domain.DISTRICTS[home];
     did = d.id;
+    if (d.book) return getBookDistrictInspectorModel(v, d, domain);
 
     var isCurrent = v.location === did;
     var isVault = Boolean(d.isVault);
@@ -78,6 +122,7 @@
 
   function buildRegionMapSvg(v, selectedDistrictId, domain) {
     var selId = selectedDistrictId || (v && v.location) || "lantern-square";
+    var isBook2 = Boolean(v && v.book === "book2");
     var ids = getVisibleDistrictIds(v, domain);
     var visibleSet = {};
     for (var k = 0; k < ids.length; k++) {
@@ -85,7 +130,8 @@
     }
 
     var parts = [
-      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="Clickable map of Ashmere districts">'
+      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="' +
+        (isBook2 ? "Clickable map of the Wyrmtithe Marches" : "Clickable map of Ashmere districts") + '">'
     ];
 
     // Derive road lines directly from canonical district coordinates & connections
@@ -108,7 +154,7 @@
       var did = ids[i];
       var d = domain.DISTRICTS[did];
       if (!d) continue;
-      var w = d.isVault ? "dark" : ((v.wards && v.wards[did]) || "lit");
+      var w = getNodeMood(v, d, domain);
       var hasLead = domain.getActiveLead(v, did) !== "";
       var cls = "map-node ward-" + w +
         (v.location === did ? " is-current" : "") +
@@ -188,8 +234,9 @@
       replaceMapFooter($root, model);
     };
     setup.openMapDialog = function () {
-      setup.uiSelectedDistrict = State.variables.location || "lantern-square";
-      Dialog.create("Ashmere — District Chart", "map-dialog");
+      var book = setup.domain.getBook(State.variables);
+      setup.uiSelectedDistrict = State.variables.location || book.home;
+      Dialog.create(book.dialogTitle, "map-dialog");
       Dialog.wiki(Story.get("RegionMap").processText());
       Dialog.open();
     };
