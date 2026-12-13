@@ -22,10 +22,11 @@ A **Book 2 Story Bible & handoff spec** at `ashmere/docs/book2/book2-bible.md`. 
 <!-- One line per resolved ticket: [Ticket Title](issues/NN-slug.md): one-line gist -->
 
 - [Choose Book 2's world](issues/01-choose-book2-world.md): The **Wyrmtithe Marches**, a dragon-tithed realm whose public tithe hides a second debt. The rest of the pitch is a draft only.
+- [Lock Book 2's rotting Compact, Cover, arrival and crisis](issues/02-book2-compact-cover-and-crisis.md): The Wyrmtithe's dead dragon is staged by the barons, and the named children sleep in the Hill as the **Living Hoard** whose unlived years gild the fields. It's running dry, so the barons now tithe faster. The Surveyor arrives out of the **Wyrm's Breath** as the **Tithe-Knight** (never forced to deliver) into a hunt for a fled family. The rhyme: *the past of the dead versus the future of the living.*
 
 ## Not yet specified
 
-- **Act-by-act beat outline**: The four acts' turning points, Flashpoints, Pillar Choices and bosses. This can't be ticketed until the Compact, Witness, Bailiff and structure are known; it will likely graduate into one ticket per act.
+- **Act-by-act beat outline**: The four acts' turning points, Flashpoints, Pillar Choices and bosses. This can't be ticketed until the Compact, Witness, Bailiff and structure are known; it will likely graduate into one ticket per act. Placements still to decide include when the player notices the four-year tithe anomaly and where the guaranteed Nessa "someone's always paying behind the paying" rhyme beat falls.
 - **Reconciliation endings**: The 3–4 columns echoing renew / break / seat / merge, and how each closes the Compact. This depends on the Compact and the Act IV shape.
 - **Epilogue + Leap hook into Book 3**: The Witness handover, pet roll-call and a Cover hook for the next world.
 

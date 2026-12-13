@@ -28,7 +28,12 @@
 - **Companion Log**: The player-facing record (in-fiction, the Ledger's Witness & Bond roll) tracking all recruited Witnesses and animal, mechanical, or elemental pets carried across Leaps.
 - **Reconciliation Mark**: A permanent named saga trait earned on the Surveyor's record upon closing a world's Compact (e.g., *Ashmere's Seal-Bearer / Seal-Breaker / Relieved Auditor / Fog-Remembered*), unlocking cross-world dialogue and callbacks.
 - **Mastery Rank**: Higher-tier ability upgrades (Rank II, Rank III, etc.) unlocked as companions climb past Lv 6 across subsequent books, deepening existing moves while keeping the 3-move battle loadout intact.
-- **Wyrmtithe Marches**: Book 2's world. It is a heraldic, dragon-tithed high-fantasy realm whose peace is bought by a seven-yearly tithe of a firstborn to the Dragon on the Hill.
+- **Wyrmtithe Marches**: Book 2's world. It is a heraldic, sunlit, dragon-tithed high-fantasy realm whose peace is bought by a seven-yearly tithe of a named child to the Dragon on the Hill.
+- **The Wyrmtithe**: The Marches' public Compact. Every seventh year the child named on the Tithe-Stone is walked up the Hill to the Dragon. It is known and mourned. The dragon was real when the bargain began but died generations ago, and the baronial council has staged it ever since.
+- **The Living Hoard**: The Wyrmtithe's hidden debt. Tithed children lie in an ageless, unharmed sleep inside the Hill while their unlived years are drawn off to gild the Marches' harvests. Only the baronial council knows.
+- **Tithe-Stone**: The stone where the Hill "names" each tithe-year's child, with the name scorched into its face. The naming can be rigged.
+- **The Wyrm's Breath**: The Marches' name for the Stillness that pools in the scorched ring around the Hill, where the drained years seep out. It is the Surveyor's arrival point in Book 2.
+- **Tithe-Knight**: The Surveyor's Cover in the Marches. Legend holds that the Hill sends a champion out of the Wyrm's Breath each tithe-year to walk the named child up the Hill. The barons must aid them and the commons must yield to them. No Tithe-Knight has ever come back down.
 
 ## Protagonist & Identity
 
