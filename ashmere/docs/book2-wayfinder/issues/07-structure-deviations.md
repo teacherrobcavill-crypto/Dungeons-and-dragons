@@ -4,7 +4,7 @@
 - **Status**: Open (Unclaimed)
 - **Map**: [The Book 2 Wayfinder — World, Premise & Act Beats](../map.md)
 - **Blocked by**: 
-  - [Theme Book 2's local systems: resource, district status, factions, combat flavour](05-book2-local-systems.md) (open)
+  - [Theme Book 2's local systems: resource, district status, factions, combat flavour](05-book2-local-systems.md) (closed)
 
 ## Question
 

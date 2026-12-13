@@ -40,6 +40,13 @@
 - **Brass falcon**: A Book 2 mechanical pet. It's a baronial hunting automaton taken from the barons' hunt.
 - **Chaff-devil**: A Book 2 elemental pet. It's a knee-high whirlwind of golden chaff risen from the gilded tithe-fields.
 - **Gilt-hare**: A Book 2 animal pet. It's a hare with a golden sheen from grazing the tithe-fields, and it never ages.
+- **Gilt-grain**: Book 2's resource. It's golden tithe-field wheat, also baked into golden bread, that is traded and burned or eaten to hold back the Wyrm's Breath. Secretly it's the Living Hoard's unlived years. Eating it makes you one of the debtors the Grey Knight would collect from.
+- **Field Status**: Book 2's district status, in three tiers: **Gilded** (safe), **Greying** (ash-pale harvest, unrest) and **Ashen** (the Wyrm's Breath has crept in; enterable, but you risk exposure without Gilt-grain). Story and faction outcomes move it, and each re-gilding hints at what paid for it.
+- **The Banner Council**: Book 2 faction of the barons and their knightly houses. They keep the Wyrmtithe going and know the truth. Pragmatist **Baroness Aveline Thorne** (tithe-ledger keeper); hardliner **Lord Marshal Edric Gaunt** (rigs the Tithe-Stone, ordered the four-year tithe, backs the Grey Knight).
+- **The Hedge-Brethren**: Book 2 faction of poachers, smallholders and families of past named children who want to break the tithe or flee. Pragmatist **Old Moll Tanner** (runs the escape paths); hardliner **Ned Corrigan** (wants to burn the granaries and storm the Hill).
+- **The Ring Chapter**: Book 2 faction of priests of the Tithe-Stone and scorched ring. They're true believers who don't know the dragon is dead. Pragmatist **Mother Ysolde Ambry** (Keeper of the Tithe-Stone); hardliner **Lector Cassian Dray** (preaches a double tithe).
+- **Book 2 Anatomy Families**: **Human**, **Brass Automaton** (*Wound-Spring*), **Harvest-Born** (*Reseeding*), **Hollowed Year** (*Borrowed Time*) and **Beast** (*Pack / Quarry*). They replace Ashmere's families, and there are no living dragons.
+- **Book 2 Weather States**: **Gilded Noon**, **Wyrm's Breath**, **Chaff-Gale**, **Summer Thunder** and **Scorch-Smoke** (the barons' staged dragon-smoke).
 
 ## Protagonist & Identity
 
