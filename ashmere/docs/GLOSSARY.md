@@ -54,6 +54,8 @@
 - **The Greyman of Old Harrow**: Book 2's Act I boss. It's a Harvest-Born colossus of ash-pale wheat risen from the first fields to grey, fought under Chaff-Gale.
 - **The Trial of Two Knights**: Book 2's Act II boss and Bottleneck, a losable tourney duel against the Grey Knight that decides which knight the commons follow. A loss fails forward.
 - **The second column**: The column in the barons' tithe-ledgers that tallies each field's gold against a tithed child's name. It's found in Act II, before anyone knows what it means.
+- **The Smoke-Engine**: Book 2's Act III boss. It's the barons' brass dragon puppet that staged the dead Dragon's smoke and roars, fought under Scorch-Smoke.
+- **The flank breach**: A back way into the Hill, found in Act III by following the gilt-hare (or by Wren, later, if the hare was missed). It's how the party enters Act IV.
 
 ## Protagonist & Identity
 
