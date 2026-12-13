@@ -6,6 +6,11 @@ assets/audio/beds/
 assets/audio/cues/
 assets/audio/setpieces/
 assets/audio/stingers/
+assets/audio/wyrmtithe/_raw/
+assets/audio/wyrmtithe/beds/
+assets/audio/wyrmtithe/cues/
+assets/audio/wyrmtithe/setpieces/
+assets/audio/wyrmtithe/stingers/
 battlefield/node_modules/
 __pycache__/
 *.pyc
