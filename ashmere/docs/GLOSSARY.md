@@ -48,6 +48,9 @@
 - **Book 2 Anatomy Families**: **Human**, **Brass Automaton** (*Wound-Spring*), **Harvest-Born** (*Reseeding*), **Hollowed Year** (*Borrowed Time*) and **Beast** (*Pack / Quarry*). They replace Ashmere's families, and there are no living dragons.
 - **Book 2 Weather States**: **Gilded Noon**, **Wyrm's Breath**, **Chaff-Gale**, **Summer Thunder** and **Scorch-Smoke** (the barons' staged dragon-smoke).
 - **Begin at Book II**: The always-available title-screen fresh start for Book 2. After character creation, the player fills in the closed Ashmere account on the Tallyman's ledger page (ending and Nessa's Trust tier; "Stamp as written" defaults to `renew` + Warm). They start at Lv 7 with a preset stat spread for their Calling, a default Trinket kit and only the wyrmling.
+- **Wyrmsfoot**: Book 2's hub, a market town at the foot of the Hill. It transforms across the acts: festival, then mob, then tourney, then greying. You rest at the **Tithe-Knight's Pavilion** on the town green, which Nessa runs.
+- **Book 2 Spokes**: **Gaunt's Keep**, **The Tourney Ground**, **The Tithe-Stone Shrine**, **The Greenwood**, **Old Harrow Manor** and **The Granary-Mill**. The endgame node is **Inside the Hill**, reached through the Scorched Ring.
+- **Pip's Hideout**: A hidden Book 2 spoke that appears on the map once Wren reaches Trusting. It's the node the barons later threaten.
 
 ## Protagonist & Identity
 

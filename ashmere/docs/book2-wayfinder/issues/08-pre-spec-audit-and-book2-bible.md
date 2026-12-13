@@ -8,7 +8,7 @@
   - [Stage the Bailiff's in-person debut and Book 2's arc payload](04-bailiff-debut-and-arc-payload.md) (closed)
   - [Theme Book 2's local systems: resource, district status, factions, combat flavour](05-book2-local-systems.md) (closed)
   - [Design the fresh-Surveyor start alongside save carry-over](06-fresh-surveyor-start.md) (closed)
-  - [Sign off Book 2's deviations from Ashmere's structural skeleton](07-structure-deviations.md) (open)
+  - [Sign off Book 2's deviations from Ashmere's structural skeleton](07-structure-deviations.md) (closed)
 
 ## Question
 
