@@ -284,52 +284,50 @@
     "B2A1_TitheDay": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-grey-knight" },
     "B2A1_TitheDay_Knight": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-grey-knight", stinger: "stinger-dread-reveal" },
     "B2A2_TitleCard": { bed: null, cue: "setpiece-wyrmtithe-title" },
-    // Book 2 Act II: spotted on delivered tracks until the Act II batch lands
-    // (bed-gaunts-keep, bed-tourney-ground, bed-granary-mill, bed-pips-hideout,
-    // cue-trial-of-two-knights, stinger-second-column, stinger-flashpoint-second-naming).
-    "B2A2_Opening": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: null },
-    "Hub_GauntsKeep": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
-    "Hub_TourneyGround": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "Hub_GranaryMill": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "Hub_PipsHideout": { bed: "bed-greenwood", district: "pips-hideout", cue: "cue-wren-ashby" },
+    // ---- Book 2 Act II: Two Knights ----
+    "B2A2_Opening": { bed: "bed-tourney-ground", district: "wyrmsfoot", cue: null },
+    "Hub_GauntsKeep": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "Hub_TourneyGround": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "Hub_GranaryMill": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "Hub_PipsHideout": { bed: "bed-pips-hideout", district: "pips-hideout", cue: "cue-wren-ashby" },
     "B2A2_BackPaths_Start": { bed: "bed-greenwood", district: "greenwood", cue: "cue-wren-ashby" },
     "B2A2_BackPaths_Skirmish": { bed: "bed-greenwood", district: "greenwood", cue: null },
     "B2A2_BackPaths_Lost": { bed: "bed-greenwood", district: "greenwood", cue: "cue-wren-ashby" },
-    "B2A2_BackPaths_Pip": { bed: "bed-greenwood", district: "pips-hideout", cue: "cue-wren-ashby", stinger: "stinger-clue-discovery" },
-    "B2A2_Audit_Start": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
-    "B2A2_Audit_Slip": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
-    "B2A2_Audit_Copy": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
-    "B2A2_Audit_Bribe": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
-    "B2A2_Audit_Rank": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
-    "B2A2_Audit_Ledgers": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null, stinger: "stinger-clue-discovery" },
-    "B2A2_Audit_Rhyme": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null, stinger: "stinger-dread-reveal" },
-    "B2A2_Ledgers_Choice": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null },
+    "B2A2_BackPaths_Pip": { bed: "bed-pips-hideout", district: "pips-hideout", cue: "cue-wren-ashby", stinger: "stinger-clue-discovery" },
+    "B2A2_Audit_Start": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "B2A2_Audit_Slip": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "B2A2_Audit_Copy": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "B2A2_Audit_Bribe": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "B2A2_Audit_Rank": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "B2A2_Audit_Ledgers": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null, stinger: "stinger-second-column" },
+    "B2A2_Audit_Rhyme": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
+    "B2A2_Ledgers_Choice": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null },
     "B2A2_Ledgers_Read": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: null, stinger: "stinger-pillar-weight" },
-    "B2A2_Ledgers_Thorne": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null, stinger: "stinger-pillar-weight" },
-    "B2A2_Ledgers_Keep": { bed: "bed-wyrms-breath", district: "gaunts-keep", cue: null, stinger: "stinger-pillar-weight" },
-    "B2A2_Chaff_Start": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Chaff_Calm": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Chaff_Offer": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Chaff_Fight": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Chaff_Retry": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Chaff_Dispersed": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Prelims_Start": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_Prelims_Fight": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_Prelims_Lost": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_Prelims_Won": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_TiltYard_Start": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_TiltYard_Quiet": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_TiltYard_Expose": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: null },
-    "B2A2_Bushel_Start": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Bushel_Run": { bed: "bed-wyrmsfoot", district: "granary-mill", cue: null },
-    "B2A2_Naming": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-dread-reveal" },
+    "B2A2_Ledgers_Thorne": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null, stinger: "stinger-pillar-weight" },
+    "B2A2_Ledgers_Keep": { bed: "bed-gaunts-keep", district: "gaunts-keep", cue: null, stinger: "stinger-pillar-weight" },
+    "B2A2_Chaff_Start": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Chaff_Calm": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Chaff_Offer": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Chaff_Fight": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Chaff_Retry": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Chaff_Dispersed": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Prelims_Start": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_Prelims_Fight": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_Prelims_Lost": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_Prelims_Won": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_TiltYard_Start": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_TiltYard_Quiet": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_TiltYard_Expose": { bed: "bed-tourney-ground", district: "tourney-ground", cue: null },
+    "B2A2_Bushel_Start": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Bushel_Run": { bed: "bed-granary-mill", district: "granary-mill", cue: null },
+    "B2A2_Naming": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-flashpoint-second-naming" },
     "B2A2_Naming_Expose": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-pillar-weight" },
     "B2A2_Naming_Suspend": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-pillar-weight" },
     "B2A2_Naming_Warn": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-pillar-weight" },
-    "B2A2_Trial_Approach": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: "cue-grey-knight" },
-    "B2A2_Trial": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: "cue-grey-knight" },
-    "B2A2_Trial_Won": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: "cue-grey-knight", stinger: "stinger-pillar-weight" },
-    "B2A2_Trial_Lost": { bed: "bed-wyrmsfoot", district: "tourney-ground", cue: "cue-grey-knight", stinger: "stinger-dread-reveal" },
+    "B2A2_Trial_Approach": { bed: "bed-tourney-ground", district: "tourney-ground", cue: "cue-trial-of-two-knights" },
+    "B2A2_Trial": { bed: "bed-tourney-ground", district: "tourney-ground", cue: "cue-trial-of-two-knights" },
+    "B2A2_Trial_Won": { bed: "bed-tourney-ground", district: "tourney-ground", cue: "cue-trial-of-two-knights", stinger: "stinger-pillar-weight" },
+    "B2A2_Trial_Lost": { bed: "bed-tourney-ground", district: "tourney-ground", cue: "cue-trial-of-two-knights", stinger: "stinger-dread-reveal" },
     "B2A3_TitleCard": { bed: null, cue: "setpiece-wyrmtithe-title" }
   };
 
@@ -387,6 +385,16 @@
         spec.bedGain = 0.44;
         spec.bedFilter = 1400;
         spec.fogTrack = "bed-ward-fog-surge";
+      }
+    }
+
+    // Dynamic Hub_Wyrmsfoot in Book 2 Act II+: distant tourney ground, or Wyrm's Breath if Ashen
+    if (passageName === "Hub_Wyrmsfoot" && v.book === "book2" && (v.act || 1) >= 2) {
+      if (v.fieldStatus && v.fieldStatus.wyrmsfoot === "ashen") {
+        spec.bed = "bed-wyrms-breath";
+      } else {
+        spec.bed = "bed-tourney-ground";
+        spec.bedGain = 0.35;
       }
     }
 

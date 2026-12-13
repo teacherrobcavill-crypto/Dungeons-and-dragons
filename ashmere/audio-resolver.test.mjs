@@ -96,6 +96,26 @@ describe("Soundscape resolver & audio HUD view-model", () => {
     assert.equal(darkDocks.fogTrack, null);
   });
 
+  it("shifts Hub_Wyrmsfoot bed in Book 2 Act II+ (distant tourney ground, or Wyrm's Breath when Ashen)", () => {
+    const s = domain.createInitialState();
+    s.book = "book2";
+    s.act = 1;
+    const act1 = resolver.resolvePassageAudio("Hub_Wyrmsfoot", s, domain);
+    assert.equal(act1.bed, "bed-wyrmsfoot");
+    assert.equal(act1.bedGain, 0.55);
+
+    s.act = 2;
+    s.fieldStatus.wyrmsfoot = "greying";
+    const act2 = resolver.resolvePassageAudio("Hub_Wyrmsfoot", s, domain);
+    assert.equal(act2.bed, "bed-tourney-ground");
+    assert.equal(act2.bedGain, 0.35);
+
+    s.fieldStatus.wyrmsfoot = "ashen";
+    const ashen = resolver.resolvePassageAudio("Hub_Wyrmsfoot", s, domain);
+    assert.equal(ashen.bed, "bed-wyrms-breath");
+    assert.equal(ashen.bedGain, 0.55);
+  });
+
   it("produces consistent Audio HUD view-model for HudTop and syncUI", () => {
     const locked = resolver.getAudioHudModel({ isAudible: () => false, muted: false, volume: 0.75 });
     assert.equal(locked.btnClass, "audio-toggle is-muted");

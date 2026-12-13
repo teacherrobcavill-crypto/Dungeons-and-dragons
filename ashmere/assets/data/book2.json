@@ -41,12 +41,12 @@
     "granary-mill": {
       "id": "granary-mill",
       "name": "The Granary-Mill",
-      "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+      "backdrop": "assets/art/wyrmtithe/districts/granary-mill.webp"
     },
     "tourney-ground": {
       "id": "tourney-ground",
       "name": "The Tourney Ground",
-      "backdrop": "assets/art/wyrmtithe/districts/wyrmsfoot.webp"
+      "backdrop": "assets/art/wyrmtithe/districts/tourney-ground.webp"
     }
   },
   "units": {
