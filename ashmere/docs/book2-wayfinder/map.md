@@ -31,6 +31,11 @@ A **Book 2 Story Bible & handoff spec** at `ashmere/docs/book2/book2-bible.md`. 
 
 ## Not yet specified
 
+All three items below became tickets on 2026-12-13. The notes stay as background for those tickets:
+- [Act I](issues/09-act1-beat-outline.md), [Act II](issues/10-act2-beat-outline.md), [Act III](issues/11-act3-beat-outline.md) and [Act IV](issues/12-act4-beat-outline.md) beat outlines
+- [Reconciliation endings](issues/13-reconciliation-endings.md)
+- [Epilogue and Leap](issues/14-epilogue-and-leap.md)
+
 - **Act-by-act beat outline**: The four acts' turning points, Flashpoints, Pillar Choices and bosses. This can't be ticketed until the Compact, Witness, Bailiff and structure are known; it will likely graduate into one ticket per act. Placements still to decide include when the player notices the four-year tithe anomaly and where the guaranteed Nessa "someone's always paying behind the paying" rhyme beat falls, the Act I hunt, Wren's ambush and the brass falcon's recruitment, the chaff-devil (Act II) and the gilt-hare (Act III), and when the barons threaten Pip's hideout. The Grey Knight's four beats are also set: emerging on Tithe Day (Act I), the Trial of Two Knights, a losable duel (Act II), the demonstration Collection (Act III), and the objective-based fight to interrupt the Collection inside the Hill (Act IV).
 - **Reconciliation endings**: The 3–4 columns echoing renew / break / seat / merge, and how each closes the Compact. Each ending also decides who takes Pip in Wren's handover. Each ending also needs its Reconciliation Mark name. This depends on the Act IV shape.
 - **Epilogue + Leap hook into Book 3**: The Witness handover, pet roll-call and a Cover hook for the next world.

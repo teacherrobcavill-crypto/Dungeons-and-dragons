@@ -9,6 +9,12 @@
   - [Theme Book 2's local systems: resource, district status, factions, combat flavour](05-book2-local-systems.md) (closed)
   - [Design the fresh-Surveyor start alongside save carry-over](06-fresh-surveyor-start.md) (closed)
   - [Sign off Book 2's deviations from Ashmere's structural skeleton](07-structure-deviations.md) (closed)
+  - [Outline Book 2 Act I: the hunt and Tithe Day](09-act1-beat-outline.md) (open)
+  - [Outline Book 2 Act II: the Trial of Two Knights](10-act2-beat-outline.md) (open)
+  - [Outline Book 2 Act III: the demonstration Collection](11-act3-beat-outline.md) (open)
+  - [Outline Book 2 Act IV: Inside the Hill](12-act4-beat-outline.md) (open)
+  - [Design Book 2's Reconciliation endings](13-reconciliation-endings.md) (open)
+  - [Design Book 2's epilogue and the Leap hook into Book 3](14-epilogue-and-leap.md) (open)
 
 ## Question
 
@@ -16,4 +22,3 @@
 2. Update `ashmere/docs/GLOSSARY.md`.
 3. Assemble `ashmere/docs/book2/book2-bible.md`: every Blueprint slot filled, plus a beat outline for each act.
 
-Act-beat tickets graduating from the fog also block this ticket.
