@@ -14,7 +14,7 @@ import {
   previewAbilityDamage
 } from "../engine/queries.js";
 import { FAMILY_COLORS, formatPassiveLabel } from "../engine/families.js";
-import { getMasteryRankTier } from "../engine/stats.js";
+import { getMasteryRankTier, type MasteryRankTier } from "../engine/stats.js";
 import type { AbilitySlot, BattleState, TurnEvent } from "../engine/types.js";
 import type {
   AbilityButtonViewModel,
@@ -161,10 +161,16 @@ export function resolveInitialTeamSelection(
  * Formats a `TurnEvent` into a crisp, scannable tactical feed line,
  * or returns `null` for structural events that don't need a log row.
  */
+export interface LogFormatOptions {
+  /** Bearing duel: enemy damage reads as lost Bearing, and the enemy yields instead of falling. */
+  bearingDuel?: boolean;
+}
+
 export function formatTurnEventToLog(
   event: TurnEvent,
   round: number,
-  pack: ContentPack
+  pack: ContentPack,
+  opts: LogFormatOptions = {}
 ): CombatLogEntry | null {
   const prefix = `Rd ${round} · `;
 
@@ -211,9 +217,13 @@ export function formatTurnEventToLog(
               : "";
       const lead = sourceLabel ? `${sourceLabel} → ` : "→ ";
 
+      const harm =
+        opts.bearingDuel && event.targetSide === "enemy"
+          ? `loses ${event.amount} Bearing`
+          : `takes ${event.amount} dmg`;
       return {
         round,
-        text: `${prefix}${lead}${event.targetName} takes ${event.amount} dmg${hitTag}${effSuffix}${extraStr}`,
+        text: `${prefix}${lead}${event.targetName} ${harm}${hitTag}${effSuffix}${extraStr}`,
         tone:
           event.effectiveness === "strong"
             ? "strong"
@@ -343,6 +353,13 @@ export function formatTurnEventToLog(
       };
 
     case "UNIT_KO":
+      if (opts.bearingDuel && event.side === "enemy") {
+        return {
+          round,
+          text: `${prefix}${event.unitName} lowers their blade and yields.`,
+          tone: "system"
+        };
+      }
       return {
         round,
         text: `${prefix}${event.unitName} falls!`,
@@ -369,7 +386,8 @@ export function formatTurnEventToLog(
 export function formatTurnEventsBatch(
   events: readonly TurnEvent[],
   initialRound: number,
-  pack: ContentPack
+  pack: ContentPack,
+  opts: LogFormatOptions = {}
 ): CombatLogEntry[] {
   const entries: CombatLogEntry[] = [];
   let round = initialRound;
@@ -395,9 +413,10 @@ export function formatTurnEventsBatch(
           : next.effectiveness === "weak"
             ? " (Weak ▼)"
             : "";
+      const unit = opts.bearingDuel && next.targetSide === "enemy" ? "Bearing" : "dmg";
       entries.push({
         round,
-        text: `Rd ${round} · ${ev.unitName} uses ${ev.abilityName} → ${next.amount} dmg${effSuffix}`,
+        text: `Rd ${round} · ${ev.unitName} uses ${ev.abilityName} → ${next.amount} ${unit}${effSuffix}`,
         tone:
           next.effectiveness === "strong"
             ? "strong"
@@ -409,7 +428,7 @@ export function formatTurnEventsBatch(
       continue;
     }
 
-    const formatted = formatTurnEventToLog(ev, round, pack);
+    const formatted = formatTurnEventToLog(ev, round, pack, opts);
     if (formatted) {
       entries.push(formatted);
     }
@@ -418,23 +437,24 @@ export function formatTurnEventsBatch(
   return entries;
 }
 
+const MASTERY_ROMAN = ["", "I", "II", "III", "IV"] as const;
+
 /**
- * Formats a player unit's Mastery Rank as a Roman-numeral HUD badge ("I" / "II"),
+ * Formats a player unit's Mastery Rank as a Roman-numeral HUD badge ("I"–"IV"),
  * or null for Lv 1–6 and for enemies (whose internal rank dial is not player-facing).
  */
 export function formatMasteryRankBadge(level: number, isEnemy = false): string | null {
   if (isEnemy) return null;
-  const tier = getMasteryRankTier(level);
-  if (tier === 2) return "II";
-  if (tier === 1) return "I";
-  return null;
+  return MASTERY_ROMAN[getMasteryRankTier(level)] || null;
 }
 
 /**
  * Formats the player-facing Sheet line for a Mastery Rank tier (no raw numbers).
+ * Ranks I–II are "a small boost"; Ranks III–IV are "a steady boost".
  */
-export function formatMasteryRankSheetLine(tier: 0 | 1 | 2): string | null {
-  if (tier === 2) return "Mastery Rank II — a small boost to Power and Speed";
-  if (tier === 1) return "Mastery Rank I — a small boost to Power and Speed";
-  return null;
+export function formatMasteryRankSheetLine(tier: MasteryRankTier): string | null {
+  const roman = MASTERY_ROMAN[tier];
+  if (!roman) return null;
+  const size = tier >= 3 ? "steady" : "small";
+  return `Mastery Rank ${roman} — a ${size} boost to Power and Speed`;
 }

@@ -17,6 +17,7 @@ import {
   MAX_LEVEL,
   MIN_LEVEL,
   xpToNextLevel,
+  type MasteryRankTier,
   type XpAwardResult
 } from "../engine/stats.js";
 import type { BattleState, PlayerSquadMemberInput } from "../engine/types.js";
@@ -421,8 +422,8 @@ interface ProjectedCompendiumUnit {
   power: number;
   speed: number;
   rank: number;
-  /** Mastery Rank tier (0 = none, 1 = Rank I at Lv 7, 2 = Rank II at Lv 8) */
-  masteryRank: 0 | 1 | 2;
+  /** Mastery Rank tier (0 = none, 1–4 = Rank I–IV at Lv 7–10) */
+  masteryRank: MasteryRankTier;
   downed: boolean;
   sprite?: string;
   loadout?: [string, string, string];

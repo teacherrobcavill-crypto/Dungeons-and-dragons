@@ -31,7 +31,7 @@
     <button type="button" class="sheet-toggle" data-toggle-sheet="true" @aria-expanded="_sheetOpen">
       <span>Sheet</span>
       <<if _isBook2>>
-        <span class="sheet-summary">_stillLabel</span>
+        <span class="sheet-summary">Gilt-grain $giltGrain &middot; _stillLabel</span>
       <<else>>
         <span class="sheet-summary">Salt $cinderSalt &middot; _stillLabel</span>
       <</if>>
@@ -63,6 +63,10 @@
       <div class="sheet-stat-row"><span>Resolve</span><span class="sheet-stat-pips">_resolvePips</span></div>
     </div>
     <<if _isBook2>>
+      <div class="sheet-salt-row">
+        <span>Gilt-grain</span>
+        <span class="sheet-salt-val">$giltGrain</span>
+      </div>
       <div class="sheet-salt-row">
         <span><<= setup.domain.reconciliationMarkName($ending)>></span>
         <span class="sheet-salt-val">Mark</span>

@@ -290,6 +290,14 @@ export const AB_HUD_CSS = /* css */ `
   background: linear-gradient(90deg, #9d4237 0%, #d96b5c 100%);
 }
 
+.ab-hp-track.ab-bearing-track {
+  border-color: rgba(201, 168, 92, 0.6);
+}
+
+.ab-hp-fill.ab-bearing-fill {
+  background: linear-gradient(90deg, #7d8288 0%, #a9adb1 55%, #c9a85c 100%);
+}
+
 .ab-hp-text {
   position: absolute;
   inset: 0;

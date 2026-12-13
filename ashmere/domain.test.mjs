@@ -169,3 +169,26 @@ describe("Ashmere progression & state module", () => {
     );
   });
 });
+
+describe("Book 2 Act II: Ashen exposure and Gilt-grain", () => {
+  it("starts with no Gilt-grain and the Act II flags unset", () => {
+    const s = domain.applyBook2Start(domain.createInitialState());
+    assert.equal(s.giltGrain, 0);
+    assert.equal(s.flags.trialOutcome, "");
+    assert.equal(s.flags.recruitedChaffDevil, false);
+  });
+
+  it("weathers a battle only in an Ashen Book 2 district with no Gilt-grain", () => {
+    const s = domain.applyBook2Start(domain.createInitialState());
+    s.location = "wyrmsfoot";
+    s.fieldStatus.wyrmsfoot = "greying";
+    assert.equal(domain.isWeatheredBattle(s), false);
+    s.fieldStatus.wyrmsfoot = "ashen";
+    assert.equal(domain.isWeatheredBattle(s), true);
+    s.giltGrain = 1;
+    assert.equal(domain.isWeatheredBattle(s), false);
+    s.giltGrain = 0;
+    s.book = "ashmere";
+    assert.equal(domain.isWeatheredBattle(s), false);
+  });
+});

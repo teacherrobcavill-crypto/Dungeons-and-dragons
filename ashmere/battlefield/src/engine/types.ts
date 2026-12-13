@@ -127,6 +127,10 @@ export interface BattleState {
   xpReward: number;
   isBoss: boolean;
   bossDamageReduction: number;
+  /** Bearing / Stance duel: enemy HP reads as Bearing, it yields at 0, and defeat has no Retry. */
+  bearingDuel: boolean;
+  /** Ashen-district exposure: the player squad started at -10% HP (no Gilt-grain carried). */
+  weathered: boolean;
   seed: number;
   rng: SeededRng;
   round: number;
@@ -160,6 +164,8 @@ export interface CreateBattleOptions {
   startHpPct?: number;
   /** Optional starting weather ID on Round 1, e.g. "scorched_earth" after P4 furnace blast. */
   startWeather?: string;
+  /** Ashen-district exposure: player units start at -10% of their max HP (never below 1). */
+  weathered?: boolean;
 }
 
 export interface LegalActionsInfo {

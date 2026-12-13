@@ -272,6 +272,15 @@ export class TurnEventPlayer {
         return Math.round(beatMs * 0.65);
 
       case "UNIT_KO":
+        if (context.bearingDuel && ev.side === "enemy") {
+          // The Grey Knight cannot be harmed: a formal yield, no fall and no shake.
+          this.driver.emitCallout({
+            side: ev.side,
+            text: "YIELDS",
+            kind: "status"
+          });
+          return Math.round(beatMs * 1.25);
+        }
         this.driver.ko(ev.side);
         this.driver.shake(0.26);
         this.driver.emitCallout({

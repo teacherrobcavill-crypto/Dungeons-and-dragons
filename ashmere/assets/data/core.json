@@ -60,6 +60,19 @@
         "harvest_born": 0.1
       },
       "description": "Dust and chaff blown off the dying fields. Lowers Accuracy by 10% and boosts Harvest-Born damage by 10% (home-turf advantage)."
+    },
+    "summer_thunder": {
+      "id": "summer_thunder",
+      "name": "Summer Thunder",
+      "duration": 5,
+      "endOfRoundDamage": {
+        "family": "brass_automaton",
+        "base": 6
+      },
+      "familyDamageBonus": {
+        "brass_automaton": 0.15
+      },
+      "description": "Humid lightning over the Marches. Deals light Brass Automaton damage to active units each round and boosts Brass Automaton damage by 15%."
     }
   },
   "statuses": {
@@ -145,13 +158,35 @@
       "id": "shrieked",
       "name": "Shrieked",
       "kind": "debuff",
-      "description": "Rattled by a clockwork shriek. -10% Accuracy on its own attacks."
+      "description": "Rattled by a clockwork shriek. -10% Accuracy on its own attacks.",
+      "accuracyMod": -0.1
     },
     "dragons_sign": {
       "id": "dragons_sign",
       "name": "Dragon's Sign",
       "kind": "buff",
       "description": "Rallied by the wyrmling's roar. +20% damage."
+    },
+    "blinded": {
+      "id": "blinded",
+      "name": "Blinded",
+      "kind": "debuff",
+      "accuracyMod": -0.15,
+      "description": "Chaff in the eyes. -15% Accuracy on its own attacks. Exploited by Reap the Blind."
+    },
+    "husk_veiled": {
+      "id": "husk_veiled",
+      "name": "Husk-Veiled",
+      "kind": "buff",
+      "evasionMod": 0.3,
+      "description": "Wrapped in whirling husks. Attacks against it have -30% Accuracy."
+    },
+    "knights_ward": {
+      "id": "knights_ward",
+      "name": "Knight's Ward",
+      "kind": "buff",
+      "damageTakenMult": 0.75,
+      "description": "Under the Tithe-Knight's ward. Takes 25% less damage from attacks."
     }
   },
   "abilities": {
@@ -1114,6 +1149,242 @@
         }
       ],
       "description": "A hooked reaping strike that always finds its mark under a Chaff-Gale."
+    },
+    "husk_whip": {
+      "id": "husk_whip",
+      "name": "Husk Whip",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A lashing coil of husks dealing Harvest-Born damage."
+    },
+    "blinding_thresh": {
+      "id": "blinding_thresh",
+      "name": "Blinding Thresh",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 8
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Light Harvest-Born damage; Blinds the target (-15% Accuracy) for 2 rounds."
+    },
+    "winnowing_gust": {
+      "id": "winnowing_gust",
+      "name": "Winnowing Gust",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 1,
+          "hitsAllEnemies": true
+        }
+      ],
+      "description": "Light Harvest-Born damage; Blinds every enemy for 1 round."
+    },
+    "reap_the_blind": {
+      "id": "reap_the_blind",
+      "name": "Reap the Blind",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 16,
+          "bonusBase": 30,
+          "requires": {
+            "targetStatus": "blinded"
+          }
+        }
+      ],
+      "description": "Heavy bonus Harvest-Born damage against a Blinded target."
+    },
+    "scatter_husk": {
+      "id": "scatter_husk",
+      "name": "Scatter-Husk",
+      "family": "harvest_born",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "husk_veiled",
+          "target": "self",
+          "duration": 1
+        },
+        {
+          "kind": "dot",
+          "base": 8,
+          "duration": 2,
+          "statusId": "bleeding"
+        }
+      ],
+      "description": "Veils itself in husks (-30% Accuracy against it) for 1 round and leaves the active enemy Bleeding for 2 rounds."
+    },
+    "golden_squall": {
+      "id": "golden_squall",
+      "name": "Golden Squall",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 34
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2,
+          "hitsAllEnemies": true
+        }
+      ],
+      "description": "A heavy Harvest-Born finisher; Blinds every enemy for 2 rounds."
+    },
+    "knights_ward": {
+      "id": "knights_ward",
+      "name": "Knight's Ward",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "knights_ward",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        },
+        {
+          "kind": "cleanse",
+          "count": 1
+        }
+      ],
+      "description": "The whole squad takes 25% less damage for 2 rounds; clears 1 debuff from the Surveyor."
+    },
+    "salt_ledger_critique": {
+      "id": "salt_ledger_critique",
+      "name": "Salt-Ledger Critique",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Light Humanoid damage; Shatters the target's Guard (2x damage taken) for 1 round."
+    },
+    "ember_crest": {
+      "id": "ember_crest",
+      "name": "Ember-Crest",
+      "family": "dragonkin",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "ignoresAccuracyMods": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 32
+        }
+      ],
+      "description": "A heavy Dragonkin strike that ignores all Accuracy and evasion penalties."
+    },
+    "dead_fall_snare": {
+      "id": "dead_fall_snare",
+      "name": "Dead-Fall Snare",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 36,
+          "requires": {
+            "targetStatus": "snared"
+          }
+        },
+        {
+          "kind": "extendStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "by": 1
+        }
+      ],
+      "description": "Heavy bonus Humanoid damage against a Snared target, and keeps the Snare on 1 round longer."
+    },
+    "mainspring_dive": {
+      "id": "mainspring_dive",
+      "name": "Mainspring Dive",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 24,
+          "requires": {
+            "selfHpBelowPct": 50
+          }
+        }
+      ],
+      "description": "Priority +1. A Brass Automaton dive with bonus damage while Wound-Spring is active (below 50% HP)."
     }
   }
 }

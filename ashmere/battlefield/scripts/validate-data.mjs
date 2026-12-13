@@ -242,6 +242,20 @@ function validateEffect(effect, prefix, weatherIds, statusIds, errors) {
       if (!isPositiveInt(effect.duration)) {
         errors.push(`${prefix}: applyStatus requires positive integer duration`);
       }
+      if (effect.hitsAllAllies && effect.target !== "self") {
+        errors.push(`${prefix}: applyStatus hitsAllAllies requires target "self"`);
+      }
+      break;
+    case "extendStatus":
+      if (!statusIds.has(effect.statusId)) {
+        errors.push(`${prefix}: extendStatus statusId "${effect.statusId}" not found in core.statuses`);
+      }
+      if (!EFFECT_TARGETS.has(effect.target)) {
+        errors.push(`${prefix}: extendStatus target must be "self" or "enemy"`);
+      }
+      if (!isPositiveInt(effect.by)) {
+        errors.push(`${prefix}: extendStatus requires positive integer by`);
+      }
       break;
     case "ramp":
       if (!isPositiveNumber(effect.base) || !isPositiveNumber(effect.stepBase) || !isPositiveInt(effect.maxStacks)) {
@@ -271,8 +285,18 @@ function validateEffect(effect, prefix, weatherIds, statusIds, errors) {
         if (effect.requires.targetStatus !== undefined && !statusIds.has(effect.requires.targetStatus)) {
           errors.push(`${prefix}: conditionalBonus requires.targetStatus "${effect.requires.targetStatus}" not found in core.statuses`);
         }
-        if (effect.requires.weather === undefined && effect.requires.targetStatus === undefined) {
-          errors.push(`${prefix}: conditionalBonus requires must specify weather or targetStatus`);
+        if (
+          effect.requires.selfHpBelowPct !== undefined &&
+          !(isPositiveNumber(effect.requires.selfHpBelowPct) && effect.requires.selfHpBelowPct <= 100)
+        ) {
+          errors.push(`${prefix}: conditionalBonus requires.selfHpBelowPct must be in (0, 100]`);
+        }
+        if (
+          effect.requires.weather === undefined &&
+          effect.requires.targetStatus === undefined &&
+          effect.requires.selfHpBelowPct === undefined
+        ) {
+          errors.push(`${prefix}: conditionalBonus requires must specify weather, targetStatus, or selfHpBelowPct`);
         }
       }
       break;

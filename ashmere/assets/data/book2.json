@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "bookId": "book2",
   "title": "The Wyrmtithe Marches",
-  "levelCap": 8,
+  "levelCap": 10,
   "weatherDisplayNames": {},
   "familyDisplayNames": {
     "humanoid": "Human"
@@ -37,6 +37,16 @@
       "id": "old-harrow-manor",
       "name": "Old Harrow Manor",
       "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+    },
+    "granary-mill": {
+      "id": "granary-mill",
+      "name": "The Granary-Mill",
+      "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+    },
+    "tourney-ground": {
+      "id": "tourney-ground",
+      "name": "The Tourney Ground",
+      "backdrop": "assets/art/wyrmtithe/districts/wyrmsfoot.webp"
     }
   },
   "units": {
@@ -79,6 +89,10 @@
         {
           "id": "ledger_strike",
           "unlockLevel": 7
+        },
+        {
+          "id": "knights_ward",
+          "unlockLevel": 9
         }
       ],
       "sprite": "assets/art/ashmere/units/surveyor.webp"
@@ -121,6 +135,10 @@
         {
           "id": "measured_dose",
           "unlockLevel": 7
+        },
+        {
+          "id": "salt_ledger_critique",
+          "unlockLevel": 9
         }
       ],
       "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
@@ -163,6 +181,10 @@
         {
           "id": "dragons_sign",
           "unlockLevel": 7
+        },
+        {
+          "id": "ember_crest",
+          "unlockLevel": 9
         }
       ],
       "sprite": "assets/art/ashmere/units/wyrmling.webp"
@@ -201,6 +223,10 @@
         {
           "id": "brush_the_trail",
           "unlockLevel": 7
+        },
+        {
+          "id": "dead_fall_snare",
+          "unlockLevel": 9
         }
       ],
       "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp"
@@ -239,6 +265,10 @@
         {
           "id": "talon_strike",
           "unlockLevel": 7
+        },
+        {
+          "id": "mainspring_dive",
+          "unlockLevel": 9
         }
       ],
       "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp"
@@ -309,6 +339,99 @@
       ],
       "sprite": "assets/art/wyrmtithe/units/greyman.webp",
       "scale": 1.4
+    },
+    "book2:chaff-devil": {
+      "id": "book2:chaff-devil",
+      "name": "Chaff-devil",
+      "family": "harvest_born",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "husk_whip",
+        "blinding_thresh",
+        "winnowing_gust"
+      ],
+      "abilityPool": [
+        {
+          "id": "husk_whip",
+          "unlockLevel": 1
+        },
+        {
+          "id": "blinding_thresh",
+          "unlockLevel": 2
+        },
+        {
+          "id": "winnowing_gust",
+          "unlockLevel": 3
+        },
+        {
+          "id": "reap_the_blind",
+          "unlockLevel": 5
+        },
+        {
+          "id": "scatter_husk",
+          "unlockLevel": 7
+        },
+        {
+          "id": "golden_squall",
+          "unlockLevel": 9
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp"
+    },
+    "book2:baronial-man-at-arms": {
+      "id": "book2:baronial-man-at-arms",
+      "name": "Baronial Man-at-Arms",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 9,
+        "power": 9,
+        "speed": 7
+      },
+      "abilities": [
+        "strike",
+        "concuss",
+        "knights_ward"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/baronial-man-at-arms.webp"
+    },
+    "book2:lists-automaton": {
+      "id": "book2:lists-automaton",
+      "name": "Lists Automaton",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 9,
+        "power": 9,
+        "speed": 8
+      },
+      "abilities": [
+        "harrying_dive",
+        "clockwork_shriek",
+        "mainspring_dive"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/lists-automaton.webp"
+    },
+    "book2:grey-knight": {
+      "id": "book2:grey-knight",
+      "name": "The Grey Knight",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 14,
+        "power": 11,
+        "speed": 8
+      },
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "abilities": [
+        "strike",
+        "knights_ward",
+        "concuss"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/grey-knight.webp",
+      "scale": 1.3
     }
   },
   "encounters": {
@@ -382,6 +505,80 @@
           "unitId": "book2:greyman",
           "level": 8,
           "rank": 1.3
+        }
+      ]
+    },
+    "book2:chaff-devil-dispersal": {
+      "id": "book2:chaff-devil-dispersal",
+      "title": "The Chaff-devil",
+      "arenaId": "granary-mill",
+      "aiProfile": "wild",
+      "xpReward": 240,
+      "enemies": [
+        {
+          "unitId": "book2:chaff-devil",
+          "level": 8,
+          "rank": 1.35
+        }
+      ]
+    },
+    "book2:back-paths-skirmish": {
+      "id": "book2:back-paths-skirmish",
+      "title": "The Back Paths Skirmish",
+      "arenaId": "greenwood",
+      "aiProfile": "tactical",
+      "xpReward": 300,
+      "enemies": [
+        {
+          "unitId": "book2:baronial-man-at-arms",
+          "level": 9,
+          "rank": 1.45
+        },
+        {
+          "unitId": "book2:lists-automaton",
+          "level": 9,
+          "rank": 1.45
+        }
+      ]
+    },
+    "book2:tourney-prelims": {
+      "id": "book2:tourney-prelims",
+      "title": "Tourney Prelims",
+      "arenaId": "tourney-ground",
+      "aiProfile": "tactical",
+      "xpReward": 340,
+      "enemies": [
+        {
+          "unitId": "book2:baronial-man-at-arms",
+          "level": 9,
+          "rank": 1.55
+        },
+        {
+          "unitId": "book2:baronial-man-at-arms",
+          "level": 9,
+          "rank": 1.55
+        },
+        {
+          "unitId": "book2:lists-automaton",
+          "level": 9,
+          "rank": 1.55
+        }
+      ]
+    },
+    "book2:trial-of-two-knights": {
+      "id": "book2:trial-of-two-knights",
+      "title": "Act II Boss: The Trial of Two Knights",
+      "arenaId": "tourney-ground",
+      "aiProfile": "tactical",
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "bearingDuel": true,
+      "xpReward": 600,
+      "enemies": [
+        {
+          "unitId": "book2:grey-knight",
+          "level": 10,
+          "rank": 1.7
         }
       ]
     }

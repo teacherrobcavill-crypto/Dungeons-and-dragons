@@ -205,14 +205,16 @@
           hpLabel +
           "</span></div>";
 
-        if (r.masteryRank === 1 || r.masteryRank === 2) {
-          var masteryRoman = r.masteryRank === 2 ? "II" : "I";
+        var masteryRoman = ["", "I", "II", "III", "IV"][r.masteryRank] || "";
+        if (masteryRoman) {
           html +=
             '<div class="sheet-item-note" data-mastery-rank="' +
             r.masteryRank +
             '" style="margin-top:2px;">Mastery Rank ' +
             masteryRoman +
-            " — a small boost to Power and Speed</div>";
+            " — a " +
+            (r.masteryRank >= 3 ? "steady" : "small") +
+            " boost to Power and Speed</div>";
         }
 
         if (pack && r.loadout && r.unlockedAbilities && r.unlockedAbilities.length > 3) {
@@ -308,7 +310,8 @@
           onWin: opts.onWin,
           onLose: opts.onLose,
           startHpPct: opts.startHpPct,
-          startWeather: opts.startWeather
+          startWeather: opts.startWeather,
+          weathered: Boolean(opts.weathered)
         })
         .then(function () {
           return true;

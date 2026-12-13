@@ -50,6 +50,9 @@ import type {
   SugarCubeStateLike
 } from "./types.js";
 
+/** One-line HUD notice for an Ashen-exposure (`weathered`) battle. */
+export const WEATHERED_NOTICE = "The Wyrm's Breath weighs on you — no Gilt-grain carried";
+
 function resolveContainer(target: HTMLElement | string): HTMLElement {
   if (typeof target !== "string") {
     return target;
@@ -203,7 +206,8 @@ export async function startBattleSession(
       playerSquad: squadInputs.map((m) => ({ ...m })),
       seed: baseSeed,
       startHpPct: options.startHpPct,
-      startWeather: options.startWeather
+      startWeather: options.startWeather,
+      weathered: options.weathered
     });
     lastXpResults = [];
 
@@ -217,6 +221,9 @@ export async function startBattleSession(
     hud.hideTeamSelect();
     hud.hideResultOverlay();
     hud.clearLog();
+    if (state.weathered) {
+      hud.appendLogEntry?.({ round: 1, text: WEATHERED_NOTICE, tone: "weather" });
+    }
     hud.renderBattle(state, false);
   };
 
@@ -226,7 +233,8 @@ export async function startBattleSession(
     hud.appendLogEvents(events, state.round);
     await stage.playEvents(events, {
       resolveUnit: resolveStageUnit,
-      beatMs: options.beatMs
+      beatMs: options.beatMs,
+      bearingDuel: state.bearingDuel
     });
 
     if (disposed || !state || !hud) return;

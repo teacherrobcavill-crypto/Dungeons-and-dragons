@@ -84,6 +84,8 @@ export interface BattleHudController {
   appendLogEvents(events: readonly TurnEvent[], currentRound: number): void;
   /** Clears the tactical combat log (e.g. on Retry). */
   clearLog(): void;
+  /** Appends one pre-formatted line to the tactical log (e.g. the Ashen-exposure notice). */
+  appendLogEntry?(entry: CombatLogEntry): void;
   /** Spawns a floating combat text callout over the stage. */
   showCallout(callout: FloatingCallout): void;
   /** Displays the pre-battle Team Select overlay. */
@@ -96,7 +98,7 @@ export interface BattleHudController {
   closeSwapDrawer(): void;
   /** Shows the in-stage Victory overlay with XP & level-ups. */
   showVictory(state: BattleState, xpResults: readonly XpAwardResult[]): void;
-  /** Shows the in-stage Defeat overlay with Retry + Continue. */
+  /** Shows the in-stage Defeat overlay with Retry + Continue (Continue only in a Bearing duel). */
   showDefeat(state: BattleState): void;
   /** Hides Victory / Defeat overlays. */
   hideResultOverlay(): void;

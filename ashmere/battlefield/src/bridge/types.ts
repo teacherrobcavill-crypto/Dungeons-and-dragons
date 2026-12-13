@@ -66,6 +66,8 @@ export interface BattleStartOptions {
   startHpPct?: number;
   /** Optional starting weather ID on Round 1, e.g. "scorched_earth". */
   startWeather?: string;
+  /** Ashen-district exposure: squad starts at -10% HP and the HUD shows a one-line notice. */
+  weathered?: boolean;
   /** Optional animation beat duration in ms (defaults to stage default ~550ms). */
   beatMs?: number;
   /** Optional navigation callback (defaults to SugarCube Engine.play). */

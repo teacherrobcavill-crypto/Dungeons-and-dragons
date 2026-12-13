@@ -72,6 +72,10 @@ export interface StatusDef {
   damageTakenMult?: number;
   avoidsAllAttacks?: boolean;
   immortal?: boolean;
+  /** Added to the holder's own hit chance, e.g. -0.15 for Blinded. */
+  accuracyMod?: number;
+  /** Subtracted from the hit chance of attacks against the holder, e.g. 0.3 for Husk-Veiled. */
+  evasionMod?: number;
 }
 
 export type AbilityEffect =
@@ -89,7 +93,10 @@ export type AbilityEffect =
       duration: number;
       /** When target is "enemy": apply to every living unit on the opponent's team, not just the active one. */
       hitsAllEnemies?: boolean;
+      /** When target is "self": apply to every living unit on the caster's team, not just the caster. */
+      hitsAllAllies?: boolean;
     }
+  | { kind: "extendStatus"; statusId: string; target: EffectTarget; by: number }
   | { kind: "ramp"; base: number; stepBase: number; maxStacks: number }
   | { kind: "delayedHit"; base: number; delayRounds: number }
   | { kind: "cleanse"; count: number }
@@ -100,6 +107,8 @@ export type AbilityEffect =
       requires: {
         weather?: string;
         targetStatus?: string;
+        /** Caster's HP must be strictly below this percent of max (e.g. 50 = Wound-Spring range). */
+        selfHpBelowPct?: number;
       };
     };
 
@@ -113,6 +122,8 @@ export interface AbilityDef {
   cooldown: number;
   targetAlly?: boolean;
   isBossOnly?: boolean;
+  /** Ignores every accuracy and evasion modifier (weather, Blinded, Husk-Veiled, etc.). */
+  ignoresAccuracyMods?: boolean;
   effects: AbilityEffect[];
   description: string;
 }
@@ -208,6 +219,11 @@ export interface EncounterDef {
   xpReward: number;
   isBoss?: boolean;
   bossDamageReduction?: number;
+  /**
+   * Bearing / Stance duel (Book 2's Trial of Two Knights): the boss's HP pool is shown as
+   * "Bearing", it yields instead of falling, and defeat offers no Retry (fails forward).
+   */
+  bearingDuel?: boolean;
   enemies: EncounterEnemyDef[];
 }
 

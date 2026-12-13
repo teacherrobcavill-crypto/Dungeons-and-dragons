@@ -24,6 +24,7 @@ Ashmere
 <<set $stats = _init.stats>>
 <<set $secondaryStat = _init.secondaryStat>>
 <<set $cinderSalt = _init.cinderSalt>>
+<<set $giltGrain = _init.giltGrain>>
 <<set $stillness = _init.stillness>>
 <<set $combat = _init.combat>>
 <<set $campaign = _init.campaign>>

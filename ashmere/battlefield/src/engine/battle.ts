@@ -31,6 +31,7 @@ import {
   hasStatus,
   isUnitAlive,
   isUnitStunned,
+  selfHpBelowPctMet,
   unitCountsAsStatus
 } from "./queries.js";
 import { createRng } from "./rng.js";
@@ -46,6 +47,9 @@ import type {
 } from "./types.js";
 
 let delayedStrikeCounter = 0;
+
+/** Fraction of max HP lost at battle start by a `weathered` squad (Ashen exposure). */
+export const WEATHERED_HP_LOSS = 0.1;
 
 /**
  * Initializes a deterministic BattleState for an encounter and player squad.
@@ -119,6 +123,17 @@ export function createBattle(
       scale: def.scale
     };
   });
+
+  // Ashen-district exposure (Book 2): the Wyrm's Breath shaves 10% max HP off every
+  // deployed unit that is still standing.
+  const weathered = Boolean(options.weathered);
+  if (weathered) {
+    for (const u of playerUnits) {
+      if (u.hp > 0) {
+        u.hp = Math.max(1, u.hp - Math.round(u.maxHp * WEATHERED_HP_LOSS));
+      }
+    }
+  }
 
   // Hard Mode anti-soft-lock safeguard: if all deployed player units start at 0 HP,
   // rally them at 1 HP.
@@ -221,6 +236,8 @@ export function createBattle(
     xpReward: encounter.xpReward,
     isBoss: isBossEncounter,
     bossDamageReduction: bossDR,
+    bearingDuel: Boolean(encounter.bearingDuel),
+    weathered,
     seed,
     rng,
     round: 1,
@@ -815,7 +832,7 @@ function executeAbilityByDef(
       return;
     }
 
-    const effAcc = getEffectiveAccuracy(state, actor, ability, pack);
+    const effAcc = getEffectiveAccuracy(state, actor, ability, pack, target);
     if (!state.rng.chance(effAcc)) {
       events.push({
         type: "ATTACK_MISSED",
@@ -857,7 +874,9 @@ function executeAbilityByDef(
       const statusOk =
         !eff.requires.targetStatus ||
         unitCountsAsStatus(state, target, eff.requires.targetStatus, pack);
-      const effectiveBase = weatherOk && statusOk ? eff.base + eff.bonusBase : eff.base;
+      const selfHpOk = selfHpBelowPctMet(actor, eff.requires.selfHpBelowPct);
+      const effectiveBase =
+        weatherOk && statusOk && selfHpOk ? eff.base + eff.bonusBase : eff.base;
       applyAttackDamage(state, actor, target, ability, effectiveBase, pack, events);
     } else if (eff.kind === "heal") {
       const team = getTeam(state, side);
@@ -965,9 +984,25 @@ function executeAbilityByDef(
         }
         continue;
       }
+      if (eff.target === "self" && eff.hitsAllAllies) {
+        for (const unit of getTeam(state, side).units) {
+          if (isUnitAlive(unit)) {
+            tryApplyStatus(state, unit, eff.statusId, eff.duration, pack, events);
+          }
+        }
+        continue;
+      }
       const recipient = eff.target === "self" ? actor : target;
       if (!isUnitAlive(recipient)) continue;
       tryApplyStatus(state, recipient, eff.statusId, eff.duration, pack, events);
+    } else if (eff.kind === "extendStatus") {
+      // Lengthens an already-active status (e.g. Dead-Fall Snare on a Snared target); no-op otherwise.
+      const recipient = eff.target === "self" ? actor : target;
+      if (!isUnitAlive(recipient)) continue;
+      const existing = recipient.statuses.find((s) => s.id === eff.statusId);
+      if (existing) {
+        existing.duration += eff.by;
+      }
     }
   }
 }

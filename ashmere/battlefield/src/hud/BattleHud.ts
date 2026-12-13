@@ -5,7 +5,7 @@
 import { rotateLoadoutTuple } from "../bridge/campaign.js";
 import type { ContentPack } from "../data/types.js";
 import { getActiveUnit, getLegalActions } from "../engine/queries.js";
-import { xpToNextLevel, type XpAwardResult } from "../engine/stats.js";
+import { getMasteryRankTier, xpToNextLevel, type XpAwardResult } from "../engine/stats.js";
 import type {
   AbilitySlot,
   BattleState,
@@ -260,7 +260,7 @@ export class BattleHud implements BattleHudController {
     this.roundBadge.textContent = `Rd ${state.round}`;
     this.renderWeatherPill(state);
     this.renderUnitFrame(this.playerFrame, state.player, false);
-    this.renderUnitFrame(this.enemyFrame, state.enemy, true);
+    this.renderUnitFrame(this.enemyFrame, state.enemy, true, state.bearingDuel);
     this.renderDock(state, inputLocked);
 
     if (state.phase === "AWAITING_FORCED_SWAP" && !inputLocked) {
@@ -276,12 +276,23 @@ export class BattleHud implements BattleHudController {
 
   public appendLogEvents(events: readonly TurnEvent[], currentRound: number): void {
     if (this.disposed) return;
-    const formatted = formatTurnEventsBatch(events, currentRound, this.pack);
+    const formatted = formatTurnEventsBatch(events, currentRound, this.pack, {
+      bearingDuel: this.currentState?.bearingDuel
+    });
     if (formatted.length === 0) return;
 
     for (const entry of formatted) {
       this.logEntries.push(entry);
     }
+    if (this.logEntries.length > MAX_LOG_ENTRIES) {
+      this.logEntries = this.logEntries.slice(-MAX_LOG_ENTRIES);
+    }
+    this.renderLogBody();
+  }
+
+  public appendLogEntry(entry: CombatLogEntry): void {
+    if (this.disposed) return;
+    this.logEntries.push(entry);
     if (this.logEntries.length > MAX_LOG_ENTRIES) {
       this.logEntries = this.logEntries.slice(-MAX_LOG_ENTRIES);
     }
@@ -603,7 +614,7 @@ export class BattleHud implements BattleHudController {
 
     const header = el("div", "ab-modal-header");
     header.append(
-      el("div", "ab-modal-kicker", "Victory"),
+      el("div", "ab-modal-kicker", state.bearingDuel ? "Formal Yield" : "Victory"),
       el("div", "ab-modal-title", state.encounterTitle)
     );
 
@@ -695,12 +706,15 @@ export class BattleHud implements BattleHudController {
       el("div", "ab-modal-title", state.encounterTitle)
     );
 
+    // A Bearing duel fails forward: no Retry, the story carries the loss.
     const body = el("div", "ab-modal-body");
     body.append(
       el(
         "div",
         "",
-        "Your squad has fallen. Retry this encounter from Turn 1 or continue on."
+        state.bearingDuel
+          ? "Your squad can stand no longer. The Trial is decided; the tale goes on."
+          : "Your squad has fallen. Retry this encounter from Turn 1 or continue on."
       )
     );
 
@@ -717,7 +731,11 @@ export class BattleHud implements BattleHudController {
       this.callbacks.onDefeatContinue?.();
     });
 
-    footer.append(retryBtn, continueBtn);
+    if (state.bearingDuel) {
+      footer.append(continueBtn);
+    } else {
+      footer.append(retryBtn, continueBtn);
+    }
     modal.append(header, body, footer);
     this.resultOverlay.append(modal);
     this.resultOverlay.classList.remove("ab-hidden");
@@ -773,7 +791,12 @@ export class BattleHud implements BattleHudController {
     this.weatherPill.classList.remove("ab-hidden");
   }
 
-  private renderUnitFrame(frame: HTMLDivElement, team: TeamState, isEnemy: boolean): void {
+  private renderUnitFrame(
+    frame: HTMLDivElement,
+    team: TeamState,
+    isEnemy: boolean,
+    bearingDuel = false
+  ): void {
     const unit = team.units[team.activeIndex];
     frame.textContent = "";
     if (!unit) return;
@@ -795,7 +818,7 @@ export class BattleHud implements BattleHudController {
     if (masteryRoman) {
       const masteryBadge = el("span", "ab-mastery-badge", masteryRoman);
       masteryBadge.title =
-        formatMasteryRankSheetLine(masteryRoman === "II" ? 2 : 1) ?? `Mastery Rank ${masteryRoman}`;
+        formatMasteryRankSheetLine(getMasteryRankTier(unit.level)) ?? `Mastery Rank ${masteryRoman}`;
       nameWrap.append(masteryBadge);
     }
 
@@ -819,13 +842,20 @@ export class BattleHud implements BattleHudController {
     subrow.append(famTag, pips);
 
     const hpPct = unit.maxHp > 0 ? Math.max(0, Math.min(100, (unit.hp / unit.maxHp) * 100)) : 0;
-    const hpTrack = el("div", "ab-hp-track");
+    // Bearing duel: the enemy's HP pool is skinned as a pewter-and-gold "BEARING" bar.
+    const hpTrack = el("div", `ab-hp-track${bearingDuel ? " ab-bearing-track" : ""}`);
     const hpFill = el(
       "div",
-      `ab-hp-fill${hpPct <= 25 ? " ab-hp-low" : hpPct <= 55 ? " ab-hp-mid" : ""}`
+      bearingDuel
+        ? "ab-hp-fill ab-bearing-fill"
+        : `ab-hp-fill${hpPct <= 25 ? " ab-hp-low" : hpPct <= 55 ? " ab-hp-mid" : ""}`
     );
     hpFill.style.width = `${hpPct}%`;
-    const hpText = el("div", "ab-hp-text", `${unit.hp} / ${unit.maxHp}`);
+    const hpText = el(
+      "div",
+      "ab-hp-text",
+      bearingDuel ? `BEARING ${unit.hp} / ${unit.maxHp}` : `${unit.hp} / ${unit.maxHp}`
+    );
     hpTrack.append(hpFill, hpText);
 
     const statusRow = el("div", "ab-status-row");
@@ -1191,7 +1221,12 @@ export class BattleHud implements BattleHudController {
     }
     if (this.currentState) {
       this.renderUnitFrame(this.playerFrame, this.currentState.player, false);
-      this.renderUnitFrame(this.enemyFrame, this.currentState.enemy, true);
+      this.renderUnitFrame(
+        this.enemyFrame,
+        this.currentState.enemy,
+        true,
+        this.currentState.bearingDuel
+      );
       this.renderDock(this.currentState, this.inputLocked);
     }
   }

@@ -451,6 +451,8 @@
       stats: { grit: 1, insight: 1, guile: 1, resolve: 1 },
       secondaryStat: "resolve",
       cinderSalt: 2,
+      // Book 2: Gilt-grain carried. Holding none in an Ashen district starts fights weathered.
+      giltGrain: 0,
       stillness: 0,
       combat: null,
       campaign: null,
@@ -503,7 +505,15 @@
         book2FlashpointFired: false,
         book2FieldsChoice: "",
         // Set on the ledger page when no completed Ashmere run was found on this device.
-        book2Newcomer: false
+        book2Newcomer: false,
+        // Book 2 Act II
+        chaffDevilOutcome: "", // "calmed" | "dispersed"
+        recruitedChaffDevil: false,
+        auditComplete: false,
+        backPathsComplete: false,
+        ledgersChoice: "", // "read_aloud" | "given_thorne" | "kept"
+        act2FlashpointChoice: "", // "expose_rigging" | "back_ambry" | "warn_brethren"
+        trialOutcome: "" // "won" | "lost"
       },
       // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
       // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
@@ -557,6 +567,7 @@
     if (!CALLINGS[v.calling]) v.calling = "archivist";
     v.stats = Object.assign({}, CALLING_STAT_PRESETS_BOOK2[v.calling]);
     v.cinderSalt = 0;
+    v.giltGrain = 0;
     v.stillness = 0;
     v.act = 1;
     v.location = "wyrmsfoot";
@@ -583,6 +594,13 @@
       seat: "Ashmere's Relieved Auditor",
       merge: "Ashmere's Fog-Remembered"
     }[ending] || "Ashmere's Seal-Bearer";
+  }
+
+  // Book 2 Ashen exposure: a fight in an Ashen district with no Gilt-grain starts weathered.
+  function isWeatheredBattle(v) {
+    if (!v || v.book !== "book2") return false;
+    var field = v.fieldStatus && v.fieldStatus[v.location];
+    return field === "ashen" && !((v.giltGrain || 0) > 0);
   }
 
   function fieldStatusLabel(status) {
@@ -1501,6 +1519,7 @@
     applyBook2Start: applyBook2Start,
     reconciliationMarkName: reconciliationMarkName,
     fieldStatusLabel: fieldStatusLabel,
+    isWeatheredBattle: isWeatheredBattle,
     fieldStatusMood: fieldStatusMood,
     NPCS: NPCS,
     ITEMS: ITEMS,

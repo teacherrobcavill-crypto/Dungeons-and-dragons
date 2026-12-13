@@ -52,6 +52,8 @@ export interface PlayEventsContext {
   resolveUnit?: (side: Side, unitId: string) => StageUnitSpec | undefined;
   /** Override beat duration in ms (default ~550ms). */
   beatMs?: number;
+  /** Bearing duel: the enemy yields at 0 instead of a KO (no fall animation). */
+  bearingDuel?: boolean;
 }
 
 export interface BattleStageController {

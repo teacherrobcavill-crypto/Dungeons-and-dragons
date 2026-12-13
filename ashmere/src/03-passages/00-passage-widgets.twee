@@ -35,12 +35,14 @@
 <</widget>>
 
 /* <<battleEncounter "encounterId" "WinPassage" "LosePassage" [startHpPct] [startWeather]>>
-   Unified encounter mounter for Acts I–IV with built-in no-engine fallback links. */
+   Unified encounter mounter for Acts I–IV with built-in no-engine fallback links.
+   Book 2: in an Ashen district with no Gilt-grain, the battle starts weathered (-10% HP). */
 <<widget "battleEncounter">>
   <div id="ab-mount" class="ab-mount"></div>
   <<set _abOpts = { encounterId: _args[0], container: "#ab-mount", onWin: _args[1], onLose: _args[2], bookId: $book }>>
   <<if typeof _args[3] === "number">><<set _abOpts.startHpPct = _args[3]>><</if>>
   <<if _args[4]>><<set _abOpts.startWeather = _args[4]>><</if>>
+  <<set _abOpts.weathered = setup.domain.isWeatheredBattle(State.variables)>>
   <<if setup.battle && setup.battle.isAvailable()>>
     <<done>><<run setup.battle.startEncounter(_abOpts)>><</done>>
   <<else>>

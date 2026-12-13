@@ -94,8 +94,13 @@ export function getEffectiveAccuracy(
   state: BattleState,
   attacker: CombatantState,
   ability: AbilityDef,
-  pack: ContentPack
+  pack: ContentPack,
+  defender?: CombatantState
 ): number {
+  if (ability.ignoresAccuracyMods) {
+    return Math.max(0, Math.min(100, ability.accuracy));
+  }
+
   // Nocturnal Strike (or any conditionalBonus requiring current weather with <100 base accuracy)
   // always hits when its required weather is active.
   for (const eff of ability.effects) {
@@ -118,12 +123,24 @@ export function getEffectiveAccuracy(
     }
   }
 
-  // Clockwork Shriek (Book 2): -10% Accuracy for the shrieked unit's own attacks
-  if (hasStatus(attacker, "shrieked")) {
-    acc -= 10;
+  // Status accuracy/evasion mods (Shrieked, Blinded on the attacker; Husk-Veiled on the defender)
+  for (const s of attacker.statuses) {
+    const mod = pack.core.statuses[s.id]?.accuracyMod;
+    if (mod) acc += Math.round(mod * 100);
+  }
+  if (defender) {
+    for (const s of defender.statuses) {
+      const mod = pack.core.statuses[s.id]?.evasionMod;
+      if (mod) acc -= Math.round(mod * 100);
+    }
   }
 
   return Math.max(0, Math.min(100, acc));
+}
+
+/** True when no threshold is set, or the unit's HP is strictly below `pct`% of max. */
+export function selfHpBelowPctMet(unit: CombatantState, pct: number | undefined): boolean {
+  return pct === undefined || unit.hp < unit.maxHp * (pct / 100);
 }
 
 export function getLegalSwapIndices(state: BattleState, side: Side): number[] {
@@ -188,7 +205,7 @@ export function previewAbilityDamage(
   pack: ContentPack
 ): AbilityDamagePreview {
   const effectiveness = getEffectiveness(ability.family, defender.family);
-  const accuracy = getEffectiveAccuracy(state, attacker, ability, pack);
+  const accuracy = getEffectiveAccuracy(state, attacker, ability, pack, defender);
 
   let totalBase = 0;
   let hits = 1;
@@ -211,7 +228,8 @@ export function previewAbilityDamage(
       const statusOk =
         !eff.requires.targetStatus ||
         unitCountsAsStatus(state, defender, eff.requires.targetStatus, pack);
-      conditionMet = weatherOk && statusOk;
+      const selfHpOk = selfHpBelowPctMet(attacker, eff.requires.selfHpBelowPct);
+      conditionMet = weatherOk && statusOk && selfHpOk;
       totalBase += conditionMet ? eff.base + eff.bonusBase : eff.base;
     }
   }
