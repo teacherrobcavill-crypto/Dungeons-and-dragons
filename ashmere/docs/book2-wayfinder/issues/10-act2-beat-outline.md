@@ -19,7 +19,7 @@ New terms are defined in [GLOSSARY.md](../../GLOSSARY.md).
 2. **Wren reaches Trusting**: Her storylet chain *The Back Paths* (Greenwood) can't be failed, only delayed. Finishing it in the first half of the act moves her to **Trusting**. She leads the Surveyor to Pip, and **Pip's Hideout** appears on the map. Pip is never at risk in Act II.
 3. **The chaff-devil** (missable) boils up out of the golden threshing at the Granary-Mill.
    - **Calm it** (an Insight check, or bring Gilt-grain): the player keeps it as a pet.
-   - **Disperse it** (a quick fight): the millers are grateful, and the pet is missed.
+   - **Disperse it** (a quick fight): the millers repay you in Gilt-grain, and the pet is missed.
 4. **The anomaly audit** (Thorne's tithe-ledgers, Gaunt's Keep): The ledgers confirm the rush. The naming came at four years, on Gaunt's order. They also show a **second column** that tallies each field's gold against a tithed child's name, like a draw on an account. It's damning but unexplained. The Living Hoard is never named, and the dragon's death is held for Act III. Act I's Old Harrow choice sets how easily you reach the ledgers, not what you find.
 5. **Nessa's guaranteed rhyme beat** follows immediately, while she reads the second column: *"It's the salt again, isn't it? Someone's always paying behind the paying."* The Surveyor's realisation line comes next.
 6. **Pillar Choice: the ledgers**:

@@ -26,7 +26,7 @@ New terms are defined in [GLOSSARY.md](../../GLOSSARY.md).
   - If the player pushes to bring Pip in, she starts at low Wary ("keeping an eye on the Knight").
   - Refusal is costly, but the Witness is never missable.
 - **Combat identity** (names and role only; balance is deferred): A poacher-skirmisher with snares, a sling and back-path movement. *"She sets the field before the fight."*
-- **Handover beat**: The constant is that Wren hands Pip into someone's keeping, then binds to the Ledger with the promise *"if the Ledger can be settled, I come back to her."* Who takes Pip varies by ending (a neighbour, the commons or a woken sleeper) and is settled with the Reconciliation endings.
+- **Handover beat**: The constant is that Wren hands Pip into someone's keeping, then binds to the Ledger with the promise *"if the Ledger can be settled, I come back to her."* Who takes Pip varies by ending. ~~(a neighbour, the commons or a woken sleeper)~~ **Superseded**: [Design Book 2's Reconciliation endings](13-reconciliation-endings.md) settles it as the Ashby parents plus a mentor for each ending.
 
 ### Pip
 - Pip is hidden at a **poacher's hideout** that the player can visit and the barons may threaten.
@@ -34,9 +34,9 @@ New terms are defined in [GLOSSARY.md](../../GLOSSARY.md).
 
 ### Local pets
 Each pet is recruited in a different act. Each can be missed, and each comes from a choice with a cost, following Ashmere's *Spare & Recruit* pattern. The duplicates in the pitch (ember-wyrmling and warhound) are dropped because Ashmere already has a wyrmling and two dogs.
-- **Brass falcon** (mechanical, Act I): A baronial hunting automaton. During the barons' hunt, *cut it loose* (recruit it, at a cost to baron standing) or *return it* (gain baron standing).
-- **Chaff-devil** (elemental, Act II): A knee-high whirlwind of golden chaff from the gilded fields. *Calm it* (recruit it) or *scatter it* (gain a local-resource bonus).
-- **Gilt-hare** (animal, Act III): A hare with a golden sheen that never ages. *Spare it* (recruit it) or *take its pelt* (gain a Field Trinket).
+- **Brass falcon** (mechanical, Act I): A baronial hunting automaton. During the barons' hunt, *cut it loose* (recruit it, at a cost to baron standing) or *return it* (gain baron standing). *(Act I calls recruiting it "mend it". The baron-standing cost was confirmed in [ticket 08](08-pre-spec-audit-and-book2-bible.md).)*
+- **Chaff-devil** (elemental, Act II): A knee-high whirlwind of golden chaff from the gilded fields. *Calm it* (recruit it) or *scatter it* (gain a local-resource bonus). *(Confirmed in [ticket 08](08-pre-spec-audit-and-book2-bible.md): the bonus is the millers' gratitude, paid in Gilt-grain.)*
+- **Gilt-hare** (animal, Act III): A hare with a golden sheen that never ages. ~~*Spare it* (recruit it) or *take its pelt* (gain a Field Trinket).~~ **Superseded by [ticket 08](08-pre-spec-audit-and-book2-bible.md)**: *keep it* or *let it run*, with no reward and no animal killed.
 - Each pet is also a small clue to the Living Hoard.
 
 ### Returning cast

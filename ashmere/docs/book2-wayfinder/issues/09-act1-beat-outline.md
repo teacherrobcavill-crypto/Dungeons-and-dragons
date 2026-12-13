@@ -30,7 +30,7 @@ New terms are defined in [GLOSSARY.md](../../GLOSSARY.md).
 1. **Opening**: The Surveyor walks out of the Wyrm's Breath to cheers at the Scorched Ring and is escorted to Wyrmsfoot, where the tithe-year festival is turning sour. **Lord Marshal Gaunt** publicly hands the Tithe-Knight the hunt for the fled Ashby family.
 2. **Wren's ambush** (Greenwood): Wren ambushes the Tithe-Knight in a skirmish that fails forward. She **always joins, at Wary**. The Surveyor's response sets only her tone: if spared and kept from the barons, she follows to watch; if treated harshly, she follows to stop the Knight. **She keeps Pip's location to herself.** Pip's Hideout appears in Act II, once she reaches Trusting, so the Surveyor can't deliver Pip on Tithe Day.
 3. **The brass falcon** (missable): Gaunt's hunting falcon is downed during the ambush.
-   - **Mend it**: the player keeps it as a pet.
+   - **Mend it**: the player keeps it as a pet, at a small cost to Council standing.
    - **Return it to Gaunt's huntsmen**: a small Council standing gain, and the pet is missed.
 4. **The four-year anomaly, first sight** (the Tithe-Stone Shrine): Mother Ambry uneasily remarks that the last naming was "barely four harvests past". It's a single noticed line; the audit is in Act II.
 5. **Mid-Act Flashpoint**: The mob drags **the Ashby parents** to the Wyrmsfoot stocks. No harm is shown. **Pillar Choice**:
