@@ -604,7 +604,6 @@ export function buildTacticalEncounterFromGameState({
 
   const enemies = Array.isArray(combat?.enemies) ? combat.enemies : [];
   enemies.forEach((enemy, idx) => {
-    const bossPortrait = resolveBossMedallionPortrait(enemy);
     const mappedActions = buildMonsterTacticalActions(enemy);
     const bestiarySpec = resolveMonsterVisualSpec({
       ...enemy,
@@ -614,6 +613,7 @@ export function buildTacticalEncounterFromGameState({
       Boolean(enemy.isBoss) ||
       bestiarySpec.isBoss ||
       (combat?.difficulty === 'Boss' && idx === 0);
+    const bossPortrait = isBossUnit ? resolveBossMedallionPortrait(enemy) : null;
     const hasRanged = mappedActions.some((a) => a.type === 'ranged');
     const prefersRanged =
       hasRanged && (idx >= 2 || mappedActions[0]?.type === 'ranged');
