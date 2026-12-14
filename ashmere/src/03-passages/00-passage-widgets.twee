@@ -42,6 +42,7 @@
   <<set _abOpts = { encounterId: _args[0], container: "#ab-mount", onWin: _args[1], onLose: _args[2], bookId: $book }>>
   <<if typeof _args[3] === "number">><<set _abOpts.startHpPct = _args[3]>><</if>>
   <<if _args[4]>><<set _abOpts.startWeather = _args[4]>><</if>>
+  <<if typeof _args[5] === "number">><<set _abOpts.startObjectivesBroken = _args[5]>><</if>>
   <<set _abOpts.weathered = setup.domain.isWeatheredBattle(State.variables)>>
   <<if setup.battle && setup.battle.isAvailable()>>
     <<done>><<run setup.battle.startEncounter(_abOpts)>><</done>>

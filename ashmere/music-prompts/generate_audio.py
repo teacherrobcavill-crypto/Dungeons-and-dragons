@@ -64,6 +64,8 @@ PROMPT_FILES = [
     ("book2", PROMPTS_DIR / "book2" / "02-first-batch.md"),
     ("book2", PROMPTS_DIR / "book2" / "03-act1-batch.md"),
     ("book2", PROMPTS_DIR / "book2" / "04-act2-batch.md"),
+    ("book2", PROMPTS_DIR / "book2" / "05-act3-batch.md"),
+    ("book2", PROMPTS_DIR / "book2" / "06-act4-batch.md"),
 ]
 BOOK_ORDER = ["ashmere", "book2"]
 

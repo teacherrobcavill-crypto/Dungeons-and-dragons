@@ -207,7 +207,8 @@ export async function startBattleSession(
       seed: baseSeed,
       startHpPct: options.startHpPct,
       startWeather: options.startWeather,
-      weathered: options.weathered
+      weathered: options.weathered,
+      startObjectivesBroken: options.startObjectivesBroken
     });
     lastXpResults = [];
 
@@ -223,6 +224,13 @@ export async function startBattleSession(
     hud.clearLog();
     if (state.weathered) {
       hud.appendLogEntry?.({ round: 1, text: WEATHERED_NOTICE, tone: "weather" });
+    }
+    if (state.objectiveCount > 0 && state.objectivesBroken > 0) {
+      hud.appendLogEntry?.({
+        round: 1,
+        text: `Pip steps away from the rite — ${state.objectiveLabel}: ${state.objectivesBroken} / ${state.objectiveCount}.`,
+        tone: "system"
+      });
     }
     hud.renderBattle(state, false);
   };

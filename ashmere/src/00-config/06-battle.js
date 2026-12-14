@@ -311,7 +311,8 @@
           onLose: opts.onLose,
           startHpPct: opts.startHpPct,
           startWeather: opts.startWeather,
-          weathered: Boolean(opts.weathered)
+          weathered: Boolean(opts.weathered),
+          startObjectivesBroken: opts.startObjectivesBroken
         })
         .then(function () {
           return true;

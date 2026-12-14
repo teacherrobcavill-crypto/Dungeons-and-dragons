@@ -222,6 +222,8 @@
       bed: "bed-pips-hideout",
       noField: true,
       hiddenUntilFlag: "backPathsComplete",
+      // Act III: sending Pip deeper into the Greenwood takes the Hideout off the map.
+      hiddenWhenFlag: { key: "act3FlashpointChoice", value: "greenwood" },
       x: 40,
       y: 214,
       connections: [],
@@ -313,6 +315,8 @@
       name: "Lord Marshal Edric Gaunt",
       faction: "The Banner Council",
       portrait: "assets/art/wyrmtithe/portraits/edric-gaunt.webp",
+      // Act III: aged forty years in a night by the demonstration Collection.
+      agedPortrait: "assets/art/wyrmtithe/portraits/edric-gaunt-aged.webp",
       defaultNote: "Marshal of the Marches. Handed you the hunt in front of the whole town."
     },
     "ysolde-ambry": {
@@ -325,7 +329,7 @@
       name: "Wren Ashby",
       faction: "The Hedge-Brethren",
       portrait: "assets/art/wyrmtithe/portraits/wren-ashby.webp",
-      defaultNote: "Poacher, nineteen. Elder sister of the named child. Not telling you where he is."
+      defaultNote: "Poacher, nineteen. Elder sister of the named child. Not telling you where she is."
     },
     "aveline-thorne": {
       name: "Baroness Aveline Thorne",
@@ -395,6 +399,10 @@
       name: "Open Account — Fragment I",
       note: "A torn ledger slip in the Tallyman's hand: your name, your Calling, and a debt you don't remember signing."
     },
+    "open-account-fragment-2": {
+      name: "Open Account — Fragment II",
+      note: "A second slip in the Tallyman's hand, slid over without a word. The sum owed: one world."
+    },
     "tithe-stone-rubbing": {
       name: "Tithe-Stone Rubbing",
       note: "Charcoal over the last six names on the Stone. Seven years between each, until the last: four."
@@ -414,6 +422,14 @@
     "millstone-shard": {
       name: "Millstone Shard",
       note: "A chip of the Granary-Mill's runner-stone. Plain grey grit, with no gold in it at all."
+    },
+    "soot-stained-tally-stick": {
+      name: "Soot-Stained Tally-Stick",
+      note: "A notched hazel tally from the seized grain-press, scorched at one end. The old count, before the gold."
+    },
+    "unbaked-clay-ring": {
+      name: "Unbaked Clay Ring",
+      note: "A potter's thumb-ring of plain grey clay, never fired. The woken sleeper gave it back to you to keep."
     }
   };
 
@@ -570,7 +586,22 @@
         backPathsComplete: false,
         ledgersChoice: "", // "read_aloud" | "given_thorne" | "kept"
         act2FlashpointChoice: "", // "expose_rigging" | "back_ambry" | "warn_brethren"
-        trialOutcome: "" // "won" | "lost"
+        trialOutcome: "", // "won" | "lost"
+        // Book 2 Act III
+        gauntAged: false,
+        collectionComplete: false,
+        gauntFateChoice: "", // "public_confession" | "thorne_retire" | "shrine_sanctuary"
+        whatItCostsComplete: false,
+        giltHareOutcome: "", // "kept" | "let_run"
+        recruitedGiltHare: false,
+        flankBreachKnown: false,
+        act3FlashpointChoice: "", // "shrine" | "thorne" | "greenwood"
+        smokeEngineDefeated: false,
+        // Book 2 Act IV
+        act4DescentSkirmish1: "", // "won" | "lost"
+        act4DescentSkirmish2: "", // "won" | "lost"
+        act4HoardFightWon: false,
+        book2Ending: "" // "renew" | "break" | "seat" | "merge"
       },
       // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
       // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
@@ -663,6 +694,81 @@
   function isB2Act2FlashpointReady(v) {
     var fl = (v && v.flags) || {};
     return Boolean(fl.auditComplete && fl.backPathsComplete);
+  }
+
+  // Book 2 Act III: the Hideout Flashpoint waits on the Collection and What It Costs.
+  function isB2Act3FlashpointReady(v) {
+    var fl = (v && v.flags) || {};
+    return Boolean(fl.collectionComplete && fl.whatItCostsComplete);
+  }
+
+  // Book 2: Wren's Trust tier (Wary 0 → Trusting 1 via The Back Paths → Sworn 2 via What It Costs).
+  function wrenTrustTier(v) {
+    var t = (v && v.npcs && v.npcs["wren-ashby"] && v.npcs["wren-ashby"].trust) || 0;
+    if (t >= 2) return "Sworn";
+    if (t >= 1) return "Trusting";
+    return "Wary";
+  }
+
+  // Book 2 Act III opening: harvest season greys every tithe-field except the Greenwood.
+  // Wyrmsfoot keeps Ashen if the ledgers already made it so. A lost Trial turns the
+  // commons cold and drops the Tourney Ground one tier further until the Collection.
+  function applyB2Act3Opening(v) {
+    var fs = v.fieldStatus || (v.fieldStatus = {});
+    for (var i = 0; i < DISTRICT_ORDER_BOOK2.length; i++) {
+      var id = DISTRICT_ORDER_BOOK2[i];
+      if (DISTRICTS[id].noField || id === "greenwood") continue;
+      if (fs[id] !== "ashen") fs[id] = "greying";
+    }
+    fs.greenwood = "gilded";
+    if (v.flags && v.flags.trialOutcome === "lost") fs["tourney-ground"] = "ashen";
+    return v;
+  }
+
+  // Book 2 Act III: after the Collection, Gaunt's Keep and Wyrmsfoot are Ashen, and a
+  // lost Trial's cold Tourney Ground lifts back to Greying (the commons' faith breaks).
+  function applyB2CollectionAftermath(v) {
+    var fs = v.fieldStatus || (v.fieldStatus = {});
+    fs["gaunts-keep"] = "ashen";
+    fs.wyrmsfoot = "ashen";
+    if (fs["tourney-ground"] === "ashen") fs["tourney-ground"] = "greying";
+    v.flags.collectionComplete = true;
+    return v;
+  }
+
+  // Book 2: Wyrmsfoot is cold while a lost Trial's commons still follow the Grey Knight.
+  function isWyrmsfootCold(v) {
+    var fl = (v && v.flags) || {};
+    return v && v.book === "book2" && v.act >= 3 && fl.trialOutcome === "lost" && !fl.collectionComplete;
+  }
+
+  // Book 2 Act IV: is a companion in the battle roster? (pets are missable).
+  function hasCompanion(v, unitId) {
+    var list = v && v.campaign && Array.isArray(v.campaign.compendium) ? v.campaign.compendium : [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].unitId === unitId) return true;
+    }
+    return false;
+  }
+
+  // Book 2's Reconciliation Mark for its ending (bible §14).
+  function book2MarkName(ending) {
+    return {
+      renew: "The Open Tither",
+      "break": "Hoard-Waker",
+      seat: "Hill-Warden",
+      merge: "Year-Sharer"
+    }[ending] || "";
+  }
+
+  // An NPC's current portrait (Gaunt ages forty years in Act III's Collection).
+  function npcPortrait(v, npcId) {
+    var meta = NPCS[npcId];
+    if (!meta) return "";
+    if (npcId === "edric-gaunt" && v && v.flags && v.flags.gauntAged && meta.agedPortrait) {
+      return meta.agedPortrait;
+    }
+    return meta.portrait;
   }
 
   // Book 2 Ashen exposure: a fight in an Ashen district with no Gilt-grain starts weathered.
@@ -966,6 +1072,95 @@
       rumor: "The lists are ready. The Grey Knight is waiting at the far end.",
       isAvailable: function (v) {
         return Boolean(v.flags && v.flags.act2FlashpointChoice) && !v.flags.trialOutcome;
+      }
+    },
+    // ---- Book 2 Act III: The Grey Harvest ----
+    {
+      id: "b2a3_collection",
+      act: 3,
+      district: "gaunts-keep",
+      passage: "B2A3_Collection_Arrive",
+      choiceText: "Go up to the Keep, where the bells stopped in the night",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "The Grey Knight held a Collection at Gaunt's Keep last night. Nobody has come down since.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "collectionComplete");
+      }
+    },
+    {
+      id: "b2a3_what_it_costs",
+      act: 3,
+      district: "greenwood",
+      passage: "B2A3_Costs_Start",
+      choiceText: "Find Wren. She walked off into the trees after the Keep",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Wren hasn't said a word since Gaunt's Keep. She's gone to the edge of the wood.",
+      isAvailable: function (v) {
+        return b2Flag(v, "collectionComplete") && !b2Flag(v, "whatItCostsComplete");
+      }
+    },
+    {
+      id: "b2a3_gilt_hare",
+      act: 3,
+      district: "old-harrow-manor",
+      passage: "B2A3_Hare_Start",
+      choiceText: "Look for the gleam out in the grey wheat",
+      tag: "Optional",
+      rumor: "Something golden is still running in the grey fields at Old Harrow.",
+      isAvailable: function (v) {
+        return b2Flag(v, "collectionComplete") && !(v.flags && v.flags.giltHareOutcome);
+      }
+    },
+    {
+      id: "b2a3_side_mill",
+      act: 3,
+      district: "granary-mill",
+      passage: "B2A3_Mill_Start",
+      choiceText: "Help the apprentice before the clerks burn the old press",
+      tag: "Side Quest",
+      rumor: "Gaunt's clerks mean to burn the seized grain-press at the Mill, and everything in it.",
+      isAvailable: function (v) {
+        return b2Flag(v, "collectionComplete") && !b2Done(v, "b2a3_side_mill");
+      }
+    },
+    {
+      id: "b2a3_side_shoes",
+      act: 3,
+      district: "tithe-stone-shrine",
+      passage: "B2A3_Shoes_Start",
+      choiceText: "Ask Ambry what the woken sleeper needs",
+      tag: "Side Quest",
+      rumor: "The girl who walked down from the Hill doesn't recognise anything in the Marches.",
+      isAvailable: function (v) {
+        return b2Flag(v, "collectionComplete") && !b2Done(v, "b2a3_side_shoes");
+      }
+    },
+    {
+      id: "b2a3_flashpoint",
+      act: 3,
+      district: "greenwood",
+      passage: "B2A3_Hideout_Word",
+      choiceText: "Wren's had word from the back paths. Go with her, now",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "Men with grey ribbons are asking the charcoal-burners about a hollow in the wood.",
+      isAvailable: function (v) {
+        return isB2Act3FlashpointReady(v) && !(v.flags && v.flags.act3FlashpointChoice);
+      }
+    },
+    {
+      id: "b2a3_scorched_ring",
+      act: 3,
+      district: "wyrmsfoot",
+      passage: "B2A3_Ring_Approach",
+      choiceText: "Ride out to the Scorched Ring",
+      tag: "Advances to Act IV",
+      isBottleneck: true,
+      rumor: "Gaunt's men have dragged something huge out to the Scorched Ring under tarpaulins.",
+      isAvailable: function (v) {
+        return Boolean(v.flags && v.flags.act3FlashpointChoice) && !v.flags.smokeEngineDefeated;
       }
     },
     {
@@ -1692,6 +1887,14 @@
     isWeatheredBattle: isWeatheredBattle,
     adjustGiltGrain: adjustGiltGrain,
     isB2Act2FlashpointReady: isB2Act2FlashpointReady,
+    isB2Act3FlashpointReady: isB2Act3FlashpointReady,
+    wrenTrustTier: wrenTrustTier,
+    hasCompanion: hasCompanion,
+    book2MarkName: book2MarkName,
+    applyB2Act3Opening: applyB2Act3Opening,
+    applyB2CollectionAftermath: applyB2CollectionAftermath,
+    isWyrmsfootCold: isWyrmsfootCold,
+    npcPortrait: npcPortrait,
     fieldStatusMood: fieldStatusMood,
     NPCS: NPCS,
     ITEMS: ITEMS,

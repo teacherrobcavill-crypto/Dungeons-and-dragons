@@ -125,8 +125,7 @@
 <p class="passage-kicker">The Wyrmtithe Marches</p>
 <h1>Act III: <em>The Grey Harvest</em></h1>
 <p class="has-dropcap">The Grey Knight has gone up to Gaunt's Keep, and Gaunt has sent out word: before the harvest is in, the Marches will see what the Hill does to those who don't pay. Out in the fields, the grey is spreading faster than anyone can measure.</p>
-<div class="callout-box">Act III of Book II is still being written. Your progress so far is saved with this run.</div>
 <<backupNudge>>
 <div class="choices">
-  [[Return to the title|Title]]
+  [[Begin Act III|B2A3_Opening]]
 </div>

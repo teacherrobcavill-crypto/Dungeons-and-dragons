@@ -1,0 +1,170 @@
+:: B2A3_Opening [nobr]
+<<set $inScene = true>>
+<<set $location = "wyrmsfoot">>
+<<run setup.domain.applyB2Act3Opening(State.variables)>>
+<p class="passage-kicker">Act III &middot; The Grey Harvest</p>
+<h1>Harvest Season</h1>
+<p class="has-dropcap">The reapers go out at dawn, the way they always have, and come back at noon with their scythes on their shoulders and nothing in the carts worth carrying. The wheat has gone grey on the stalk, field after field, as if the colour drained out of it overnight. The bread in Wyrmsfoot is sour now, and dear, and the stalls are half empty.</p>
+<<if $flags.trialOutcome === "lost">>
+  <p>And Wyrmsfoot has made up its mind about you. Grey ribbons hang from the door-knockers. The Hill judged at the Trial, and the town believes it. People step off the path when you pass.</p>
+<</if>>
+<p>Then, in the small hours, the bells at Gaunt's Keep begin to ring. Not a feast-peal. All of them at once, wild, for most of an hour. Then they stop, together, as if a hand had closed on every rope.</p>
+<p>Nobody has come down the Keep road since.</p>
+<div class="callout-box">Harvest season: the tithe-fields are Greying. The Greenwood alone stays Gilded.<<if $flags.trialOutcome === "lost">> The commons follow the Grey Knight, and the Tourney Ground has turned Ashen.<</if>></div>
+<div class="choices">
+  [[Ride straight up to the Keep|B2A3_Collection_Arrive]]
+  [[Go to Wyrmsfoot first|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A3_Collection_Arrive [nobr]
+<<set $inScene = true>>
+<<set $location = "gaunts-keep">>
+<<set $fieldStatus["gaunts-keep"] = "ashen">>
+<p class="passage-kicker">Core Lead &middot; The Demonstration Collection</p>
+<h1>Oldest Debtors First</h1>
+<p class="has-dropcap">The gate stands open and nobody guards it. Gaunt's golden fields, the brightest in the Marches, are grey from the walls to the road. In the yard the grey is everywhere: a fine dust over the cobbles, the well-head, the stable roofs, soft as flour, drifting in the doorways.</p>
+<p>A groom sits against the stable wall with his knees drawn up. "The Knight said oldest debtors first," he says, to nobody. "Oldest first. Then the old ones in the hall were just... gone. Gone to dust, sir. In their chairs." He won't say more, and you don't make him.</p>
+<p>The Wyrm's Breath has come down off the Hill into the yard, cold and thick. Things move in it: pale shapes like smoke wearing a person's outline, drifting, lost. Years with nowhere to go. They turn toward you.</p>
+<<if $giltGrain <= 0>>
+  <div class="callout-box is-fail">The Wyrm's Breath weighs on you. With no Gilt-grain, this fight starts weathered.</div>
+<</if>>
+<div class="choices">
+  [[Stand your ground in the yard|B2A3_Collection_Fight]]
+  [[Fall back down the road|Hub_GauntsKeep]]
+</div>
+
+:: B2A3_Collection_Fight [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Demonstration Collection</p>
+<h1>The Hollowed Years</h1>
+<p class="has-dropcap">The pale shapes come at you through the fog without a sound. Where one brushes the well-rope, the hemp frays and greys and falls apart. Nessa swears under her breath and opens her satchel.</p>
+<<battleEncounter "book2:collection-aftermath" "B2A3_Collection_Won" "B2A3_Collection_Lost" 1 "wyrms_breath">>
+
+:: B2A3_Collection_Lost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Demonstration Collection</p>
+<h1>Out of the Fog</h1>
+<p class="has-dropcap">You stagger back out through the gate, the cold of the Breath still in your lungs, and the pale shapes don't follow. They drift back into the yard and hang there, waiting, between the stable and the hall.</p>
+<p>Wren is shaking. Not from the cold. "They were people's <em>years</em>," she says. "Somebody's whole life, walking about." She wipes her face. "Come on. Again. Before they find someone who can't run."</p>
+<div class="choices">
+  [[Go back into the yard|B2A3_Collection_Fight]]
+  [[Not yet. Back down the road|Hub_GauntsKeep]]
+</div>
+
+:: B2A3_Collection_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.gauntAged = true>>
+<<run setup.domain.meetNpc(State.variables, "edric-gaunt")>>
+<<run setup.domain.setNpcNote(State.variables, "edric-gaunt", "Aged forty years in a single night by the Grey Knight's Collection. Broken. Talking.")>>
+<p class="passage-kicker">Core Lead &middot; The Demonstration Collection</p>
+<h1>What Was Owed</h1>
+<<npcChip "edric-gaunt">>
+<p class="has-dropcap">The last pale shape thins and is gone. In the hall, the high table is laid for a feast nobody ate. The tall chairs at the top of it are empty, with grey dust on the cushions. You don't look at them for long.</p>
+<p>At the bottom of the table, in a plain chair, sits an old man. Very old: white hair thin as cobweb, skin like a dry leaf, hands that won't keep still. He's wearing Gaunt's rings. They're loose on his fingers now.</p>
+<p>"Forty years," says Lord Marshal Edric Gaunt, in a voice like a door creaking. "That's what I owed. Forty years of bread." He laughs, and it turns into a cough. "It took it back in a breath. And the Knight bowed to me first. As is proper."</p>
+<div class="choices">
+  [[Sit down across from him|B2A3_Gaunt_Confession]]
+</div>
+
+:: B2A3_Gaunt_Confession [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Demonstration Collection</p>
+<h1>The Smoke and the Roar</h1>
+<<npcChip "edric-gaunt">>
+<p class="has-dropcap">He talks because he can't stop. "There's no Dragon," he says. "There hasn't been a Dragon since my grandfather's grandfather. It died in the Hill. We found the bones." His hands shake on the table. "But the tithe was working. The gold was coming. So we kept the Dragon going."</p>
+<p>The smoke-ring is lit pitch and wet straw, he tells you, in a trench around the Hill's foot. The roars on Tithe Day come from a great brass engine the Council keeps in a shed by the Scorched Ring. "Bellows and a horn. A clever smith built it, a hundred years back." He looks at you with his ruined old eyes. "And the children walk up the Hill all the same. Because something in there <em>takes</em> them. Something that isn't a Dragon."</p>
+<<if $flags.ledgersChoice === "kept">>
+  <p>You lay Thorne's ledgers on the table between you. Gaunt looks at the second column for a long time.</p>
+<</if>>
+<div class="choices">
+  [[Ask him what's inside the Hill|B2A3_Sleeper]]
+</div>
+
+:: B2A3_Sleeper [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; The Demonstration Collection</p>
+<h1>Down from the Hill</h1>
+<p class="has-dropcap">Before he can answer, someone at the window cries out. You go and look. Down the long slope of the Hill, out of the ring of smoke, through the grey wheat, a girl is walking toward the Keep. Barefoot. In a white shift of a cut nobody has worn for a hundred years.</p>
+<p>She comes into the hall dazed, blinking at the tapestries, the windows, the clothes. She can't be more than twelve. She tells you her name is Annis Hale. You've seen it: the first name on the Tithe-Stone, at the very top, worn almost smooth.</p>
+<p>She looks at Gaunt, and something in her face goes old. "I remember you," she says. "Your family. The smoke-men." She turns to you. "The Dragon was already dying when they walked me up."</p>
+<p>Gaunt puts his face in his hands. Everyone in the hall is looking at you now. What happens to him is yours to say.</p>
+<div class="choices">
+  <a data-passage="B2A3_Gaunt_Public"><span>Take him down to Wyrmsfoot to confess at the market cross <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A3_Gaunt_Retire"><span>Send for Thorne to retire him quietly <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A3_Gaunt_Sanctuary"><span>Give him to Mother Ambry as a penitent <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+</div>
+
+:: B2A3_Gaunt_Public [nobr]
+<<set $inScene = true>>
+<<set $pillars.W6 = "public_confession">>
+<<set $flags.gauntFateChoice = "public_confession">>
+<<run setup.domain.applyB2CollectionAftermath(State.variables)>>
+<<set $factions.council = -2>>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "edric-gaunt", "Confessed the staged Dragon at the market cross, in front of everyone.")>>
+<p class="passage-kicker">Pillar Choice &middot; Gaunt's Fate</p>
+<h1>At the Market Cross</h1>
+<p class="has-dropcap">You bring him down in a cart, wrapped in a blanket, and stand him on the steps of the market cross. It takes him a long time to get the words out. When he does, the square goes so quiet you can hear the Breath hissing in the gutters.</p>
+<<if $flags.ledgersChoice === "kept">>
+  <p>A baron's steward shouts that it's lies, an old man's raving. You hold up Thorne's ledgers, open at the second column, and the steward stops shouting. Nobody can deny it now. Every name is in the Council's own hand.</p>
+<<else>>
+  <p>A baron's steward shouts that it's lies, an old man's raving. But Annis Hale is standing beside Gaunt on the steps, in her hundred-year-old shift, and the commons look at her and believe.</p>
+<</if>>
+<<if $flags.trialOutcome === "lost">>
+  <p>Somebody pulls a grey ribbon off a door-knocker and throws it in the gutter. Then somebody else does. The Hill judged, they said. But the Hill was a puppet show.</p>
+<</if>>
+<p>By nightfall the Council's hall is shuttered, the barons have fled to their manors, and the commons are in the square, raging, and they have every right.</p>
+<div class="callout-box">Pillar Choice: Gaunt confessed in public. The Banner Council has collapsed and is Hostile. The commons are with you. Gaunt's Keep and Wyrmsfoot are Ashen.</div>
+<div class="choices">
+  [[Walk back through the square|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A3_Gaunt_Retire [nobr]
+<<set $inScene = true>>
+<<set $pillars.W6 = "thorne_retire">>
+<<set $flags.gauntFateChoice = "thorne_retire">>
+<<run setup.domain.applyB2CollectionAftermath(State.variables)>>
+<<run setup.domain.adjustFaction(State.variables, "council", 1)>>
+<<run setup.domain.meetNpc(State.variables, "aveline-thorne")>>
+<<run setup.domain.setNpcNote(State.variables, "aveline-thorne", "Retired Gaunt quietly and took the Marshal's chair. Holding the Council together, and owes you for it.")>>
+<p class="passage-kicker">Pillar Choice &middot; Gaunt's Fate</p>
+<h1>A Quiet Room</h1>
+<<npcChip "aveline-thorne">>
+<p class="has-dropcap">Thorne comes up from her tower within the hour, ledgers under her arm, and takes in the hall, the dust, the old man, the girl in white. She doesn't flinch. You suspect she's been expecting a night like this for years.</p>
+<<if $flags.ledgersChoice === "given_thorne">>
+  <p>"You gave me the ledgers," she says, low, "when you could have burned us all with them. I don't forget a debt." She kneels by Gaunt's chair. "Come on, Edric. There's a room in the west tower with a good fire."</p>
+<<else>>
+  <p>"Leave him to me," she says. She kneels by Gaunt's chair. "Come on, Edric. There's a room in the west tower with a good fire."</p>
+<</if>>
+<<if $flags.trialOutcome === "lost">>
+  <p>By morning the tale of the Keep has run down to Wyrmsfoot without any help from her. The grey ribbons start to come off the door-knockers.</p>
+<</if>>
+<p>By nightfall, Gaunt has stepped down "on account of his health", and Thorne sits in the Marshal's chair. The Council holds. Just.</p>
+<div class="callout-box">Pillar Choice: Thorne retired Gaunt. The Banner Council holds together, and Thorne is your ally. Gaunt's Keep and Wyrmsfoot are Ashen.</div>
+<div class="choices">
+  [[Go back out into the yard|Hub_GauntsKeep]]
+</div>
+
+:: B2A3_Gaunt_Sanctuary [nobr]
+<<set $inScene = true>>
+<<set $pillars.W6 = "shrine_sanctuary">>
+<<set $flags.gauntFateChoice = "shrine_sanctuary">>
+<<run setup.domain.applyB2CollectionAftermath(State.variables)>>
+<<run setup.domain.adjustFaction(State.variables, "chapter", 1)>>
+<<run setup.domain.meetNpc(State.variables, "ysolde-ambry")>>
+<<run setup.domain.setNpcNote(State.variables, "ysolde-ambry", "Took Gaunt in as a penitent, and his confession with him. Keeping it inside the Chapter, for now.")>>
+<p class="passage-kicker">Pillar Choice &middot; Gaunt's Fate</p>
+<h1>Sack-Cloth</h1>
+<<npcChip "ysolde-ambry">>
+<p class="has-dropcap">Ambry comes up from the Shrine on foot, with two novices and a handcart. She listens to Gaunt's confession all the way through, sitting beside him, holding his shaking hand. When he's done, her face is grey as the fields.</p>
+<p>"All these years," she says. "We prayed to a puppet." She stands. "And yet the children went somewhere. The Stone isn't a lie, even if the Dragon was." She turns to Annis, very gently. "You'll come too, child. And you, Edric. The Ring has room for penitents."</p>
+<<if $flags.act2FlashpointChoice === "expose_rigging">>
+  <p>"You showed me the iron-marks on my own Stone," she says to you at the gate. "I should have known then."</p>
+<</if>>
+<<if $flags.trialOutcome === "lost">>
+  <p>The news reaches Wyrmsfoot before the handcart does. The grey ribbons start to come off the door-knockers.</p>
+<</if>>
+<div class="callout-box">Pillar Choice: Gaunt is a penitent at the Shrine. The Ring Chapter keeps his confession. Gaunt's Keep and Wyrmsfoot are Ashen.</div>
+<div class="choices">
+  [[Walk with them down to the Shrine|Hub_TitheStoneShrine]]
+</div>

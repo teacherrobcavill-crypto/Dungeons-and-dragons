@@ -48,7 +48,16 @@
     "bed-pips-hideout": { url: "assets/audio/wyrmtithe/web/beds/bed-pips-hideout.m4a", loop: true },
     "cue-trial-of-two-knights": { url: "assets/audio/wyrmtithe/web/cues/cue-trial-of-two-knights.m4a", loop: true },
     "stinger-second-column": { url: "assets/audio/wyrmtithe/web/stingers/stinger-second-column.m4a", loop: false },
-    "stinger-flashpoint-second-naming": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-second-naming.m4a", loop: false }
+    "stinger-flashpoint-second-naming": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-second-naming.m4a", loop: false },
+    "bed-scorched-ring": { url: "assets/audio/wyrmtithe/web/beds/bed-scorched-ring.m4a", loop: true },
+    "cue-collection-aftermath": { url: "assets/audio/wyrmtithe/web/cues/cue-collection-aftermath.m4a", loop: true },
+    "cue-smoke-engine": { url: "assets/audio/wyrmtithe/web/cues/cue-smoke-engine.m4a", loop: true },
+    "stinger-dragon-staged": { url: "assets/audio/wyrmtithe/web/stingers/stinger-dragon-staged.m4a", loop: false },
+    "stinger-pip-into-the-hill": { url: "assets/audio/wyrmtithe/web/stingers/stinger-pip-into-the-hill.m4a", loop: false },
+    "bed-inside-the-hill": { url: "assets/audio/wyrmtithe/web/beds/bed-inside-the-hill.m4a", loop: true },
+    "cue-living-hoard-finale": { url: "assets/audio/wyrmtithe/web/cues/cue-living-hoard-finale.m4a", loop: true },
+    "setpiece-sleepers-lullaby": { url: "assets/audio/wyrmtithe/web/setpieces/setpiece-sleepers-lullaby.m4a", loop: false },
+    "stinger-tallyman-stamp": { url: "assets/audio/wyrmtithe/web/stingers/stinger-tallyman-stamp.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {

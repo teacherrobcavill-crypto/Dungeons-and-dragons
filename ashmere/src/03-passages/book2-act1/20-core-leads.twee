@@ -45,7 +45,7 @@
 <h1>The Snare</h1>
 <<npcChip "wren-ashby">>
 <p class="has-dropcap">A loop of twine snaps tight round your ankle, and a sling-stone cracks off the tree beside your head. "That one was a warning," says a voice from above. A young woman drops out of the branches: freckled, scratched, in a poacher's patched coat, with a second stone already in her sling.</p>
-<p>"You'll be the Knight," she says. "Come to fetch my brother up the Hill. You're not having him."</p>
+<p>"You'll be the Knight," she says. "Come to fetch my sister up the Hill. You're not having her."</p>
 <<battleEncounter "book2:wrens-ambush" "B2A1_Wren_Won" "B2A1_Wren_Lost">>
 
 :: B2A1_Wren_Won [nobr]
@@ -79,7 +79,7 @@
 <p class="passage-kicker">Act I &middot; The Greenwood</p>
 <h1>A Shield With a Sword In It</h1>
 <p class="has-dropcap">Wren's terms are simple, and she says them like she's practised. She'll come with you. If the Knight is seen hunting with an Ashby, nobody else will be hunting Ashbys. "You're the best hiding place in the Marches," she says. "Everybody's watching you, so nobody's looking round you."</p>
-<p>And her brother, Pip? "Gone south. Aunt's place. Long gone." She says it too quickly, and she doesn't look at you while she says it.</p>
+<p>And her sister, Pip? "Gone south. Aunt's place. Long gone." She says it too quickly, and she doesn't look at you while she says it.</p>
 <p>You let it lie. She hasn't any reason to trust you yet, and you haven't given her one. Nessa catches your eye over Wren's head, and raises one eyebrow very slightly.</p>
 <div class="callout-box is-success">Wren Ashby has joined your squad (Wary).</div>
 <div class="choices">

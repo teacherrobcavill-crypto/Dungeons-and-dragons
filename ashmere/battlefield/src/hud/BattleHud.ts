@@ -46,6 +46,7 @@ export class BattleHud implements BattleHudController {
   private readonly root: HTMLDivElement;
   private readonly roundBadge: HTMLSpanElement;
   private readonly weatherPill: HTMLDivElement;
+  private readonly objectivePill: HTMLDivElement;
   private readonly logToggleBtn: HTMLButtonElement;
   private readonly inspectToggleBtn: HTMLButtonElement;
   private readonly settingsToggleBtn: HTMLButtonElement;
@@ -113,6 +114,7 @@ export class BattleHud implements BattleHudController {
 
     this.roundBadge = el("span", "ab-round-badge", "Rd 1");
     this.weatherPill = el("div", "ab-weather-pill ab-hidden");
+    this.objectivePill = el("div", "ab-objective-pill ab-hidden");
 
     const topTools = el("div", "ab-top-tools");
     this.logToggleBtn = btn("ab-icon-btn", "Log", "Toggle combat log");
@@ -124,7 +126,7 @@ export class BattleHud implements BattleHudController {
     this.settingsToggleBtn.addEventListener("click", () => this.toggleSettings());
 
     topTools.append(this.logToggleBtn, this.inspectToggleBtn, this.settingsToggleBtn);
-    topMeta.append(this.roundBadge, this.weatherPill, topTools);
+    topMeta.append(this.roundBadge, this.weatherPill, this.objectivePill, topTools);
 
     const framesRow = el("div", "ab-frames-row");
     this.playerFrame = el("div", "ab-unit-frame ab-player");
@@ -259,6 +261,12 @@ export class BattleHud implements BattleHudController {
 
     this.roundBadge.textContent = `Rd ${state.round}`;
     this.renderWeatherPill(state);
+    if (state.objectiveCount > 0) {
+      this.objectivePill.textContent = `${state.objectiveLabel}: ${state.objectivesBroken} / ${state.objectiveCount}`;
+      this.objectivePill.classList.remove("ab-hidden");
+    } else {
+      this.objectivePill.classList.add("ab-hidden");
+    }
     this.renderUnitFrame(this.playerFrame, state.player, false);
     this.renderUnitFrame(this.enemyFrame, state.enemy, true, state.bearingDuel);
     this.renderDock(state, inputLocked);
@@ -854,7 +862,11 @@ export class BattleHud implements BattleHudController {
     const hpText = el(
       "div",
       "ab-hp-text",
-      bearingDuel ? `BEARING ${unit.hp} / ${unit.maxHp}` : `${unit.hp} / ${unit.maxHp}`
+      unit.invulnerable
+        ? "UNMOVED"
+        : bearingDuel
+          ? `BEARING ${unit.hp} / ${unit.maxHp}`
+          : `${unit.hp} / ${unit.maxHp}`
     );
     hpTrack.append(hpFill, hpText);
 

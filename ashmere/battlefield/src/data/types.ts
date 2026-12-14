@@ -180,6 +180,10 @@ export interface UnitDef {
   abilities: [string, string, string];
   abilityPool?: AbilityPoolEntry[];
   isBoss?: boolean;
+  /** Cannot take direct or DoT damage (0 dmg); still staggerable/stunnable. */
+  invulnerable?: boolean;
+  /** Objective target (e.g. Collection-Line): breaking `objectiveCount` wins immediately. */
+  isObjectiveTarget?: boolean;
   sprite?: string;
   scale?: number;
 }
@@ -218,6 +222,8 @@ export interface EncounterEnemyDef {
   unitId: string;
   level: number;
   rank: number;
+  invulnerable?: boolean;
+  isObjectiveTarget?: boolean;
   aiProfile?: AiProfile;
   script?: ScriptRule[];
   phases?: BossPhaseDef[];
@@ -236,6 +242,10 @@ export interface EncounterDef {
    * "Bearing", it yields instead of falling, and defeat offers no Retry (fails forward).
    */
   bearingDuel?: boolean;
+  /** Objective-based win count (e.g. 3 Collection-Lines in Book 2 Act IV finale). */
+  objectiveCount?: number;
+  /** Optional HUD label for the objective counter (default: "Lines broken"). */
+  objectiveLabel?: string;
   enemies: EncounterEnemyDef[];
 }
 

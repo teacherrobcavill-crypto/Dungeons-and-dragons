@@ -1,0 +1,170 @@
+:: B2A3_Costs_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Core Lead &middot; What It Costs</p>
+<h1>The Edge of the Wood</h1>
+<<npcChip "wren-ashby">>
+<p class="has-dropcap">You find Wren sitting on a stile where the grey field meets the trees, picking a grey wheat-stalk to pieces. She doesn't look up. "It worked," she says. "Didn't it? The Collection. Annis Hale walked down that hill on her own two feet. A hundred years asleep, and she walked out."</p>
+<p>She drops the stalk. "So it can be paid back. That's what I keep thinking. All of it, every year they ever took. The Knight just collects it, and the sleepers wake up." She finally looks at you. "I'd pay. My share. I'd pay Pip's too, and gladly."</p>
+<p>She means it. You can see her working out how many years she has, and whether it's enough.</p>
+<div class="choices">
+  [[Sit down beside her on the stile, and let her say all of it|B2A3_Costs_Stay]]
+  [[Tell her to stop talking like that. Nobody's paying anything|B2A3_Costs_Dismiss]]
+</div>
+
+:: B2A3_Costs_Stay [nobr]
+<<set $inScene = true>>
+<<set $flags.whatItCostsComplete = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "wren-ashby", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "wren-ashby", "Sworn. Told you she'd pay the Hill's debt herself, and you stayed and listened to every word.")>>
+<p class="passage-kicker">Core Lead &middot; What It Costs</p>
+<h1>Every Word</h1>
+<p class="has-dropcap">You sit. You don't argue. You let her talk: about the bread she ate as a girl before she knew, about Pip's name on the Stone, about how she's always known, underneath, that somebody would have to pay. It comes out of her in pieces, the way the stalk did.</p>
+<p>When she runs out, the sun is down behind the trees. She leans her shoulder against yours, just slightly.</p>
+<p>"You didn't tell me I was wrong," she says.</p>
+<p>"Would you have listened?"</p>
+<p>She laughs, short and wet. "No." Then, quietly: "Whatever's in that Hill, Knight, I'm going in with you. Not for the Council. Not for the Hill. For you." She holds out her hand, poacher's calluses and all, and you take it.</p>
+<div class="callout-box is-success">Wren is Sworn to you.</div>
+<div class="choices">
+  [[Walk back into the Greenwood together|Hub_Greenwood]]
+</div>
+
+:: B2A3_Costs_Dismiss [nobr]
+<<set $inScene = true>>
+<<set $flags.whatItCostsComplete = true>>
+<p class="passage-kicker">Core Lead &middot; What It Costs</p>
+<h1>Nobody's Paying</h1>
+<p class="has-dropcap">"Stop it," you tell her. "Nobody's paying anything. Not you, not Pip. That's what we're here for."</p>
+<p>Wren looks at you for a long moment. Then she nods, and gets down off the stile, and brushes the grey chaff off her breeches. "Right," she says. "Course."</p>
+<p>She walks back into the wood ahead of you, and she's still with you. She'll still fight beside you. But she doesn't say another word about the debt, not that night and not after, and you have the feeling she's taken the thought somewhere you can't follow.</p>
+<div class="callout-box">Wren stays Trusting.</div>
+<div class="choices">
+  [[Follow her into the Greenwood|Hub_Greenwood]]
+</div>
+
+:: B2A3_Hare_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Optional &middot; The Gilt-hare</p>
+<h1>The Last Bright Thing</h1>
+<p class="has-dropcap">You wade out into the grey wheat at Old Harrow, and there it is: a hare, sitting up on its haunches in the middle of a dead field, and it's <em>gold</em>. Not yellow. Gold, like a coin, like the bread used to be, shining in all that ash-grey like a lamp left lit in an empty house.</p>
+<p>It looks at you with one dark eye. Then it drops onto all fours and lopes away, unhurried, toward the Hill. After twenty yards it stops, and looks back over its shoulder.</p>
+<p>Nessa breathes out. "It's grazed the tithe-fields its whole life," she says. "It doesn't age. Same as the bread." The hare waits.</p>
+<div class="choices">
+  [[Follow it|B2A3_Hare_Follow]]
+  [[Let it run|B2A3_Hare_Run]]
+</div>
+
+:: B2A3_Hare_Follow [nobr]
+<<set $inScene = true>>
+<<set $flags.flankBreachKnown = true>>
+<p class="passage-kicker">Optional &middot; The Gilt-hare</p>
+<h1>The Flank of the Hill</h1>
+<p class="has-dropcap">It leads you for an hour: through the grey fields, along a dry ditch, under the smoke-ring where the pitch-trenches stink, and up onto the Hill's western flank, where nobody ever goes. Then it vanishes into a fold in the turf.</p>
+<p>You get down on your knees and look. There's a gap in the hillside, hidden by a lip of grass: a crack in old stone, just wide enough for a person to squeeze through sideways. Cold air breathes out of it. It smells of dust and something sweet, like a church after the candles are out.</p>
+<p>Wren crouches beside you and stares. "Twelve years I've walked this Hill," she says. "Every path. I never knew this was here." The hare sits in the mouth of the crack, gold against the dark, and waits to see what you'll do.</p>
+<div class="callout-box is-success">You've found a breach in the Hill's flank.</div>
+<div class="choices">
+  [[Hold out your hand to it|B2A3_Hare_Keep]]
+</div>
+
+:: B2A3_Hare_Keep [nobr]
+<<set $inScene = true>>
+<<set $flags.giltHareOutcome = "kept">>
+<<set $flags.recruitedGiltHare = true>>
+<<run setup.battle.recruit("book2:gilt-hare", { scaleToMedian: true, minLevel: 10 })>>
+<p class="passage-kicker">Optional &middot; The Gilt-hare</p>
+<h1>Gold in the Grey</h1>
+<p class="has-dropcap">You hold out your hand. The hare considers it for a long moment, as if it's reading the lines in your palm. Then it hops out of the crack, sniffs your fingers, and sits down on your boot.</p>
+<p>When you walk back down the Hill, it comes with you, a little gold flame bobbing through the grey wheat. The wyrmling watches it from your shoulder with deep suspicion. The hare ignores it with total dignity.</p>
+<div class="callout-box is-success">The Gilt-hare joins your squad. You know the way in through the Hill's flank.</div>
+<div class="choices">
+  [[Walk back down to Old Harrow|Hub_OldHarrowManor]]
+</div>
+
+:: B2A3_Hare_Run [nobr]
+<<set $inScene = true>>
+<<set $flags.giltHareOutcome = "let_run">>
+<p class="passage-kicker">Optional &middot; The Gilt-hare</p>
+<h1>There and Gone</h1>
+<p class="has-dropcap">You stay where you are. The hare waits a moment longer. Then it turns and goes, a gold streak through the grey, up and over the rise toward the Hill, and is gone.</p>
+<p>Nessa watches the place where it was. "Shame," she says. "First bright thing I've seen in a week." The field is very grey without it.</p>
+<div class="choices">
+  [[Walk back to the manor lane|Hub_OldHarrowManor]]
+</div>
+
+:: B2A3_Mill_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Side Quest &middot; The Last Unsalted Mill</p>
+<h1>The Seized Press</h1>
+<p class="has-dropcap">Jory Pell is fifteen, the miller's apprentice, dusted grey from his cap to his clogs. He catches your sleeve behind the weigh-house. "Gaunt's clerks are coming tonight with pitch," he whispers. "To burn the old grain-press. The Council seized it years back, before the gold, and it's been locked in the low shed ever since."</p>
+<p>He swallows. "My granddad says the old tallies are still in it. The real count. What the fields grew <em>before</em>. If they burn it, there's nothing left to show there ever was a before."</p>
+<p>The low shed is padlocked and chained. Inside, through a crack in the boards, you can see the dark bulk of a press, older than anything else in the mill.</p>
+<div class="choices">
+  [[Help Jory get the press apart before dark|B2A3_Mill_Press]]
+  [[Not now|Hub_GranaryMill]]
+</div>
+
+:: B2A3_Mill_Press [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.b2a3_side_mill = true>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 5, "archivist")>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "insight")>>
+<<run setup.domain.gainItem(State.variables, "soot-stained-tally-stick")>>
+<p class="passage-kicker">Side Quest &middot; The Last Unsalted Mill</p>
+<h1>The Old Count</h1>
+<<if _chk.pass>>
+  <p class="has-dropcap">The press comes apart once you see how the old joiner pegged it: pull the wedges top-down, never bottom-up. Inside the hollow of the beam, wrapped in oilcloth, is a bundle of hazel tally-sticks, notched and notched again.</p>
+<<else>>
+  <p class="has-dropcap">The press doesn't want to come apart. You and Jory end up taking a crowbar to the beam, and it splits along the grain with a crack like a shot. Inside the hollow, wrapped in oilcloth, is a bundle of hazel tally-sticks.</p>
+<</if>>
+<p>You read the notches by lamplight in the yard. The old harvests. Plain, honest, ordinary numbers: good years and bad years, the way harvests used to go, before anybody's field was gold.</p>
+<p>When the clerks come with their pitch at midnight, the shed burns beautifully. There's nothing in it. Jory keeps the tallies. He gives you one, scorched at the end where you pulled it out too close to the lamp.</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Insight is already at its peak. Key Item: Soot-Stained Tally-Stick.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Insight. Key Item: Soot-Stained Tally-Stick.</div>
+<</if>>
+<div class="choices">
+  [[Back to the Mill|Hub_GranaryMill]]
+</div>
+
+:: B2A3_Shoes_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "ysolde-ambry")>>
+<p class="passage-kicker">Side Quest &middot; The Sleeper's Shoes</p>
+<h1>Nothing Gold</h1>
+<<npcChip "ysolde-ambry">>
+<p class="has-dropcap">Annis Hale won't wear the shoes the novices gave her. Or the robe, or the ring Lady Thorne sent down, or anything else with a gleam of gold on it. She sits barefoot on the plinth of the Stone, and when anyone holds out a golden loaf she turns her face away.</p>
+<p>"She remembers nothing of the Marches as they are," says Ambry quietly. "Only the gold, and the walk up the Hill. She can't bear it near her." She hesitates. "Would you go down into Wyrmsfoot for me? Find her some plain things. Ordinary things, that nobody ever gilded. I'd go myself, but they'd only give the Keeper the best they have."</p>
+<div class="choices">
+  [[Go down into Wyrmsfoot for her|B2A3_Shoes_Gather]]
+  [[Not now|Hub_TitheStoneShrine]]
+</div>
+
+:: B2A3_Shoes_Gather [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Side Quest &middot; The Sleeper's Shoes</p>
+<h1>Plain Things</h1>
+<p class="has-dropcap">It's harder than it sounds. For a hundred years everything in Wyrmsfoot worth having has had gold on it somewhere: a gilt buckle, a painted crust, a yellow ribbon. You go stall to stall.</p>
+<p>In the end you find them in the back streets where the poor folk live. A pair of wooden clogs from a cobbler who could never afford gilt. A grey wool shawl, darned at the elbows. And from an old potter at the bottom of Tanners' Lane, a little thumb-ring of plain clay, pressed out and left unfired. "She'll want something soft," the potter says. "Something that'll take her mark." He won't take your coin.</p>
+<div class="choices">
+  [[Take them up to the Shrine|B2A3_Shoes_Give]]
+</div>
+
+:: B2A3_Shoes_Give [nobr]
+<<set $inScene = true>>
+<<set $leadsDone.b2a3_side_shoes = true>>
+<<set _award = setup.domain.awardSideQuestStat(State.variables, "resolve")>>
+<<run setup.domain.gainItem(State.variables, "unbaked-clay-ring")>>
+<p class="passage-kicker">Side Quest &middot; The Sleeper's Shoes</p>
+<h1>Her Mark</h1>
+<p class="has-dropcap">Annis puts on the clogs, and the shawl, and walks up and down between the columns in them, clattering, frowning. Then, for the first time since she came down off the Hill, she smiles.</p>
+<p>She turns the clay ring over and over in her fingers. Then she presses her thumb into it, hard, so the whorl of her print is set in the soft clay, and gives it back to you.</p>
+<p>"So someone has it," she says. "In case I go back to sleep."</p>
+<<if _award.overflow>>
+  <div class="callout-box is-success">Your Resolve is already at its peak. Key Item: Unbaked Clay Ring.</div>
+<<else>>
+  <div class="callout-box is-success">+1 Resolve. Key Item: Unbaked Clay Ring.</div>
+<</if>>
+<div class="choices">
+  [[Leave her to her walking|Hub_TitheStoneShrine]]
+</div>

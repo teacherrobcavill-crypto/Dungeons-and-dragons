@@ -17,13 +17,25 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>Gaunt's Keep</h1>
 <<districtBanner "gaunts-keep">>
-<<if _first>>
+<<if $act >= 3 && $flags.collectionComplete>>
+  <p class="has-dropcap">The Keep's fields have gone grey from the walls to the road, all in one night. The pennons still fly, but there's nobody on the wall-walk to see them. Half the household has packed carts and gone. The other half moves through the yard very quietly, and keeps clear of the rooms where the elders used to sit.</p>
+  <<if $flags.gauntFateChoice === "thorne_retire">>
+    <p>Thorne has taken the Marshal's chair in the hall. She keeps the ledgers open on the table in front of her, where anyone can see them.</p>
+  <<elseif $flags.act3FlashpointChoice === "thorne">>
+    <p>Up in Thorne's tower a shutter opens a crack as you cross the yard, and a small face looks down. Then the shutter closes again.</p>
+  <</if>>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">The gate is open and nobody is guarding it. The yard is very still. Grey dust lies over everything, fine as flour, and it isn't from the fields.</p>
+<<elseif _first>>
   <p class="has-dropcap">Gaunt's Keep stands on a spur north of town, square and grey, with the hound-and-tower flying from every corner. The fields below its walls are the brightest in the Marches. Not a stalk of grey in them. The wheat shines so hard it hurts to look at.</p>
   <p>The gate guards straighten when they see you, and stand aside. Inside the yard, a grey horse is being walked up and down by a groom who won't look at it. Nobody says whose it is. Nobody needs to.</p>
 <<elseif $flags.auditComplete>>
   <p class="has-dropcap">The yard is busy with grooms and clerks, and every one of them goes quiet when you cross it. Word of the counting-room has got round. Up on the wall-walk, a grey shape stands very still, looking out over the gold.</p>
 <<else>>
   <p class="has-dropcap">The Keep smells of beeswax and horse. Clerks hurry between the hall and the counting-room with armfuls of rolls. Somewhere above you, slow and even, armoured feet pace a corridor and turn and pace back.</p>
+<</if>>
+<<if $fieldStatus["gaunts-keep"] === "ashen" && $giltGrain <= 0>>
+  <div class="callout-box is-fail">The Wyrm's Breath weighs on you here. With no Gilt-grain, any fight at Gaunt's Keep starts weathered.</div>
 <</if>>
 <<mapTrigger>>
 <div class="choices">
@@ -37,7 +49,11 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>The Tourney Ground</h1>
 <<districtBanner "tourney-ground">>
-<<if $flags.trialOutcome === "won">>
+<<if $act >= 3 && setup.domain.isWyrmsfootCold(State.variables)>>
+  <p class="has-dropcap">The grey pavilion still stands at the end of the empty lists, and the commons have made a shrine of it: grey ribbons on every guy-rope, crusts of bread laid at the door-flap. They watch you from the stands as you cross the sand. Nobody moves to stop you. Nobody needs to.</p>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">The lists are bare sand now, and the stands are lumber stacked for winter. The grey pavilion is gone. Only the tilt-barrier is left, running down the middle of the empty field toward the Hill like a line on a ledger.</p>
+<<elseif $flags.trialOutcome === "won">>
   <p class="has-dropcap">The lists are empty and the stands are coming down. Children play at knights in the trampled sand. Every one of them wants to be you.</p>
 <<elseif $flags.trialOutcome === "lost">>
   <p class="has-dropcap">The stands are coming down. A boy is selling grey ribbons from a tray, and doing a brisk trade. Nobody meets your eye.</p>
@@ -66,7 +82,14 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>The Granary-Mill</h1>
 <<districtBanner "granary-mill">>
-<<if _first>>
+<<if $act >= 3>>
+  <p class="has-dropcap">The wheel still turns, but there's nothing to grind. The carts come in with grey sheaves, and the millers stack them in the yard and don't know what else to do. The flour that comes off the stones is the colour of ash and tastes of it.</p>
+  <<if $flags.recruitedChaffDevil>>
+    <p>Your Chaff-devil spins over the threshing-floor and comes back to you, bewildered. There's no gold left in the husks for it to dance in.</p>
+  <<elseif $flags.chaffDevilOutcome === "dispersed">>
+    <p>Behind the barn, where the chaff-heap used to boil, the husks lie flat and still. Nothing stirs them now.</p>
+  <</if>>
+<<elseif _first>>
   <p class="has-dropcap">The Granary-Mill sits on the river south of town, a great timber barn with a waterwheel as tall as a house. The wheel never stops. Carts queue at the weigh-house all day, and the sacks that come out of the mill are stencilled with the hound-and-tower and are heavy with golden flour.</p>
   <p>The millers are dusted gold from head to foot, like gilded statues. The dust gets in your throat. It tastes of nothing at all.</p>
 <<elseif $flags.chaffDevilOutcome>>
@@ -84,12 +107,18 @@
 <<set _first = setup.domain.enterHub(State.variables, "pips-hideout")>>
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Hidden Spoke</p>
 <h1>Pip's Hideout</h1>
-<<if _first>>
+<<if $act >= 3 && $flags.act3FlashpointChoice>>
+  <p class="has-dropcap">The hut is empty. Somebody has banked the fire and swept the step and taken the whittled horse. The trampled bracken on the approach path is already springing back up.</p>
+  <p>Pip isn't here. That was the whole point. You still stand a moment in the green quiet before you go.</p>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">Even here, the news has come. Pip has heard about the Keep: the bells, the dust, the girl who walked down off the Hill. She keeps asking you about her. What she looked like. Whether she was frightened. Whether she was glad.</p>
+  <p>You answer as best you can. Pip listens to every word, very still, the way Wren does.</p>
+<<elseif _first>>
   <p class="has-dropcap">It's a charcoal-burner's hut in a hollow so deep in the Greenwood that the light comes down green. The bracken round it hasn't been cut. A thread of smoke goes up from a clay chimney and loses itself in the leaves.</p>
   <p>The grass here is just grass. Green, ordinary, a bit ragged. You realise you haven't seen grass that colour since you came out of the Breath. Nothing here is gold, and nothing here is grey.</p>
 <<else>>
   <p class="has-dropcap">The hollow is quiet. A pot is on the fire. Somebody has whittled a little wooden horse and left it on the step for you, which you choose to take as a compliment.</p>
-  <p>Pip is on the woodpile with his book, as ever. He gives you a nod, which from Pip is a speech.</p>
+  <p>Pip is on the woodpile with her book, as ever. She gives you a nod, which from Pip is a speech.</p>
 <</if>>
 <div class="choices">
   <<hubStorylets "pips-hideout">>

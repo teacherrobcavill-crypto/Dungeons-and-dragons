@@ -30,7 +30,7 @@
 <<npcChip "edric-gaunt">>
 <p class="has-dropcap">The crowd parts for a man in a grey surcoat with a silver hound-and-tower on the breast. He's tall and lean, and he smiles like someone who's practised it in a mirror. Lord Marshal Edric Gaunt takes your hand and raises it high, and the square goes wild.</p>
 <p>_gauntLine</p>
-<p>Then, loudly, for everyone: "Tithe-Knight! The Stone named the Ashby boy, and the Ashbys have run with him. You know the old word. The barons aid you, the commons yield to you." He presses a hunting horn into your hand. "The hunt is yours. Bring the child to the Hill by Tithe Day."</p>
+<p>Then, loudly, for everyone: "Tithe-Knight! The Stone named the Ashby girl, and the Ashbys have run with her. You know the old word. The barons aid you, the commons yield to you." He presses a hunting horn into your hand. "The hunt is yours. Bring the child to the Hill by Tithe Day."</p>
 <p>The cheering doubles. Nobody has asked you anything.</p>
 <div class="choices">
   [[Take the horn, and say nothing yet|B2A1_Pavilion]]
@@ -67,7 +67,20 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Hub</p>
 <h1>Wyrmsfoot</h1>
 <<districtBanner "wyrmsfoot">>
-<<if $act >= 2 && $fieldStatus.wyrmsfoot === "ashen">>
+<<if setup.domain.isWyrmsfootCold(State.variables)>>
+  <p class="has-dropcap">Harvest-time, and the town won't look at you. Grey ribbons are tied to every door-knocker. The bakers have taken your name off their boards, and when you pass the market cross a woman pulls her children in behind her skirts. The Hill judged, and they believe it.</p>
+  <p>The bread on the stalls is sour now, grey-crusted, half the price it was. The stalls themselves are half empty. Up at Gaunt's Keep, the bells have stopped ringing.</p>
+<<elseif $act >= 3 && $flags.collectionComplete>>
+  <p class="has-dropcap">The harvest is in, and it's grey. Carts come in from the fields piled with stalks the colour of ash, and nobody will buy the bread. The Wyrm's Breath lies in the lanes all day now, thick enough to wade through.</p>
+  <<if $flags.gauntFateChoice === "public_confession">>
+    <p>Somebody has daubed LIARS across the Council's hall in red. The shutters on every baron's townhouse are up, and the commons stand in the square in knots, arguing about what's owed and who to.</p>
+  <<else>>
+    <p>Everyone has heard about the Keep by now, one version or another. They look up at the Hill more than they used to.</p>
+  <</if>>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">It's harvest season, and it's wrong. The stalls are half empty. The bread that's left is sour, grey-crusted, and the bakers don't meet your eye when they sell it. Out past the rooftops the reapers are cutting wheat the colour of dust.</p>
+  <p>Last night the bells up at Gaunt's Keep rang, and rang, and then stopped all at once. Nobody has come down the road since.</p>
+<<elseif $act >= 2 && $fieldStatus.wyrmsfoot === "ashen">>
   <p class="has-dropcap">The tourney pennons still fly, but the town under them has gone the colour of cold porridge. The bread on the stalls is grey-crusted. People queue at the bakers anyway, and pay double, and look at you as you pass as if you'd done it. In a way, you did. You read the ledgers out.</p>
   <p>The Wyrm's Breath has crept down off the Hill. It hangs in the lanes at knee height, and it gets into your chest.</p>
 <<elseif $act >= 2 && $flags.trialOutcome>>
@@ -80,7 +93,7 @@
   <p>Up the slope, the Hill sits in its ring of smoke, patient as a creditor. Tithe Day hasn't moved. Everybody here can count.</p>
 <<elseif _first>>
   <p class="has-dropcap">Wyrmsfoot is all festival. Banners hang from every gable, a fiddler saws at a jig on the steps of the market cross, and the bakers' stalls are heaped with bread so golden it looks gilded. The fields beyond the rooftops shine. Above it all the Hill rises, green and quiet, with its ring of smoke around its foot.</p>
-  <p>Everyone nods to you. Everyone's glad. Nobody mentions the Ashby boy, and you notice how carefully they don't.</p>
+  <p>Everyone nods to you. Everyone's glad. Nobody mentions the Ashby girl, and you notice how carefully they don't.</p>
 <<elseif _core === 3>>
   <p class="has-dropcap">The fiddler has stopped playing. A knot of people stands round the market cross, and more are coming down every lane. Somebody's shouting the name Ashby, and somebody else is shouting it louder.</p>
 <<else>>
@@ -100,7 +113,12 @@
 <<set _core = setup.domain.getB2Act1CoreCount(State.variables)>>
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Tithe-Knight's Pavilion</p>
 <h1>The Buttercup Tent</h1>
-<<if $act >= 2 && $flags.auditComplete>>
+<<if $act >= 3 && $flags.collectionComplete>>
+  <p class="has-dropcap">Nessa is at the trestle with the tithe-rolls again, but she isn't reading them. She's turning a cup round and round in her hands. "Forty years," she says. "In a night. He ate the bread his whole life, and the Knight just took it back."</p>
+  <p>She looks at the golden crumbs in the bottom of the bread-crock, then tips them out on the grass. "I had some, the first week we came. Before I knew." She tries to smile. "Hope it was a small loaf."</p>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">Nessa hasn't slept. She's sitting in the tent-mouth with her coat round her shoulders, looking up the road to the Keep. "Bells all night," she says, "and then nothing. That's not a feast-day sound." She stands. "Whatever it is, you'll want to see it before Gaunt's people tidy it away."</p>
+<<elseif $act >= 2 && $flags.auditComplete>>
   <p class="has-dropcap">Nessa has copied the second column out in her own hand, small and neat, and pinned it to the tent-pole where she can't help seeing it. She's stopped eating the bread. You notice she's stopped offering it to you.</p>
   <p>"Every harvest, a name," she says. "I keep thinking about the ones at the top. The old ones. Whatever they were paying, it's running out." She pours your tea. "That's why it's faster. Isn't it."</p>
 <<elseif $act >= 2>>
@@ -125,7 +143,14 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>The Greenwood</h1>
 <<districtBanner "greenwood">>
-<<if $act >= 2 && $flags.backPathsComplete>>
+<<if $act >= 3>>
+  <p class="has-dropcap">The Greenwood is the only green left. You step in under the oaks out of a grey field, and it's like walking out of a sickroom into a garden. The poachers never ate the barons' bread, and the wood never owed the Hill a thing.</p>
+  <<if $flags.act3FlashpointChoice === "greenwood">>
+    <p>Somewhere deeper than you've ever been, past the last of the back paths, Pip is with Old Moll's people. Wren knows the way. She doesn't say it out loud, even here.</p>
+  <<else>>
+    <p>Wren walks a little ahead, looking at everything, as if she's trying to keep it.</p>
+  <</if>>
+<<elseif $act >= 2 && $flags.backPathsComplete>>
   <p class="has-dropcap">Wren walks the Greenwood differently now. She points out the back paths as you go, the way you'd show someone where you keep the spare key. Deep in the trees, off to the west, a thread of woodsmoke goes up from the hollow.</p>
 <<elseif $act >= 2>>
   <p class="has-dropcap">Gaunt's road patrols are working the wood edge now, in pairs, with a clockwork hound clicking at their heels. Wren watches them through the leaves with her jaw set. Then she looks at you for a long moment, as if weighing something.</p>
@@ -148,7 +173,17 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>The Tithe-Stone Shrine</h1>
 <<districtBanner "tithe-stone-shrine">>
-<<if $act >= 2 && $flags.act2FlashpointChoice>>
+<<if $act >= 3 && $flags.collectionComplete>>
+  <p class="has-dropcap">The woken sleeper sits on the plinth of the Tithe-Stone most of the day, in a borrowed grey robe, running her fingertip down the column of names. Hers is the first, at the very top, worn almost smooth. She doesn't seem to mind the novices staring.</p>
+  <<if $flags.gauntFateChoice === "shrine_sanctuary">>
+    <p>Behind the columns an old, old man in a penitent's sack-cloth sweeps the flagstones, slowly, with long rests. It takes you a moment to see that it's Gaunt.</p>
+  <</if>>
+  <<if $flags.act3FlashpointChoice === "shrine">>
+    <p>And among the novices, in a grey robe two sizes too big, a girl of twelve is helping lay the flowers. Pip catches your eye and doesn't wave. Good.</p>
+  <</if>>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">The Chapter is at prayer, all of them at once, a low steady murmur from between every column. Ambry stands at the Stone with her palm flat against it. The bells at the Keep are silent, and she keeps turning to look north toward them.</p>
+<<elseif $act >= 2 && $flags.act2FlashpointChoice>>
   <p class="has-dropcap">The Shrine is quieter after the naming. Ambry's novices keep a vigil at the foot of the Stone, and the last line on it is still empty. Somebody has laid a single golden loaf there. Nobody has eaten it.</p>
 <<elseif $act >= 2>>
   <p class="has-dropcap">There are more people at the Shrine than there were. They stand in knots between the columns, listening to a tall priest in a black-edged robe. He's preaching from the steps of the Stone, and they're nodding along.</p>
@@ -169,7 +204,11 @@
 <p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Spoke</p>
 <h1>Old Harrow Manor</h1>
 <<districtBanner "old-harrow-manor">>
-<<if $act >= 2>>
+<<if $act >= 3 && $flags.giltHareOutcome === "kept">>
+  <p class="has-dropcap">The grey stubble runs on to the hedgerows without a single gleam left in it. The Gilt-hare sits at your boots and watches the empty fields, ears flat, as if it remembers being the only bright thing here.</p>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">The whole estate has gone grey now, from the manor wall to the far hedges. The reapers have given up. And yet, out in the middle of it, low and quick, something flickers gold between the stalks, there and gone.</p>
+<<elseif $act >= 2>>
   <p class="has-dropcap">Old Harrow is quiet. The manor's shutters are nailed now, and the lane is empty. Where the Greyman fell the ground is still bare and white, and the wind blows across it without picking anything up.</p>
 <<elseif $flags.book2FlashpointFired>>
   <p class="has-dropcap">At dusk the stubble out here goes the colour of ash, and something moves in it that isn't the wind. Lamps burn in the manor's upper windows. Nobody comes out to light the gate.</p>

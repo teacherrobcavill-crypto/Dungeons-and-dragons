@@ -1,0 +1,350 @@
+:: B2A4_Descent [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>The Drained Gallery</h1>
+<p class="has-dropcap">The passage was cut by hand, long ago: chisel-marks in the walls, steps worn hollow in the middle. It goes down a long way. The air gets colder and sweeter, and the Wyrm's Breath pools ankle-deep on the steps, pale as milk.</p>
+<<if $flags.flankBreachKnown && $flags.giltHareOutcome === "kept">>
+  <p>The gilt-hare goes ahead of you, a small gold light bobbing in the dark. It knows the way. It's been here before.</p>
+<</if>>
+<p>At the bottom the stair opens into a long gallery, and the gallery is full of years. Pale shapes stand along the walls like people waiting to be called, faceless under their hoods. As your lantern-light reaches them, they turn.</p>
+<p>Wren unslings her sling. "Pip came through here," she says. "Alone."</p>
+<div class="choices">
+  [[Fight your way down the gallery|B2A4_Gallery]]
+</div>
+
+:: B2A4_Gallery [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>The Hollowed Years</h1>
+<p class="has-dropcap">They come at you without a sound. Where one brushes the wall, the old chisel-marks soften and blur, as if a hundred years of weather had passed over them in a breath.</p>
+<<battleEncounter "book2:hill-hollowed-skirmish" "B2A4_Gallery_Won" "B2A4_Gallery_Lost" 1 "wyrms_breath">>
+
+:: B2A4_Gallery_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.act4DescentSkirmish1 = "won">>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>Through the Years</h1>
+<p class="has-dropcap">The last pale shape unravels into threads of gold that drift up into the dark and are gone. The gallery is just a gallery again: cold stone, worn steps, and at the far end a wider opening where the dark feels bigger.</p>
+<p>Nessa is breathing hard. "I've buried people," she says. "I never had to fight what they didn't get to live."</p>
+<div class="choices">
+  [[Go on|B2A4_Bones]]
+</div>
+
+:: B2A4_Gallery_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.act4DescentSkirmish1 = "lost">>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>Pushed Through</h1>
+<p class="has-dropcap">You don't win so much as get past. You put your shoulder down and drive through the cold of them, and they part around you like fog, and close again behind. Your hands are shaking, and for a moment you can't remember the name of the barge that brought you to Ashmere.</p>
+<p>Then it comes back. Wren has your arm. "Don't stop," she says. "Don't look back at them." You don't.</p>
+<div class="choices">
+  [[Stumble on into the dark|B2A4_Bones]]
+</div>
+
+:: B2A4_Bones [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll()>>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>The True Dragon's Bones</h1>
+<p class="has-dropcap">The cavern is so big your lantern doesn't reach the roof. Threads of gold run up into the dark like roots. And curled around the long stair that goes on down, so huge you take it at first for a rock-fall, is the Dragon.</p>
+<p>What's left of it. Ribs like the vaulting of a cathedral. A skull the size of a cottage, resting on its own forepaws, eyes long empty. It died lying down, peacefully, with its tail wrapped round the way to the Hoard. Still guarding it.</p>
+<<if setup.domain.hasCompanion(State.variables, "ashmere:wyrmling")>>
+  <p>The wyrmling goes very still on your shoulder. Then it climbs down, and walks between the great ribs, and curls up in the hollow of the old Dragon's jaw. All along the golden threads overhead, the light flickers, and steadies, as if something below has noticed.</p>
+<</if>>
+<p>It's quiet here. Safe, somehow. You can rest.</p>
+<div class="callout-box is-success">Your squad is fully rested. You can change your squad, moves and trinkets in the Sheet before you go on.</div>
+<div class="choices">
+  [[Sit with Wren for a moment|B2A4_Bones_Wren]]
+  [[Sit with Nessa for a moment|B2A4_Bones_Nessa]]
+  [[Go on down the stair|B2A4_Roots]]
+</div>
+
+:: B2A4_Bones_Wren [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.wrenTrustTier(State.variables) === "Sworn">>
+<p class="passage-kicker">Act IV &middot; The True Dragon's Bones</p>
+<h1>Wren</h1>
+<<npcChip "wren-ashby">>
+<<if _sworn>>
+  <p class="has-dropcap">Wren sits on one of the Dragon's toe-bones with her elbows on her knees. "When we get down there," she says, "don't try and stop me talking to her. Don't fight for her. Let me." She looks at you. "She'll listen to me. I know she will. She's been listening to me her whole life, that's the trouble."</p>
+<<else>>
+  <p class="has-dropcap">Wren won't sit. She walks up and down between the ribs, fists clenched. "I should have told her," she says. "That nobody has to pay. That it's not hers to pay. I never said it. I just thought it." She stops. "She's down there because of what I didn't say."</p>
+<</if>>
+<div class="choices">
+  [[Go back to the others|B2A4_Bones]]
+</div>
+
+:: B2A4_Bones_Nessa [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The True Dragon's Bones</p>
+<h1>Nessa</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">Nessa is looking up at the golden threads. "Ashmere burned the past of the dead to keep the lamps lit," she says. "Here they spend the futures of the children to keep the bread gold." She shakes her head. "Every world I've seen, someone down in the dark is paying for the light."</p>
+<p>She bumps your shoulder with hers. "Whatever you choose down there, I'm with you. I'd just like it on record that I think we should be choosing, for once. Not finding out afterwards."</p>
+<div class="choices">
+  [[Go back to the others|B2A4_Bones]]
+</div>
+
+:: B2A4_Roots [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>The Hoard-Roots</h1>
+<p class="has-dropcap">Below the bones the stair runs into a tangle of roots, thick as a man's body, grey bark threaded with veins of gold. They're all pulling one way: up, through the rock, toward the fields. You can feel them drawing, like a tide going out.</p>
+<<if $flags.recruitedChaffDevil>>
+  <p>The chaff-devil spins up out of nowhere, agitated, a whirl of gold husk. It knows these roots. It came from them.</p>
+<</if>>
+<p>Then the roots move. Two of them heave up out of the floor, shaped like men made of harvest, and between them a pale shape drifts, guarding the way down.</p>
+<<battleEncounter "book2:hill-roots-skirmish" "B2A4_Hoard" "B2A4_Roots_Lost" 1 "wyrms_breath">>
+
+:: B2A4_Roots_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.act4DescentSkirmish2 = "lost">>
+<p class="passage-kicker">Act IV &middot; Inside the Hill</p>
+<h1>Under the Roots</h1>
+<p class="has-dropcap">The roots throw you down and close over you. For a long moment there's nothing but bark and dark and the slow pull of the gold going up past you.</p>
+<p>Then the pull eases. Something below has changed: a rite beginning, all the gold in the Hill turning toward it. The roots go slack. You crawl out under them, all of you, battered, and find the last of the stair. There's light at the bottom. Gold light.</p>
+<div class="choices">
+  [[Go down into the light|B2A4_Hoard]]
+</div>
+
+:: B2A4_Hoard [nobr]
+<<set $inScene = true>>
+<<if !$flags.act4DescentSkirmish2>><<set $flags.act4DescentSkirmish2 = "won">><</if>>
+<p class="passage-kicker">Act IV &middot; The Living Hoard</p>
+<h1>The Living Hoard</h1>
+<p class="has-dropcap">It's a vault the size of a cathedral, and the floor is gold: drifts of coin, cups, crowns, banked up against the walls like snow. And sleeping in the drifts, all down the long hall, are the children.</p>
+<p>Dozens of them. A hundred. In shifts and smocks and tunics of every cut the Marches have worn in two hundred years, curled on their sides with their hands under their cheeks. Unharmed. Breathing slowly. From each of them a thread of gold rises up into the dark of the roof.</p>
+<p>At the heart of the hall, on a round floor of dark slate, the Grey Knight stands. Three golden chains run from the floor around them up into the threads, taut as harp-strings, humming. And beside the Knight, holding the grey gauntlet, is Pip.</p>
+<p>"It'll wake them," she calls to Wren. Her voice is steady. "All of them. The Knight said."</p>
+<div class="choices">
+  [[Listen to Wren|B2A4_Hoard_Wren]]
+</div>
+
+:: B2A4_Hoard_Wren [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.wrenTrustTier(State.variables) === "Sworn">>
+<p class="passage-kicker">Act IV &middot; The Living Hoard</p>
+<h1>Sisters</h1>
+<<if _sworn>>
+  <p class="has-dropcap">Wren doesn't run to her. She doesn't shout. She walks out onto the slate floor with her hands open, and stops, and says it, the thing she never said: "It's not yours to pay, Pip. It never was. And it isn't mine either. I was wrong about that. Come here."</p>
+  <p>Pip looks up at the visor. Then she lets go of the gauntlet, and walks to her sister. As she passes the first chain, she puts her hand on it, and it goes dark, and parts like a cut harp-string.</p>
+  <<set _breakTag = "One collection-line is already broken.">>
+<<else>>
+  <p class="has-dropcap">Wren starts forward, and the Grey Knight lifts one hand, and she stops as if she's walked into a wall. "Pip," she says. "Pip, please." Pip looks at her sister, and at the Knight, and doesn't move. She doesn't know which of them to believe.</p>
+  <<set _breakTag = "Three collection-lines hold the rite.">>
+<</if>>
+<p>The Grey Knight draws their sword. <em>"The Collection is called. It will not be interrupted."</em></p>
+<div class="callout-box">_breakTag Break the lines to stop the rite. The Grey Knight cannot be harmed, but can be staggered.</div>
+<div class="choices">
+  [[Break the Collection|B2A4_Finale]]
+</div>
+
+:: B2A4_Finale [nobr]
+<<set $inScene = true>>
+<<set _broken = setup.domain.wrenTrustTier(State.variables) === "Sworn" ? 1 : 0>>
+<p class="passage-kicker">Act IV &middot; Finale</p>
+<h1>Break the Collection</h1>
+<p class="has-dropcap">The chains hum louder. Somewhere up through the rock, you can feel the whole of the Marches leaning toward this room. Pale years rise out of the coin-drifts to guard the rite.</p>
+<<battleEncounter "book2:living-hoard-finale" "B2A4_Withdrawal" "B2A4_Finale_Retry" 1 "wyrms_breath" _broken>>
+
+:: B2A4_Finale_Retry [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Finale</p>
+<h1>Not Yet</h1>
+<p class="has-dropcap">You go down on the coins, and the Grey Knight stands over you, sword lowered. They don't strike. They never strike. They turn back to the chains and wait, as patient as a ledger, while the gold hums.</p>
+<p>Nessa hauls you up by the collar. "Again," she says. "They're asleep, not dead. We've time. Again."</p>
+<div class="choices">
+  [[Get up and go again|B2A4_Finale]]
+</div>
+
+:: B2A4_Withdrawal [nobr]
+<<set $inScene = true>>
+<<set $flags.act4HoardFightWon = true>>
+<p class="passage-kicker">Act IV &middot; The Living Hoard</p>
+<h1>The Second Debt</h1>
+<p class="has-dropcap">The last chain parts with a sound like a bell cracking. The hum stops. All down the hall, the golden threads go slack and sway, and the rite stops, half-begun.</p>
+<p>The Grey Knight lowers their sword. For the first time since the Breath, they speak in a plain voice, quiet, neither man's nor woman's.</p>
+<p><em>"There is always a second debt. I only collect it."</em></p>
+<p>The visor turns to you, and holds.</p>
+<p><em>"Yours is the oldest unpaid account I carry."</em></p>
+<p>Then they step backward into the pale fog at the edge of the slate, and the fog closes, and they're gone.</p>
+<div class="choices">
+  [[Turn to the sleepers|B2A4_Reconciliation]]
+</div>
+
+:: B2A4_Reconciliation [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Reconciliation &middot; The Wyrmtithe</p>
+<h1>The Hoard's Heart</h1>
+<p class="has-dropcap">The children stir in the gold, sighing, turning over, the way children do just before they wake. They won't wake on their own. Somebody has to decide what wakes them, and who pays the years that were taken.</p>
+<p>Wren has Pip in her arms. Nessa stands at your shoulder. The whole of the Wyrmtithe is open in front of you, every column of it, and the account is yours to close.</p>
+<div class="choices">
+  <a data-passage="B2A4_End_Renew"><span>Keep the tithe, but openly: willing adults give a season each harvest, and no child is ever named again <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B2A4_End_Break"><span>End it. Wake them all, let the gold go, and let the harvests be ordinary <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B2A4_End_Seat"><span>Keep watch over the Hoard yourself for a season, and wake them one by one <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B2A4_End_Merge"><span>Walk into the Breath, and let everyone who ate the bread pay back a year or two, you included <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+</div>
+
+:: B2A4_End_Renew [nobr]
+<<set $inScene = true>>
+<<set $flags.book2Ending = "renew">>
+<p class="passage-kicker">Reconciliation &middot; The Honest Tithe</p>
+<h1>The Honest Tithe</h1>
+<p class="has-dropcap">The Hill keeps its tithe. But from now on, it's written in the open, and it's paid by those who choose to. Each harvest festival, the grown folk of the Marches walk up to the Stone and give a season of their own years, a little each, and the fields glow a modest gold. No name is ever cut into the Stone again.</p>
+<p>The children wake in the gold, blinking. Wyrmsfoot takes them in and calls them the Hill's children.</p>
+<<if $flags.gauntFateChoice === "public_confession">>
+  <p>Thorne gathers what's left of the Council and makes it answer to the open roll.</p>
+<<else>>
+  <p>Thorne reforms the Council and makes it answer to the open roll.</p>
+<</if>>
+<p>Pip goes home to her parents. Mother Ambry takes her on as the first keeper of the open tithe-roll.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>The Open Tither</strong>.</div>
+<div class="choices">
+  [[A season passes|B2A4_Season]]
+</div>
+
+:: B2A4_End_Break [nobr]
+<<set $inScene = true>>
+<<set $flags.book2Ending = "break">>
+<p class="passage-kicker">Reconciliation &middot; The Waking</p>
+<h1>The Waking</h1>
+<p class="has-dropcap">You let it end. The golden threads snap one by one, all down the hall, and up through the rock you feel the fields of the Marches go quiet. Not grey. Just ordinary. Wheat-coloured. The gold age of the Marches is over, and nobody has to pay for it any more.</p>
+<p>The children wake in the coin, all at once, crying and laughing. The Greenwood and the Shrine share their care.</p>
+<p>The Council doesn't survive the winter. The commons and the Hedge-Brethren run the lean years, and run them honestly.</p>
+<p>Pip goes home to her parents, and Old Moll takes the whole family under the Brethren's wing.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Hoard-Waker</strong>.</div>
+<div class="choices">
+  [[A season passes|B2A4_Season]]
+</div>
+
+:: B2A4_End_Seat [nobr]
+<<set $inScene = true>>
+<<set $flags.book2Ending = "seat">>
+<p class="passage-kicker">Reconciliation &middot; The Honest Watch</p>
+<h1>The Honest Watch</h1>
+<p class="has-dropcap">You sit down at the Hoard's heart, on the slate, among the slack chains. The Hill accepts you. You can feel it: a watch kept by someone who isn't paid in years.</p>
+<<if setup.domain.hasCompanion(State.variables, "ashmere:wyrmling")>>
+  <p>The wyrmling comes down from the bones and curls up against your side, and the hoard-magic settles around the two of you like a held breath let go.</p>
+<</if>>
+<p>For a season, you wake the children one at a time, and each one wakes into a home that's ready for them. The gold eases down gently, field by field. Thorne runs the wind-down. The barons keep their titles, and lose the gold.</p>
+<p>Pip goes home to her parents, and becomes Thorne's ward and pupil.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Hill-Warden</strong>.</div>
+<div class="choices">
+  [[A season passes|B2A4_Season]]
+</div>
+
+:: B2A4_End_Merge [nobr]
+<<set $inScene = true>>
+<<set $flags.book2Ending = "merge">>
+<p class="passage-kicker">Reconciliation &middot; The Shared Reckoning</p>
+<h1>The Shared Reckoning</h1>
+<p class="has-dropcap">You walk into the Breath. It's cold, and then it isn't. You feel the years come back through you: out of everyone in the Marches who ever ate a golden loaf, a year or two each, spread even, flowing down to the children. Out of you too. Out of Nessa. You'd eaten the bread. You knew you had.</p>
+<p>It's the Foreclosure, done honestly. Nobody pays everything. Everybody pays something.</p>
+<p>The children wake, and are welcomed by the families who paid for them. The barons age like everyone else.</p>
+<p>Pip goes home to her parents. Annis Hale, the oldest of the woken, becomes her elder sister in the new Marches.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Year-Sharer</strong>.</div>
+<div class="choices">
+  [[A season passes|B2A4_Season]]
+</div>
+
+:: B2A4_Season [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Epilogue &middot; A Season Passes</p>
+<h1>A Season Passes</h1>
+<<if $flags.book2Ending === "renew">>
+  <p class="has-dropcap">The next harvest festival comes. The fields are gold again, a softer gold than before, and everyone in Wyrmsfoot knows exactly what it cost and who paid it. Out at the Scorched Ring, the Wyrm's Breath begins to gather.</p>
+<<elseif $flags.book2Ending === "break">>
+  <p class="has-dropcap">The next harvest comes in plain and lean, and Wyrmsfoot eats brown bread, and nobody's name is on the Stone. Out at the Scorched Ring, the Wyrm's Breath begins to gather.</p>
+<<elseif $flags.book2Ending === "seat">>
+  <p class="has-dropcap">The last child wakes, and walks up the stair into daylight. The Hill lets you go. Behind you, in the empty Hoard, the Wyrm's Breath rises off the coins.</p>
+<<else>>
+  <p class="has-dropcap">You come back to yourself inside the Breath, among the returned years, a little older, like everyone. Everyone paid together. Outside, the Marches are getting on with it.</p>
+<</if>>
+<p>You know the feeling by now. The fog doesn't come for you until the account is closed. It's closed.</p>
+<div class="choices">
+  [[Find Wren|B2A4_Wren]]
+</div>
+
+:: B2A4_Wren [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.wrenTrustTier(State.variables) === "Sworn">>
+<<set _mentor = {renew: "Mother Ambry", "break": "Old Moll", seat: "Baroness Thorne", merge: "Annis Hale"}[$flags.book2Ending] || "Mother Ambry">>
+<p class="passage-kicker">Epilogue &middot; The Witness</p>
+<h1>Wren's Road</h1>
+<<npcChip "wren-ashby">>
+<<if _sworn>>
+  <p class="has-dropcap">Wren is waiting at the edge of the fog with a pack on her back, as if she'd always known. "I meant to pay the debt," she says. "It got paid. So now I'm free to go where I like." She grins. "I like your road."</p>
+<<else>>
+  <p class="has-dropcap">Wren doesn't want to go. It's Pip who makes her. "There's no place here for the girl who meant to pay," Pip says, very seriously. "You'd only go looking for something else to carry. Go and carry it out there."</p>
+<</if>>
+<p>The sisters say goodbye in front of _mentor, who has one hand on Pip's shoulder. Wren crouches and holds Pip's face in both hands. "If the Ledger can be settled," she says, "I come back to you. Whatever it takes."</p>
+<p>Pip gives her back the whittled horse.</p>
+<div class="callout-box is-success">Wren Ashby crosses with you as a Witness.</div>
+<div class="choices">
+  [[Gather the others|B2A4_Pets]]
+</div>
+
+:: B2A4_Pets [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Epilogue &middot; The Companion Log</p>
+<h1>Roll-Call</h1>
+<p class="has-dropcap">Everyone who follows you comes to the fog-line.</p>
+<<if setup.domain.hasCompanion(State.variables, "book2:brass-falcon")>>
+  <<if $flags.book2Ending === "break">>
+    <p>The brass falcon's springs wind down as the gold goes out of it, and it settles into stillness on your arm. You carry it in. Something tells you it will wake again on the other side.</p>
+  <<else>>
+    <p>The brass falcon rides your shoulder, gears ticking, watching the fog with one bright eye.</p>
+  <</if>>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "book2:chaff-devil")>>
+  <<if $flags.book2Ending === "break">>
+    <p>The chaff-devil whirls along behind you, carrying a last wisp of plain straw.</p>
+  <<else>>
+    <p>The chaff-devil whirls along behind you, carrying a last wisp of gold into the fog.</p>
+  <</if>>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "book2:gilt-hare")>>
+  <<if $flags.book2Ending === "merge">>
+    <p>The gilt-hare lopes at your heel. Its sheen has dimmed to an ordinary brown. It's ageing at last, like everyone else, and it seems content.</p>
+  <<else>>
+    <p>The gilt-hare lopes at your heel, gold as ever. It hasn't aged a day.</p>
+  <</if>>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "ashmere:wyrmling")>>
+  <p>The wyrmling climbs onto your shoulder, warm and heavy, and tucks its head under your ear.</p>
+<</if>>
+<p>Nessa brings up the rear, the way she always does. "Every one of us," she says. "Inked in the Margin. Don't lose count."</p>
+<div class="choices">
+  [[Walk to the fog-line|B2A4_Tallyman]]
+</div>
+
+:: B2A4_Tallyman [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "open-account-fragment-2")>>
+<<set _slip = {"ex-warden": "a warrant-slip in a clerk's tight hand", archivist: "a torn folio leaf, ruled in faded red", fixer: "a greasy tally-chit from somebody's back pocket"}[$calling] || "a torn ledger slip">>
+<p class="passage-kicker">Epilogue &middot; The Tallyman</p>
+<h1>Closed Honestly</h1>
+<p class="has-dropcap">The Tallyman is waiting in the fog, at his little desk, with his great ledger open. He finds the Marches' page and reads it for a long time. His pen hovers.</p>
+<p>Then he stamps it. <em>"Closed honestly. Foreclosure attempted — not entered."</em> He looks at the stamp afterward, and doesn't seem to like what he sees there.</p>
+<p>Before you can ask, he slides something across the desk: _slip. Your own name at the top. And below it, the sum owed, in plain figures.</p>
+<p><strong>One world.</strong></p>
+<p>He won't explain it. He just closes the ledger.</p>
+<div class="callout-box is-success">Key Item: Open Account — Fragment II.</div>
+<div class="choices">
+  [[Step into the fog|B2A4_Leap]]
+</div>
+
+:: B2A4_Leap [nobr]
+<<set $inScene = true>>
+<<set _mark = setup.domain.book2MarkName($flags.book2Ending)>>
+<p class="passage-kicker">The Wyrmtithe Marches &middot; The End</p>
+<h1>The Leap</h1>
+<p class="has-dropcap">The fog takes you, the way it always does: cold, then nothing, then a long way down. Wren's hand is in yours. Nessa is grumbling somewhere behind.</p>
+<p>And then, out of the white, a voice you've never heard before, warm and certain, as if it's been waiting for you a long time.</p>
+<p><em>"There you are. Welcome back, ..."</em></p>
+<p>It calls you by a title you don't recognise.</p>
+<div class="callout-box">Book II complete. Ending: <strong>_mark</strong>. Wren: <<= setup.domain.wrenTrustTier(State.variables)>>. Open Account — Fragment II recovered. Book III is coming next.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Return to the title|Title]]
+</div>

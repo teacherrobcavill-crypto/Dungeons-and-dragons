@@ -1,0 +1,241 @@
+:: B2A3_Hideout_Word [nobr]
+<<set $inScene = true>>
+<<set $location = "greenwood">>
+<p class="passage-kicker">Flashpoint &middot; Threat to Pip's Hideout</p>
+<h1>Grey Ribbons in the Wood</h1>
+<<npcChip "wren-ashby">>
+<p class="has-dropcap">A charcoal-burner's boy finds Wren at the Greenwood's edge, out of breath, bark in his hair. Men with grey ribbons on their sleeves, he says. Gaunt's old retainers, and a clockwork thing from the lists that walks on four legs and sniffs the ground. They've been asking the burners about a hollow with a clay chimney.</p>
+<<if $flags.trialOutcome === "lost">>
+  <p>"And townsfolk with them," the boy says. "From Wyrmsfoot. The ones still wearing the ribbons. They say the Knight's owed a child, and they mean to bring one."</p>
+<</if>>
+<p>Wren is already moving. "Pip's safe," she says, over her shoulder. "Moll's got her out the back way. She's a mile off by now." She checks her sling. "But they're on the approach path, and if they find the hut they'll find the trail. We hold the path till the trail goes cold."</p>
+<div class="choices">
+  [[Run the back path with her to cut them off|B2A3_Hideout_Fight]]
+  [[Not yet. Back to the Greenwood|Hub_Greenwood]]
+</div>
+
+:: B2A3_Hideout_Fight [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Flashpoint &middot; Threat to Pip's Hideout</p>
+<h1>The Approach Path</h1>
+<p class="has-dropcap">You come out of the bracken ahead of them, where the path narrows between two oaks. Three of them: two men-at-arms in hound-and-tower surcoats with the badges torn off, and behind them the lists automaton, its brass snout low to the leaf-mould, clicking.</p>
+<p>The bigger man sees your tabard and stops. "Tithe-Knight," he says. "Stand aside. This is the Hill's business."</p>
+<p>"So am I," you tell him. Wren puts a stone in her sling.</p>
+<<battleEncounter "book2:hideout-vanguard" "B2A3_Hideout_Held" "B2A3_Hideout_Scattered" 1 "gilded_noon">>
+
+:: B2A3_Hideout_Held [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Flashpoint &middot; Threat to Pip's Hideout</p>
+<h1>The Trail Goes Cold</h1>
+<p class="has-dropcap">The automaton goes down with a spring unwinding somewhere inside it, a long, dying whirr. The men-at-arms take one look and go back the way they came, fast, and they don't stop to argue.</p>
+<p>Wren kicks leaves over the clockwork's tracks out of sheer habit. Then she sits down hard on a root and lets out a breath she's been holding since the burner's boy found her.</p>
+<p>"They'll be back," she says. "With more. The hut's done, Knight. Wherever Pip goes next, it can't be here." She looks up at you. "And I can't decide it. I've tried. You'll have to."</p>
+<div class="callout-box is-success">The approach path held. The searchers have scattered.</div>
+<div class="choices">
+  [[Go and find Pip and Moll|B2A3_Hideout_Choice]]
+</div>
+
+:: B2A3_Hideout_Scattered [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Flashpoint &middot; Threat to Pip's Hideout</p>
+<h1>Through the Bracken</h1>
+<p class="has-dropcap">They push you back off the path, and the automaton goes clicking past toward the hollow. You hear it reach the hut. You hear the door go in.</p>
+<p>But Moll's trail goes over a stream and through a holly brake, and the clockwork thing can't follow either. It stands at the water's edge, snout swinging, until the men-at-arms give up and haul it back the way they came, cursing.</p>
+<p>Wren comes and helps you up. Her knuckles are bloody. "Well," she says, "the hut's done, then. Wherever Pip goes next, it can't be here." She wipes her hand on her breeches. "And I can't decide it. You'll have to."</p>
+<div class="callout-box is-fail">The searchers broke into the hut. Pip's trail held.</div>
+<div class="choices">
+  [[Go and find Pip and Moll|B2A3_Hideout_Choice]]
+</div>
+
+:: B2A3_Hideout_Choice [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "old-moll-tanner")>>
+<p class="passage-kicker">Flashpoint &middot; Threat to Pip's Hideout</p>
+<h1>Where Pip Goes</h1>
+<<npcChip "old-moll-tanner">>
+<p class="has-dropcap">You find them in a dry ditch under a hawthorn, a mile west: Old Moll on a stump with her pipe unlit, and Pip beside her with the whittled horse in her lap. Pip is perfectly calm. She asks if anyone got hurt. She asks about the girl from the Hill again, too.</p>
+<p>Moll lays it out, short. "Three roads. The Shrine: Ambry'd take her, and no one lays a hand on a child under the Stone. Plain sight, mind. Or the Baroness: stone walls and guards, if you trust a Thorne. Or deeper in." She jerks her head west. "My people. Nobody finds her. Nobody finds us either, after."</p>
+<div class="choices">
+  <a data-passage="B2A3_Pip_Shrine"><span>Take Pip to Mother Ambry at the Shrine <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A3_Pip_Thorne"><span>Put Pip under Baroness Thorne's protection <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+  <a data-passage="B2A3_Pip_Greenwood"><span>Send Pip deeper into the Greenwood with Moll <span class="choice-tag is-bottleneck">[Pillar Choice]</span></span></a>
+</div>
+
+:: B2A3_Pip_Shrine [nobr]
+<<set $inScene = true>>
+<<set $pillars.W7 = "shrine">>
+<<set $flags.act3FlashpointChoice = "shrine">>
+<<run setup.domain.adjustFaction(State.variables, "chapter", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "ysolde-ambry", "Keeping Pip at the Shrine, in plain sight, under the Stone's protection.")>>
+<p class="passage-kicker">Pillar Choice &middot; Where Pip Goes</p>
+<h1>Under the Stone</h1>
+<p class="has-dropcap">You walk her up the Shrine road in daylight, openly, with your tabard on. People stop and stare. That's the point. Ambry meets you at the gate and puts her hand on Pip's head in front of everyone, and says the old words of sanctuary loud enough to carry to the market.</p>
+<<if $flags.gauntFateChoice === "shrine_sanctuary">>
+  <p>Gaunt is there, sweeping the colonnade in sack-cloth, very slowly. He sees Pip and stops sweeping. Then he goes on, and doesn't look up again.</p>
+<</if>>
+<p>Annis Hale clatters out in her clogs and takes Pip's hand without being asked. The two of them sit on the plinth of the Stone together, under all those names, talking quietly.</p>
+<div class="callout-box">Pillar Choice: Pip is at the Shrine. The Ring Chapter's standing rises.</div>
+<div class="choices">
+  [[Leave them at the Stone|Hub_TitheStoneShrine]]
+</div>
+
+:: B2A3_Pip_Thorne [nobr]
+<<set $inScene = true>>
+<<set $pillars.W7 = "thorne">>
+<<set $flags.act3FlashpointChoice = "thorne">>
+<<run setup.domain.meetNpc(State.variables, "aveline-thorne")>>
+<<run setup.domain.setNpcNote(State.variables, "aveline-thorne", "Sheltering Pip behind her own walls. She knew about the Hill all along.")>>
+<p class="passage-kicker">Pillar Choice &middot; Where Pip Goes</p>
+<h1>Stone Walls</h1>
+<<npcChip "aveline-thorne">>
+<<if $flags.gauntFateChoice === "public_confession">>
+  <p class="has-dropcap">The Council is broken, and Thorne has pulled back to her own manor on the river, with a dozen loyal men and the gates shut. She lets you in anyway.</p>
+<<else>>
+  <p class="has-dropcap">Thorne meets you at the postern of the Keep at dusk, with two of her own men and no torches.</p>
+<</if>>
+<p>She looks at Pip for a long moment. "I kept the ledger that had your name in it," she says. "I wrote it in. Did your sister tell you that?" Pip nods. Thorne nods back. "Then you know what I'm worth. Come inside."</p>
+<p>Half the Council will call it treason. The other half will call it buying insurance. Wren doesn't call it anything. She just watches the gate shut.</p>
+<div class="callout-box">Pillar Choice: Pip is under Thorne's protection. The Banner Council splits further.</div>
+<div class="choices">
+  [[Ride back to Gaunt's Keep|Hub_GauntsKeep]]
+</div>
+
+:: B2A3_Pip_Greenwood [nobr]
+<<set $inScene = true>>
+<<set $pillars.W7 = "greenwood">>
+<<set $flags.act3FlashpointChoice = "greenwood">>
+<<run setup.domain.adjustFaction(State.variables, "brethren", 1)>>
+<<run setup.domain.setNpcNote(State.variables, "old-moll-tanner", "Took Pip deep into the Greenwood. Nobody will find her. Nobody will find the hollow again, either.")>>
+<p class="passage-kicker">Pillar Choice &middot; Where Pip Goes</p>
+<h1>Deeper In</h1>
+<p class="has-dropcap">Moll lights her pipe at last and gets up off the stump. "Right then." She holds out her hand to Pip, and Pip takes it, and turns to Wren.</p>
+<p>The sisters don't say much. Wren pushes a strand of hair behind Pip's ear. Pip gives her the whittled horse to mind. Then Moll leads her off between the hawthorns, and two Brethren you didn't know were there fall in behind them, and in twenty paces the wood has closed over all four.</p>
+<p>When you go back the way you came, you can't find the hollow. You can't even find the path.</p>
+<div class="callout-box">Pillar Choice: Pip is deep in the Greenwood. The Hedge-Brethren's standing rises. Pip's Hideout is gone from your map.</div>
+<div class="choices">
+  [[Walk back to the Greenwood's edge|Hub_Greenwood]]
+</div>
+
+:: B2A3_Ring_Approach [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Bottleneck &middot; The Scorched Ring</p>
+<h1>Under the Tarpaulins</h1>
+<p class="has-dropcap">Out at the foot of the Hill, inside the ring of pitch-trenches, Gaunt's furnace-men have dragged something out of the long shed. It's under tarpaulins, and it's as big as a barn. Smoke leaks out from under the canvas. Every so often the whole shape heaves, like something breathing in its sleep.</p>
+<p>Nessa looks at it through the smoke. "That's the Dragon, then," she says. "The one they've been feeding children to."</p>
+<p>"No," you say. "That's the puppet. The thing in the Hill is something else."</p>
+<div class="callout-box is-fail">Point of no return. Once you go out to the Scorched Ring, there's no coming back to Wyrmsfoot before the Act ends. Unfinished side quests will be left behind.</div>
+<div class="choices">
+  [[Go out to the Ring|B2A3_Ring_Guard]]
+  [[Not yet|Hub_Wyrmsfoot]]
+</div>
+
+:: B2A3_Ring_Guard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Bottleneck &middot; The Scorched Ring</p>
+<h1>The Furnace-Men</h1>
+<p class="has-dropcap">The furnace-men see you coming across the ash and close ranks. Soot to the eyebrows, wet linen tied over their mouths, iron rakes still hot at the tines. Behind them a lists automaton clanks into place, set to guard the shed door.</p>
+<p>The air out here is thick and yellow, and it burns your throat. Fake dragon-smoke, pitch and straw and something oily underneath. It stings like the real thing.</p>
+<<if $fieldStatus[$location] === "ashen" && $giltGrain <= 0>>
+  <div class="callout-box is-fail">The Wyrm's Breath weighs on you. With no Gilt-grain, this fight starts weathered.</div>
+<</if>>
+<<battleEncounter "book2:scorched-ring-guard" "B2A3_Ring_Engine" "B2A3_Ring_Guard_Lost" 1 "scorch_smoke">>
+
+:: B2A3_Ring_Guard_Lost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Bottleneck &middot; The Scorched Ring</p>
+<h1>Coughing in the Ash</h1>
+<p class="has-dropcap">You go down on your knees in the trench, choking, eyes streaming. The furnace-men don't press it. They back off to the shed door and wait, rakes ready, the way men wait who've been told to hold a door and not to think about why.</p>
+<p>Wren drags you into the lee of a coal heap and pours water over your face. "There's no going back now," she says. "Not with that thing awake. Get up."</p>
+<div class="choices">
+  [[Get up and go again|B2A3_Ring_Guard]]
+</div>
+
+:: B2A3_Ring_Engine [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Boss &middot; The Smoke-Engine</p>
+<h1>The Dragon on the Hill</h1>
+<p class="has-dropcap">The last furnace-man drops his rake and runs. Behind him, the tarpaulins slide off.</p>
+<p>It's a dragon. Or it's what a smith a hundred years ago thought a dragon ought to be: a horned head of riveted brass on a neck of iron rings, a barrel body strapped with leather bellows as big as sails, a fire-grate glowing in the back of its jaw. It stands on iron claws on a timber undercarriage. Somewhere in its belly, gears engage.</p>
+<p>The bellows fill. The jaw opens. And the roar that comes out of it is the roar of every Tithe Day you've heard tell of, the roar that sent a hundred children up the Hill.</p>
+<div class="choices">
+  [[Stand and face it|B2A3_SmokeEngine]]
+</div>
+
+:: B2A3_SmokeEngine [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Boss &middot; The Smoke-Engine</p>
+<h1>Brass and Bellows</h1>
+<p class="has-dropcap">It comes at you in a cloud of its own smoke, clanking, roaring, belching yellow fire across the ash. Up close you can see the rivets weeping oil, and the patched leather on the bellows, and the brass worn bright on the jaw-hinge where a hundred years of hands have greased it.</p>
+<p>It's only a machine. That doesn't make it any less heavy when it swings.</p>
+<<battleEncounter "book2:smoke-engine-boss" "B2A3_SmokeEngine_Falls" "B2A3_SmokeEngine_Retry" 1 "scorch_smoke">>
+
+:: B2A3_SmokeEngine_Retry [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Boss &middot; The Smoke-Engine</p>
+<h1>Smoke and Iron</h1>
+<p class="has-dropcap">A claw catches you across the chest and throws you twenty feet into the pitch-trench. By the time you've coughed the ash out of your lungs, the engine has rolled back to the shed door on its timber wheels. It stands there wheezing, bellows rising and falling, waiting to be wound again.</p>
+<p>It doesn't know how to do anything else. It never has.</p>
+<div class="choices">
+  [[Go back at it|B2A3_SmokeEngine]]
+</div>
+
+:: B2A3_SmokeEngine_Falls [nobr]
+<<set $inScene = true>>
+<<set $flags.smokeEngineDefeated = true>>
+<p class="passage-kicker">Boss &middot; The Smoke-Engine</p>
+<h1>The Last Roar</h1>
+<p class="has-dropcap">The bellows split down a seam with a sound like a sail tearing. All the air goes out of the Smoke-Engine at once, in one long, wheezing groan that rolls out across the fields toward Wyrmsfoot. Then the brass head sags on its iron neck, and the fire in its jaw goes out.</p>
+<p>The Dragon on the Hill is a heap of leather and rivets in a ditch. You stand over it in the thinning smoke, getting your breath back.</p>
+<p>That's when you see the small figure on the Hill road above you, walking up through the smoke-ring, toward the summit, where the Grey Knight is waiting.</p>
+<div class="choices">
+  [[Look closer|B2A3_IntoTheHill]]
+</div>
+
+:: B2A3_IntoTheHill [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Bottleneck &middot; Into the Hill</p>
+<h1>By Her Own Choice</h1>
+<p class="has-dropcap">It's Pip. Nobody is with her. Nobody is leading her.</p>
+<<if $flags.act3FlashpointChoice === "shrine">>
+  <p>She must have slipped out of the Shrine at dawn, past the novices, past Annis, who would have let her go.</p>
+<<elseif $flags.act3FlashpointChoice === "thorne">>
+  <p>She must have slipped out over Thorne's walls in the night. Nobody would have thought to guard against her leaving.</p>
+<<else>>
+  <p>She must have walked out of the Greenwood alone, past every Brethren sentry, who would never have stopped a child going home.</p>
+<</if>>
+<p>She reaches the Grey Knight at the summit, and looks up at the visor, and says something you can't hear. The Knight kneels to her. Then the two of them walk together into the dark mouth of the Hill, her small hand in the grey gauntlet, and the Hill takes them in.</p>
+<p>Wren makes a sound you've never heard a person make.</p>
+<div class="choices">
+  [[Go to Wren|B2A3_Breach]]
+</div>
+
+:: B2A3_Breach [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.wrenTrustTier(State.variables) === "Sworn">>
+<p class="passage-kicker">Bottleneck &middot; Into the Hill</p>
+<h1>The Flank Breach</h1>
+<<if _sworn>>
+  <p class="has-dropcap">She doesn't run for the summit. She grabs your arm instead, hard. "She heard me," she says. "At the stile. Everything I said about paying. She heard me, and she went to do it for me." Her face is white. "We go in. Together. Like I swore."</p>
+<<else>>
+  <p class="has-dropcap">She's halfway up the slope before you catch her. "She's gone to wake them," Wren says, fighting your grip. "She thinks she can pay for all of them. She got it from me. I never said it out loud, and she got it from me anyway."</p>
+<</if>>
+<<if $flags.flankBreachKnown>>
+  <p>"Not the summit," you say. "The flank." You've been there. The crack in the old stone on the western slope, where the gilt-hare went to ground. Cold air breathing out, smelling of snuffed candles.</p>
+<<else>>
+  <p>The summit mouth has sealed behind them, smooth turf where it stood open. Wren stops dead. Then her head comes up. "There's a way. Has to be. The air's wrong on the west side, I always felt it." She runs, and you follow, and on the western flank she drops to her knees and tears at a lip of turf, and there's a crack in the old stone behind it, breathing cold.</p>
+<</if>>
+<p>Nessa looks at the dark, then at you. "Well," she says. "I've been in worse cellars." She goes in first.</p>
+<div class="choices">
+  [[Follow her into the Hill|B2A4_TitleCard]]
+</div>
+
+:: B2A4_TitleCard [nobr]
+<<set $act = 4>>
+<<set $inScene = true>>
+<p class="passage-kicker">The Wyrmtithe Marches</p>
+<h1>Act IV: <em>The Living Hoard</em></h1>
+<p class="has-dropcap">The crack closes to a squeeze, then opens into a passage of old cut stone that slopes down and down into the Hill. Far below, so faint you might be imagining it, something golden is glowing. And somewhere beneath that, a harp is playing four notes, very slowly, over and over.</p>
+<<backupNudge>>
+<div class="choices">
+  [[Go down|B2A4_Descent]]
+</div>

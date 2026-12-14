@@ -34,12 +34,12 @@
 <<set $inScene = true>>
 <<set $flags.backPathsComplete = true>>
 <<run setup.domain.adjustNpcTrust(State.variables, "wren-ashby", 1)>>
-<<run setup.domain.setNpcNote(State.variables, "wren-ashby", "Trusting. Showed you the hollow where Pip is hiding. Left him in your keeping.")>>
+<<run setup.domain.setNpcNote(State.variables, "wren-ashby", "Trusting. Showed you the hollow where Pip is hiding. Left her in your keeping.")>>
 <p class="passage-kicker">Core Lead &middot; The Back Paths</p>
 <h1>The Hollow</h1>
-<p class="has-dropcap">Past the ford the streambed climbs, and climbs, and then drops into a hollow so deep the rain hardly reaches it. There's a charcoal-burner's hut, a thread of smoke, and a boy of twelve sitting in the doorway with a book. He looks up, sees Wren, and grins with his whole face.</p>
-<p>"Pip," says Wren. "This is the Knight." Then she turns to you, and her voice goes rough. "There's no aunt in the south. There never was. It's just him and me and Old Moll's lot bringing bread." She swallows. "If anything happens to me, he's yours to keep safe. Not to take up the Hill. To keep."</p>
-<p>Pip squints at you. "Are you going to take me up the Hill?" You tell him no. He considers this, then nods and goes back to his book.</p>
+<p class="has-dropcap">Past the ford the streambed climbs, and climbs, and then drops into a hollow so deep the rain hardly reaches it. There's a charcoal-burner's hut, a thread of smoke, and a girl of twelve sitting in the doorway with a book. She looks up, sees Wren, and grins with her whole face.</p>
+<p>"Pip," says Wren. "This is the Knight." Then she turns to you, and her voice goes rough. "There's no aunt in the south. There never was. It's just her and me and Old Moll's lot bringing bread." She swallows. "If anything happens to me, she's yours to keep safe. Not to take up the Hill. To keep."</p>
+<p>Pip squints at you. "Are you going to take me up the Hill?" You tell her no. She considers this, then nods and goes back to her book.</p>
 <div class="callout-box is-success">Wren trusts you now. Pip's Hideout is on the map.</div>
 <div class="choices">
   [[Sit a while in the hollow|Hub_PipsHideout]]

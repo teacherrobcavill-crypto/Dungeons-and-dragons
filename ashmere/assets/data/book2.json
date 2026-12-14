@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "bookId": "book2",
   "title": "The Wyrmtithe Marches",
-  "levelCap": 12,
+  "levelCap": 14,
   "weatherDisplayNames": {},
   "familyDisplayNames": {
     "humanoid": "Human",
@@ -52,12 +52,22 @@
     "gaunts-keep": {
       "id": "gaunts-keep",
       "name": "Gaunt's Keep Courtyard",
-      "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+      "backdrop": "assets/art/wyrmtithe/districts/gaunts-keep.webp"
     },
     "scorched-ring": {
       "id": "scorched-ring",
       "name": "The Scorched Ring",
-      "backdrop": "assets/art/wyrmtithe/districts/wyrmsfoot.webp"
+      "backdrop": "assets/art/wyrmtithe/districts/scorched-ring.webp"
+    },
+    "inside-the-hill": {
+      "id": "inside-the-hill",
+      "name": "Inside the Hill",
+      "backdrop": "assets/art/wyrmtithe/districts/inside-the-hill.webp"
+    },
+    "living-hoard": {
+      "id": "living-hoard",
+      "name": "The Living Hoard",
+      "backdrop": "assets/art/wyrmtithe/districts/living-hoard.webp"
     }
   },
   "units": {
@@ -564,6 +574,39 @@
       ],
       "sprite": "assets/art/wyrmtithe/units/smoke-engine.webp",
       "scale": 1.6
+    },
+    "book2:harvest-root": {
+      "id": "book2:harvest-root",
+      "name": "Harvest-Root",
+      "family": "harvest_born",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 6
+      },
+      "abilities": [
+        "gleaning_hook",
+        "chaff_scatter",
+        "scythe_tithe"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/harvest-root.webp"
+    },
+    "book2:collection-line": {
+      "id": "book2:collection-line",
+      "name": "Collection-Line",
+      "family": "hollowed_year",
+      "baseStats": {
+        "hp": 9,
+        "power": 8,
+        "speed": 6
+      },
+      "isObjectiveTarget": true,
+      "abilities": [
+        "year_siphon",
+        "stolen_hour",
+        "dust_of_years"
+      ],
+      "sprite": "assets/art/wyrmtithe/units/collection-line.webp"
     }
   },
   "encounters": {
@@ -847,6 +890,109 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "book2:hill-hollowed-skirmish": {
+      "id": "book2:hill-hollowed-skirmish",
+      "title": "The Drained Gallery",
+      "arenaId": "inside-the-hill",
+      "aiProfile": "tactical",
+      "xpReward": 780,
+      "enemies": [
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 12,
+          "rank": 2.15
+        },
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 12,
+          "rank": 2.15
+        },
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 13,
+          "rank": 2.15
+        }
+      ]
+    },
+    "book2:hill-roots-skirmish": {
+      "id": "book2:hill-roots-skirmish",
+      "title": "The Hoard-Roots",
+      "arenaId": "inside-the-hill",
+      "aiProfile": "tactical",
+      "xpReward": 860,
+      "enemies": [
+        {
+          "unitId": "book2:harvest-root",
+          "level": 13,
+          "rank": 2.25
+        },
+        {
+          "unitId": "book2:harvest-root",
+          "level": 13,
+          "rank": 2.25
+        },
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 13,
+          "rank": 2.25
+        }
+      ]
+    },
+    "book2:living-hoard-finale": {
+      "id": "book2:living-hoard-finale",
+      "title": "Act IV Finale: The Living Hoard",
+      "arenaId": "living-hoard",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.25,
+      "objectiveCount": 3,
+      "objectiveLabel": "Lines broken",
+      "xpReward": 1200,
+      "enemies": [
+        {
+          "unitId": "book2:collection-line",
+          "level": 13,
+          "rank": 2.2,
+          "isObjectiveTarget": true,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book2:grey-knight",
+          "level": 14,
+          "rank": 2.35,
+          "invulnerable": true,
+          "aiProfile": "scripted",
+          "script": [
+            {
+              "when": {
+                "turnMod": 2,
+                "remainder": 0
+              },
+              "action": {
+                "type": "SWAP",
+                "targetIndex": 0
+              }
+            },
+            {
+              "when": {
+                "turnMod": 2,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "strike"
+              }
+            }
+          ]
+        },
+        {
+          "unitId": "book2:hollowed-year-wisp",
+          "level": 13,
+          "rank": 2.25,
+          "aiProfile": "tactical"
         }
       ]
     }

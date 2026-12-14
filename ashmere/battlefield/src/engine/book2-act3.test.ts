@@ -22,7 +22,7 @@ describe("Book 2 Act III — Lv 11–12, Hollowed Year, Scorch-Smoke, the Smoke-
   const pack = loadBook2Pack();
 
   it("raises the cap to Lv 12 with Mastery Rank V (1.5) at Lv 11 and VI (1.6) at Lv 12", () => {
-    expect(pack.getLevelCap()).toBe(12);
+    expect(pack.getLevelCap()).toBe(14);
     expect(getMasteryRankTier(11)).toBe(5);
     expect(getMasteryRankTier(12)).toBe(6);
     expect(getMasteryRankMultiplier(11)).toBeCloseTo(1.5);

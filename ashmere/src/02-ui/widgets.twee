@@ -34,6 +34,7 @@
   <<set _nid = _args[0]>>
   <<set _npc = setup.NPCS[_nid]>>
   <<if _npc>>
+    <<set _npc = Object.assign({}, _npc, { portrait: setup.domain.npcPortrait(State.variables, _nid) })>>
     <div class="art-portrait-chip art-hide-on-error" @data-lightbox-src="_npc.portrait" @data-lightbox-caption="_npc.name">
       <img class="art-img" @src="_npc.portrait" @alt="_npc.name" />
       <div class="art-chip-meta">

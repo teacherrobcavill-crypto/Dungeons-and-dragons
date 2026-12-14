@@ -91,6 +91,25 @@ export const AB_HUD_CSS = /* css */ `
   pointer-events: none;
 }
 
+.ab-objective-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(54, 42, 20, 0.92);
+  border: 1px solid rgba(212, 168, 72, 0.65);
+  color: #f3d88b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-objective-pill.ab-hidden {
+  display: none;
+}
+
 .ab-weather-turns {
   font-size: 11px;
   color: #9ec4d4;

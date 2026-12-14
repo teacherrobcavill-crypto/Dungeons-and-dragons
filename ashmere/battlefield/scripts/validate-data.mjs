@@ -521,6 +521,15 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
         errors.push(`${prefix}: isBoss must be a boolean`);
       }
       if (
+        encounter.objectiveCount !== undefined &&
+        (!isPositiveInt(encounter.objectiveCount) || encounter.objectiveCount > 10)
+      ) {
+        errors.push(`${prefix}: objectiveCount must be an integer between 1 and 10`);
+      }
+      if (encounter.objectiveLabel !== undefined && !isNonEmptyString(encounter.objectiveLabel)) {
+        errors.push(`${prefix}: objectiveLabel must be a non-empty string`);
+      }
+      if (
         encounter.bossDamageReduction !== undefined &&
         (typeof encounter.bossDamageReduction !== "number" ||
           !Number.isFinite(encounter.bossDamageReduction) ||
@@ -546,6 +555,12 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
           }
           if (!isPositiveNumber(enemy.rank)) {
             errors.push(`${ePrefix}: rank must be a positive number`);
+          }
+          if (enemy.invulnerable !== undefined && typeof enemy.invulnerable !== "boolean") {
+            errors.push(`${ePrefix}: invulnerable must be a boolean`);
+          }
+          if (enemy.isObjectiveTarget !== undefined && typeof enemy.isObjectiveTarget !== "boolean") {
+            errors.push(`${ePrefix}: isObjectiveTarget must be a boolean`);
           }
           if (enemy.aiProfile !== undefined && !AI_PROFILES.has(enemy.aiProfile)) {
             errors.push(`${ePrefix}: invalid aiProfile "${enemy.aiProfile}"`);

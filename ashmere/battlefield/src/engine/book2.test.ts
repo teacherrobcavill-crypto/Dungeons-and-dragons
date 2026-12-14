@@ -25,7 +25,7 @@ describe("Book 2 Act I — book pack, Mastery Rank, and new passives/kits", () =
   const pack = loadBook2Pack();
 
   it("loads book2.json (Lv 10 cap since Act II), and 'Begin at Book II' starts the Surveyor and only the wyrmling at Lv 7", () => {
-    expect(pack.getLevelCap()).toBe(12);
+    expect(pack.getLevelCap()).toBe(14);
 
     const campaign = createBook2FreshStartCampaign(pack);
     expect(campaign.bookId).toBe("book2");

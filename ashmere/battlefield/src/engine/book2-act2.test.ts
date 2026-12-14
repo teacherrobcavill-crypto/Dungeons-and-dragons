@@ -23,7 +23,7 @@ describe("Book 2 Act II — Lv 9–10 slice, Summer Thunder, Bearing duel, Ashen
   const pack = loadBook2Pack();
 
   it("raised the cap past Lv 10 with Mastery Rank III (1.3) at Lv 9 and IV (1.4) at Lv 10", () => {
-    expect(pack.getLevelCap()).toBe(12);
+    expect(pack.getLevelCap()).toBe(14);
     expect(getMasteryRankTier(9)).toBe(3);
     expect(getMasteryRankTier(10)).toBe(4);
     expect(getMasteryRankMultiplier(9)).toBeCloseTo(1.3);

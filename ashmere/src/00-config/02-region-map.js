@@ -20,7 +20,11 @@
     if (v && v.book === "book2" && domain.DISTRICT_ORDER_BOOK2) {
       return domain.DISTRICT_ORDER_BOOK2.filter(function (id) {
         var d = domain.DISTRICTS[id];
-        return !(d && d.hiddenUntilFlag) || Boolean(v.flags && v.flags[d.hiddenUntilFlag]);
+        if (!d) return true;
+        var fl = v.flags || {};
+        if (d.hiddenUntilFlag && !fl[d.hiddenUntilFlag]) return false;
+        if (d.hiddenWhenFlag && fl[d.hiddenWhenFlag.key] === d.hiddenWhenFlag.value) return false;
+        return true;
       });
     }
     var ids = domain.DISTRICT_ORDER.slice();

@@ -118,7 +118,7 @@
         <<for _npcId, _npcState range $npcs>>
           <<if _npcState.met>>
             <<set _metCount = _metCount + 1>>
-            <<set _npcMeta = setup.NPCS[_npcId]>>
+            <<set _npcMeta = Object.assign({}, setup.NPCS[_npcId], { portrait: setup.domain.npcPortrait(State.variables, _npcId) })>>
             <div class="sheet-npc-card">
               <img class="sheet-npc-avatar art-img" @src="_npcMeta.portrait" @alt="_npcMeta.name" @data-lightbox-src="_npcMeta.portrait" @data-lightbox-caption="_npcMeta.name" />
               <div class="sheet-npc-info">

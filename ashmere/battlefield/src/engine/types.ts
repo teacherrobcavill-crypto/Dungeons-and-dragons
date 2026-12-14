@@ -83,6 +83,10 @@ export interface CombatantState {
   statuses: ActiveStatus[];
   isBoss: boolean;
   bossDamageReduction: number;
+  /** Cannot take direct or DoT damage (0 dmg); still staggerable/stunnable. */
+  invulnerable: boolean;
+  /** Objective target (e.g. Collection-Line); breaking `objectiveCount` wins immediately. */
+  isObjectiveTarget: boolean;
   aiProfile?: AiProfile;
   script?: ScriptRule[];
   phases?: BossPhaseDef[];
@@ -133,6 +137,10 @@ export interface BattleState {
   bearingDuel: boolean;
   /** Ashen-district exposure: the player squad started at -10% HP (no Gilt-grain carried). */
   weathered: boolean;
+  /** Objective-based win condition (0 = standard KO victory). */
+  objectiveCount: number;
+  objectivesBroken: number;
+  objectiveLabel: string;
   seed: number;
   rng: SeededRng;
   round: number;
@@ -168,6 +176,8 @@ export interface CreateBattleOptions {
   startWeather?: string;
   /** Ashen-district exposure: player units start at -10% of their max HP (never below 1). */
   weathered?: boolean;
+  /** Optional pre-broken objective count at battle start (e.g. 1 when Wren is Sworn). */
+  startObjectivesBroken?: number;
 }
 
 export interface LegalActionsInfo {
@@ -195,7 +205,8 @@ export type PassiveName =
   | "brass_automaton_wound_spring"
   | "harvest_born_reseeding"
   | "marked_prey"
-  | "dragons_sign";
+  | "dragons_sign"
+  | "invulnerable";
 
 export type TurnEvent =
   | {
@@ -371,6 +382,14 @@ export type TurnEvent =
       unitId: string;
       unitName: string;
       reason: "damage" | "undead_expired";
+    }
+  | {
+      type: "OBJECTIVE_PROGRESS";
+      broken: number;
+      total: number;
+      unitId: string;
+      unitName: string;
+      label: string;
     }
   | {
       type: "FORCED_SWAP_REQUIRED";

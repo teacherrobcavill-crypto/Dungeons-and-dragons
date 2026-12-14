@@ -103,6 +103,8 @@ export function createBattle(
       statuses: [],
       isBoss: false,
       bossDamageReduction: 0,
+      invulnerable: false,
+      isObjectiveTarget: false,
       phases: undefined,
       triggeredPhaseIds: [],
       pendingTelegraph: null,
@@ -196,6 +198,8 @@ export function createBattle(
       statuses: [],
       isBoss: isBossEncounter,
       bossDamageReduction: bossDR,
+      invulnerable: Boolean(enemySpec.invulnerable ?? def.invulnerable),
+      isObjectiveTarget: Boolean(enemySpec.isObjectiveTarget ?? def.isObjectiveTarget),
       aiProfile: enemySpec.aiProfile,
       script: enemySpec.script,
       phases: enemySpec.phases,
@@ -228,6 +232,15 @@ export function createBattle(
         }
       : null;
 
+  const objectiveCount =
+    typeof encounter.objectiveCount === "number" && encounter.objectiveCount > 0
+      ? Math.floor(encounter.objectiveCount)
+      : 0;
+  const startObjectivesBroken =
+    objectiveCount > 0 && typeof options.startObjectivesBroken === "number" && Number.isFinite(options.startObjectivesBroken)
+      ? Math.max(0, Math.min(objectiveCount - 1, Math.floor(options.startObjectivesBroken)))
+      : 0;
+
   return {
     encounterId: encounter.id,
     encounterTitle: encounter.title,
@@ -238,6 +251,9 @@ export function createBattle(
     bossDamageReduction: bossDR,
     bearingDuel: Boolean(encounter.bearingDuel),
     weathered,
+    objectiveCount,
+    objectivesBroken: startObjectivesBroken,
+    objectiveLabel: encounter.objectiveLabel ?? "Lines broken",
     seed,
     rng,
     round: 1,
@@ -1235,6 +1251,19 @@ interface DealDamageParams {
 
 function dealFinalDamage(state: BattleState, params: DealDamageParams): number {
   const { target, pack, events } = params;
+
+  if (target.invulnerable) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: target.side,
+      unitId: target.unitId,
+      unitName: target.name,
+      passive: "invulnerable",
+      detail: "Unmoved — cannot be harmed"
+    });
+    return 0;
+  }
+
   const mitigated = evaluateMitigatedDamage({
     state,
     defender: target,
@@ -1340,7 +1369,14 @@ function checkBorrowedTime(
   pack: ContentPack,
   events: TurnEvent[]
 ): void {
-  if (unit.family !== "hollowed_year" || unit.usedBorrowedTime || !isUnitAlive(unit)) return;
+  if (
+    unit.family !== "hollowed_year" ||
+    unit.isObjectiveTarget ||
+    unit.usedBorrowedTime ||
+    !isUnitAlive(unit)
+  ) {
+    return;
+  }
   if (unit.hp >= unit.maxHp * 0.5) return;
   unit.usedBorrowedTime = true;
   events.push({
@@ -1499,6 +1535,47 @@ function handleLethalDamage(
     return;
   }
 
+  // Objective target (e.g. Book 2 Act IV Collection-Line): breaking it advances the
+  // objective counter; if more remain, the next tether snaps into place and a guardian steps forward.
+  if (unit.side === "enemy" && unit.isObjectiveTarget && state.objectiveCount > 0) {
+    state.objectivesBroken = Math.min(state.objectiveCount, state.objectivesBroken + 1);
+    events.push({
+      type: "OBJECTIVE_PROGRESS",
+      broken: state.objectivesBroken,
+      total: state.objectiveCount,
+      unitId: unit.unitId,
+      unitName: unit.name,
+      label: state.objectiveLabel
+    });
+    if (state.objectivesBroken < state.objectiveCount) {
+      unit.hp = unit.maxHp;
+      unit.statuses = [];
+      unit.cooldowns = [0, 0, 0];
+      unit.pendingTelegraph = null;
+      const guardianIdx = state.enemy.units.findIndex(
+        (u, idx) => idx !== unit.teamIndex && isUnitAlive(u) && u.invulnerable
+      );
+      const reserveIdx =
+        guardianIdx !== -1
+          ? guardianIdx
+          : state.enemy.units.findIndex((u, idx) => idx !== unit.teamIndex && isUnitAlive(u));
+      if (reserveIdx !== -1 && state.enemy.activeIndex === unit.teamIndex) {
+        const nextUnit = state.enemy.units[reserveIdx]!;
+        state.enemy.activeIndex = reserveIdx;
+        events.push({
+          type: "UNIT_SWAPPED",
+          side: "enemy",
+          fromIndex: unit.teamIndex,
+          toIndex: reserveIdx,
+          unitId: nextUnit.unitId,
+          unitName: nextUnit.name,
+          forced: true
+        });
+      }
+      return;
+    }
+  }
+
   // Otherwise unit is KO'd
   unit.pendingTelegraph = null;
   unit.statuses = [];
@@ -1568,7 +1645,8 @@ function tryApplyStatus(
   events: TurnEvent[]
 ): boolean {
   if (statusId === "stunned") {
-    if (target.isBoss) {
+    // Invulnerable bosses (e.g. Book 2 Act IV Grey Knight) can be staggered even though they take 0 dmg.
+    if (target.isBoss && !target.invulnerable) {
       events.push({
         type: "STATUS_IMMUNE",
         side: target.side,
@@ -1970,11 +2048,12 @@ function resolveEndOfRoundCleanup(
 
 function checkBattleEnd(state: BattleState, pack: ContentPack, events: TurnEvent[]): boolean {
   const playerAlive = state.player.units.some(isUnitAlive);
-  const enemyAlive = state.enemy.units.some(isUnitAlive);
+  const objectiveWon = state.objectiveCount > 0 && state.objectivesBroken >= state.objectiveCount;
+  const enemyAlive = !objectiveWon && state.enemy.units.some(isUnitAlive);
 
   if (playerAlive && enemyAlive) return false;
 
-  const winner: Side = enemyAlive ? "enemy" : "player";
+  const winner: Side = !playerAlive ? "enemy" : "player";
   state.phase = "FINISHED";
   state.winner = winner;
 
