@@ -1,5 +1,6 @@
 /**
- * Stone Diorama Arena Slab & Painted District Backdrop.
+ * Stone Diorama Arena Slab, Painted District Backdrop (with Crossfade),
+ * and Optional Parallax Foreground Silhouette Layer.
  */
 
 import * as THREE from "three";
@@ -58,12 +59,19 @@ export class ArenaDiorama {
   private readonly slabMesh: THREE.Mesh;
   private readonly rimMesh: THREE.Mesh;
   private readonly backdropMesh: THREE.Mesh;
+  private readonly backdropFadeMesh: THREE.Mesh;
+  private readonly foregroundMesh: THREE.Mesh;
   private readonly stoneTexture: THREE.CanvasTexture | null;
   private backdropTexture: THREE.Texture | null = null;
+  private pendingBackdropTexture: THREE.Texture | null = null;
+  private foregroundTexture: THREE.Texture | null = null;
+  private fadeProgress = 1;
+  private readonly fadeDuration = 0.45;
   private readonly textureLoader = new THREE.TextureLoader();
+  private loadToken = 0;
   private disposed = false;
 
-  constructor(backdropUrl?: string) {
+  constructor(backdropUrl?: string, foregroundUrl?: string) {
     this.group = new THREE.Group();
     this.stoneTexture = createStoneFloorTexture();
 
@@ -103,13 +111,80 @@ export class ArenaDiorama {
     this.backdropMesh.position.set(0, 4.4, -7.2);
     this.group.add(this.backdropMesh);
 
+    // Crossfade overlay plane for smooth Boss Phase 2 / Weather backdrop shifts
+    const fadeGeo = new THREE.PlaneGeometry(24, 12.5);
+    const fadeMat = new THREE.MeshBasicMaterial({
+      color: 0xc8ced6,
+      fog: true,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false
+    });
+    this.backdropFadeMesh = new THREE.Mesh(fadeGeo, fadeMat);
+    this.backdropFadeMesh.position.set(0, 4.4, -7.15);
+    this.backdropFadeMesh.visible = false;
+    this.group.add(this.backdropFadeMesh);
+
+    // Optional parallax foreground framing silhouette layer (Book 3+)
+    const fgGeo = new THREE.PlaneGeometry(16, 8.4);
+    const fgMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false
+    });
+    this.foregroundMesh = new THREE.Mesh(fgGeo, fgMat);
+    this.foregroundMesh.position.set(0, 3.0, 4.6);
+    this.foregroundMesh.visible = false;
+    this.group.add(this.foregroundMesh);
+
     if (backdropUrl) {
       this.setBackdrop(backdropUrl);
+    }
+    if (foregroundUrl) {
+      this.setForegroundLayer(foregroundUrl);
     }
   }
 
   public setBackdrop(url: string): void {
-    if (this.disposed) return;
+    if (this.disposed || !url) return;
+    const token = ++this.loadToken;
+    this.textureLoader.load(
+      url,
+      (tex) => {
+        if (this.disposed || token !== this.loadToken) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        if (!this.backdropTexture) {
+          this.backdropTexture = tex;
+          const mat = this.backdropMesh.material as THREE.MeshBasicMaterial;
+          mat.map = tex;
+          mat.color.set(0xc8ced6);
+          mat.needsUpdate = true;
+          return;
+        }
+        if (this.pendingBackdropTexture) {
+          this.pendingBackdropTexture.dispose();
+        }
+        this.pendingBackdropTexture = tex;
+        const fadeMat = this.backdropFadeMesh.material as THREE.MeshBasicMaterial;
+        fadeMat.map = tex;
+        fadeMat.opacity = 0;
+        fadeMat.needsUpdate = true;
+        this.backdropFadeMesh.visible = true;
+        this.fadeProgress = 0;
+      },
+      undefined,
+      () => {
+        // Keep existing backdrop cleanly on missing/unloaded phase variant
+      }
+    );
+  }
+
+  public setForegroundLayer(url: string): void {
+    if (this.disposed || !url) return;
     this.textureLoader.load(
       url,
       (tex) => {
@@ -117,21 +192,52 @@ export class ArenaDiorama {
           tex.dispose();
           return;
         }
-        if (this.backdropTexture) {
-          this.backdropTexture.dispose();
+        if (this.foregroundTexture) {
+          this.foregroundTexture.dispose();
         }
         tex.colorSpace = THREE.SRGBColorSpace;
-        this.backdropTexture = tex;
-        const mat = this.backdropMesh.material as THREE.MeshBasicMaterial;
+        this.foregroundTexture = tex;
+        const mat = this.foregroundMesh.material as THREE.MeshBasicMaterial;
         mat.map = tex;
-        mat.color.set(0xc8ced6); // Slight dimming so foreground standees pop
         mat.needsUpdate = true;
+        this.foregroundMesh.visible = true;
       },
       undefined,
       () => {
-        // Fallback dark slate color already set
+        this.foregroundMesh.visible = false;
       }
     );
+  }
+
+  /**
+   * Shifts distant backdrop and near foreground planes in opposite parallax proportions.
+   * Caller passes 0 when cameraMode === "static".
+   */
+  public setParallaxOffset(offsetX: number): void {
+    this.backdropMesh.position.x = -offsetX * 0.45;
+    this.backdropFadeMesh.position.x = -offsetX * 0.45;
+    this.foregroundMesh.position.x = offsetX * 0.85;
+  }
+
+  public update(dt: number): void {
+    if (this.disposed || !this.pendingBackdropTexture) return;
+    this.fadeProgress = Math.min(1, this.fadeProgress + dt / this.fadeDuration);
+    const fadeMat = this.backdropFadeMesh.material as THREE.MeshBasicMaterial;
+    fadeMat.opacity = this.fadeProgress;
+    if (this.fadeProgress >= 1) {
+      if (this.backdropTexture) {
+        this.backdropTexture.dispose();
+      }
+      this.backdropTexture = this.pendingBackdropTexture;
+      this.pendingBackdropTexture = null;
+      const baseMat = this.backdropMesh.material as THREE.MeshBasicMaterial;
+      baseMat.map = this.backdropTexture;
+      baseMat.color.set(0xc8ced6);
+      baseMat.needsUpdate = true;
+      fadeMat.map = null;
+      fadeMat.opacity = 0;
+      this.backdropFadeMesh.visible = false;
+    }
   }
 
   public dispose(): void {
@@ -140,11 +246,17 @@ export class ArenaDiorama {
 
     this.stoneTexture?.dispose();
     this.backdropTexture?.dispose();
+    this.pendingBackdropTexture?.dispose();
+    this.foregroundTexture?.dispose();
     this.slabMesh.geometry.dispose();
     (this.slabMesh.material as THREE.Material).dispose();
     this.rimMesh.geometry.dispose();
     (this.rimMesh.material as THREE.Material).dispose();
     this.backdropMesh.geometry.dispose();
     (this.backdropMesh.material as THREE.Material).dispose();
+    this.backdropFadeMesh.geometry.dispose();
+    (this.backdropFadeMesh.material as THREE.Material).dispose();
+    this.foregroundMesh.geometry.dispose();
+    (this.foregroundMesh.material as THREE.Material).dispose();
   }
 }

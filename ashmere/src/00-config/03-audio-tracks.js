@@ -57,7 +57,24 @@
     "bed-inside-the-hill": { url: "assets/audio/wyrmtithe/web/beds/bed-inside-the-hill.m4a", loop: true },
     "cue-living-hoard-finale": { url: "assets/audio/wyrmtithe/web/cues/cue-living-hoard-finale.m4a", loop: true },
     "setpiece-sleepers-lullaby": { url: "assets/audio/wyrmtithe/web/setpieces/setpiece-sleepers-lullaby.m4a", loop: false },
-    "stinger-tallyman-stamp": { url: "assets/audio/wyrmtithe/web/stingers/stinger-tallyman-stamp.m4a", loop: false }
+    "stinger-tallyman-stamp": { url: "assets/audio/wyrmtithe/web/stingers/stinger-tallyman-stamp.m4a", loop: false },
+    "bed-solstice-concourse": { url: "assets/audio/thornwinter/web/beds/bed-solstice-concourse.m4a", loop: true },
+    "bed-bell-vault": { url: "assets/audio/thornwinter/web/beds/bed-bell-vault.m4a", loop: true },
+    "bed-blank-gallery": { url: "assets/audio/thornwinter/web/beds/bed-blank-gallery.m4a", loop: true },
+    "bed-crystal-palace": { url: "assets/audio/thornwinter/web/beds/bed-crystal-palace.m4a", loop: true },
+    "cue-trial-of-hospitality": { url: "assets/audio/thornwinter/web/cues/cue-trial-of-hospitality.m4a", loop: true },
+    "bed-solstice-dais": { url: "assets/audio/thornwinter/web/beds/bed-solstice-dais.m4a", loop: true },
+    "bed-alderwick": { url: "assets/audio/thornwinter/web/beds/bed-alderwick.m4a", loop: true },
+    "stinger-wren-stepout": { url: "assets/audio/thornwinter/web/stingers/stinger-wren-stepout.m4a", loop: false },
+    "cue-grand-carillon": { url: "assets/audio/thornwinter/web/cues/cue-grand-carillon.m4a", loop: true },
+    "bed-season-gates": { url: "assets/audio/thornwinter/web/beds/bed-season-gates.m4a", loop: true },
+    "cue-unnamed-sovereign": { url: "assets/audio/thornwinter/web/cues/cue-unnamed-sovereign.m4a", loop: true },
+    "bed-thaw-border-camp": { url: "assets/audio/thornwinter/web/beds/bed-thaw-border-camp.m4a", loop: true },
+    "stinger-foreclosure-writ": { url: "assets/audio/thornwinter/web/stingers/stinger-foreclosure-writ.m4a", loop: false },
+    "bed-rime-hush": { url: "assets/audio/thornwinter/web/beds/bed-rime-hush.m4a", loop: true },
+    "stinger-spoken-name": { url: "assets/audio/thornwinter/web/stingers/stinger-spoken-name.m4a", loop: false },
+    "cue-amber-weir-sentinel": { url: "assets/audio/thornwinter/web/cues/cue-amber-weir-sentinel.m4a", loop: true },
+    "stinger-glass-freeze": { url: "assets/audio/thornwinter/web/stingers/stinger-glass-freeze.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {

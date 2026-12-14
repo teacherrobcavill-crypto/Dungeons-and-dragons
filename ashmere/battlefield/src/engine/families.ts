@@ -33,7 +33,11 @@ export const FAMILY_MATRIX: Readonly<Record<FamilyId, FamilyMatchup>> = {
   harvest_born: { strongAgainst: "mechanical", weakAgainst: "critter" },
   // Book 2 Act III: stolen years, slotted beside Undead and Magic. Time unravels
   // spellwork; the long-lived Dragonkin outlast it.
-  hollowed_year: { strongAgainst: "magic", weakAgainst: "dragonkin" }
+  hollowed_year: { strongAgainst: "magic", weakAgainst: "dragonkin" },
+  // Book 3: The Thornwinter Court families
+  court_clockwork: { strongAgainst: "beast", weakAgainst: "elemental" },
+  glass_frozen: { strongAgainst: "mechanical", weakAgainst: "dragonkin" },
+  unnamed_echo: { strongAgainst: "humanoid", weakAgainst: "magic" }
 };
 
 export function getEffectiveness(
@@ -69,7 +73,10 @@ export const FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
   dragonkin: "#d95b7a",
   brass_automaton: "#b8860b",
   harvest_born: "#cbb26a",
-  hollowed_year: "#9aa3b5"
+  hollowed_year: "#9aa3b5",
+  court_clockwork: "#c8b27c",
+  glass_frozen: "#8fd4ec",
+  unnamed_echo: "#b8c4d4"
 };
 
 const PASSIVE_LABELS: Readonly<Record<string, string>> = {
@@ -85,7 +92,10 @@ const PASSIVE_LABELS: Readonly<Record<string, string>> = {
   mechanical_failsafe: "Fail-Safe!",
   brass_automaton_wound_spring: "Wound-Spring",
   harvest_born_reseeding: "Reseeding",
-  hollowed_year_borrowed_time: "Borrowed Time"
+  hollowed_year_borrowed_time: "Borrowed Time",
+  court_clockwork_chime_wound: "Chime-Wound",
+  glass_frozen_brittle_shell: "Brittle-Shell",
+  unnamed_echo_borrowed_name: "Borrowed Name"
 };
 
 export function formatPassiveLabel(passive: string): string {

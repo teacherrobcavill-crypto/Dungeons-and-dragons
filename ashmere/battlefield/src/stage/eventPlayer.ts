@@ -22,6 +22,8 @@ export interface StageAnimationDriver {
   ko(side: Side): void;
   setStatusVisual(side: Side, statusId: string, active: boolean): void;
   setWeather(weatherId: string | null): void;
+  setArenaBackdrop?(keyOrUrl: string): void;
+  setUnitSprite?(side: Side, url: string): void;
   swapUnit(side: Side, unit: StageUnitSpec): Promise<void>;
   focusSide(side: Side | null): void;
   shake(intensity: number): void;
@@ -236,6 +238,12 @@ export class TurnEventPlayer {
 
       case "PHASE_CHANGED": {
         this.driver.shake(0.28);
+        if (ev.phaseBackdrop) {
+          this.driver.setArenaBackdrop?.(ev.phaseBackdrop);
+        }
+        if (ev.phaseSprite) {
+          this.driver.setUnitSprite?.(ev.side, ev.phaseSprite);
+        }
         this.driver.emitCallout({
           side: "center",
           text: ev.banner,

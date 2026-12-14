@@ -18,7 +18,10 @@ export const CANONICAL_FAMILY_IDS = [
   "dragonkin",
   "brass_automaton",
   "harvest_born",
-  "hollowed_year"
+  "hollowed_year",
+  "court_clockwork",
+  "glass_frozen",
+  "unnamed_echo"
 ] as const;
 
 export type FamilyId = (typeof CANONICAL_FAMILY_IDS)[number];
@@ -36,7 +39,10 @@ export const CANONICAL_FAMILY_NAMES: Readonly<Record<FamilyId, string>> = {
   dragonkin: "Dragonkin",
   brass_automaton: "Brass Automaton",
   harvest_born: "Harvest-Born",
-  hollowed_year: "Hollowed Year"
+  hollowed_year: "Hollowed Year",
+  court_clockwork: "Court-Clockwork",
+  glass_frozen: "Glass-Frozen",
+  unnamed_echo: "Unnamed Echo"
 };
 
 export type AbilityStyle = "melee" | "spell" | "buff";
@@ -157,6 +163,12 @@ export interface ArenaDef {
   id: string;
   name: string;
   backdrop: string;
+  /** Optional translucent foreground parallax framing layer (e.g. frosted arches/braziers). */
+  foregroundLayer?: string;
+  /** Optional backdrop overrides keyed by boss phaseId (e.g. "cracked_glaze"). */
+  phaseBackdrops?: Record<string, string>;
+  /** Optional backdrop overrides keyed by weatherId (e.g. "glass_sleet"). */
+  weatherBackdrops?: Record<string, string>;
 }
 
 export interface AbilityPoolEntry {
@@ -215,6 +227,10 @@ export interface BossPhaseDef {
   banner: string;
   purgeDebuffs?: boolean;
   ensureWeather?: string;
+  /** Optional arena phase backdrop key or image URL to crossfade into on phase change. */
+  backdrop?: string;
+  /** Optional boss Phase-2 standee sprite URL to swap into on phase change. */
+  sprite?: string;
   script?: ScriptRule[];
 }
 

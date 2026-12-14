@@ -1,0 +1,89 @@
+:: B3A3_Opening [nobr]
+<<set $inScene = true>>
+<<set $act = 3>>
+<<run setup.domain.applyB3Act3Opening(State.variables)>>
+<p class="passage-kicker">Book III &middot; Act III</p>
+<h1>The Queen's Refusal</h1>
+<p class="has-dropcap">Dawn breaks pale and brittle over the Solstice Concourse. Hairline cracks split the arcade glass all the way up to the Crystal Palace spires; down the eastern valley, bronze war-drums beat steady on the thaw-wind. The Conclave is hours away, and Winter's court is shattering from inside.</p>
+<<if $flags.book3TrialOutcome === "lost">>
+  <p>From the ridge, Sun-Marshal Auren's hawks glare down over dimmed braziers. Without Lady Verene's bridle on the camp, frost has crept straight into Alderwick's lanes and across the Concourse flags.</p>
+<</if>>
+<p>In your palm, Queen Orlaith's unfrosted iron key feels strangely warm. <strong>The Blank Gallery</strong> stands unsealed at the western edge of the Concourse.</p>
+<div class="callout-box"><strong>Act III: The Queen's Refusal.</strong> The Blank Gallery is now open. Meet Queen Orlaith inside.</div>
+<div class="choices">
+  [[Walk straight to The Blank Gallery|Hub_BlankGallery]]
+  [[Check the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_BlankGallery_Start [nobr]
+<<set $inScene = true>>
+<<set $flags.blankGalleryVisited = true>>
+<<run setup.domain.gainItem(State.variables, "foreclosure-writ")>>
+<<heroPlate "thornwinter/plates/act3-blank-gallery.webp" "The Blank Gallery" "Act III · Core Lead · The Blank Gallery" "The Blank Gallery">>
+<<npcChip "queen-orlaith">>
+<p class="has-dropcap">Snow stops dead at the sill. Inside, the estate of an ancient Parliament house sits in dry, ash-grey silence. Every sculpted face and heraldic crest has been smoothed to blank stone. Not a single courtier remains. <strong>Queen Orlaith</strong> waits alone before the cold hearth, her winter crown resting on the mantel.</p>
+<p>Nailed through the chimney-stone hangs a heavy <strong>Foreclosure Writ</strong> stamped in unreadable grey lead. Even Orlaith flinches when her gaze brushes the seal. "An auditor in a blank mask passed through here years ago," she says, voice steady over a tremor. "This house wrote the clause that shifted the Solstice Crown's toll from the Four Sovereigns onto mortal towns. Whatever stamped that lead erased immortals as easily as mortals."</p>
+<p>In the margin, dry clerk's ink reads: <em>"Target account not yet arrived. Continuing down the roll."</em></p>
+<p>Orlaith turns to you. "You think I hoarded Winter out of pride. Before I took the Crown, I spent seven autumns in <strong>Alderwick</strong> under a plain wool cloak. I baked at their ovens. I know their children's names. If I sign the Solstice Roll, Alderwick is Unnamed &mdash; even out of my own head. I would rather let the palace freeze into glass than forget them."</p>
+<div class="callout-box is-success">Key Item: <strong>Foreclosure Writ &mdash; The Blank Gallery</strong>.</div>
+<div class="choices">
+  [[Turn to Nessa beside the threshold|B3A3_Nessa_Rhyme]]
+</div>
+
+:: B3A3_Nessa_Rhyme [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Pillar Choice I &middot; The Blank Gallery</p>
+<h1>What Cannot Be Signed</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">Nessa stands just inside the frost-free sill, staring at the smoothed faces along the gallery wall. When she speaks, her voice is flat and quiet.</p>
+<p>"Ashmere tried to forget its dead," she says. "These people are carving names out of the living while they're still standing." She glances up at Queen Orlaith, jaw set, and lets out a short, reluctant breath. "I came through that mist ready to hate you, Your Majesty. I can't. Not for refusing to sign a rotten bill."</p>
+<p>Orlaith inclines her head, no court glamour left in the gesture. "Morvath already suspects I mean to break the stall. Decide what you will do with the Writ and my confession, Mortal Herald &mdash; before the bells call the Conclave."</p>
+<div class="choices">
+  [[Show the Foreclosure Writ to Lady Verene and the Sun-Host|B3A3_Confession_Verene]]
+  [[Carry Orlaith's confession quietly to Keeper Hester Fen in Alderwick|B3A3_Confession_Hester]]
+  [[Keep both the Writ and Orlaith's confession sealed until the Conclave|B3A3_Confession_Sealed]]
+</div>
+
+:: B3A3_Confession_Verene [nobr]
+<<set $inScene = true>>
+<<set $flags.book3ConfessionChoice = "show_verene">>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", -1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice I</p>
+<h1>Lead Seal on the Table</h1>
+<<npcChip "lady-verene">>
+<p class="has-dropcap">You lay the Foreclosure Writ across Lady Verene's camp table. Her bronze pen stops mid-stroke; her true-sight hits the grey-lead Custodians' seal and she recoils a full step, knuckles white. Even Sun-Marshal Auren goes silent at the doorway.</p>
+<p>"An immortal house," Verene whispers. "Erased to blank stone for writing the mortal clause." She rolls the parchment shut with trembling precision. "If the Courts try to force Alderwick's Unnaming by sword, we are inviting whoever carries that seal straight onto the Dais. I will hold the envoys back until you speak, Herald."</p>
+<div class="callout-box is-success">Pillar recorded: Showed the Foreclosure Writ to the Sun-Host. Sun-Host +2, Thornwinter &minus;1.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Confession_Hester [nobr]
+<<set $inScene = true>>
+<<set $flags.book3ConfessionChoice = "carry_hester">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice I</p>
+<h1>A Name Remembered in Oak</h1>
+<<npcChip "hester-fen">>
+<p class="has-dropcap">In Alderwick's smoky hall of rolls, Keeper Hester Fen listens without interrupting as you tell her why Winter's Queen held the Crown for nine years. Slowly, Hester opens an old autumn ledger and sets her thumb beside a faded margin-entry: a quiet seamstress who vanished the winter Orlaith was crowned.</p>
+<p>"She paid her own flour-bill," Hester murmurs, eyes shining in the peat-glow. "Nine years of frost, and she took every curse we threw at her so our children would keep their names." She shuts the book firmly. "Alderwick will stand behind the Herald &mdash; and behind the Queen, if she walks down."</p>
+<div class="callout-box is-success">Pillar recorded: Carried Orlaith's confession to Alderwick. Name-Keepers +2, Thornwinter +1.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Confession_Sealed [nobr]
+<<set $inScene = true>>
+<<set $flags.book3ConfessionChoice = "keep_sealed">>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice I</p>
+<h1>Held for the Dais</h1>
+<<npcChip "queen-orlaith">>
+<p class="has-dropcap">You fold the Foreclosure Writ inside your Herald's cloak and press the wax shut. "If this breaks early, Morvath and Auren will turn the Concourse into a slaughterhouse before the bells ring," you tell Orlaith. "We lay it open on the Solstice Dais, where every Court has to look at it together."</p>
+<p>Orlaith nods once, grim and steady. "Then watch the palace piers, Herald. Morvath will not wait politely for the Dais."</p>
+<div class="callout-box">Pillar recorded: Kept the Writ and confession sealed for the Conclave. Thornwinter +1.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>

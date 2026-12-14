@@ -228,6 +228,129 @@
       y: 214,
       connections: [],
       rumor: "A charcoal-burner's hut deep in the Greenwood, where the gold never reached."
+    },
+
+    // ---- Book 3: The Thornwinter Court ----
+    // Uses Hush Status (chimed / glazed / hushed) instead of Ward Lanterns or Field Status.
+    "solstice-concourse": {
+      id: "solstice-concourse",
+      book: "book3",
+      name: "The Solstice Concourse",
+      passage: "Hub_SolsticeConcourse",
+      art: "assets/art/thornwinter/districts/solstice-concourse.webp",
+      stateArt: {
+        glazed: "assets/art/thornwinter/districts/solstice-concourse-glazed.webp"
+      },
+      bed: "bed-solstice-concourse",
+      defaultHush: "chimed",
+      x: 170,
+      y: 126,
+      connections: ["crystal-palace", "thaw-border-camp", "alderwick", "season-gates", "blank-gallery", "unnamed-hamlet", "bell-vault"],
+      rumor: "Neutral glass-and-slate arcade held under Solstice Hospitality."
+    },
+    "crystal-palace": {
+      id: "crystal-palace",
+      book: "book3",
+      name: "The Crystal Palace",
+      passage: "Hub_CrystalPalace",
+      art: "assets/art/thornwinter/districts/crystal-palace.webp",
+      stateArt: {
+        glazed: "assets/art/thornwinter/districts/crystal-palace-glazed.webp"
+      },
+      bed: "bed-crystal-palace",
+      defaultHush: "chimed",
+      x: 170,
+      y: 42,
+      connections: [],
+      rumor: "Queen Orlaith's winter halls, loud with silver bells and thin frost."
+    },
+    "thaw-border-camp": {
+      id: "thaw-border-camp",
+      book: "book3",
+      name: "The Thaw-Border Camp",
+      passage: "Hub_ThawBorderCamp",
+      art: "assets/art/thornwinter/districts/thaw-border-camp.webp",
+      bed: "bed-thaw-border-camp",
+      defaultHush: "chimed",
+      x: 274,
+      y: 82,
+      connections: [],
+      rumor: "The Sun-Host's copper braziers smoking along the melt-line."
+    },
+    "alderwick": {
+      id: "alderwick",
+      book: "book3",
+      name: "Alderwick",
+      passage: "Hub_Alderwick",
+      art: "assets/art/thornwinter/districts/alderwick.webp",
+      stateArt: {
+        glazed: "assets/art/thornwinter/districts/alderwick-glazed.webp"
+      },
+      bed: "bed-alderwick",
+      defaultHush: "chimed",
+      x: 66,
+      y: 82,
+      connections: [],
+      rumor: "Mortal market town of oak-bound rolls and iron-ink archivists."
+    },
+    "season-gates": {
+      id: "season-gates",
+      book: "book3",
+      name: "The Season-Gates",
+      passage: "Hub_SeasonGates",
+      art: "assets/art/thornwinter/districts/season-gates.webp",
+      stateArt: {
+        hushed: "assets/art/thornwinter/districts/season-gates-hushed.webp"
+      },
+      bed: "bed-season-gates",
+      defaultHush: "glazed",
+      x: 274,
+      y: 186,
+      connections: [],
+      rumor: "The Amber-Weirs humming under nine winters of stalled frost."
+    },
+    "blank-gallery": {
+      id: "blank-gallery",
+      book: "book3",
+      name: "The Blank Gallery",
+      passage: "Hub_BlankGallery",
+      art: "assets/art/thornwinter/districts/blank-gallery.webp",
+      bed: "bed-blank-gallery",
+      noField: true,
+      barred: "Sealed with Winter's wax — not yet.",
+      openFromAct: 3,
+      x: 66,
+      y: 186,
+      connections: [],
+      rumor: "A silent noble house where the frost stops dead at the sill."
+    },
+    "unnamed-hamlet": {
+      id: "unnamed-hamlet",
+      book: "book3",
+      name: "The Unnamed Hamlet",
+      passage: "Hub_UnnamedHamlet",
+      art: "assets/art/thornwinter/districts/unnamed-hamlet.webp",
+      bed: "bed-rime-hush",
+      defaultHush: "hushed",
+      x: 170,
+      y: 232,
+      connections: [],
+      rumor: "An already-unremembered village wrapped in dead-quiet Rime-Hush."
+    },
+    "bell-vault": {
+      id: "bell-vault",
+      book: "book3",
+      name: "The Bell-Vault",
+      passage: "Hub_BellVault",
+      art: "assets/art/thornwinter/districts/bell-vault.webp",
+      bed: "bed-bell-vault",
+      noField: true,
+      hiddenUntilFlag: "bellVaultUnlocked",
+      hiddenWhenFlag: { key: "book3CoupLedgerChoice", value: "move_alderwick" },
+      x: 108,
+      y: 148,
+      connections: [],
+      rumor: "Seren's frost-chimed belfry beneath the solstice causeway."
     }
   };
 
@@ -252,9 +375,21 @@
     "pips-hideout"
   ];
 
+  var DISTRICT_ORDER_BOOK3 = [
+    "solstice-concourse",
+    "crystal-palace",
+    "thaw-border-camp",
+    "alderwick",
+    "season-gates",
+    "blank-gallery",
+    "unnamed-hamlet",
+    "bell-vault"
+  ];
+
   var BOOKS = {
     ashmere: { chartTitle: "Ashmere Chart", dialogTitle: "Ashmere — District Chart", order: DISTRICT_ORDER, home: "lantern-square" },
-    book2: { chartTitle: "Chart of the Marches", dialogTitle: "The Wyrmtithe Marches — Chart", order: DISTRICT_ORDER_BOOK2, home: "wyrmsfoot" }
+    book2: { chartTitle: "Chart of the Marches", dialogTitle: "The Wyrmtithe Marches — Chart", order: DISTRICT_ORDER_BOOK2, home: "wyrmsfoot" },
+    book3: { chartTitle: "Chart of Thornwinter", dialogTitle: "The Thornwinter Court — Chart", order: DISTRICT_ORDER_BOOK3, home: "solstice-concourse" }
   };
 
   function getBook(v) {
@@ -354,6 +489,57 @@
       faction: "The Hedge-Brethren",
       portrait: "assets/art/wyrmtithe/portraits/ned-corrigan.webp",
       defaultNote: "His daughter's name is on the Stone. He wants the granaries burned."
+    },
+    // ---- Book 3 ----
+    "seren-frostbell": {
+      name: "Seren of the Frost-Bell",
+      faction: "The Thornwinter Court",
+      portrait: "assets/art/thornwinter/portraits/seren-frostbell.webp",
+      unmaskedPortrait: "assets/art/thornwinter/portraits/seren-frostbell-unmasked.webp",
+      defaultNote: "Frost-masked lesser winter-elf herald who met you on the frozen causeway."
+    },
+    "queen-orlaith": {
+      name: "Queen Orlaith of Thornwinter",
+      faction: "The Thornwinter Court",
+      portrait: "assets/art/thornwinter/portraits/queen-orlaith.webp",
+      defaultNote: "Winter's Sovereign. Has refused to yield the Solstice Crown for nine winters."
+    },
+    "steward-morvath": {
+      name: "Steward Morvath",
+      faction: "The Thornwinter Court",
+      portrait: "assets/art/thornwinter/portraits/steward-morvath.webp",
+      defaultNote: "Winter's hardline Steward. Wants the Season-Gates locked for good."
+    },
+    "lady-vespera": {
+      name: "Lady Vespera",
+      faction: "The Thornwinter Court",
+      portrait: "assets/art/thornwinter/portraits/lady-vespera.webp",
+      unfrozenPortrait: "assets/art/thornwinter/portraits/lady-vespera-unfrozen.webp",
+      defaultNote: "Winter courtier who glazed into crystal mid-sentence at the Masque of Arrival."
+    },
+    "lady-verene": {
+      name: "Lady Verene of Autumn",
+      faction: "The Sun-Host",
+      portrait: "assets/art/thornwinter/portraits/lady-verene.webp",
+      defaultNote: "Autumn's legalistic envoy speaking for the three waiting Courts."
+    },
+    "sun-marshal-auren": {
+      name: "Sun-Marshal Auren",
+      faction: "The Sun-Host",
+      portrait: "assets/art/thornwinter/portraits/sun-marshal-auren.webp",
+      defaultNote: "Commander of Summer's vanguard at the thaw-border. Prefers steel to writs."
+    },
+    "hester-fen": {
+      name: "Keeper Hester Fen",
+      faction: "The Name-Keepers",
+      portrait: "assets/art/thornwinter/portraits/hester-fen.webp",
+      defaultNote: "Alderwick's archivist. Records every mortal name in iron-ink oak-bound rolls."
+    },
+    "joren-briar": {
+      name: "Joren Briar",
+      faction: "The Name-Keepers",
+      portrait: "assets/art/thornwinter/portraits/joren-briar.webp",
+      defaultNote: "Border-smith of Alderwick who wants the Amber-Weirs smashed outright."
     }
   };
 
@@ -430,6 +616,43 @@
     "unbaked-clay-ring": {
       name: "Unbaked Clay Ring",
       note: "A potter's thumb-ring of plain grey clay, never fired. The woken sleeper gave it back to you to keep."
+    },
+    // ---- Book 3 ----
+    "herald-bell-writ": {
+      name: "Solstice Hospitality Writ",
+      note: "A silver-inked safe-conduct naming you Mortal Herald of the Solstice across all Four Courts."
+    },
+    "alderwick-blank-leaf": {
+      name: "Alderwick's Blank-Vellum Leaf",
+      note: "A page from Hester Fen's oak-bound rolls: empty of ink, yet deep with pen-grooves of vanished names."
+    },
+    "weir-amber-sample": {
+      name: "Whispering Weir-Amber Sample",
+      note: "Warm amber-red resin tapped from the cracked Season-Gate weir; held to the ear, it murmurs names."
+    },
+    "writ-of-conclave": {
+      name: "Writ of Conclave",
+      note: "Served by Lady Verene at the thaw-border: formal summons to audit the Solstice Crown handover."
+    },
+    "seren-bell-ledger": {
+      name: "Seren's Bell-Ledger",
+      note: "A frost-bound register of silver handbell tags: every already-Unnamed hamlet Seren has logged beneath the causeway."
+    },
+    "solstice-roll-extract": {
+      name: "Audited Solstice Roll Extract",
+      note: "Cross-referenced copy of the Solstice Roll proving Hearth-Amber is distilled from Unnamed towns — with Alderwick pencilled next."
+    },
+    "orlaith-ice-signet": {
+      name: "Orlaith's Quiet Signet",
+      note: "A sliver of clear winter-glass pressed into your palm by Queen Orlaith: 'You haven't read the bottom of the page.'"
+    },
+    "foreclosure-writ": {
+      name: "Foreclosure Writ — The Blank Gallery",
+      note: "Nailed to the unfrozen hearth under an unreadable grey-lead Custodians' seal. Margin note: 'Target account not yet arrived. Continuing down the roll.'"
+    },
+    "open-account-fragment-3": {
+      name: "Open Account — Fragment III",
+      note: "A third slip from the Tallyman: you signed your forgotten debt willingly, standing surety in place of an erased name."
     }
   };
 
@@ -451,10 +674,18 @@
     "fixer": { grit: 3, insight: 3, guile: 5, resolve: 3 }
   };
 
-  var NESSA_TIER_SCORES_BOOK2 = { warm: 1, guarded: 0, strained: -1 };
+  var CALLING_STAT_PRESETS_BOOK3 = {
+    "ex-warden": { grit: 8, insight: 5, guile: 5, resolve: 6 },
+    "archivist": { grit: 5, insight: 8, guile: 5, resolve: 6 },
+    "fixer": { grit: 5, insight: 5, guile: 8, resolve: 6 }
+  };
 
-  // Core Stat cap rises +3 per Book (saga bible §5).
+  var NESSA_TIER_SCORES_BOOK2 = { warm: 1, guarded: 0, strained: -1 };
+  var WREN_TIER_SCORES_BOOK3 = { trusting: 1, sworn: 2 };
+
+  // Core Stat cap rises +3 per Book (saga bible §5: Ashmere 5, Book 2 8, Book 3 11).
   function getStatCap(v) {
+    if (v && v.book === "book3") return 11;
     return v && v.book === "book2" ? 8 : 5;
   }
 
@@ -507,6 +738,13 @@
       fieldStatus[fid] = DISTRICTS[fid].defaultField || "gilded";
     }
 
+    var hushStatus = {};
+    for (var h = 0; h < DISTRICT_ORDER_BOOK3.length; h++) {
+      var hid = DISTRICT_ORDER_BOOK3[h];
+      if (DISTRICTS[hid].noField) continue;
+      hushStatus[hid] = DISTRICTS[hid].defaultHush || "chimed";
+    }
+
     var npcs = {};
     var npcIds = Object.keys(NPCS);
     for (var j = 0; j < npcIds.length; j++) {
@@ -526,6 +764,8 @@
       cinderSalt: 2,
       // Book 2: Gilt-grain carried. Holding none in an Ashen district starts fights weathered.
       giltGrain: 0,
+      // Book 3: Hearth-Amber carried. Holding none in a Hushed district starts fights weathered.
+      hearthAmber: 0,
       stillness: 0,
       combat: null,
       campaign: null,
@@ -538,6 +778,8 @@
       wards: wards,
       // Book 2: per-district Field Status ("gilded" | "greying" | "ashen").
       fieldStatus: fieldStatus,
+      // Book 3: per-district Hush Status ("chimed" | "glazed" | "hushed").
+      hushStatus: hushStatus,
       vaultsUnlocked: false,
       factions: { guild: 0, siltBreakers: 0, congregation: 0 },
       commitment: "",
@@ -601,7 +843,44 @@
         act4DescentSkirmish1: "", // "won" | "lost"
         act4DescentSkirmish2: "", // "won" | "lost"
         act4HoardFightWon: false,
-        book2Ending: "" // "renew" | "break" | "seat" | "merge"
+        book2Ending: "", // "renew" | "break" | "seat" | "merge"
+        // Book 3 Act I
+        book3Newcomer: false,
+        book3MasqueDone: false,
+        serenJoined: false,
+        songbirdOutcome: "", // "pocketed" | "returned"
+        recruitedSongbird: false,
+        alderwickClueDone: false,
+        book3FlashpointFired: false,
+        book3Act1FlashpointChoice: "", // "alderwick" | "concourse" | "hospice"
+        weirSentinelDefeated: false,
+        book3WeirChoice: "", // "seal_alderwick" | "tap_record" | "verene_surveyors"
+        book3Act1Complete: false,
+        bellVaultUnlocked: false,
+        // Book 3 Act II
+        quietBellDone: false,
+        thornfoxOutcome: "", // "shielded" | "stood_aside"
+        recruitedThornfox: false,
+        unnamingAuditDone: false,
+        wrenStepOutDone: false,
+        book3RollChoice: "", // "read_aloud" | "confront_orlaith" | "seal_vault"
+        orlaithRoyalPass: false,
+        book3Act2FlashpointChoice: "", // "shield_keepers" | "mediate" | "stop_joren"
+        book3TrialOutcome: "", // "won" | "lost"
+        book3Act2Complete: false,
+        blankGalleryVisited: false,
+        book3ConfessionChoice: "", // "show_verene" | "carry_hester" | "keep_sealed"
+        spokenNameDone: false,
+        rimeHareOutcome: "", // "kept" | "dissolved"
+        recruitedRimeHare: false,
+        backWayArchKnown: false,
+        book3CoupLedgerChoice: "", // "move_alderwick" | "verene_seal" | "hold_vault"
+        grandCarillonDefeated: false,
+        book3Act3Complete: false,
+        book3DaisSkirmish1: "", // "won" | "lost"
+        book3DaisSkirmish2: "", // "won" | "lost"
+        book3FinaleWon: false,
+        book3Ending: "" // "renew" | "break" | "seat" | "merge"
       },
       // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
       // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
@@ -611,7 +890,10 @@
       // Book 2: the Tallyman's one unapproved fragment of the Surveyor's Open Account.
       fragment1: false,
       // Book 2: Nessa's carried Trust tier as chosen on the ledger page ("warm" | "guarded" | "strained").
-      ledgerNessa: "warm"
+      ledgerNessa: "warm",
+      // Book 3: Book 2's carried ending & Wren's Trust tier ("trusting" | "sworn").
+      ledgerBook2Ending: "renew",
+      ledgerWren: "trusting"
     };
   }
 
@@ -751,6 +1033,12 @@
     return false;
   }
 
+  // Book 3 Act II: is a companion currently slotted in the active battle squad?
+  function isInActiveSquad(v, unitId) {
+    var ids = v && v.campaign && Array.isArray(v.campaign.lastSquadIds) ? v.campaign.lastSquadIds : [];
+    return ids.indexOf(unitId) !== -1;
+  }
+
   // Book 2's Reconciliation Mark for its ending (bible §14).
   function book2MarkName(ending) {
     return {
@@ -761,21 +1049,191 @@
     }[ending] || "";
   }
 
-  // An NPC's current portrait (Gaunt ages forty years in Act III's Collection).
+  // An NPC's current portrait (supports Book 2 Gaunt aging + Book 3 Vespera/Seren state portraits).
   function npcPortrait(v, npcId) {
     var meta = NPCS[npcId];
     if (!meta) return "";
     if (npcId === "edric-gaunt" && v && v.flags && v.flags.gauntAged && meta.agedPortrait) {
       return meta.agedPortrait;
     }
+    if (npcId === "lady-vespera" && v && v.flags && !v.flags.book3MasqueDone && meta.unfrozenPortrait) {
+      return meta.unfrozenPortrait;
+    }
+    if (npcId === "seren-frostbell" && serenTrustTier(v) !== "Wary" && meta.unmaskedPortrait) {
+      return meta.unmaskedPortrait;
+    }
     return meta.portrait;
   }
 
-  // Book 2 Ashen exposure: a fight in an Ashen district with no Gilt-grain starts weathered.
+  // Book 3 State-Reactive District Art: returns primary state variant + base fallback.
+  function districtArt(v, districtId) {
+    var d = DISTRICTS[districtId];
+    if (!d) return { src: "", fallback: "", hasStateArt: false };
+    var base = d.art || ("assets/art/districts/" + districtId + ".webp");
+    if (d.book === "book3" && d.stateArt) {
+      var hush = (v && v.hushStatus && v.hushStatus[districtId]) || d.defaultHush || "chimed";
+      if (d.stateArt[hush]) {
+        return { src: d.stateArt[hush], fallback: base, hasStateArt: true };
+      }
+    }
+    return { src: base, fallback: "", hasStateArt: false };
+  }
+
+  // Book 2 Ashen exposure & Book 3 Hushed exposure:
+  // a fight in an Ashen (Book 2) or Hushed (Book 3) district without local fuel starts weathered.
   function isWeatheredBattle(v) {
-    if (!v || v.book !== "book2") return false;
-    var field = v.fieldStatus && v.fieldStatus[v.location];
-    return field === "ashen" && !((v.giltGrain || 0) > 0);
+    if (!v) return false;
+    if (v.book === "book2") {
+      var field = v.fieldStatus && v.fieldStatus[v.location];
+      return field === "ashen" && !((v.giltGrain || 0) > 0);
+    }
+    if (v.book === "book3") {
+      var hush = v.hushStatus && v.hushStatus[v.location];
+      return hush === "hushed" && !((v.hearthAmber || 0) > 0);
+    }
+    return false;
+  }
+
+  // ---- Book 3: Book 2 completion stamp & Book 3 state helpers ----
+  var BOOK2_COMPLETION_KEY = "ashmere.book2.completion";
+
+  function recordBook2Completion(v, storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store || !v || !v.flags || !v.flags.book2Ending) return false;
+    var wrenTier = wrenTrustTier(v).toLowerCase() === "sworn" ? "sworn" : "trusting";
+    try {
+      store.setItem(BOOK2_COMPLETION_KEY, JSON.stringify({ ending: v.flags.book2Ending, wren: wrenTier }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readBook2Completion(storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    var fallback = { found: false, ending: "renew", wren: "trusting" };
+    if (!store) return fallback;
+    try {
+      var rec = JSON.parse(store.getItem(BOOK2_COMPLETION_KEY) || "null");
+      var okEnding = rec && ["renew", "break", "seat", "merge"].indexOf(rec.ending) !== -1;
+      var okWren = rec && Object.prototype.hasOwnProperty.call(WREN_TIER_SCORES_BOOK3, rec.wren);
+      if (!okEnding || !okWren) return fallback;
+      return { found: true, ending: rec.ending, wren: rec.wren };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function applyBook3Start(v, isCarryOver) {
+    v.book = "book3";
+    if (!CALLINGS[v.calling]) v.calling = "archivist";
+    if (!isCarryOver) {
+      v.stats = Object.assign({}, CALLING_STAT_PRESETS_BOOK3[v.calling]);
+    }
+    v.cinderSalt = 0;
+    v.giltGrain = 0;
+    v.hearthAmber = 1;
+    v.stillness = 0;
+    v.act = 1;
+    v.location = "solstice-concourse";
+    v.visited = {};
+    v.items = ["open-account-fragment-1", "open-account-fragment-2", "herald-bell-writ"];
+    v.factions = {
+      guild: 0,
+      siltBreakers: 0,
+      congregation: 0,
+      council: 0,
+      brethren: 0,
+      chapter: 0,
+      thornwinter: 0,
+      sunHost: 0,
+      nameKeepers: 0
+    };
+    v.hushStatus = {};
+    for (var h = 0; h < DISTRICT_ORDER_BOOK3.length; h++) {
+      var hid = DISTRICT_ORDER_BOOK3[h];
+      if (DISTRICTS[hid].noField) continue;
+      v.hushStatus[hid] = DISTRICTS[hid].defaultHush || "chimed";
+    }
+    if (["renew", "break", "seat", "merge"].indexOf(v.ending) === -1) v.ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, v.ledgerNessa)) v.ledgerNessa = "warm";
+    if (["renew", "break", "seat", "merge"].indexOf(v.ledgerBook2Ending) === -1) {
+      v.ledgerBook2Ending = (v.flags && v.flags.book2Ending) || "renew";
+    }
+    if (!Object.prototype.hasOwnProperty.call(WREN_TIER_SCORES_BOOK3, v.ledgerWren)) v.ledgerWren = "trusting";
+    v.reconciliationMark = true;
+    v.fragment1 = true;
+    if (v.flags) {
+      v.flags.book2Ending = v.ledgerBook2Ending;
+    }
+    if (v.npcs && v.npcs["nessa-kestrel"]) {
+      if (!isCarryOver) v.npcs["nessa-kestrel"].trust = NESSA_TIER_SCORES_BOOK2[v.ledgerNessa];
+      v.npcs["nessa-kestrel"].met = true;
+      v.npcs["nessa-kestrel"].note = "Keeps the Herald's Hearth-Chamber on the Solstice Concourse.";
+    }
+    if (v.npcs && v.npcs["wren-ashby"]) {
+      if (!isCarryOver) v.npcs["wren-ashby"].trust = WREN_TIER_SCORES_BOOK3[v.ledgerWren];
+      v.npcs["wren-ashby"].met = true;
+      v.npcs["wren-ashby"].note = "Waiting in the Margin — allergic to court etiquette.";
+    }
+    return v;
+  }
+
+  function adjustHearthAmber(v, delta) {
+    v.hearthAmber = clamp((v.hearthAmber || 0) + delta, 0, 9);
+    return v.hearthAmber;
+  }
+
+  function hushStatusLabel(status) {
+    if (status === "hushed") return "Hushed";
+    if (status === "glazed") return "Glazed";
+    return "Chimed";
+  }
+
+  function hushStatusMood(status) {
+    if (status === "hushed") return "dark";
+    if (status === "glazed") return "rationed";
+    return "lit";
+  }
+
+  function serenTrustTier(v) {
+    var t = (v && v.npcs && v.npcs["seren-frostbell"] && v.npcs["seren-frostbell"].trust) || 0;
+    if (t >= 2) return "Sworn";
+    if (t >= 1) return "Trusting";
+    return "Wary";
+  }
+
+  function isB3Act1FlashpointReady(v) {
+    var fl = (v && v.flags) || {};
+    return Boolean(fl.book3MasqueDone && fl.alderwickClueDone);
+  }
+
+  var BOOK3_MARK_NAMES = {
+    renew: "Crown-Restorer",
+    "break": "Wheel-Breaker",
+    seat: "Solstice-Keeper",
+    merge: "Name-Bearer"
+  };
+
+  function book3MarkName(ending) {
+    return BOOK3_MARK_NAMES[ending] || "Crown-Restorer";
+  }
+
+  // Book 3 Act III opening: eve of the Solstice Conclave.
+  // Concourse, Alderwick, and Season-Gates drop to Glazed/Hushed; Crystal Palace finally glazes.
+  // A lost Act II Trial drops Thaw-Border Camp to Hushed and pushes Alderwick one tier lower.
+  function applyB3Act3Opening(v) {
+    var hs = v.hushStatus || (v.hushStatus = {});
+    hs["crystal-palace"] = "glazed";
+    if (hs["solstice-concourse"] !== "hushed") hs["solstice-concourse"] = "glazed";
+    if (hs["alderwick"] !== "hushed") hs["alderwick"] = "glazed";
+    if (hs["season-gates"] !== "hushed") hs["season-gates"] = "hushed";
+    hs["unnamed-hamlet"] = "hushed";
+    if (v.flags && v.flags.book3TrialOutcome === "lost") {
+      hs["thaw-border-camp"] = "hushed";
+      hs["alderwick"] = "hushed";
+    }
+    return v;
   }
 
   function fieldStatusLabel(status) {
@@ -883,6 +1341,241 @@
   }
 
   var STORYLETS = [
+    // ---- Book 3 Act I: Nine Winters Late ----
+    {
+      id: "b3a1_masque",
+      act: 1,
+      district: "crystal-palace",
+      passage: "B3A1_Masque_Start",
+      choiceText: "Attend the Masque of Arrival in the inner court",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Queen Orlaith and the waiting envoys expect the Mortal Herald in the inner court.",
+      isAvailable: function (v) {
+        return v.book === "book3" && !(v.flags && v.flags.book3MasqueDone);
+      }
+    },
+    {
+      id: "b3a1_songbird",
+      act: 1,
+      district: "crystal-palace",
+      passage: "B3A1_Songbird_Start",
+      choiceText: "Inspect the glazed courtier's parlour for the chiming bird",
+      tag: "Side Quest",
+      rumor: "A tiny clockwork songbird is whistling a mortal lullaby inside Lady Vespera's parlour.",
+      isAvailable: function (v) {
+        return v.book === "book3" && Boolean(v.flags && v.flags.book3MasqueDone) && !(v.flags && v.flags.songbirdOutcome);
+      }
+    },
+    {
+      id: "b3a1_alderwick_rolls",
+      act: 1,
+      district: "alderwick",
+      passage: "B3A1_Alderwick_Start",
+      choiceText: "Examine Keeper Hester Fen's oak-bound name rolls",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Keeper Hester Fen says three pages of Alderwick's rolls went blank overnight.",
+      isAvailable: function (v) {
+        return v.book === "book3" && Boolean(v.flags && v.flags.book3MasqueDone) && !(v.flags && v.flags.alderwickClueDone);
+      }
+    },
+    {
+      id: "b3a1_hamlet_echoes",
+      act: 1,
+      district: "unnamed-hamlet",
+      passage: "B3A1_Hamlet_Edge",
+      choiceText: "Walk the frost-line where the Rime-Hush pools deepest",
+      tag: "Side Quest",
+      rumor: "Hollow-eyed shapes are circling an unremembered signpost at the edge of the Rime-Hush.",
+      isAvailable: function (v) {
+        return v.book === "book3" && Boolean(v.flags && v.flags.book3MasqueDone) && !done(v, "b3a1_hamlet_echoes");
+      }
+    },
+    {
+      id: "b3a1_flashpoint",
+      act: 1,
+      district: "solstice-concourse",
+      passage: "B3A1_Flashpoint_Start",
+      choiceText: "Step between Morvath's guards and the Frost-Strangers at the palace gates",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "Nameless Frost-Strangers have drifted up to the palace gates, and Morvath's guards are moving in.",
+      isAvailable: function (v) {
+        return v.book === "book3" && isB3Act1FlashpointReady(v) && !(v.flags && v.flags.book3FlashpointFired);
+      }
+    },
+    {
+      id: "b3a1_weir_sentinel",
+      act: 1,
+      district: "season-gates",
+      passage: "B3A1_Weir_Start",
+      choiceText: "Inspect the cracked Amber-Weir at the Season-Gates",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "An amber-veined weir has cracked under Glass-Sleet, and something crystal is guarding the leak.",
+      isAvailable: function (v) {
+        return v.book === "book3" && Boolean(v.flags && v.flags.book3FlashpointFired) && !(v.flags && v.flags.book3WeirChoice);
+      }
+    },
+    {
+      id: "b3a1_ultimatum",
+      act: 1,
+      district: "thaw-border-camp",
+      passage: "B3A1_Ultimatum_Start",
+      choiceText: "Meet Sun-Marshal Auren and Lady Verene at the Hospitality line",
+      tag: "Act I Bottleneck",
+      isBottleneck: true,
+      rumor: "Summer's vanguard has marched to the Hospitality line with a formal Writ of Conclave.",
+      isAvailable: function (v) {
+        return v.book === "book3" && Boolean(v.flags && v.flags.book3WeirChoice) && !(v.flags && v.flags.book3Act1Complete);
+      }
+    },
+
+    // ---- Book 3 Act II: The Bell-Ledger ----
+    {
+      id: "b3a2_quiet_bell",
+      act: 2,
+      district: "solstice-concourse",
+      passage: "B3A2_QuietBell_Start",
+      choiceText: "Follow Seren beneath the causeway arches (The Quiet Bell)",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Seren of the Frost-Bell waits by the lower pier with their mask unclasped, asking to speak out of earshot.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 2 && !(v.flags && v.flags.quietBellDone);
+      }
+    },
+    {
+      id: "b3a2_thornfox",
+      act: 2,
+      district: "thaw-border-camp",
+      passage: "B3A2_Thornfox_Start",
+      choiceText: "Investigate Summer scouts cornering a winter-briar fox along the boundary",
+      tag: "Side Quest",
+      rumor: "Sun-Host border-scouts have trapped a thorn-backed winter fox near the Season-Gate culverts.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 2 && !(v.flags && v.flags.thornfoxOutcome);
+      }
+    },
+    {
+      id: "b3a2_unnaming_audit",
+      act: 2,
+      district: "bell-vault",
+      passage: "B3A2_Audit_Start",
+      choiceText: "Cross-reference Seren's Bell-Ledger against the Solstice Roll",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Seren's tagged bells and the Solstice Roll belong to the same accounting — audit them together in the Bell-Vault.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 2 && Boolean(v.flags && v.flags.quietBellDone) && !(v.flags && v.flags.book3RollChoice);
+      }
+    },
+    {
+      id: "b3a2_joren_raid",
+      act: 2,
+      district: "season-gates",
+      passage: "B3A2_JorenRaid_Start",
+      choiceText: "Intervene as Joren Briar's smiths clash with Auren's outriders at the weir",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "Hammer-blows and bronze horns echo from the Season-Gates — Joren Briar is raiding an Amber-Weir.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 2 && Boolean(v.flags && v.flags.book3RollChoice) && !(v.flags && v.flags.book3Act2FlashpointChoice);
+      }
+    },
+    {
+      id: "b3a2_trial_hospitality",
+      act: 2,
+      district: "thaw-border-camp",
+      passage: "B3A2_Trial_Start",
+      choiceText: "Answer Sun-Marshal Auren's summons to the Trial of Hospitality",
+      tag: "Act II Bottleneck",
+      isBottleneck: true,
+      rumor: "Sun-Marshal Auren has planted his bronze standard on the boundary-line and called the Mortal Herald to Trial.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 2 && Boolean(v.flags && v.flags.book3Act2FlashpointChoice) && !(v.flags && v.flags.book3Act2Complete);
+      }
+    },
+
+    // ---- Book 3 Act III: The Queen's Refusal ----
+    {
+      id: "b3a3_blank_gallery",
+      act: 3,
+      district: "blank-gallery",
+      passage: "B3A3_BlankGallery_Start",
+      choiceText: "Cross the frost-free threshold to meet Queen Orlaith inside",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Queen Orlaith has unsealed the iron doors of The Blank Gallery and summoned the Mortal Herald alone.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 3 && !(v.flags && v.flags.book3ConfessionChoice);
+      }
+    },
+    {
+      id: "b3a3_spoken_name",
+      act: 3,
+      district: "bell-vault",
+      passage: "B3A3_SpokenName_Start",
+      choiceText: "Keep vigil with Seren as they search the bell-tags for their own name (The Spoken Name)",
+      tag: "Companion",
+      rumor: "Seren sits beside the lowest shelf of silver bells with an untagged chime in their lap.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 3 && Boolean(v.flags && v.flags.book3ConfessionChoice) && !(v.flags && v.flags.spokenNameDone) && (v.flags && v.flags.book3CoupLedgerChoice) !== "move_alderwick";
+      }
+    },
+    {
+      id: "b3a3_rime_hare",
+      act: 3,
+      district: "unnamed-hamlet",
+      passage: "B3A3_RimeHare_Start",
+      choiceText: "Follow the frost-chipped rime-hare darting through the deep Rime-Hush",
+      tag: "Side Quest",
+      rumor: "A hare of clear ice and flaking frost-chips pauses at the crossroads, shedding faint whispered syllables.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 3 && Boolean(v.flags && v.flags.book3ConfessionChoice) && !(v.flags && v.flags.rimeHareOutcome);
+      }
+    },
+    {
+      id: "b3a3_crystal_coup",
+      act: 3,
+      district: "crystal-palace",
+      passage: "B3A3_Coup_Start",
+      choiceText: "Confront Steward Morvath's Crystal Coup before his wardens purge the Bell-Vault",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "Morvath has placed Queen Orlaith under Solstice Ward and marched glazed halberdiers toward the causeway piers.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 3 && Boolean(v.flags && v.flags.book3ConfessionChoice) && !(v.flags && v.flags.book3CoupLedgerChoice);
+      }
+    },
+    {
+      id: "b3a3_grand_carillon",
+      act: 3,
+      district: "season-gates",
+      passage: "B3A3_Carillon_Start",
+      choiceText: "Break Morvath's seal-engine — The Grand Carillon — at the Season-Gates",
+      tag: "Act III Boss",
+      isBottleneck: true,
+      rumor: "Bell-Fog rolls off the sluices as Morvath's Grand Carillon tolls to lock the Season-Gates forever.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 3 && Boolean(v.flags && v.flags.book3CoupLedgerChoice) && !(v.flags && v.flags.grandCarillonDefeated);
+      }
+    },
+    {
+      id: "b3a3_conclave_bells",
+      act: 3,
+      district: "solstice-concourse",
+      passage: "B3A3_ConclaveBells",
+      choiceText: "Answer the Conclave Bells and slip into the Solstice Dais (Act IV)",
+      tag: "Act III Bottleneck",
+      isBottleneck: true,
+      rumor: "The Conclave Bells are ringing across the snowline — Orlaith is walking voluntarily to the Solstice Dais.",
+      isAvailable: function (v) {
+        return v.book === "book3" && v.act >= 3 && Boolean(v.flags && v.flags.grandCarillonDefeated) && !(v.flags && v.flags.book3Act3Complete);
+      }
+    },
+
     // ---- Book 2 Act I: The Named Child ----
     {
       id: "b2a1_flashpoint",
@@ -1787,7 +2480,7 @@
   }
 
   function adjustFaction(v, factionKey, delta) {
-    if (!v.factions) v.factions = { guild: 0, siltBreakers: 0, congregation: 0, council: 0, brethren: 0, chapter: 0 };
+    if (!v.factions) v.factions = { guild: 0, siltBreakers: 0, congregation: 0, council: 0, brethren: 0, chapter: 0, thornwinter: 0, sunHost: 0, nameKeepers: 0 };
     v.factions[factionKey] = clamp((v.factions[factionKey] || 0) + delta, -2, 2);
     return v.factions[factionKey];
   }
@@ -1874,6 +2567,7 @@
     DISTRICTS: DISTRICTS,
     DISTRICT_ORDER: DISTRICT_ORDER,
     DISTRICT_ORDER_BOOK2: DISTRICT_ORDER_BOOK2,
+    DISTRICT_ORDER_BOOK3: DISTRICT_ORDER_BOOK3,
     BOOKS: BOOKS,
     getBook: getBook,
     B2_ACT1_CORE_LEADS: B2_ACT1_CORE_LEADS,
@@ -1882,6 +2576,16 @@
     recordAshmereCompletion: recordAshmereCompletion,
     readAshmereCompletion: readAshmereCompletion,
     applyBook2Start: applyBook2Start,
+    recordBook2Completion: recordBook2Completion,
+    readBook2Completion: readBook2Completion,
+    applyBook3Start: applyBook3Start,
+    adjustHearthAmber: adjustHearthAmber,
+    hushStatusLabel: hushStatusLabel,
+    hushStatusMood: hushStatusMood,
+    serenTrustTier: serenTrustTier,
+    isB3Act1FlashpointReady: isB3Act1FlashpointReady,
+    book3MarkName: book3MarkName,
+    applyB3Act3Opening: applyB3Act3Opening,
     reconciliationMarkName: reconciliationMarkName,
     fieldStatusLabel: fieldStatusLabel,
     isWeatheredBattle: isWeatheredBattle,
@@ -1890,11 +2594,13 @@
     isB2Act3FlashpointReady: isB2Act3FlashpointReady,
     wrenTrustTier: wrenTrustTier,
     hasCompanion: hasCompanion,
+    isInActiveSquad: isInActiveSquad,
     book2MarkName: book2MarkName,
     applyB2Act3Opening: applyB2Act3Opening,
     applyB2CollectionAftermath: applyB2CollectionAftermath,
     isWyrmsfootCold: isWyrmsfootCold,
     npcPortrait: npcPortrait,
+    districtArt: districtArt,
     fieldStatusMood: fieldStatusMood,
     NPCS: NPCS,
     ITEMS: ITEMS,

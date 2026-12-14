@@ -55,9 +55,11 @@
       var createFn =
         mode === "arena"
           ? function () { return bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell(); }
-          : vars && vars.book === "book2"
-            ? function () { return bf && bf.createBook2FreshStartCampaign ? bf.createBook2FreshStartCampaign() : createEmptyShell(); }
-            : function () { return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell(); };
+          : vars && vars.book === "book3"
+            ? function () { return bf && bf.createBook3FreshStartCampaign ? bf.createBook3FreshStartCampaign() : createEmptyShell(); }
+            : vars && vars.book === "book2"
+              ? function () { return bf && bf.createBook2FreshStartCampaign ? bf.createBook2FreshStartCampaign() : createEmptyShell(); }
+              : function () { return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell(); };
 
       if (!vars) return createFn();
       if (!vars.campaign || !Array.isArray(vars.campaign.compendium) || vars.campaign.compendium.length === 0) {
@@ -92,6 +94,25 @@
         : createEmptyShell();
       if (vars) vars.campaign = fresh;
       return fresh;
+    }
+
+    function resetBook3Campaign(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      var fresh = bf && bf.createBook3FreshStartCampaign
+        ? bf.createBook3FreshStartCampaign()
+        : createEmptyShell();
+      if (vars) vars.campaign = fresh;
+      return fresh;
+    }
+
+    function prepareBook3CarryOver(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      if (!bf || !bf.prepareBook3CarryOverCampaign) return resetBook3Campaign(v);
+      var next = bf.prepareBook3CarryOverCampaign(vars && vars.campaign);
+      if (vars) vars.campaign = next;
+      return next;
     }
 
     function resetArenaCampaign(v) {
@@ -350,6 +371,8 @@
       ensureStoryCampaign: ensureStoryCampaign,
       resetStoryCampaign: resetStoryCampaign,
       resetBook2Campaign: resetBook2Campaign,
+      resetBook3Campaign: resetBook3Campaign,
+      prepareBook3CarryOver: prepareBook3CarryOver,
       recruit: recruit,
       unlockTrinket: unlockTrinket,
       equipTrinket: equipTrinket,
@@ -490,6 +513,7 @@
   if (typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.preload) {
     window.AshmereBattlefield.preload("ashmere").catch(function () {});
     window.AshmereBattlefield.preload("book2").catch(function () {});
+    window.AshmereBattlefield.preload("book3").catch(function () {});
   }
 
   if (typeof setup !== "undefined") {

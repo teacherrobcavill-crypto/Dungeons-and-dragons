@@ -29,6 +29,8 @@ class GenerateAudioPipelineTests(unittest.TestCase):
             rel = ga.web_rel_for_track(t)
             if "/wyrmtithe/" in t.target_rel:
                 self.assertEqual(rel, f"assets/audio/wyrmtithe/web/{t.category}/{t.asset_id}.m4a")
+            elif "/thornwinter/" in t.target_rel:
+                self.assertEqual(rel, f"assets/audio/thornwinter/web/{t.category}/{t.asset_id}.m4a")
             else:
                 self.assertEqual(rel, f"assets/audio/web/{t.category}/{t.asset_id}.m4a")
 

@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 1,
+  "bookId": "book3",
+  "title": "The Thornwinter Court",
+  "levelCap": 20,
+  "weatherDisplayNames": {},
+  "familyDisplayNames": {
+    "humanoid": "Mortal / Fae-Court",
+    "court_clockwork": "Court-Clockwork",
+    "glass_frozen": "Glass-Frozen",
+    "unnamed_echo": "Unnamed Echo",
+    "beast": "Beast"
+  },
+  "trinkets": {
+    "tallymans-chalk-mark": {
+      "id": "tallymans-chalk-mark",
+      "name": "Tallyman's Chalk-Mark",
+      "shortEffect": "+10% dmg vs debuffed/DoT",
+      "description": "Deals +10% damage against targets suffering any active debuff or DoT."
+    },
+    "tithe-scale-coin": {
+      "id": "tithe-scale-coin",
+      "name": "Tithe-Scale Coin",
+      "shortEffect": "+20% dmg vs Marked/Snared",
+      "description": "Deals +20% damage against a Marked or Snared target."
+    },
+    "poachers-twine": {
+      "id": "poachers-twine",
+      "name": "Poacher's Twine",
+      "shortEffect": "+20% dmg vs targets <=50% HP",
+      "description": "Deals +20% damage against a target at or below 50% max HP."
+    },
+    "solstice-bell-charm": {
+      "id": "solstice-bell-charm",
+      "name": "Solstice Bell-Charm",
+      "shortEffect": "+15% dmg vs Thornwinter foes",
+      "description": "Deals +15% damage against Glass-Frozen, Court-Clockwork, or Unnamed Echo targets."
+    }
+  },
+  "arenas": {
+    "solstice-concourse": {
+      "id": "solstice-concourse",
+      "name": "The Solstice Concourse",
+      "backdrop": "assets/art/thornwinter/districts/solstice-concourse.webp"
+    },
+    "crystal-palace": {
+      "id": "crystal-palace",
+      "name": "The Crystal Palace",
+      "backdrop": "assets/art/thornwinter/districts/crystal-palace.webp"
+    },
+    "thaw-border-camp": {
+      "id": "thaw-border-camp",
+      "name": "The Thaw-Border Camp",
+      "backdrop": "assets/art/thornwinter/districts/thaw-border-camp.webp"
+    },
+    "alderwick": {
+      "id": "alderwick",
+      "name": "Alderwick",
+      "backdrop": "assets/art/thornwinter/districts/alderwick.webp"
+    },
+    "season-gates": {
+      "id": "season-gates",
+      "name": "The Season-Gates",
+      "backdrop": "assets/art/thornwinter/districts/season-gates.webp",
+      "foregroundLayer": "assets/art/thornwinter/arenas/season-gates-fg.webp",
+      "phaseBackdrops": {
+        "cracked_glaze": "assets/art/thornwinter/districts/season-gates-cracked.webp"
+      }
+    },
+    "unnamed-hamlet": {
+      "id": "unnamed-hamlet",
+      "name": "The Unnamed Hamlet",
+      "backdrop": "assets/art/thornwinter/districts/unnamed-hamlet.webp"
+    },
+    "bell-vault": {
+      "id": "bell-vault",
+      "name": "The Bell-Vault",
+      "backdrop": "assets/art/thornwinter/districts/bell-vault.webp"
+    },
+    "solstice-dais": {
+      "id": "solstice-dais",
+      "name": "The Solstice Dais",
+      "backdrop": "assets/art/thornwinter/districts/solstice-dais.webp"
+    }
+  },
+  "units": {
+    "ashmere:surveyor": {
+      "id": "ashmere:surveyor",
+      "name": "The Surveyor",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 8,
+        "speed": 8
+      },
+      "hpMultiplier": 2.0,
+      "abilities": [
+        "strike",
+        "deflection",
+        "concuss"
+      ],
+      "abilityPool": [
+        { "id": "strike", "unlockLevel": 1 },
+        { "id": "deflection", "unlockLevel": 1 },
+        { "id": "concuss", "unlockLevel": 1 },
+        { "id": "mend", "unlockLevel": 3 },
+        { "id": "howl", "unlockLevel": 5 },
+        { "id": "ledger_strike", "unlockLevel": 7 },
+        { "id": "knights_ward", "unlockLevel": 9 },
+        { "id": "tithe_breakers_vow", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/ashmere/units/surveyor.webp"
+    },
+    "ashmere:nessa-kestrel": {
+      "id": "ashmere:nessa-kestrel",
+      "name": "Nessa Kestrel",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 7,
+        "power": 8,
+        "speed": 9
+      },
+      "abilities": [
+        "strike",
+        "apotheca_poultice",
+        "salt_vial"
+      ],
+      "abilityPool": [
+        { "id": "strike", "unlockLevel": 1 },
+        { "id": "apotheca_poultice", "unlockLevel": 1 },
+        { "id": "salt_vial", "unlockLevel": 1 },
+        { "id": "deflection", "unlockLevel": 3 },
+        { "id": "concuss", "unlockLevel": 5 },
+        { "id": "measured_dose", "unlockLevel": 7 },
+        { "id": "salt_ledger_critique", "unlockLevel": 9 },
+        { "id": "clean_ledger", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
+    },
+    "ashmere:wyrmling": {
+      "id": "ashmere:wyrmling",
+      "name": "Silt-Wyrmling",
+      "family": "dragonkin",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 8
+      },
+      "abilities": [
+        "breath",
+        "cleansing_rain",
+        "rend"
+      ],
+      "abilityPool": [
+        { "id": "breath", "unlockLevel": 1 },
+        { "id": "cleansing_rain", "unlockLevel": 1 },
+        { "id": "rend", "unlockLevel": 1 },
+        { "id": "scorched_earth", "unlockLevel": 3 },
+        { "id": "howl", "unlockLevel": 5 },
+        { "id": "dragons_sign", "unlockLevel": 7 },
+        { "id": "ember_crest", "unlockLevel": 9 },
+        { "id": "true_bone_roar", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/ashmere/units/wyrmling.webp"
+    },
+    "book2:wren-ashby": {
+      "id": "book2:wren-ashby",
+      "name": "Wren Ashby",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "sling_shot",
+        "snare_line",
+        "back_path_slip"
+      ],
+      "abilityPool": [
+        { "id": "sling_shot", "unlockLevel": 1 },
+        { "id": "snare_line", "unlockLevel": 2 },
+        { "id": "back_path_slip", "unlockLevel": 3 },
+        { "id": "culling_shot", "unlockLevel": 5 },
+        { "id": "brush_the_trail", "unlockLevel": 7 },
+        { "id": "dead_fall_snare", "unlockLevel": 9 },
+        { "id": "hill_path_volley", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp"
+    },
+    "book2:brass-falcon": {
+      "id": "book2:brass-falcon",
+      "name": "Brass Falcon",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "harrying_dive",
+        "mark_the_prey",
+        "wind_rider"
+      ],
+      "abilityPool": [
+        { "id": "harrying_dive", "unlockLevel": 1 },
+        { "id": "mark_the_prey", "unlockLevel": 2 },
+        { "id": "wind_rider", "unlockLevel": 3 },
+        { "id": "clockwork_shriek", "unlockLevel": 5 },
+        { "id": "talon_strike", "unlockLevel": 7 },
+        { "id": "mainspring_dive", "unlockLevel": 9 },
+        { "id": "gilded_pinion", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp"
+    },
+    "book2:chaff-devil": {
+      "id": "book2:chaff-devil",
+      "name": "Chaff-devil",
+      "family": "harvest_born",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "husk_whip",
+        "blinding_thresh",
+        "winnowing_gust"
+      ],
+      "abilityPool": [
+        { "id": "husk_whip", "unlockLevel": 1 },
+        { "id": "blinding_thresh", "unlockLevel": 2 },
+        { "id": "winnowing_gust", "unlockLevel": 3 },
+        { "id": "reap_the_blind", "unlockLevel": 5 },
+        { "id": "scatter_husk", "unlockLevel": 7 },
+        { "id": "golden_squall", "unlockLevel": 9 },
+        { "id": "harvest_hollow", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp"
+    },
+    "book2:gilt-hare": {
+      "id": "book2:gilt-hare",
+      "name": "Gilt-hare",
+      "family": "beast",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 12
+      },
+      "abilities": [
+        "quick_foot_kick",
+        "gilded_feint",
+        "flank_leap"
+      ],
+      "abilityPool": [
+        { "id": "quick_foot_kick", "unlockLevel": 1 },
+        { "id": "gilded_feint", "unlockLevel": 2 },
+        { "id": "flank_leap", "unlockLevel": 3 },
+        { "id": "hares_turn", "unlockLevel": 5 },
+        { "id": "briar_sprint", "unlockLevel": 7 },
+        { "id": "sun_bolt_rush", "unlockLevel": 9 },
+        { "id": "golden_blur", "unlockLevel": 11 }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp"
+    },
+    "book3:seren-frostbell": {
+      "id": "book3:seren-frostbell",
+      "name": "Seren of the Frost-Bell",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "frost_bell_chime",
+        "stagger_toll",
+        "frost_veil"
+      ],
+      "abilityPool": [
+        { "id": "frost_bell_chime", "unlockLevel": 1 },
+        { "id": "stagger_toll", "unlockLevel": 1 },
+        { "id": "frost_veil", "unlockLevel": 1 },
+        { "id": "shatter_chime", "unlockLevel": 13 }
+      ],
+      "sprite": "assets/art/thornwinter/units/seren-frostbell.webp"
+    },
+    "book3:clockwork-songbird": {
+      "id": "book3:clockwork-songbird",
+      "name": "Clockwork Songbird",
+      "family": "court_clockwork",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "brass_trill",
+        "lullaby_note",
+        "wind_spring"
+      ],
+      "abilityPool": [
+        { "id": "brass_trill", "unlockLevel": 1 },
+        { "id": "lullaby_note", "unlockLevel": 1 },
+        { "id": "wind_spring", "unlockLevel": 1 }
+      ],
+      "sprite": "assets/art/thornwinter/units/clockwork-songbird.webp"
+    },
+    "book3:frost-stranger": {
+      "id": "book3:frost-stranger",
+      "name": "Unnamed Echo",
+      "family": "unnamed_echo",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 8
+      },
+      "abilities": [
+        "hollow_whisper",
+        "strike",
+        "deflection"
+      ],
+      "sprite": "assets/art/thornwinter/units/frost-stranger.webp"
+    },
+    "book3:rime-stalker": {
+      "id": "book3:rime-stalker",
+      "name": "Rime-Stalker",
+      "family": "glass_frozen",
+      "baseStats": {
+        "hp": 9,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "glass_fang",
+        "howl",
+        "deflection"
+      ],
+      "sprite": "assets/art/thornwinter/units/rime-stalker.webp"
+    },
+    "book3:glazed-halberdier": {
+      "id": "book3:glazed-halberdier",
+      "name": "Glazed Halberdier",
+      "family": "glass_frozen",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 7
+      },
+      "abilities": [
+        "crystal_halberd",
+        "glass_fang",
+        "deflection"
+      ],
+      "sprite": "assets/art/thornwinter/units/glazed-halberdier.webp"
+    },
+    "book3:amber-weir-sentinel": {
+      "id": "book3:amber-weir-sentinel",
+      "name": "The Amber-Weir Sentinel",
+      "family": "glass_frozen",
+      "baseStats": {
+        "hp": 15,
+        "power": 11,
+        "speed": 7
+      },
+      "isBoss": true,
+      "abilities": [
+        "crystal_halberd",
+        "weir_sleet_surge",
+        "amber_glaze_slam"
+      ],
+      "sprite": "assets/art/thornwinter/units/amber-weir-sentinel.webp",
+      "scale": 1.4
+    },
+    "book3:thornfox": {
+      "id": "book3:thornfox",
+      "name": "Thornfox",
+      "family": "beast",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "briar_snap",
+        "frost_briar_snare",
+        "burrow_slip"
+      ],
+      "abilityPool": [
+        { "id": "briar_snap", "unlockLevel": 1 },
+        { "id": "frost_briar_snare", "unlockLevel": 1 },
+        { "id": "burrow_slip", "unlockLevel": 1 }
+      ],
+      "sprite": "assets/art/thornwinter/units/thornfox.webp"
+    },
+    "book3:sun-outrider": {
+      "id": "book3:sun-outrider",
+      "name": "Sun-Host Outrider",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 9,
+        "power": 10,
+        "speed": 10
+      },
+      "abilities": [
+        "sun_lance",
+        "ember_bolas",
+        "deflection"
+      ],
+      "sprite": "assets/art/thornwinter/units/sun-outrider.webp"
+    },
+    "book3:clockwork-bannerguard": {
+      "id": "book3:clockwork-bannerguard",
+      "name": "Clockwork Banner-Guard",
+      "family": "court_clockwork",
+      "baseStats": {
+        "hp": 10,
+        "power": 10,
+        "speed": 8
+      },
+      "abilities": [
+        "gilded_halberd",
+        "chime_barrier",
+        "brass_trill"
+      ],
+      "sprite": "assets/art/thornwinter/units/clockwork-bannerguard.webp"
+    },
+    "book3:sun-marshal-auren": {
+      "id": "book3:sun-marshal-auren",
+      "name": "Sun-Marshal Auren",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 16,
+        "power": 11,
+        "speed": 10
+      },
+      "isBoss": true,
+      "abilities": [
+        "sun_lance",
+        "thaw_gale_command",
+        "solstice_reckoning"
+      ],
+      "sprite": "assets/art/thornwinter/units/sun-marshal-auren.webp",
+      "scale": 1.35
+    },
+    "book3:rime-hare": {
+      "id": "book3:rime-hare",
+      "name": "Rime-Hare",
+      "family": "glass_frozen",
+      "baseStats": {
+        "hp": 7,
+        "power": 10,
+        "speed": 12
+      },
+      "abilities": [
+        "rime_kick",
+        "frost_flake_echo",
+        "hush_hop"
+      ],
+      "abilityPool": [
+        { "id": "rime_kick", "unlockLevel": 1 },
+        { "id": "frost_flake_echo", "unlockLevel": 1 },
+        { "id": "hush_hop", "unlockLevel": 1 }
+      ],
+      "sprite": "assets/art/thornwinter/units/rime-hare.webp"
+    },
+    "book3:grand-carillon": {
+      "id": "book3:grand-carillon",
+      "name": "The Grand Carillon",
+      "family": "court_clockwork",
+      "baseStats": {
+        "hp": 17,
+        "power": 12,
+        "speed": 7
+      },
+      "isBoss": true,
+      "abilities": [
+        "iron_clapper_sweep",
+        "carillon_toll",
+        "peal_of_silence"
+      ],
+      "sprite": "assets/art/thornwinter/units/grand-carillon.webp",
+      "scale": 1.45
+    },
+    "book3:silent-season-anchor": {
+      "id": "book3:silent-season-anchor",
+      "name": "Silent Season-Anchor",
+      "family": "glass_frozen",
+      "baseStats": {
+        "hp": 11,
+        "power": 9,
+        "speed": 6
+      },
+      "isObjectiveTarget": true,
+      "abilities": [
+        "anchor_hum",
+        "deflection",
+        "hollow_whisper"
+      ],
+      "sprite": "assets/art/thornwinter/units/silent-season-anchor.webp",
+      "scale": 1.15
+    },
+    "book3:unnamed-sovereign": {
+      "id": "book3:unnamed-sovereign",
+      "name": "The Unnamed Sovereign",
+      "family": "unnamed_echo",
+      "baseStats": {
+        "hp": 20,
+        "power": 12,
+        "speed": 9
+      },
+      "isBoss": true,
+      "abilities": [
+        "crown_echo_rend",
+        "solstice_bell_toll",
+        "hollow_whisper"
+      ],
+      "sprite": "assets/art/thornwinter/units/unnamed-sovereign.webp",
+      "scale": 1.45
+    }
+  },
+  "encounters": {
+    "book3:weir-skirmish": {
+      "id": "book3:weir-skirmish",
+      "title": "The Season-Gate Patrol",
+      "arenaId": "season-gates",
+      "aiProfile": "tactical",
+      "xpReward": 420,
+      "enemies": [
+        { "unitId": "book3:rime-stalker", "level": 13, "rank": 1.5 },
+        { "unitId": "book3:glazed-halberdier", "level": 13, "rank": 1.5 }
+      ]
+    },
+    "book3:frost-stranger-echo": {
+      "id": "book3:frost-stranger-echo",
+      "title": "Echoes of the Unnamed Hamlet",
+      "arenaId": "unnamed-hamlet",
+      "aiProfile": "tactical",
+      "xpReward": 420,
+      "enemies": [
+        { "unitId": "book3:frost-stranger", "level": 13, "rank": 1.5 },
+        { "unitId": "book3:frost-stranger", "level": 13, "rank": 1.4 }
+      ]
+    },
+    "book3:amber-weir-sentinel": {
+      "id": "book3:amber-weir-sentinel",
+      "title": "The Amber-Weir Sentinel",
+      "arenaId": "season-gates",
+      "aiProfile": "scripted",
+      "xpReward": 650,
+      "isBoss": true,
+      "bossDamageReduction": 0.4,
+      "enemies": [
+        {
+          "unitId": "book3:amber-weir-sentinel",
+          "level": 14,
+          "rank": 1.7,
+          "script": [
+            {
+              "when": { "weatherNot": "glass_sleet", "once": true },
+              "action": { "type": "ABILITY", "abilityId": "weir_sleet_surge" }
+            },
+            {
+              "when": { "turnMod": 3, "remainder": 0 },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "amber_glaze_slam",
+                "label": "The Sentinel lifts both amber-veined fists!"
+              }
+            },
+            {
+              "when": { "turnMod": 1, "remainder": 0 },
+              "action": { "type": "ABILITY", "abilityId": "crystal_halberd" }
+            }
+          ],
+          "phases": [
+            {
+              "id": "cracked_glaze",
+              "hpBelowPct": 50,
+              "banner": "The Sentinel's amber-glaze cracks — Brittle-Shell surges!",
+              "purgeDebuffs": true,
+              "ensureWeather": "glass_sleet",
+              "backdrop": "cracked_glaze",
+              "sprite": "assets/art/thornwinter/units/amber-weir-sentinel-cracked.webp"
+            }
+          ]
+        }
+      ]
+    },
+    "book3:joren-weir-clash": {
+      "id": "book3:joren-weir-clash",
+      "title": "The Amber-Weir Clash",
+      "arenaId": "season-gates",
+      "aiProfile": "tactical",
+      "xpReward": 480,
+      "enemies": [
+        { "unitId": "book3:sun-outrider", "level": 14, "rank": 1.5 },
+        { "unitId": "book3:clockwork-bannerguard", "level": 14, "rank": 1.5 }
+      ]
+    },
+    "book3:trial-of-hospitality": {
+      "id": "book3:trial-of-hospitality",
+      "title": "The Trial of Hospitality",
+      "arenaId": "thaw-border-camp",
+      "aiProfile": "scripted",
+      "xpReward": 720,
+      "isBoss": true,
+      "bossDamageReduction": 0.35,
+      "enemies": [
+        {
+          "unitId": "book3:sun-marshal-auren",
+          "level": 15,
+          "rank": 1.75,
+          "script": [
+            {
+              "when": { "weatherNot": "thaw_gale", "once": true },
+              "action": { "type": "ABILITY", "abilityId": "thaw_gale_command" }
+            },
+            {
+              "when": { "turnMod": 3, "remainder": 0 },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "solstice_reckoning",
+                "label": "Sun-Marshal Auren levels his bronze standard for Solstice Reckoning!"
+              }
+            },
+            {
+              "when": { "turnMod": 1, "remainder": 0 },
+              "action": { "type": "ABILITY", "abilityId": "sun_lance" }
+            }
+          ],
+          "phases": [
+            {
+              "id": "auren_solstice_fury",
+              "hpBelowPct": 50,
+              "banner": "Sun-Marshal Auren plants his bronze standard — Thaw-Gale howls across the line!",
+              "purgeDebuffs": true,
+              "ensureWeather": "thaw_gale"
+            }
+          ]
+        },
+        {
+          "unitId": "book3:clockwork-bannerguard",
+          "level": 14,
+          "rank": 1.5
+        }
+      ]
+    },
+    "book3:grand-carillon": {
+      "id": "book3:grand-carillon",
+      "title": "The Grand Carillon",
+      "arenaId": "season-gates",
+      "aiProfile": "scripted",
+      "xpReward": 820,
+      "isBoss": true,
+      "bossDamageReduction": 0.35,
+      "enemies": [
+        {
+          "unitId": "book3:grand-carillon",
+          "level": 16,
+          "rank": 1.85,
+          "script": [
+            {
+              "when": { "weatherNot": "bell_fog", "once": true },
+              "action": { "type": "ABILITY", "abilityId": "carillon_toll" }
+            },
+            {
+              "when": { "turnMod": 3, "remainder": 0 },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "peal_of_silence",
+                "label": "The Grand Carillon draws back its iron clappers for a Peal of Silence!"
+              }
+            },
+            {
+              "when": { "turnMod": 1, "remainder": 0 },
+              "action": { "type": "ABILITY", "abilityId": "iron_clapper_sweep" }
+            }
+          ],
+          "phases": [
+            {
+              "id": "carillon_cracked",
+              "hpBelowPct": 50,
+              "banner": "The Grand Carillon's bronze bell-crown splits — Bell-Fog surges across the sluice!",
+              "purgeDebuffs": true,
+              "ensureWeather": "bell_fog",
+              "backdrop": "cracked_glaze",
+              "sprite": "assets/art/thornwinter/units/grand-carillon-cracked.webp"
+            }
+          ]
+        },
+        {
+          "unitId": "book3:glazed-halberdier",
+          "level": 15,
+          "rank": 1.6
+        }
+      ]
+    },
+    "book3:dais-echo-skirmish": {
+      "id": "book3:dais-echo-skirmish",
+      "title": "The Unnamed Approach",
+      "arenaId": "solstice-dais",
+      "aiProfile": "tactical",
+      "xpReward": 540,
+      "enemies": [
+        { "unitId": "book3:frost-stranger", "level": 16, "rank": 1.65 },
+        { "unitId": "book3:frost-stranger", "level": 16, "rank": 1.6 },
+        { "unitId": "book3:rime-stalker", "level": 16, "rank": 1.6 }
+      ]
+    },
+    "book3:dais-wardens-skirmish": {
+      "id": "book3:dais-wardens-skirmish",
+      "title": "The Wheel-Chamber Wardens",
+      "arenaId": "solstice-dais",
+      "aiProfile": "tactical",
+      "xpReward": 580,
+      "enemies": [
+        { "unitId": "book3:glazed-halberdier", "level": 17, "rank": 1.7 },
+        { "unitId": "book3:clockwork-bannerguard", "level": 17, "rank": 1.7 },
+        { "unitId": "book3:rime-stalker", "level": 16, "rank": 1.65 }
+      ]
+    },
+    "book3:solstice-dais-finale": {
+      "id": "book3:solstice-dais-finale",
+      "title": "Act IV Finale: The Solstice Dais",
+      "arenaId": "solstice-dais",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.25,
+      "objectiveCount": 3,
+      "objectiveLabel": "Anchors rung",
+      "xpReward": 1400,
+      "enemies": [
+        {
+          "unitId": "book3:silent-season-anchor",
+          "level": 17,
+          "rank": 2.0,
+          "isObjectiveTarget": true,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book3:unnamed-sovereign",
+          "level": 18,
+          "rank": 2.2,
+          "invulnerable": true,
+          "aiProfile": "scripted",
+          "script": [
+            {
+              "when": { "weatherNot": "bell_fog", "once": true },
+              "action": { "type": "ABILITY", "abilityId": "solstice_bell_toll" }
+            },
+            {
+              "when": { "turnMod": 2, "remainder": 0 },
+              "action": { "type": "SWAP", "targetIndex": 0 }
+            },
+            {
+              "when": { "turnMod": 2, "remainder": 1 },
+              "action": { "type": "ABILITY", "abilityId": "crown_echo_rend" }
+            }
+          ]
+        },
+        {
+          "unitId": "book3:frost-stranger",
+          "level": 16,
+          "rank": 1.7
+        }
+      ]
+    }
+  }
+}

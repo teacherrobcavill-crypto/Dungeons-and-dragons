@@ -1104,6 +1104,39 @@ function applyAttackDamage(
     });
   }
 
+  if (raw.chimeWoundTriggered) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      passive: "court_clockwork_chime_wound",
+      detail: "+20% damage below 50% HP"
+    });
+  }
+
+  if (raw.brittleShellAttackTriggered) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      passive: "glass_frozen_brittle_shell",
+      detail: "+15% damage while cracked below 50% HP"
+    });
+  }
+
+  if (raw.borrowedNameTriggered) {
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      passive: "unnamed_echo_borrowed_name",
+      detail: "+20% damage vs. a debuffed target"
+    });
+  }
+
   if (raw.markedBonusTriggered) {
     events.push({
       type: "PASSIVE_TRIGGERED",
@@ -1201,6 +1234,19 @@ function applyAttackDamage(
       trinketId: "poachers-twine",
       trinketName: tDef?.name ?? "Poacher's Twine",
       detail: "+20% vs a wounded target"
+    });
+  }
+
+  if (raw.solsticeBellCharmTriggered) {
+    const tDef = pack.getTrinket("solstice-bell-charm");
+    events.push({
+      type: "TRINKET_TRIGGERED",
+      side: attacker.side,
+      unitId: attacker.unitId,
+      unitName: attacker.name,
+      trinketId: "solstice-bell-charm",
+      trinketName: tDef?.name ?? "Solstice Bell-Charm",
+      detail: "+15% vs Court-Clockwork/Glass-Frozen/Unnamed Echo"
     });
   }
 
@@ -1417,7 +1463,9 @@ function checkBossPhaseTransitions(
       unitId: unit.unitId,
       unitName: unit.name,
       phaseId: phase.id,
-      banner: phase.banner
+      banner: phase.banner,
+      phaseBackdrop: phase.backdrop,
+      phaseSprite: phase.sprite
     });
 
     if (phase.purgeDebuffs) {

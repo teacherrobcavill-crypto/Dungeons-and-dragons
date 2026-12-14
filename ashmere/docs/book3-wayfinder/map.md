@@ -1,0 +1,51 @@
+# Map: The Book 3 Wayfinder — World, Premise & Act Beats
+
+- **Label**: `wayfinder:map`
+
+## Destination
+
+A **Book 3 Story Bible & handoff spec** at `ashmere/docs/book3/book3-bible.md`. It fills every [Adventure Blueprint](../saga-bible.md#6-adventure-blueprint-book-2) slot for one chosen world, adds a **beat outline for each act** (turning points, Mid-Act Flashpoints, Pillar Choices, bosses/set-pieces), updates [GLOSSARY.md](../GLOSSARY.md), and backfills Book 2's placeholder Book 3 Cover hook. Ready to hand off to per-act maps.
+
+## Notes
+
+- **Canon**: The [Saga Bible](../saga-bible.md) (and its 19 guardrails in §7) and the [Book 2 Story Bible](../book2/book2-bible.md) are locked. Don't re-litigate them.
+- **Saga position**: Book 3 is a **mid-saga book**. It advances the Open Account mystery (Fragment 3) and the Bailiff/Custodians escalation, and ends on a placeholder Cover hook into Book 4. The final Ledger audit and arc-vital world returns stay out of scope for a later endgame map.
+- **Pattern-aware Surveyor**: From the end of Book 2, the Surveyor arrives already knowing the *"there is always a hidden debt"* shape (though never the specifics). Fold this into Book 3's Compact, Cover, and Act I crisis.
+- **Returning cast**: Book 3 is the first Book with **two** returning Witnesses — Nessa (always-present) and **Wren Ashby** (benched in the Margin unless in the active squad, testing the Saga Bible's one-guaranteed-Margin-step-out rule for the first time), plus Book 2 Reconciliation Mark callbacks and carried-over pets.
+- **Bailiff cadence**: Leave **aftermath-only vs. in-person escalation** open until Book 3's world is chosen; decide it in the Arc Payload ticket.
+- **Structure**: Reuse Ashmere and Book 2's 4-Act hub-and-spokes skeleton by default. Only debate deviations the chosen world genuinely demands.
+- **Local systems**: Theme the local resource, district status, and three factions fully. For combat, decide only the names and identity of the new Anatomy Families and Weather States; balance is deferred.
+- **Openings**: Support both carry-over saves and a fresh-Surveyor **"Begin at Book III"** start (Lv 13, covering both Book 1 and Book 2 outcomes on the Tallyman's ledger page). Import plumbing is out of scope.
+- **Research**: None needed. All canon lives in the repo ([Saga Bible](../saga-bible.md), [Book 2 Story Bible](../book2/book2-bible.md), [GLOSSARY.md](../GLOSSARY.md), and the [saga prototype](../saga-wayfinder/prototypes/05-PROTOTYPE-future-worlds-and-blueprint.md)).
+- **Skills to consult**: `grilling` + `domain-modeling` (updating `GLOSSARY.md` inline), and `prototype` for the world pitch.
+- **Standing design rule**: Keep HITL grilling to narrative, UX, and the player-visible experience. Engine and save plumbing stay out.
+
+## Decisions so far
+
+<!-- One line per resolved ticket: [Ticket Title](issues/NN-slug.md): one-line gist -->
+
+- [Choose Book 3's world](issues/01-choose-book3-world.md): **The Thornwinter Court**, a nocturnal, crystalline season-bound fae/elven court whose Compact subverts Book 2 (Winter's Queen is the one refusing to pay) and rhymes with *"we remember each other"*. Pitch details stay a draft for downstream tickets.
+- [Lock Book 3's rotting Compact, Cover, arrival and crisis](issues/02-book3-compact-cover-and-crisis.md): **The Solstice Crown** (hidden debt: **The Unnaming** of a mortal town's names and memories; Winter's Queen stalled it for nine years to protect a town she secretly loves); arrival via **The Rime-Hush**; Cover **Mortal Herald of the Solstice** (never forced to certify an Unnaming; Book 2 epilogue hook backfilled); Act I crisis of the **Glass-Freeze**, **Frost-Strangers**, and Summer massing for the **Solstice Conclave**.
+- [Design Book 3's Witness, pets and returning-cast beats](issues/03-book3-witness-pets-and-returning-cast.md): New Witness **Seren of the Frost-Bell** (lesser winter-elf herald, bell-cantor/frost-controller, Act I join, `Wary → Trusting → Sworn`); three missable Acts I–III pets (**clockwork songbird**, **thornfox**, **rime-hare**); Nessa's Ashmere-rhyme reaction; Wren Ashby's guaranteed Frost-Strangers Margin step-out (Trusting vs. Sworn, or active-squad delivery); 1–2 callbacks per Book 2 Mark and flavour lines for carried-over pets.
+- [Stage Book 3's arc payload and Bailiff presence](issues/04-book3-arc-payload-and-bailiff.md): Aftermath-only Bailiff (**The Blank Gallery**, a foreclosed immortal Parliament house + **Foreclosure Writ** with unreadable Custodians' seal and pursuit margin note); Fragment 3 reveals the Surveyor signed willingly in place of an erased/unnamed line (Calling-formatted); Tallyman stamps *"Closed honestly. Partial Foreclosure superseded — full account settled."* and breaks neutrality with one unapproved warning (*"They are reading my margins now…"*).
+- [Theme Book 3's local systems](issues/05-book3-local-systems.md): Resource **Hearth-Amber** (distilled from Unnamed towns' warmth/names; flavour-only whisper complicity); **Hush Status** (`Chimed → Glazed → Hushed`); three factions — **The Thornwinter Court** (Queen Orlaith / Steward Morvath), **The Sun-Host** (Lady Verene of Autumn / Sun-Marshal Auren), and **The Name-Keepers** in **Alderwick** (Keeper Hester Fen / Joren Briar); 5 Anatomy Families (**Mortal / Fae-Court**, **Court-Clockwork**, **Glass-Frozen**, **Unnamed Echo**, **Beast**) & 5 Weather States (**Star-Clear**, **Rime-Hush**, **Glass-Sleet**, **Thaw-Gale**, **Bell-Fog**).
+- [Design the fresh-Surveyor Book III start](issues/06-fresh-surveyor-book3-start.md): Always-on **"Begin at Book III"** with single-page 2-book Tallyman ledger (`Stamp as written` defaults to Book I `renew`+Warm and Book II `renew`+Trusting); starts at Lv 13 (cap 11 preset stats, default Trinkets, both Marks, Fragments 1–2, **wyrmling + gilt-hare**); newcomer-only lines from Nessa at arrival and Wren on her first speaking beat.
+- [Sign off Book 3's structural deviations](issues/07-structure-deviations.md): Keeps the 4-Act hub-and-spokes skeleton; hub **The Solstice Concourse** (rest: **The Herald's Hearth-Chamber**); 6 spokes (**The Crystal Palace**, **The Thaw-Border Camp**, **Alderwick**, **The Season-Gates**, **The Blank Gallery**, **The Unnamed Hamlet**) + endgame **The Solstice Dais**; sole deviation **The Bell-Vault** (hidden spoke unlocked when Seren reaches Trusting); explicitly rules out masque minigames, countdown timers, and live season-shifting.
+- [Outline Book 3 Act I beats](issues/09-act1-beat-outline.md): Act I (*Nine Winters Late*) — Rime-Hush arrival, Glass-Freeze masque & Queen Orlaith misdirection, Seren joins at Wary, clockwork songbird choice, blank-vellum clue in Alderwick, Frost-Strangers Flashpoint (Wren's step-out held for Act II), boss **The Amber-Weir Sentinel** (Glass-Sleet) + cracked Amber-Weir choice, Bottleneck **The Thaw-Border Ultimatum** (Writ of Conclave, no fight).
+- [Outline Book 3 Act II beats](issues/10-act2-beat-outline.md): Act II (*The Bell-Ledger*) — diplomatic standoff, Seren's un-failable *The Quiet Bell* (Trusting + unlocks **The Bell-Vault**), thornfox choice, Unnaming audit of the **Solstice Roll** (Alderwick is next; Orlaith's motive held for Act III), Wren's Frost-Strangers Margin step-out, Joren's Amber-Weir raid Flashpoint, losable fail-forward **Trial of Hospitality** vs. Sun-Marshal Auren (Thaw-Gale), ending on Orlaith summoning the Surveyor to **The Blank Gallery**.
+- [Outline Book 3 Act III beats](issues/11-act3-beat-outline.md): Act III (*The Queen's Refusal*) — **The Blank Gallery** Bailiff scar + Queen Orlaith's confession about Alderwick + Nessa's Ashmere-rhyme beat, Seren's optional Sworn beat (*The Spoken Name*), rime-hare at **The Unnamed Hamlet** leading to the **back-way bell-arch**, Morvath's Crystal Coup Flashpoint (protecting Seren's bell-ledger), boss **The Grand Carillon** (Bell-Fog), Bottleneck into **The Solstice Dais**.
+- [Outline Book 3 Act IV beats](issues/12-act4-beat-outline.md): Act IV (*The Solstice Dais*) — 2 approach skirmishes (Unnamed Echoes in Rime-Hush; Glass-Frozen/Court-Clockwork in Glass-Sleet), **The Founding Ring** quiet beat (proving Courts carved out their own names), objective finale vs. **The Unnamed Sovereign** ringing **three Silent Season-Anchors** (Sworn Seren clears one anchor for free), handing directly into the 4-column Reconciliation choice.
+- [Design Book 3's Reconciliation endings](issues/13-reconciliation-endings.md): All four always available and all spare Alderwick — `renew` *The Founding Toll* (*Crown-Restorer*, Courts pay immortal memories again), `break` *The Unbound Seasons* (*Wheel-Breaker*, shatter Crown, Orlaith walks to Alderwick under her mortal name), `seat` *The Herald's Vigil* (*Solstice-Keeper*, Surveyor holds Crown one season), `merge` *The Shared Naming* (*Name-Bearer*, realm shares tiny memory flake and Frost-Strangers recover lost names).
+- [Design Book 3's Epilogue and Leap into Book 4](issues/14-epilogue-and-leap.md): Season-later departures (thawing causeway in `renew`/`break`, Dais release in `seat`, Rime-Hush reconstitution in `merge`), Seren's Trusting vs. Sworn crossing & ledger handover, ending-flavoured roll-call for clockwork songbird / thornfox / rime-hare, Tallyman's stamp + Fragment 3 + *"reading my margins"* warning, and a placeholder Cover hook into Book 4.
+- [Run Pre-Spec Audit and assemble the Book 3 Bible](issues/08-pre-spec-audit-and-book3-bible.md): Audited all 21 Book 3 player-facing guardrails (all kept, zero contradictions), confirmed [GLOSSARY.md](../GLOSSARY.md) and Book 2 epilogue backfill complete, and assembled [book3-bible.md](../book3/book3-bible.md). **Destination reached.**
+
+## Not yet specified
+
+*(None — all remaining work is ticketed.)*
+
+## Out of scope
+
+- **Endgame plotting, the final Ledger audit, and arc-vital world return conditions**: Left to a later endgame map. Book 3 only sets its own mid-saga contributions.
+- **Per-act district and storylet lists, encounter roadmaps, and combat balance**: Left to per-act and combat maps.
+- **Prose authoring and SugarCube implementation**, including multi-book save import plumbing.
+- **Changes to Saga Bible canon, Ashmere Acts I–IV, or Book 2 canon** (except backfilling Book 2's placeholder Book 3 Cover hook).

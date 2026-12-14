@@ -1,0 +1,95 @@
+:: B3A2_TitleCard [nobr]
+<<set $act = 2>>
+<<set $inScene = true>>
+<p class="passage-kicker">Book III &middot; The Thornwinter Court</p>
+<h1>Act II: <em>The Bell-Ledger</em></h1>
+<p class="has-dropcap">The Writ of Conclave hangs over the Solstice Concourse like an unsheathed blade. Winter heralds and Sun-Host envoys measure each other across the slate while frost-cracks creep down the glass arcades and Frost-Strangers gather quietly on the outer steps.</p>
+<div class="choices">
+  [[Step into the standoff|B3A2_Opening]]
+</div>
+
+:: B3A2_Opening [nobr]
+<<set $inScene = true>>
+<<set $location = "solstice-concourse">>
+<<heroPlate "thornwinter/plates/act2-bell-vault.webp" "The Solstice Standoff" "Act II · The Bell-Ledger · The Solstice Concourse" "The Solstice Standoff">>
+<p class="has-dropcap">Morning brings no thaw, only a sharper ring to the silver bells along the balustrade. Sun-Host clerks have chalked audit deadlines onto the Hospitality boundary-stones; Steward Morvath's glazed halberdiers stand shoulder-to-shoulder on the palace stair, hoarding every brazier of Hearth-Amber behind the inner doors.</p>
+<p>Down near the lower causeway piers, Seren of the Frost-Bell lingers half in shadow, their fingers worrying the clasp of their silver mask. Out along the thaw-border, Summer's border-scouts are already beating the snow-briars for Winter strays.</p>
+<div class="callout-box">Act II open: Follow <strong>Seren</strong> beneath the causeway on the Solstice Concourse, or check the <strong>Thaw-Border Camp</strong> edge first.</div>
+<div class="choices">
+  [[Walk out onto the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_QuietBell_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; Beneath the Causeway</p>
+<h1>The Quiet Bell</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">Seren leads you down a narrow service stair tucked behind a frost-choked pier, far below the envoys' boots. A hidden iron hatch opens onto a dry, vaulted belfry lined with hundreds of small silver handbells &mdash; each tied with a waxed paper tag.</p>
+<p>Seren locks the hatch, lifts both gloved hands, and unclasps their frost-mask for the first time. Their face is pale winter-elf bone with dark circles under silver-grey eyes. "No court herald is meant to keep a private register," they say, voice thin as wire. "Look at the bottom shelf, Herald."</p>
+<p>You pick up a tag. The ink reads <em>Brambleford &mdash; Mill-Hill &mdash; 114 souls</em>. Seren's mouth tightens. "I think I grew up near a waterwheel," they whisper. "I can still smell wet cedar when the bells ring. I just can't remember my mother's face anymore."</p>
+<div class="choices">
+  [["You're not crazy, Seren. Show me the rest of the bells."|B3A2_QuietBell_Unmask]]
+  [["How long have your memories been flaking into the Rime-Hush?"|B3A2_QuietBell_Unmask]]
+</div>
+
+:: B3A2_QuietBell_Unmask [nobr]
+<<set $inScene = true>>
+<<set $flags.quietBellDone = true>>
+<<set $flags.bellVaultUnlocked = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "seren-frostbell", 1)>>
+<<run setup.domain.gainItem(State.variables, "seren-bell-ledger")>>
+<<run setup.domain.setNpcNote(State.variables, "seren-frostbell", "Unmasked in the Bell-Vault (Trusting). Keeping a secret register of already-Unnamed hamlets as their own childhood memories thin.")>>
+<p class="passage-kicker">Act II &middot; The Bell-Vault</p>
+<h1>Unmasked</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">"Since the third winter of the stall," Seren admits quietly, laying a frost-bound notebook beside the tagged bells. "Every time a hamlet slips off the outer maps, I cast a bell for it down here so the silence can't swallow the sound completely. The High Courts call it drift. It isn't drift."</p>
+<p>They meet your eyes without the mask between you. "You refused to rubber-stamp the roll at the masque. If we lay my Bell-Ledger next to the Solstice Roll, we'll know what the Crown actually eats &mdash; and who is next on the docket."</p>
+<div class="callout-box is-success"><strong>Seren of the Frost-Bell</strong> is now <strong>Trusting</strong>. Key Item: <strong>Seren's Bell-Ledger</strong>. Hidden spoke unlocked on the map: <strong>The Bell-Vault</strong>.</div>
+<div class="choices">
+  [[Stay in the Bell-Vault and prepare the Unnaming Audit|Hub_BellVault]]
+  [[Climb back up to the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_Thornfox_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Side Quest &middot; The Thaw-Border Edge</p>
+<h1>Briars in the Snow</h1>
+<<npcChip "sun-marshal-auren">>
+<p class="has-dropcap">Where the Sun-Host's mud-trampled picket line meets the stone culverts of the Season-Gates, three bronze-cloaked border-scouts have cornered a lean winter fox against a frosted drainage grate. Its ruff bristles with pale winter-briar thorns, and instead of bolting, it keeps pawing urgently at a narrow crack behind the masonry.</p>
+<p>"Winter vermin," the lead scout snaps, raising a weighted net-pole. "Marshal's orders: clear every creature crawling out of the Gate-works before the Conclave." The fox's dark eyes flick straight to you &mdash; sharp, deliberate, as if measuring whether the Mortal Herald knows a secret gate when they see one.</p>
+<<if setup.domain.hasCompanion(State.variables, "book2:gilt-hare")>>
+  <p>Your gilt-hare thumps a warning heel inside your pack, ears pitched toward the culvert's draft.</p>
+<</if>>
+<div class="choices">
+  [[Step between the scouts and the thornfox under Solstice Hospitality|B3A2_Thornfox_Shield]]
+  [[Stand aside and let the Summer scouts clear the boundary|B3A2_Thornfox_StandAside]]
+</div>
+
+:: B3A2_Thornfox_Shield [nobr]
+<<set $inScene = true>>
+<<set $flags.thornfoxOutcome = "shielded">>
+<<set $flags.recruitedThornfox = true>>
+<<run setup.battle.recruit("book3:thornfox", { minLevel: 14 })>>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", -1)>>
+<p class="passage-kicker">Act II &middot; Side Quest &middot; Outcome</p>
+<h1>Through the Culvert</h1>
+<p class="has-dropcap">You hold up your silver Hospitality writ. "No blood on the boundary-line, scout." The patrol leader spits into the slush and waves his men back with a sour glare.</p>
+<p>The thornfox slips between your boots, nudges your hand with a cold nose, and trots ten paces along the frosted masonry to paw open a rusted inspection hatch invisible from the road &mdash; an unmapped back-passage straight under the Season-Gate archive sluices. Then it trots back to your heel, tail plumed with rime.</p>
+<div class="callout-box is-success">Companion joined: <strong>Thornfox</strong> (Beast). Sun-Host standing &minus;1. Revealed an unmapped Season-Gate shortcut for the Unnaming Audit.</div>
+<div class="choices">
+  [[Return to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Head back to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_Thornfox_StandAside [nobr]
+<<set $inScene = true>>
+<<set $flags.thornfoxOutcome = "stood_aside">>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 1)>>
+<p class="passage-kicker">Act II &middot; Side Quest &middot; Outcome</p>
+<h1>Clean Boundary</h1>
+<p class="has-dropcap">You keep your hands inside your coat and step off the path. The scouts swing the net; the thornfox twists free in a spray of snow, slips into a culvert too narrow to follow, and vanishes into the white mist. "Sensible Herald," the lead scout mutters, saluting with two bronze-gloved fingers.</p>
+<div class="callout-box">Sun-Host standing +1. (Thornfox missed; the Season-Gate audit will take the long route.)</div>
+<div class="choices">
+  [[Return to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Head back to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>

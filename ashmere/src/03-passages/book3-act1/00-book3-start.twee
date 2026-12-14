@@ -1,0 +1,115 @@
+:: PrologueSetup_Book3 [nobr]
+<<set $inScene = true>>
+<<set $book = "book3">>
+<<run setup.battle.resetBook3Campaign(State.variables)>>
+<p class="passage-kicker">Book III &middot; The Thornwinter Court</p>
+<h1>The Surveyor's Papers</h1>
+<p class="has-dropcap">Two worlds are already stamped shut behind you. Ahead is only a desk standing on nothing, a lamp that burns without oil, and a fresh commission sheet whose identity lines wait for your hand.</p>
+<p>Write your name and Calling. Your stats and companions begin seasoned at Lv 13 &mdash; nine winters of frost are waiting on the other side of the lamp, and the Courts will read every line you ink here.</p>
+<div class="setup-form">
+  <div class="setup-field">
+    <label for="surveyor-name">Chosen Name</label>
+    <<textbox "$name" $name>>
+  </div>
+  <div class="setup-field">
+    <label for="surveyor-calling">Calling (sets your Lv 13 Core Stats, cap 11)</label>
+    <<listbox "$calling" autoselect>>
+      <<option "Ex-Warden (Grit 8, Resolve 6, others 5)" "ex-warden">>
+      <<option "Archivist (Insight 8, Resolve 6, others 5)" "archivist">>
+      <<option "Fixer (Guile 8, Resolve 6, others 5)" "fixer">>
+    <</listbox>>
+  </div>
+</div>
+<div class="choices">
+  [[Carry the signed papers to the Tallyman's lamp|B3_Ledger]]
+</div>
+
+:: B3_Ledger [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applySurveyorSetup(State.variables)>>
+<<set _det1 = setup.domain.readAshmereCompletion()>>
+<<set _det2 = setup.domain.readBook2Completion()>>
+<<set $ending = _det1.ending>>
+<<set $ledgerNessa = _det1.nessa>>
+<<set $ledgerBook2Ending = _det2.ending>>
+<<set $ledgerWren = _det2.wren>>
+<<set $flags.book3Newcomer = !(_det1.found || _det2.found)>>
+<<set _b1Titles = { renew: "The Compact Renewed", break: "The Seal Broken", seat: "The New Auditor", merge: "Into the Stillness" }>>
+<<set _b2Titles = { renew: "The Honest Tithe", break: "The Woken Sleeper", seat: "The New Warden", merge: "The Shared Year" }>>
+<<set _nessaTitles = { warm: "Warm", guarded: "Guarded", strained: "Strained" }>>
+<<set _wrenTitles = { trusting: "Trusting", sworn: "Sworn" }>>
+<p class="passage-kicker">Between Worlds &middot; The Stillness</p>
+<h1>The Tallyman's Two-Book Ledger</h1>
+<p class="has-dropcap">The Tallyman turns two facing pages toward you under the oilless lamp: <em>ASHMERE</em> on the left, <em>THE WYRMTITHE MARCHES</em> on the right. His nib hovers above the wax-stamp.</p>
+<p>"Two honest balances," he says, voice dry as old vellum. "Verify the entries before I open the next door."</p>
+<div class="callout-box">
+  <strong>Book I &mdash; Ashmere:</strong> <<= _b1Titles[$ending]>> &middot; Nessa Kestrel: <<= _nessaTitles[$ledgerNessa]>><br>
+  <strong>Book II &mdash; Wyrmtithe:</strong> <<= _b2Titles[$ledgerBook2Ending]>> &middot; Wren Ashby: <<= _wrenTitles[$ledgerWren]>>
+</div>
+<details class="sheet-details">
+  <summary>Amend either Book's entry</summary>
+  <<include "B3_Ledger_Choices">>
+</details>
+<div class="choices">
+  <<link "Stamp as written" "B3_Stamp">><<set $ending = _det1.ending>><<set $ledgerNessa = _det1.nessa>><<set $ledgerBook2Ending = _det2.ending>><<set $ledgerWren = _det2.wren>><</link>>
+  [[Stamp with my amendments|B3_Stamp]]
+</div>
+
+:: B3_Ledger_Choices [nobr orphan-ok]
+<div class="setup-form">
+  <div class="setup-field">
+    <span class="setup-label">Book I &mdash; How Ashmere closed</span>
+    <label><<radiobutton "$ending" "renew" autocheck>> The Compact Renewed</label>
+    <label><<radiobutton "$ending" "break" autocheck>> The Seal Broken</label>
+    <label><<radiobutton "$ending" "seat" autocheck>> The New Auditor</label>
+    <label><<radiobutton "$ending" "merge" autocheck>> Into the Stillness</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Nessa Kestrel's Trust</span>
+    <label><<radiobutton "$ledgerNessa" "warm" autocheck>> Warm</label>
+    <label><<radiobutton "$ledgerNessa" "guarded" autocheck>> Guarded</label>
+    <label><<radiobutton "$ledgerNessa" "strained" autocheck>> Strained</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Book II &mdash; How the Marches closed</span>
+    <label><<radiobutton "$ledgerBook2Ending" "renew" autocheck>> The Honest Tithe</label>
+    <label><<radiobutton "$ledgerBook2Ending" "break" autocheck>> The Woken Sleeper</label>
+    <label><<radiobutton "$ledgerBook2Ending" "seat" autocheck>> The New Warden</label>
+    <label><<radiobutton "$ledgerBook2Ending" "merge" autocheck>> The Shared Year</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Wren Ashby's Trust</span>
+    <label><<radiobutton "$ledgerWren" "trusting" autocheck>> Trusting</label>
+    <label><<radiobutton "$ledgerWren" "sworn" autocheck>> Sworn</label>
+  </div>
+</div>
+
+:: B3_Stamp [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyBook3Start(State.variables, false)>>
+<<set _mark1 = setup.domain.reconciliationMarkName($ending)>>
+<<set _mark2 = setup.domain.book2MarkName($ledgerBook2Ending)>>
+<p class="passage-kicker">Between Worlds &middot; The Stillness</p>
+<h1>Two Accounts Carried</h1>
+<p class="has-dropcap">The stamp comes down twice, sharp as frost cracking slate. Both marks settle on your shoulders &mdash; <strong>_mark1</strong> and <strong>_mark2</strong> &mdash; alongside two torn ledger slips in your coat pocket: Open Account Fragments I and II.</p>
+<p>Behind you, the wyrmling coils warm around your collar and the gilt-hare twitches its ears at the cold. Wren Ashby hangs back in the Margin, muttering about high lords; Nessa buttons her wool coat to the chin.</p>
+<p>"Step lively," the Tallyman says, shutting the great book. "Winter has been waiting nine years for you."</p>
+<div class="callout-box is-success">Lv 13 start ready: Surveyor, Nessa, Wren (in Margin), Silt-Wyrmling &amp; Gilt-Hare. Trinkets unlocked: Tallyman's Chalk-Mark &amp; Solstice Bell-Charm.</div>
+<div class="choices">
+  [[Step into the Rime-Hush|B3A1_Arrival]]
+</div>
+
+:: B3_CarryOver [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Newcomer = false>>
+<<set $ledgerBook2Ending = $flags.book2Ending || "renew">>
+<<set $ledgerWren = setup.domain.wrenTrustTier(State.variables) === "Sworn" ? "sworn" : "trusting">>
+<<run setup.battle.prepareBook3CarryOver(State.variables)>>
+<<run setup.domain.applyBook3Start(State.variables, true)>>
+<p class="passage-kicker">Book III &middot; Carry-Over</p>
+<h1>Across the White</h1>
+<p class="has-dropcap">Your marks, your companions, and the Tallyman's two torn slips cross the Stillness with you. Ahead, the white thins into a dead-quiet frost-mist that smells of silver bells and stalled autumn leaves.</p>
+<div class="callout-box is-success">Carry-over complete: companions scaled to Lv 13+, Solstice Bell-Charm unlocked, and Hearth-Amber vial packed.</div>
+<div class="choices">
+  [[Step onto the frozen causeway|B3A1_Arrival]]
+</div>

@@ -244,7 +244,7 @@ Every ending wakes the sleepers, and all four are always available. In every end
    - **Either way**: she says goodbye to Pip in front of the mentor, and carries the promise *"if the Ledger can be settled, I come back to her."*
 3. **Pet roll-call**: The falcon, chaff-devil and gilt-hare each have a line that depends on the ending, and all recruited pets are inked into the Margin.
 4. **The Tallyman** stamps the account uneasily and hands over **fragment 2 ("one world")**.
-5. **Book 3 hook**: An unfamiliar voice greets the Surveyor by a new title. This is a **placeholder slot** for the Book 3 wayfinder.
+5. **Book 3 hook** *(backfilled from [Book 3 ticket 02](../book3-wayfinder/issues/02-book3-compact-cover-and-crisis.md))*: Stepping out of the Stillness onto a frozen causeway under a star-lit crystal sky, a frost-masked herald rings a silver bell and greets the Surveyor: *"Nine winters late, Mortal Herald. The Courts are waiting."*
 
 ---
 

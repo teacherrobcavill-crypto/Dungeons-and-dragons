@@ -1,0 +1,157 @@
+:: B3A1_Masque_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "queen-orlaith")>>
+<<run setup.domain.meetNpc(State.variables, "steward-morvath")>>
+<<run setup.domain.meetNpc(State.variables, "lady-vespera")>>
+<<run setup.domain.meetNpc(State.variables, "lady-verene")>>
+<<set _b2Mark = setup.domain.book2MarkName($ledgerBook2Ending)>>
+<p class="passage-kicker">Act I &middot; The Crystal Palace</p>
+<h1>The Masque of Arrival</h1>
+<<npcChip "queen-orlaith">>
+<p class="has-dropcap">A hundred silver masks turn as Seren rings you into the throne hall. On a dais of pale frost sits <strong>Queen Orlaith of Thornwinter</strong>, the <strong>Solstice Crown</strong> resting like forged rime across her brow. Beside her, <strong>Steward Morvath</strong> holds a silver-chased staff like a pike.</p>
+<p><strong>Lady Verene of Autumn</strong> steps forward in russet silk, eyes sharpening as fae true-sight catches the echo of <em>_b2Mark</em> beneath your coat. "You wear a title no Court forged, Herald," she says smoothly, "yet the Compact knows your voice. Nine winters is eight too many. Certify the Solstice Roll tonight so the wheel may turn."</p>
+<p>Before you can answer, a courtier near the frost-fountain &mdash; <strong>Lady Vespera</strong> &mdash; raises a goblet to toast the Crown. Halfway through the word <em>Winter</em>, clear glass rushes up her throat and seals her lips shut. She freezes mid-bow, eyes wide behind crystal.</p>
+<div class="choices">
+  [[Watch Queen Orlaith's face as Vespera glazes|B3A1_Masque_Freeze]]
+  [[Demand to know what the Solstice Roll actually costs|B3A1_Masque_Freeze]]
+</div>
+
+:: B3A1_Masque_Freeze [nobr]
+<<set $inScene = true>>
+<<heroPlate "thornwinter/plates/act1-glass-freeze.webp" "The Glass-Freeze" "Act I · The Crystal Palace" "Glass-Freeze">>
+<<npcChip "lady-verene">>
+<p class="has-dropcap">Servants rush to drape Vespera's glazed figure in velvet. Morvath barely blinks. "Over-pressure," he snaps. "Seal the outer gates and Winter will steady itself without Summer's interference."</p>
+<p>Queen Orlaith does not rise. Her gaze stays fixed on the empty floor between you and the throne, cold and unreadable as black river-ice. "I will not yield the Crown," she says softly. "Not while the roll reads as it does."</p>
+<p>To anyone who has already audited Ashmere and the Marches, it looks painfully familiar: a sovereign hoarding a throne while her own house cracks to glass. Lady Verene slides a wax-sealed vellum tube onto the herald's lectern. "Then witness Winter's default, Mortal Herald. Sign the Certification now and spare us a war."</p>
+<div class="choices">
+  [[Refuse to certify a roll you haven't audited|B3A1_Masque_Refusal]]
+  [[Invoke Solstice Hospitality to audit both Courts and the marches first|B3A1_Masque_Refusal]]
+</div>
+
+:: B3A1_Masque_Refusal [nobr]
+<<set $inScene = true>>
+<<set $flags.book3MasqueDone = true>>
+<<set $flags.serenJoined = true>>
+<<run setup.battle.recruit("book3:seren-frostbell", { minLevel: 13 })>>
+<<run setup.domain.setNpcNote(State.variables, "seren-frostbell", "Joined your audit at Wary. Their own memories are thinning at the edges.")>>
+<p class="passage-kicker">Act I &middot; The Crystal Palace</p>
+<h1>The Herald's Bell</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">"No signature without an audit," you tell the hall. Verene's smile thins, Morvath's jaw locks, and for a heartbeat Queen Orlaith looks straight at you &mdash; not with anger, but with a sharp, guarded calculation.</p>
+<p>Outside the crystal doors, Seren falls into step beside you, fingers tight around their silver Frost-Bell. "Most courtiers expected you to sign before the wax cooled," they say quietly. "If you mean to inspect the marches honestly, take me with you. One warning, Herald: Court records note that no Mortal Herald has ever remembered their own name once the season finished turning."</p>
+<div class="callout-box is-success">Witness joined: <strong>Seren of the Frost-Bell</strong> (Mortal / Fae-Court, Trust: Wary). New leads open in <strong>Alderwick</strong>, the <strong>Crystal Palace parlour</strong>, and the <strong>Unnamed Hamlet</strong>.</div>
+<div class="choices">
+  [[Return to the Crystal Palace galleries|Hub_CrystalPalace]]
+  [[Head down to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Songbird_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; Lady Vespera's Parlour</p>
+<h1>The Clockwork Songbird</h1>
+<<npcChip "steward-morvath">>
+<p class="has-dropcap">Lady Vespera's parlour is already rimed with frost. On the dressing table sits a palm-sized <strong>clockwork songbird</strong> of brushed silver and brass, winding down on its last breath of spring. As you lean closer, it whistles six clear bars of a mortal cradle-lullaby &mdash; a tune Seren swears belongs to no town on any current map.</p>
+<p>Footsteps ring in the corridor: Steward Morvath's clerks are sweeping Vespera's rooms under seal. If you pocket the bird now, Morvath will notice the missing curio; if you hand it over, the lullaby disappears into Winter's vault.</p>
+<div class="choices">
+  [[Wind the songbird and pocket it before Morvath arrives|B3A1_Songbird_Pocket]]
+  [[Hand the songbird to Steward Morvath's clerks|B3A1_Songbird_Return]]
+</div>
+
+:: B3A1_Songbird_Pocket [nobr]
+<<set $inScene = true>>
+<<set $flags.songbirdOutcome = "pocketed">>
+<<set $flags.recruitedSongbird = true>>
+<<run setup.battle.recruit("book3:clockwork-songbird", { minLevel: 13 })>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", -1)>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; Outcome</p>
+<h1>A Borrowed Lullaby</h1>
+<p class="has-dropcap">You give the brass key two quick turns and slip the songbird into your sleeve. It hops onto your wrist with a warm tick, humming the missing town's lullaby against your cuff. Morvath's clerk catches the empty velvet box a moment later and glares after you down the stair.</p>
+<div class="callout-box is-success">Companion joined: <strong>Clockwork Songbird</strong> (Court-Clockwork). Thornwinter Court standing &minus;1.</div>
+<div class="choices">
+  [[Return to the Crystal Palace|Hub_CrystalPalace]]
+</div>
+
+:: B3A1_Songbird_Return [nobr]
+<<set $inScene = true>>
+<<set $flags.songbirdOutcome = "returned">>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 1)>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; Outcome</p>
+<h1>Court Protocol</h1>
+<p class="has-dropcap">You set the bird back into its velvet case and hand it to Steward Morvath himself at the door. His thin smile barely reaches his eyes. "A Herald who respects property," he murmurs, snapping the lid shut over the last dying note of the lullaby.</p>
+<div class="callout-box">Thornwinter Court standing +1. (Clockwork Songbird not recruited.)</div>
+<div class="choices">
+  [[Return to the Crystal Palace|Hub_CrystalPalace]]
+</div>
+
+:: B3A1_Alderwick_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "hester-fen")>>
+<<run setup.domain.meetNpc(State.variables, "joren-briar")>>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; Alderwick</p>
+<h1>The Blank Vellum</h1>
+<<npcChip "hester-fen">>
+<p class="has-dropcap">Inside Alderwick's timber hall, <strong>Keeper Hester Fen</strong> lays an oak-bound ledger across the table, iron-ink stains dark on her knuckles. Beside the door, the border-smith <strong>Joren Briar</strong> leans on a cold hammer, watching your Herald's badge with open distrust.</p>
+<p>"Three pages," Hester says, turning the heavy vellum toward the lantern. "Yesterday they held the names of three outer hamlets that used to trade wool here. Today the ink is gone &mdash; yet tilt the leaf to the light."</p>
+<p>You angle the page. Deep pen-grooves still score the empty skin, row after row of vanished names. "And this morning," Joren growls, "blank-eyed folk from up the ridge wandered down the road asking us what their own mothers were called."</p>
+<div class="choices">
+  [[Trace the pen-grooves and inspect the vellum watermark <<checkTag "insight" 6 "archivist">>|B3A1_Alderwick_Rolls]]
+  [[Ask Hester what the Courts promised Alderwick nine winters ago|B3A1_Alderwick_Rolls]]
+</div>
+
+:: B3A1_Alderwick_Rolls [nobr]
+<<set $inScene = true>>
+<<set $flags.alderwickClueDone = true>>
+<<run setup.domain.gainItem(State.variables, "alderwick-blank-leaf")>>
+<<run setup.domain.adjustHearthAmber(State.variables, 1)>>
+<<set _chk = setup.domain.evaluateCheck(State.variables, "insight", 6, "archivist")>>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; Alderwick</p>
+<h1>Grooves Without Ink</h1>
+<<if _chk.pass>>
+  <p class="has-dropcap">Held against the hearth-light, the blank vellum shows a faint crystalline watermark identical to the Solstice Roll on Verene's lectern. Whatever erased these hamlets wasn't a border accident &mdash; it was a ledger entry.</p>
+<<else>>
+  <p class="has-dropcap">Hester presses a spare blank leaf into your satchel and tucks a stoppered vial of warm Hearth-Amber beside it. "Take both, Herald. Whatever the Courts are trading up there, it's eating the valley from the edges in."</p>
+<</if>>
+<p>Seren stares at the empty grooves, fingers twitching on their Frost-Bell. "Back to the Concourse," they whisper. "Someone is ringing the outer gates."</p>
+<div class="callout-box is-success">Key Item: <strong>Alderwick's Blank-Vellum Leaf</strong>. Hearth-Amber +1. Return to the <strong>Solstice Concourse</strong> &mdash; something is happening at the palace gates.</div>
+<div class="choices">
+  [[Hurry back to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Hamlet_Edge [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; The Unnamed Hamlet</p>
+<h1>Voices in the Rime-Hush</h1>
+<p class="has-dropcap">Two pale shapes detach from the frost-mist beside the blank signpost, wearing wool cloaks stiff with rime. They speak in overlapping murmurs &mdash; snippets of market cries and half-sentences that don't fit their mouths &mdash; and surge toward the warmth of your lantern.</p>
+<div class="choices">
+  [[Stand your ground and drive the Unnamed Echoes back|B3A1_Hamlet_Battle]]
+  [[Back out of the mist toward the Season-Gates|Hub_SeasonGates]]
+</div>
+
+:: B3A1_Hamlet_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Battle &middot; The Unnamed Hamlet</p>
+<h1>Echoes of the Rime-Hush</h1>
+<<battleEncounter "book3:frost-stranger-echo" "B3A1_Hamlet_Win" "B3A1_Hamlet_Lose" 100 "rime_hush">>
+
+:: B3A1_Hamlet_Win [nobr]
+<<set $inScene = true>>
+<<set $leadsDone["b3a1_hamlet_echoes"] = true>>
+<<run setup.domain.adjustHearthAmber(State.variables, 1)>>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 1)>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; Victory</p>
+<h1>Quiet in the Snow</h1>
+<p class="has-dropcap">The echoes thin back into plain frost, leaving behind an unbroken lantern-vial of warm Hearth-Amber beside the blank signpost. Seren rings a soft, steadying chime over the snow. "Keep the vial," they say. "The Name-Keepers will want to know the road is clear."</p>
+<div class="callout-box is-success">Hearth-Amber +1. Name-Keepers standing +1.</div>
+<div class="choices">
+  [[Return to the Unnamed Hamlet edge|Hub_UnnamedHamlet]]
+</div>
+
+:: B3A1_Hamlet_Lose [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Driven Back by the Hush</h1>
+<p class="has-dropcap">The cold mist presses in until your own name feels slippery on your tongue. Nessa hauls you back across the frost-line before the Rime-Hush can close over you.</p>
+<div class="choices">
+  [[Regroup and try the fight again|B3A1_Hamlet_Battle]]
+  [[Fall back to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>

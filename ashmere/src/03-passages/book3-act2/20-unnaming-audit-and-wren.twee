@@ -1,0 +1,114 @@
+:: B3A2_Audit_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Bell-Vault</p>
+<h1>The Unnaming Audit</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">Across the vault's slate table, Seren lays their Bell-Ledger beside the palace copy of the ancient <strong>Solstice Roll</strong> and Alderwick's blank-vellum leaf. Every line on the Roll is written in silver cipher &mdash; tribute columns that look, at first glance, like ordinary seasonal tariffs.</p>
+<<if $flags.recruitedThornfox>>
+  <p>With the thornfox leading you through the unmapped Season-Gate culvert, you pull the original sluice-tallies without alerting Morvath's clerks. Dates, weights, and bell-tags lock together on the first pass.</p>
+<<elseif $flags.book3WeirChoice === "tap_record">>
+  <p>You unstopper the whispering Hearth-Amber sample you bottled at the Season-Gates. The faint syllables rising from the resin match twelve etched bell-tags on Seren's shelf word for word.</p>
+<<else>>
+  <p>Without a shortcut or a clean resin sample, it takes hours of candle-lit cross-checking through the damp archive copies before the silver cipher finally yields its twin column.</p>
+<</if>>
+<div class="choices">
+  [[Lay the Bell-Ledger dates directly over the Solstice Roll|B3A2_Audit_Reveal]]
+</div>
+
+:: B3A2_Audit_Reveal [nobr]
+<<set $inScene = true>>
+<<set $flags.unnamingAuditDone = true>>
+<<run setup.domain.gainItem(State.variables, "solstice-roll-extract")>>
+<<if $hushStatus["alderwick"] === "chimed">><<set $hushStatus["alderwick"] = "glazed">><</if>>
+<p class="passage-kicker">Act II &middot; Revelation &middot; The Bell-Vault</p>
+<h1>What Turns the Wheel</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">The columns align to the exact hour. Every time the Solstice Crown changes hands, the Compact takes a hidden toll: <strong>The Unnaming</strong>. One mortal town in the marches has its name &mdash; and every mutual memory of it &mdash; stripped clean off the world, leaving blank-eyed Frost-Strangers behind. And the warm <strong>Hearth-Amber</strong> burning in the Courts' braziers is distilled straight from those stolen names.</p>
+<p>Seren's hand shakes as they trace the bottom line of the current docket. The next scheduled payment is pencilled in neat chancery frost: <strong>Alderwick</strong>. The ink stops short of a signature &mdash; nine winters overdue, yet every Court's seal is already stamped beside it waiting for Winter's Queen to yield.</p>
+<p>Before either of you can speak, Nessa leans down the vault stair. "Get up here, $name," she says tightly. "Lady Verene's holding court on the Concourse &mdash; right in front of the Frost-Strangers."</p>
+<div class="callout-box is-success">Audit complete: <strong>The Unnaming</strong> exposed and <strong>Alderwick</strong> confirmed next. Key Item: <strong>Audited Solstice Roll Extract</strong>. Alderwick is now <strong>Glazed</strong>.</div>
+<div class="choices">
+  [[Climb to the Solstice Concourse with the audited roll|B3A2_Wren_StepOut]]
+</div>
+
+:: B3A2_Wren_StepOut [nobr]
+<<set $inScene = true>>
+<<set $flags.wrenStepOutDone = true>>
+<<heroPlate "thornwinter/plates/act2-wren-stepout.webp" "The Banner Council in Silk" "Act II · The Solstice Concourse" "Wren Ashby Steps Out">>
+<<npcChip "lady-verene">>
+<p class="has-dropcap">On the Concourse steps, Lady Verene of Autumn holds court beneath a bronze canopy while a dozen Frost-Strangers sit silent on the lower slate. When you confront her with the audited roll, she doesn't even flinch. "Come now, Herald," she says smoothly. "One border town every turning to keep four seasons fed and a hundred valleys thawed. Call it harsh, if you must &mdash; we call it statecraft."</p>
+<<if setup.domain.isInActiveSquad(State.variables, "book2:wren-ashby")>>
+  <p>Beside your shoulder, <strong>Wren Ashby</strong> shifts her sling-strap and steps a pace forward, mud from the road still drying on her boots.</p>
+<<else>>
+  <p>A dry scuff of hill-country boots cuts across the crystal arcade. Out of the thin white mist at the Concourse margin steps <strong>Wren Ashby</strong>, coat collar turned up, sling knotted round her wrist.</p>
+<</if>>
+<<if $flags.book3Newcomer>>
+  <p>She gives you a tight, knowing nod &mdash; two veterans of the Marches spotting the same rot under nicer velvet.</p>
+<</if>>
+<p>"It's the Banner Council in silk instead of steel," Wren says loud enough for every envoy to hear. "At least the barons only stole years; these bastards steal who you're coming home to."</p>
+<<if $ledgerWren === "sworn">>
+  <p>Wren's gaze drops to the hollow-eyed woman clutching an apron on the steps, then locks steady on yours. "I told you in the Marches: if the Ledger can be settled, I come back to Pip. You refuse this roll, $name, and I'm right behind you."</p>
+<<else>>
+  <p>Wren's fingers slip into her coat pocket and close tight around her worn wooden keepsake of Pip &mdash; checking, just for a heartbeat, that she can still picture her sister's face clearly.</p>
+<</if>>
+<div class="callout-box">Every envoy on the Concourse is watching the <strong>Audited Solstice Roll Extract</strong> in your hand. Decide what to do with it.</div>
+<div class="choices">
+  [[Decide the fate of the Solstice Roll|B3A2_Roll_Choice]]
+</div>
+
+:: B3A2_Roll_Choice [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Pillar Choice I &middot; The Solstice Roll</p>
+<h1>Three Ways to Hold a Secret</h1>
+<p class="has-dropcap">Lady Verene waits with an arched brow. On the high crystal balcony, Queen Orlaith stands motionless behind frost-etched glass, watching your hands. Down the valley road, Alderwick's chimneys smoke in the grey dusk, completely unaware its name is already pencilled on the docket.</p>
+<div class="choices">
+  [[Read the Solstice Roll aloud on the Concourse so Alderwick hears it is next|B3A2_Roll_ReadAloud]]
+  [[Take the audited roll straight up to Queen Orlaith and confront her in private|B3A2_Roll_Orlaith]]
+  [[Seal the roll inside the Bell-Vault to use as leverage at the Conclave|B3A2_Roll_SealVault]]
+</div>
+
+:: B3A2_Roll_ReadAloud [nobr]
+<<set $inScene = true>>
+<<set $flags.book3RollChoice = "read_aloud">>
+<<set $hushStatus["solstice-concourse"] = "hushed">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", -1)>>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", -1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice I</p>
+<h1>Names Spoken Openly</h1>
+<p class="has-dropcap">You mount the Hospitality boundary-stone and read the twin columns out in a clear carrying voice &mdash; every Unnamed hamlet, every tapped Amber-Weir, and <strong>Alderwick</strong> pencilled at the foot of the page. A gasp rolls across the slate. Courtiers slam their shutters; Hester Fen's runners bolt down the valley road to warn Joren Briar, and a sudden, heavy Rime-Hush blankets the Concourse as both Courts recoil.</p>
+<div class="callout-box is-success">Pillar recorded: Solstice Roll read aloud. Name-Keepers +2, Thornwinter &minus;1, Sun-Host &minus;1. Solstice Concourse is now <strong>Hushed</strong>. Trouble is brewing at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+  [[Hurry to the Season-Gates|Hub_SeasonGates]]
+</div>
+
+:: B3A2_Roll_Orlaith [nobr]
+<<set $inScene = true>>
+<<set $flags.book3RollChoice = "confront_orlaith">>
+<<set $flags.orlaithRoyalPass = true>>
+<<run setup.domain.gainItem(State.variables, "orlaith-ice-signet")>>
+<p class="passage-kicker">Act II &middot; Pillar Choice I</p>
+<h1>Behind the Frost-Glass</h1>
+<<npcChip "queen-orlaith">>
+<p class="has-dropcap">You climb past Morvath's halberds under Hospitality and lay the audited roll directly across Queen Orlaith's knee. For the first time, the frost-mask of her expression cracks. She doesn't deny a single figure; instead, she presses a sliver of clear winter-glass into your palm.</p>
+<p>"You read the ledger well, Mortal Herald," she murmurs, eyes bright and brittle. "Now ask yourself why I haven't signed it for nine years. You haven't read the bottom of the page." Before you can press her further, distant hammer-blows ring from the Season-Gates.</p>
+<div class="callout-box is-success">Pillar recorded: Confronted Queen Orlaith privately. Key Item: <strong>Orlaith's Quiet Signet</strong> (royal pass for Act III). Trouble is brewing at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+  [[Hurry to the Season-Gates|Hub_SeasonGates]]
+</div>
+
+:: B3A2_Roll_SealVault [nobr]
+<<set $inScene = true>>
+<<set $flags.book3RollChoice = "seal_vault">>
+<p class="passage-kicker">Act II &middot; Pillar Choice I</p>
+<h1>Kept Under Silver</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">You fold the audited copy back into your coat, carry it down to the Bell-Vault, and lock it beside Seren's register. "If Alderwick panics tonight, Summer marches before dawn," Seren says, exhaling slowly. "Hold it for the Conclave &mdash; when all Four Courts have to answer under oath."</p>
+<p>Even sealed, the air above is already taut as wire. Moments later, bronze horns and iron hammers echo up from the Season-Gates.</p>
+<div class="callout-box">Pillar recorded: Solstice Roll sealed in the Bell-Vault for Conclave leverage. Trouble is brewing at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+  [[Hurry to the Season-Gates|Hub_SeasonGates]]
+</div>

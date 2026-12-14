@@ -275,6 +275,32 @@ export class StandeeRig {
     }
   }
 
+  /**
+   * Swaps the standee's WebP sprite texture in place (e.g. for boss Phase-2 forms).
+   * Keeps the existing texture cleanly if the new URL fails to load.
+   */
+  public setSpriteUrl(url: string): void {
+    if (this.disposed || !url) return;
+    const token = ++this.loadToken;
+    this.textureLoader.load(
+      url,
+      (tex) => {
+        if (this.disposed || token !== this.loadToken) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        this.setTexture(tex, false);
+      },
+      undefined,
+      () => {
+        // Keep current texture on missing/unloaded phase sprite
+      }
+    );
+  }
+
   private applyPlaceholder(name: string, family: FamilyId): void {
     const tex = createPlaceholderTexture(name, family);
     if (tex) {

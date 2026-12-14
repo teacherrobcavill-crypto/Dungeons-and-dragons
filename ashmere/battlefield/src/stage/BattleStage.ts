@@ -54,6 +54,8 @@ export class BattleStage implements BattleStageController {
   private readonly player: TurnEventPlayer;
   private readonly onCallout?: (callout: FloatingCallout) => void;
   private readonly onEvent?: (event: TurnEvent) => void;
+  private readonly phaseBackdrops: Readonly<Record<string, string>>;
+  private readonly weatherBackdrops: Readonly<Record<string, string>>;
 
   private readonly hemiLight: THREE.HemisphereLight;
   private readonly keyLight: THREE.DirectionalLight;
@@ -83,6 +85,8 @@ export class BattleStage implements BattleStageController {
     this.cameraMode = options.cameraMode ?? "gentle_pan";
     this.onCallout = options.onCallout;
     this.onEvent = options.onEvent;
+    this.phaseBackdrops = options.phaseBackdrops ?? {};
+    this.weatherBackdrops = options.weatherBackdrops ?? {};
 
     const isMobile = detectMobileViewport(options.isMobile);
     const width = Math.max(1, this.container.clientWidth || 800);
@@ -138,7 +142,7 @@ export class BattleStage implements BattleStageController {
     this.scene.add(this.rimLight);
 
     // Arena, Weather, and Standees
-    this.arena = new ArenaDiorama(options.arenaBackdropUrl);
+    this.arena = new ArenaDiorama(options.arenaBackdropUrl, options.arenaForegroundUrl);
     this.scene.add(this.arena.group);
 
     this.weather = new WeatherController(this.scene, this.hemiLight, this.keyLight, this.rimLight);
@@ -254,6 +258,8 @@ export class BattleStage implements BattleStageController {
       setStatusVisual: (side, statusId, active) =>
         this.standees[side].setStatusVisual(statusId, active),
       setWeather: (weatherId) => this.setWeather(weatherId),
+      setArenaBackdrop: (keyOrUrl) => this.setArenaBackdrop(keyOrUrl),
+      setUnitSprite: (side, url) => this.setUnitSprite(side, url),
       swapUnit: (side, unit) => this.swapUnit(side, unit),
       focusSide: (side) => {
         this.focusLeanTarget = side === "player" ? -0.45 : side === "enemy" ? 0.45 : 0;
@@ -321,9 +327,23 @@ export class BattleStage implements BattleStageController {
     this.projectileTimer = this.projectileDuration;
   }
 
+  public setArenaBackdrop(keyOrUrl: string): void {
+    if (this.disposed || !keyOrUrl) return;
+    const resolved = this.phaseBackdrops[keyOrUrl] ?? keyOrUrl;
+    this.arena.setBackdrop(resolved);
+  }
+
+  public setUnitSprite(side: Side, url: string): void {
+    if (this.disposed || !url) return;
+    this.standees[side].setSpriteUrl(url);
+  }
+
   public setWeather(weatherId: string | null): void {
     if (this.disposed) return;
     this.weather.setWeather(weatherId);
+    if (weatherId && this.weatherBackdrops[weatherId]) {
+      this.arena.setBackdrop(this.weatherBackdrops[weatherId]!);
+    }
   }
 
   public setCameraMode(mode: CameraMode): void {
@@ -421,6 +441,7 @@ export class BattleStage implements BattleStageController {
         this.projectileGroup.visible = false;
       }
     }
+    this.arena.update(dt);
     this.weather.update(dt, this.elapsedSec);
     this.applyCameraPosition(dt);
   }
@@ -437,6 +458,8 @@ export class BattleStage implements BattleStageController {
       this.focusLeanCurrent,
       this.shakeIntensity
     );
+
+    this.arena.setParallaxOffset(this.cameraMode === "static" ? 0 : offset.x);
 
     this.camera.position.set(
       this.framing.x + offset.x,

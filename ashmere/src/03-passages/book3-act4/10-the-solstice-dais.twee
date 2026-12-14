@@ -1,0 +1,320 @@
+:: B3A4_Approach [nobr]
+<<set $inScene = true>>
+<<set $act = 4>>
+<p class="passage-kicker">Book III &middot; Act IV &middot; The Solstice Dais</p>
+<h1>Beneath the Wheel-Chamber</h1>
+<p class="has-dropcap">The back-way bell-arch opens into a vaulted stair cut straight out of black winter-stone. Overhead, the weight of the Four Season-Gates groans like ship-timber in ice. Dead-quiet <strong>Rime-Hush</strong> pools knee-deep along the steps.</p>
+<p>Halfway down the gallery, pale shapes turn out of the white mist &mdash; <strong>Unnamed Echoes</strong> wearing the borrowed silhouettes of villages the Courts erased centuries ago, a frost-gaunt Rime-Stalker pacing at their heel. Their mouths open without sound.</p>
+<div class="choices">
+  [[Cut through the Unnamed Echoes|B3A4_Echoes_Battle]]
+</div>
+
+:: B3A4_Echoes_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>The Unnamed Approach</h1>
+<<battleEncounter "book3:dais-echo-skirmish" "B3A4_Echoes_Won" "B3A4_Echoes_Lost" 1 "rime_hush">>
+
+:: B3A4_Echoes_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.book3DaisSkirmish1 = "won">>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>Through the Hush</h1>
+<p class="has-dropcap">The last pale echo unravels into dry frost-dust and blows down the stair. Ahead, the gallery widens around a circular landing carved with ancient, worn lettering &mdash; free of ice, quiet as a church.</p>
+<div class="choices">
+  [[Step onto the carved landing|B3A4_FoundingRing]]
+</div>
+
+:: B3A4_Echoes_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.book3DaisSkirmish1 = "lost">>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>Pushed Through the Mist</h1>
+<p class="has-dropcap">You do not beat them so much as shoulder through their cold ranks. For one breathless step you almost forget the sound of your own footsteps; then Seren's Frost-Bell chimes once against your ribs, and you spill out onto a clear circular landing ahead.</p>
+<div class="choices">
+  [[Catch your breath on the carved landing|B3A4_FoundingRing]]
+</div>
+
+:: B3A4_FoundingRing [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll(State.variables)>>
+<<heroPlate "thornwinter/plates/act4-founding-ring.webp" "The Founding Ring" "Act IV · Quiet Beat · The Wheel-Chamber" "The Founding Ring">>
+<p class="has-dropcap">A ring of dark stone encircles the landing, chiseled deep with the original Compact of the Four Courts. Four wide bands of ancient script name Winter, Spring, Summer, and Autumn &mdash; proving the <strong>Four Sovereigns</strong> originally paid the solstice toll out of their own immortal memories. Across all four lines, fresher chisel-marks have scraped the Sovereigns' names smooth and cut a narrow mortal column in their place.</p>
+<<if setup.domain.hasCompanion(State.variables, "book3:clockwork-songbird")>>
+  <p>In your coat pocket, the <strong>clockwork songbird</strong> ticks awake and whistles six clear notes of a mortal lullaby &mdash; a tune from a town whose name was scraped off this very stone.</p>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "book3:rime-hare")>>
+  <p>Your <strong>rime-hare</strong> hops onto the carved rim, shedding tiny frost-chips that chime softly against the chiselled grooves.</p>
+<</if>>
+<p>The air here is clear and still. Above the next arch, you can already hear the grinding sleet of the Dais wardens.</p>
+<div class="callout-box is-success">Your squad is fully rested. Check your Sheet loadout before the final climb.</div>
+<div class="choices">
+  [[Speak with Seren beside the carved ring|B3A4_FoundingRing_Seren]]
+  [[Speak with Nessa beside the carved ring|B3A4_FoundingRing_Nessa]]
+  [[Climb the final stair toward the Solstice Dais|B3A4_Wardens]]
+</div>
+
+:: B3A4_FoundingRing_Seren [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.serenTrustTier(State.variables) === "Sworn">>
+<p class="passage-kicker">Act IV &middot; The Founding Ring</p>
+<h1>Seren</h1>
+<<npcChip "seren-frostbell">>
+<<if _sworn>>
+  <p class="has-dropcap">Seren traces the chiselled groove with one bare finger, Frost-Bell steady at their hip. "They scraped their own names off the stone and called it statecraft," they say quietly. "When we reach the Dais, leave the first Silent Anchor to me. The Wheel has never heard a lesser herald ring their own chosen name against it."</p>
+<<else>>
+  <p class="has-dropcap">Seren stares at the scraped mortal column, frost-mask tucked tightly under one arm. "Every hamlet in my Bell-Vault paid what the four high thrones refused to spend," they murmur. "Stay close on the Dais, Herald. Whatever rises from that Crown will not yield easily."</p>
+<</if>>
+<div class="choices">
+  [[Return to the others|B3A4_FoundingRing]]
+</div>
+
+:: B3A4_FoundingRing_Nessa [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Founding Ring</p>
+<h1>Nessa</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">Nessa taps the scraped stone with the toe of her boot. "Ashmere spent the dead's past," she says. "The Marches spent the living's future. And these crystal bastards spent the living's names." She meets your eyes, steady and tired. "At least this time, the Queen on the throne was the one trying to stop the bill. Let's finish it cleanly."</p>
+<div class="choices">
+  [[Return to the others|B3A4_FoundingRing]]
+</div>
+
+:: B3A4_Wardens [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>The Wheel-Chamber Wardens</h1>
+<p class="has-dropcap">Stinging <strong>Glass-Sleet</strong> blasts through the upper arch. A Glazed Halberdier, a gilded Clockwork Banner-Guard, and a frost-jawed Rime-Stalker lock shields across the threshold of the Solstice Dais, driven mad by nine winters of stalled magic.</p>
+<div class="choices">
+  [[Break through the Dais wardens|B3A4_Wardens_Battle]]
+</div>
+
+:: B3A4_Wardens_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>The Wheel-Chamber Wardens</h1>
+<<battleEncounter "book3:dais-wardens-skirmish" "B3A4_Convergence" "B3A4_Wardens_Lost" 1 "glass_sleet">>
+
+:: B3A4_Wardens_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.book3DaisSkirmish2 = "lost">>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>Through the Sleet</h1>
+<p class="has-dropcap">Ice-shards rake your shoulders as the wardens drive you against the arch. Then a deep solstice tremor shakes the entire chamber above &mdash; the Conclave has arrived at the Wheel. The wardens stagger back toward the Dais, and you force your way through the open doors behind them.</p>
+<div class="choices">
+  [[Step into the Solstice Dais|B3A4_Convergence]]
+</div>
+
+:: B3A4_Convergence [nobr]
+<<set $inScene = true>>
+<<if !$flags.book3DaisSkirmish2>><<set $flags.book3DaisSkirmish2 = "won">><</if>>
+<<heroPlate "thornwinter/plates/act4-solstice-dais.webp" "The Solstice Dais" "Act IV · Finale · The Wheel-Chamber" "The Solstice Dais">>
+<p class="has-dropcap">The Wheel-Chamber opens under a star-lit crystal dome. At the centre stands the plinth of <strong>The Solstice Dais</strong>, where <strong>Queen Orlaith</strong> has set the glittering Solstice Crown. Around the perimeter, Lady Verene, Sun-Marshal Auren, Keeper Hester Fen, and Joren Briar halt in sudden, breathless silence.</p>
+<p>Four colliding seasons crash across the marble. Out of the stalled Crown rises a towering, faceless figure woven from Rime-Hush, frost-glass, and ten thousand erased names: <strong>The Unnamed Sovereign</strong>, the Crown-Echo itself. Around the plinth, <strong>three Silent Season-Anchors</strong> lock the wheel in place, humming with brittle ice.</p>
+<p>"It cannot be slain by steel!" Orlaith cries over the rising wind. "Unbind and ring the three Season-Anchors, Mortal Herald &mdash; break its hold on the Crown!"</p>
+<div class="choices">
+  [[Turn to Seren beside the first Anchor|B3A4_Convergence_Seren]]
+</div>
+
+:: B3A4_Convergence_Seren [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.serenTrustTier(State.variables) === "Sworn">>
+<p class="passage-kicker">Act IV &middot; The Solstice Dais</p>
+<h1>The Herald's Bell</h1>
+<<npcChip "seren-frostbell">>
+<<if _sworn>>
+  <p class="has-dropcap">Seren steps straight onto the frosted plinth without flinching, unmasked beneath the star-lit dome. They lift their silver Frost-Bell, speak their chosen name loud enough for all Four Courts to hear, and strike.</p>
+  <p>The first <strong>Silent Season-Anchor</strong> shatters its frost-shell and rings clear as spring water across the hall. The Unnamed Sovereign recoils with a hollow, echoing sigh.</p>
+  <<set _anchorTag = "One Silent Season-Anchor is already rung! Ring the remaining two.">>
+<<else>>
+  <p class="has-dropcap">Seren raises their Frost-Bell beside you, bracing against the gale of erased names. All three Silent Season-Anchors hum locked around the plinth as the Unnamed Sovereign sweeps its frost-pale arms across the Dais.</p>
+  <<set _anchorTag = "Three Silent Season-Anchors lock the Wheel. Ring all three to dissolve the Crown-Echo.">>
+<</if>>
+<div class="callout-box">_anchorTag The Unnamed Sovereign cannot be harmed directly, but can be staggered.</div>
+<div class="choices">
+  [[Ring the Silent Season-Anchors|B3A4_Finale]]
+</div>
+
+:: B3A4_Finale [nobr]
+<<set $inScene = true>>
+<<set _rung = setup.domain.serenTrustTier(State.variables) === "Sworn" ? 1 : 0>>
+<p class="passage-kicker">Act IV &middot; Finale</p>
+<h1>The Unnamed Sovereign</h1>
+<<battleEncounter "book3:solstice-dais-finale" "B3A4_SovereignDissolves" "B3A4_Finale_Retry" 1 "rime_hush" _rung>>
+
+:: B3A4_Finale_Retry [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Finale</p>
+<h1>Hold the Note</h1>
+<p class="has-dropcap">Bell-Fog throws you back against the marble rim. Nessa hauls you upright while Seren rings a sharp ward against the Sovereign's sweep. "The anchors are already cracking," Nessa pants. "Again!"</p>
+<div class="choices">
+  [[Step back onto the Dais and ring the anchors|B3A4_Finale]]
+</div>
+
+:: B3A4_SovereignDissolves [nobr]
+<<set $inScene = true>>
+<<set $flags.book3FinaleWon = true>>
+<p class="passage-kicker">Act IV &middot; The Solstice Dais</p>
+<h1>Star-Lit Snow</h1>
+<p class="has-dropcap">The third Silent Season-Anchor chimes clear and true. The note runs all the way up the crystal dome until the Bell-Fog parts to reveal cold, quiet stars. <strong>The Unnamed Sovereign</strong> lowers its faceless crown and dissolves into soft star-lit snow, drifting harmlessly over the silent chamber.</p>
+<p>On the bare stone plinth rests the uncertified <strong>Solstice Crown</strong>. Orlaith, Verene, Auren, Hester Fen, and Joren stand back around the ring. No Court may touch it until the Mortal Herald speaks the Certification &mdash; and Alderwick's fate rests in your hands.</p>
+<div class="choices">
+  [[Step to the plinth and pronounce the Reconciliation|B3A4_Reconciliation]]
+</div>
+
+:: B3A4_Reconciliation [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Reconciliation &middot; The Solstice Crown</p>
+<h1>The Four Columns</h1>
+<p class="has-dropcap">Every eye in the Wheel-Chamber watches you. The Founding Ring beneath your boots remembers what the Courts tried to hide, and the uncertified Crown waits on the stone. Alderwick will not be Unnamed &mdash; not on your watch. Now choose how the seasons turn, and who pays the weight of the wheel.</p>
+<div class="choices">
+  <a data-passage="B3A4_End_Renew"><span>Restore the Founding Toll: bind the Four Sovereigns to pay in immortal memories again, sparing every mortal town <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B3A4_End_Break"><span>Shatter the Solstice Crown: let nobody pay, and let the seasons turn wild and unbound <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B3A4_End_Seat"><span>Take the Herald's Vigil: hold the Crown on the Dais yourself for one season while the Unnaming weirs are dismantled <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B3A4_End_Merge"><span>Speak the Shared Naming: let every living soul share a tiny flake of trivial memory so the stored names pour back <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+</div>
+
+:: B3A4_End_Renew [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Ending = "renew">>
+<p class="passage-kicker">Reconciliation &middot; The Founding Toll</p>
+<h1>The Founding Toll</h1>
+<p class="has-dropcap">You lay your hand on the Solstice Crown and invoke the Founding Ring beneath the stone. The ancient clause snaps back into force: from this solstice on, the <strong>Four Sovereigns</strong> pay the turn of the wheel out of their own immortal memories. No mortal town will ever be written on the Solstice Roll again.</p>
+<p>Queen Orlaith steps down from Winter's throne with quiet relief. Lady Verene binds all Four Courts to the restored charter, Steward Morvath is stripped of rank, and Sun-Marshal Auren sheathes his blade. Below the causeway, Alderwick blooms into clean thaw, and the Courts fund Keeper Hester Fen to give the Frost-Strangers new names and warm roofs.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Crown-Restorer</strong>.</div>
+<div class="choices">
+  [[A season passes|B3A4_Season]]
+</div>
+
+:: B3A4_End_Break [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Ending = "break">>
+<p class="passage-kicker">Reconciliation &middot; The Unbound Seasons</p>
+<h1>The Unbound Seasons</h1>
+<p class="has-dropcap">You lift the Solstice Crown and bring it down hard on the carved plinth. Crystal rings once and shatters into a thousand harmless shards. Nobody pays. The Four Season-Gates groan open all at once, letting rough, unscripted wind roar across the valley.</p>
+<p>The Four Courts diminish overnight, stripped of the engine that made them kings of the calendar. Queen Orlaith sets aside her winter cloak and walks down the thawing road to Alderwick under her own mortal name. The weather ahead will be lean and wild, yet Alderwick is free of every roll, and Joren Briar and the Name-Keepers open their doors to the Frost-Strangers.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Wheel-Breaker</strong>.</div>
+<div class="choices">
+  [[A season passes|B3A4_Season]]
+</div>
+
+:: B3A4_End_Seat [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Ending = "seat">>
+<p class="passage-kicker">Reconciliation &middot; The Herald's Vigil</p>
+<h1>The Herald's Vigil</h1>
+<p class="has-dropcap">You lift the Solstice Crown onto your own brow and take your seat upon the plinth. Cold starlight settles around your shoulders &mdash; heavy, quiet, and honest. For one turning season, you hold the Wheel steady while Queen Orlaith and Lady Verene run an orderly wind-down and dismantle every Unnaming weir along the Season-Gates.</p>
+<p>Stripped of the power to draft mortal towns, the Four Courts bow to the new balance. Below the spires, Alderwick thaws gently without flood or famine, and the Frost-Strangers find sanctuary as the Rime-Hush recedes from the marches.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Solstice-Keeper</strong>.</div>
+<div class="choices">
+  [[A season passes|B3A4_Season]]
+</div>
+
+:: B3A4_End_Merge [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Ending = "merge">>
+<p class="passage-kicker">Reconciliation &middot; The Shared Naming</p>
+<h1>The Shared Naming</h1>
+<p class="has-dropcap">You step straight into the ringing white mist around the Crown and open the column to everyone alive &mdash; fae, mortal, Nessa, and yourself. Nobody loses a name. Instead, every living soul across the realm gives up one tiny, trivial flake of memory &mdash; the colour of a childhood cup, the tune of a rainy Tuesday &mdash; and the stored names pour back out of the weirs like meltwater.</p>
+<p>The shared mortal cost humbles the Four Courts overnight. Alderwick stands safe in the thaw &mdash; and out on the Concourse steps, hollow-eyed <strong>Frost-Strangers</strong> blink through sudden tears as fragments of their own lost names and kin come flooding home.</p>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Name-Bearer</strong>.</div>
+<div class="choices">
+  [[A season passes|B3A4_Season]]
+</div>
+
+:: B3A4_Season [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Epilogue &middot; A Season Passes</p>
+<h1>A Season Passes</h1>
+<<if $flags.book3Ending === "renew" || $flags.book3Ending === "break">>
+  <p class="has-dropcap">Spring reaches Alderwick at last. Green shoots push through thawed mud beside the smithy, and every doorframe still bears its bold iron-ink name. Up along the melting solstice causeway, a quiet ribbon of <strong>Rime-Hush</strong> begins to gather around your boots.</p>
+<<elseif $flags.book3Ending === "seat">>
+  <p class="has-dropcap">The final weir-pipe is dismantled at thaw-tide, and the Solstice Dais gently releases you from the plinth. As you step down off the marble, the <strong>Rime-Hush</strong> rises silver and quiet around the carved stone.</p>
+<<else>>
+  <p class="has-dropcap">You reconstitute inside the thinning <strong>Rime-Hush</strong> amidst a warm murmur of returned names &mdash; <em>we remember each other</em>. You cannot quite recall the colour of your first coat, yet every face around you is bright and whole.</p>
+<</if>>
+<p>The Stillness only comes once an account is honestly closed. This one is closed.</p>
+<div class="choices">
+  [[Find Seren at the edge of the mist|B3A4_Seren]]
+</div>
+
+:: B3A4_Seren [nobr]
+<<set $inScene = true>>
+<<set _sworn = setup.domain.serenTrustTier(State.variables) === "Sworn">>
+<<set _keeper = {renew: "Keeper Hester Fen", "break": "Joren Briar and the marches-folk", seat: "Orlaith's reformed heralds", merge: "a newly remembered Frost-Stranger in the Unnamed Hamlet"}[$flags.book3Ending] || "Keeper Hester Fen">>
+<p class="passage-kicker">Epilogue &middot; The Witness</p>
+<h1>Seren's Crossing</h1>
+<<npcChip "seren-frostbell">>
+<<if _sworn>>
+  <p class="has-dropcap"><strong>Seren</strong> waits at the frost-line unmasked, silver Frost-Bell in hand, wearing their chosen name like a clean coat. "No Court owns my bell anymore," they say, smiling slightly. "Where the Ledger runs next, I'm walking it with you."</p>
+<<else>>
+  <p class="has-dropcap"><strong>Seren</strong> arrives at the mist-line carrying their frost-mask loose in one hand. "There are still erased hamlets whose accounts aren't squared," they say quietly. "If your road leads to whoever keeps the master roll, I mean to see it."</p>
+<</if>>
+<p>Before stepping into the Stillness, Seren places their waxed bell-ledger carefully into the keeping of _keeper &mdash; swearing that if the Ledger can ever be settled, they will return to hear every bell rung clean.</p>
+<div class="callout-box is-success">Seren of the Frost-Bell crosses with you as a Witness.</div>
+<div class="choices">
+  [[Gather your companions|B3A4_Pets]]
+</div>
+
+:: B3A4_Pets [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Epilogue &middot; The Companion Log</p>
+<h1>Roll-Call</h1>
+<p class="has-dropcap">Your company gathers at the edge of the thinning Rime-Hush.</p>
+<<if setup.domain.hasCompanion(State.variables, "book3:clockwork-songbird")>>
+  <<if $flags.book3Ending === "merge">>
+    <p>The <strong>clockwork songbird</strong> perches on your wrist and whistles its stolen lullaby &mdash; and from the thawing hamlet below, a mortal voice hums the second verse back.</p>
+  <<else>>
+    <p>The <strong>clockwork songbird</strong> ticks brightly on your cuff, keeping a forgotten town's tune alive into the mist.</p>
+  <</if>>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "book3:thornfox")>>
+  <<if $flags.book3Ending === "break">>
+    <p>The <strong>thornfox</strong> trots at your knee, fresh green briar-buds already sprouting along its winter-silver ruff.</p>
+  <<else>>
+    <p>The <strong>thornfox</strong> weaves between your boots, nose lifted toward the next unmapped path.</p>
+  <</if>>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "book3:rime-hare")>>
+  <<if $flags.book3Ending === "merge">>
+    <p>The <strong>rime-hare</strong> shakes its ears as its frost-chips melt into clear spring dew, hopping lightly beside you in plain warm fur.</p>
+  <<elseif $flags.book3Ending === "seat">>
+    <p>The <strong>rime-hare</strong> leaps down from the Dais plinth to your heel, frost-clear and watchful.</p>
+  <<else>>
+    <p>The <strong>rime-hare</strong> bounds silently beside you, shedding faint silver chimes into the fog.</p>
+  <</if>>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "ashmere:wyrmling") || setup.domain.hasCompanion(State.variables, "book2:gilt-hare") || setup.domain.hasCompanion(State.variables, "book2:brass-falcon") || setup.domain.hasCompanion(State.variables, "book2:chaff-devil")>>
+  <p>Beside them, your older companions from Ashmere and the Marches fall into step &mdash; inked fast in the Margin, none left behind.</p>
+<</if>>
+<p>Nessa shoulders her pack and checks Wren's knot at her shoulder. "Three worlds," Nessa says dryly. "And we're still collecting strays. Come on, $name."</p>
+<div class="choices">
+  [[Walk into the Rime-Hush|B3A4_Tallyman]]
+</div>
+
+:: B3A4_Tallyman [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "open-account-fragment-3")>>
+<<set _frag3 = {"ex-warden": "a substitution-bond in tight warden's script: \"Appeared voluntarily; stood surety in place of [line scraped to blank parchment].\"", archivist: "a margin-colophon in faded iron-gall: \"Entered by my own hand, that [name blotted with grey ink] be struck from the roll.\"", fixer: "a counter-signed promissory slip: \"Taken on my own account, freely, to clear the tab of [torn off at the crease].\""}[$calling] || "a worn substitution-slip: \"Entered willingly in place of [erased line].\"">>
+<p class="passage-kicker">Epilogue &middot; The Tallyman</p>
+<h1>Reading the Margins</h1>
+<p class="has-dropcap">The Tallyman waits at his narrow desk in the white silence. He reads Thornwinter's page twice, then brings his brass stamp down cleanly: <em>"Closed honestly. Partial Foreclosure superseded &mdash; full account settled."</em></p>
+<p>Before closing the ledger, he slides a third slip across the blotter &mdash; _frag3</p>
+<p>You signed it yourself. Willingly. In place of someone whose name has been scraped clean off the page.</p>
+<p>For the first time, the Tallyman's ink-stained hand trembles against the spine of his book. He looks up over his spectacles, voice barely above a whisper. <em>"Three honest balances in a row. They are reading my margins now, Surveyor &mdash; do not expect the next door to open empty."</em></p>
+<div class="callout-box is-success">Key Item: <strong>Open Account &mdash; Fragment III</strong>.</div>
+<div class="choices">
+  [[Step into the Stillness|B3A4_Leap]]
+</div>
+
+:: B3A4_Leap [nobr]
+<<set $inScene = true>>
+<<set _mark = setup.domain.book3MarkName($flags.book3Ending)>>
+<p class="passage-kicker">The Thornwinter Court &middot; The End</p>
+<h1>The Leap</h1>
+<p class="has-dropcap">The Rime-Hush closes around you, cold and weightless. Seren's bell chimes once at your left; Nessa and Wren steady your shoulders as the frost gives way to a long, silent drop.</p>
+<p>When the white clears onto a new horizon, an unfamiliar voice calls out across the threshold &mdash; addressing you by a title you have never heard before.</p>
+<div class="callout-box is-success"><strong>Book III Complete.</strong> Ending: <strong>_mark</strong>. Seren: <<= setup.domain.serenTrustTier(State.variables)>>. Open Account &mdash; Fragment III recovered. Book IV is coming next.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Return to the title screen|Title]]
+</div>

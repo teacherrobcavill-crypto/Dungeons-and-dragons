@@ -66,8 +66,11 @@ PROMPT_FILES = [
     ("book2", PROMPTS_DIR / "book2" / "04-act2-batch.md"),
     ("book2", PROMPTS_DIR / "book2" / "05-act3-batch.md"),
     ("book2", PROMPTS_DIR / "book2" / "06-act4-batch.md"),
+    ("book3", PROMPTS_DIR / "book3" / "01-act1-batch.md"),
+    ("book3", PROMPTS_DIR / "book3" / "02-act2-batch.md"),
+    ("book3", PROMPTS_DIR / "book3" / "03-act3-act4-batch.md"),
 ]
-BOOK_ORDER = ["ashmere", "book2"]
+BOOK_ORDER = ["ashmere", "book2", "book3"]
 
 LOOPABLE_CATEGORIES = {"beds", "cues"}
 LOOPABLE_IDS = {"setpiece-p2-surge", "setpiece-bunker-governor"}

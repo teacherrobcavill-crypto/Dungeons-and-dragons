@@ -22,6 +22,9 @@ export interface AttackRawDamageResult {
   beastEnrageTriggered: boolean;
   dragonkinExecTriggered: boolean;
   woundSpringTriggered: boolean;
+  chimeWoundTriggered: boolean;
+  brittleShellAttackTriggered: boolean;
+  borrowedNameTriggered: boolean;
   markedBonusTriggered: boolean;
   dragonsSignTriggered: boolean;
   archiveLensTriggered: boolean;
@@ -30,6 +33,7 @@ export interface AttackRawDamageResult {
   chalkMarkTriggered: boolean;
   titheScaleCoinTriggered: boolean;
   poachersTwineTriggered: boolean;
+  solsticeBellCharmTriggered: boolean;
 }
 
 export interface MitigatedDamageResult {
@@ -44,6 +48,7 @@ export interface MitigatedDamageResult {
   magicCapAmount: number;
   aquaticPurityTriggered: boolean;
   urnBandTriggered: boolean;
+  brittleShellDefenseTriggered: boolean;
 }
 
 function unitHasStatus(unit: CombatantState, statusId: string): boolean {
@@ -135,6 +140,20 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.25;
   }
 
+  // Book 3 Court-Clockwork Chime-Wound: +20% damage below 50% HP
+  const chimeWoundTriggered =
+    attacker.family === "court_clockwork" && attacker.hp < attacker.maxHp * 0.5;
+  if (chimeWoundTriggered) {
+    dmg *= 1.2;
+  }
+
+  // Book 3 Glass-Frozen Brittle-Shell (cracked): +15% damage once below 50% HP
+  const brittleShellAttackTriggered =
+    attacker.family === "glass_frozen" && attacker.hp < attacker.maxHp * 0.5;
+  if (brittleShellAttackTriggered) {
+    dmg *= 1.15;
+  }
+
   // Mark the Prey (Book 2): any attack against a Marked target gets +15% damage
   const markedBonusTriggered = unitHasStatus(defender, "marked");
   if (markedBonusTriggered) {
@@ -208,11 +227,28 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.2;
   }
 
+  // Book 3 Unnamed Echo Borrowed Name: +20% damage against debuffed/DoT targets
+  const borrowedNameTriggered =
+    attacker.family === "unnamed_echo" && defenderHasDebuffOrDot;
+  if (borrowedNameTriggered) {
+    dmg *= 1.2;
+  }
+
   // Field Trinket: Poacher's Twine (+20% damage vs a target at or below 50% HP)
   const poachersTwineTriggered =
     attacker.trinketId === "poachers-twine" && defender.hp <= defender.maxHp * 0.5;
   if (poachersTwineTriggered) {
     dmg *= 1.2;
+  }
+
+  // Book 3 Field Trinket: Solstice Bell-Charm (+15% damage vs Glass-Frozen, Court-Clockwork, or Unnamed Echo)
+  const solsticeBellCharmTriggered =
+    attacker.trinketId === "solstice-bell-charm" &&
+    (defender.family === "glass_frozen" ||
+      defender.family === "court_clockwork" ||
+      defender.family === "unnamed_echo");
+  if (solsticeBellCharmTriggered) {
+    dmg *= 1.15;
   }
 
   return {
@@ -222,6 +258,9 @@ export function evaluateAttackRawDamage(params: {
     beastEnrageTriggered,
     dragonkinExecTriggered,
     woundSpringTriggered,
+    chimeWoundTriggered,
+    brittleShellAttackTriggered,
+    borrowedNameTriggered,
     markedBonusTriggered,
     dragonsSignTriggered,
     archiveLensTriggered,
@@ -229,7 +268,8 @@ export function evaluateAttackRawDamage(params: {
     wyrmScaleTriggered,
     chalkMarkTriggered,
     titheScaleCoinTriggered,
-    poachersTwineTriggered
+    poachersTwineTriggered,
+    solsticeBellCharmTriggered
   };
 }
 
@@ -261,6 +301,15 @@ export function evaluateMitigatedDamage(params: {
   const reducedByBraced = unitHasStatus(defender, "braced");
   if (reducedByBraced) {
     dmg *= 0.5;
+  }
+
+  // Book 3 Glass-Frozen Brittle-Shell (intact): -15% incoming attack damage at or above 50% HP
+  const brittleShellDefenseTriggered =
+    sourceKind === "ability" &&
+    defender.family === "glass_frozen" &&
+    defender.hp >= defender.maxHp * 0.5;
+  if (brittleShellDefenseTriggered) {
+    dmg *= 0.85;
   }
 
   // Field Trinket: Urn-Keeper's Band (-20% incoming attack damage at or below 50% max HP)
@@ -305,7 +354,8 @@ export function evaluateMitigatedDamage(params: {
     cappedByMagic,
     magicCapAmount,
     aquaticPurityTriggered,
-    urnBandTriggered
+    urnBandTriggered,
+    brittleShellDefenseTriggered
   };
 }
 

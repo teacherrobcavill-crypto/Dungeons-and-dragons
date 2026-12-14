@@ -97,6 +97,58 @@
         "hollowed_year": 0.2
       },
       "description": "Cold years-fog off the Hill. Boosts Hollowed Year damage by 20% and cuts all healing by 25%."
+    },
+    "star_clear": {
+      "id": "star_clear",
+      "name": "Star-Clear",
+      "duration": 5,
+      "description": "Clear starlit winter night over Chimed districts. Purely a Hush Status signal — no combat effect."
+    },
+    "rime_hush": {
+      "id": "rime_hush",
+      "name": "Rime-Hush",
+      "duration": 5,
+      "healingMod": -0.25,
+      "familyDamageBonus": {
+        "unnamed_echo": 0.2
+      },
+      "description": "Dead-quiet frost-mist between stalled seasons. Boosts Unnamed Echo damage by 20% and cuts all healing by 25%."
+    },
+    "glass_sleet": {
+      "id": "glass_sleet",
+      "name": "Glass-Sleet",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "endOfRoundDamage": {
+        "family": "glass_frozen",
+        "base": 6
+      },
+      "familyDamageBonus": {
+        "glass_frozen": 0.15
+      },
+      "description": "Needle-sharp ice from the over-pressurised palace. Deals Glass-Frozen damage each round, lowers Accuracy by 10%, and boosts Glass-Frozen damage by 15%."
+    },
+    "thaw_gale": {
+      "id": "thaw_gale",
+      "name": "Thaw-Gale",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "shortenHostileDotsBy": 1,
+      "familyDamageBonus": {
+        "court_clockwork": 0.15
+      },
+      "description": "Warm border-wind off the Sun-Host's braziers. Lowers Accuracy by 10%, shortens hostile DoTs by 1 round, and boosts Court-Clockwork damage by 15%."
+    },
+    "bell_fog": {
+      "id": "bell_fog",
+      "name": "Bell-Fog",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "familyDamageBonus": {
+        "court_clockwork": 0.15,
+        "unnamed_echo": 0.1
+      },
+      "description": "Resonant silver-bell mist. Lowers Accuracy by 10% and boosts Court-Clockwork (+15%) and Unnamed Echo (+10%) damage."
     }
   },
   "statuses": {
@@ -1930,6 +1982,606 @@
         }
       ],
       "description": "Telegraphed. The cracked casing vents the whole furnace: massive Brass Automaton damage and a 2-round Burn."
+    },
+    "frost_bell_chime": {
+      "id": "frost_bell_chime",
+      "name": "Frost-Bell Chime",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A clean silver bell-note that rings out the target's outline: steady damage and Marked (+15% damage taken) for 2 rounds."
+    },
+    "stagger_toll": {
+      "id": "stagger_toll",
+      "name": "Stagger Toll",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "A dead-stop low chime from Seren's Frost-Bell: light damage and Stuns the target for 1 round."
+    },
+    "frost_veil": {
+      "id": "frost_veil",
+      "name": "Frost-Veil",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "targetAlly": true,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Priority. Wraps the squad in a crystalline chime-ward, granting Braced (50% damage reduction) to all allies for 2 rounds."
+    },
+    "shatter_chime": {
+      "id": "shatter_chime",
+      "name": "Shatter-Chime",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 20,
+          "bonusBase": 18,
+          "requires": {
+            "targetStatus": "marked"
+          }
+        }
+      ],
+      "description": "Strikes a resonant overtone: deals heavy bonus damage if the target is Marked."
+    },
+    "lullaby_note": {
+      "id": "lullaby_note",
+      "name": "Lullaby Note",
+      "family": "court_clockwork",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A tiny mortal lullaby whistled in brass: Court-Clockwork damage and Cowed (-20% damage dealt) for 2 rounds."
+    },
+    "brass_trill": {
+      "id": "brass_trill",
+      "name": "Brass Trill",
+      "family": "court_clockwork",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 9,
+          "minHits": 2,
+          "maxHits": 3
+        }
+      ],
+      "description": "Darts in with clipped brass wings for 2 to 3 quick Court-Clockwork hits."
+    },
+    "wind_spring": {
+      "id": "wind_spring",
+      "name": "Wind Spring",
+      "family": "court_clockwork",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 3
+        },
+        {
+          "kind": "heal",
+          "base": 20
+        }
+      ],
+      "description": "Priority. Tightens its mainspring, restoring HP and granting Quickened (+25% Speed) for 3 rounds."
+    },
+    "hollow_whisper": {
+      "id": "hollow_whisper",
+      "name": "Hollow Whisper",
+      "family": "unnamed_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 19
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A borrowed voice asking for its own name: Unnamed Echo damage and Shrieked (-10% Accuracy) for 2 rounds."
+    },
+    "glass_fang": {
+      "id": "glass_fang",
+      "name": "Glass Fang",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 21
+        }
+      ],
+      "description": "A jagged crystal lunge dealing steady Glass-Frozen damage."
+    },
+    "crystal_halberd": {
+      "id": "crystal_halberd",
+      "name": "Crystal Halberd",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 1,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A sweeping frost-glazed halberd cut: Glass-Frozen damage and Marked for 2 rounds."
+    },
+    "weir_sleet_surge": {
+      "id": "weir_sleet_surge",
+      "name": "Weir Sleet-Surge",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "glass_sleet",
+          "duration": 5
+        }
+      ],
+      "description": "Ruptures a frozen sluice-pipe: Glass-Frozen damage and summons Glass-Sleet for 5 rounds."
+    },
+    "amber_glaze_slam": {
+      "id": "amber_glaze_slam",
+      "name": "Amber-Glaze Slam",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 44
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Telegraphed. The colossus brings both amber-veined fists down: heavy Glass-Frozen damage and Shattered Guard for 1 round."
+    },
+    "briar_snap": {
+      "id": "briar_snap",
+      "name": "Briar Snap",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A sharp winter-briar bite dealing steady Beast damage."
+    },
+    "frost_briar_snare": {
+      "id": "frost_briar_snare",
+      "name": "Frost-Briar Snare",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Tangles the foe's footing in rime-briars: light Beast damage and Snared for 2 rounds."
+    },
+    "burrow_slip": {
+      "id": "burrow_slip",
+      "name": "Burrow Slip",
+      "family": "beast",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "deflect"
+        }
+      ],
+      "description": "Priority +1. Slips under the snowline to avoid all incoming attacks for the current round."
+    },
+    "sun_lance": {
+      "id": "sun_lance",
+      "name": "Sun-Bronze Lance",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A disciplined thrust with a bronze-shod pike dealing steady Humanoid damage."
+    },
+    "ember_bolas": {
+      "id": "ember_bolas",
+      "name": "Ember Bolas",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Hurls heated border-bolas: Humanoid damage and Snared for 2 rounds."
+    },
+    "gilded_halberd": {
+      "id": "gilded_halberd",
+      "name": "Gilded Halberd",
+      "family": "court_clockwork",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A calibrated bronze-and-spring sweep dealing Court-Clockwork damage."
+    },
+    "chime_barrier": {
+      "id": "chime_barrier",
+      "name": "Chime Barrier",
+      "family": "court_clockwork",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority +1. Locks its gilded plates into formation, granting Braced for 2 rounds."
+    },
+    "thaw_gale_command": {
+      "id": "thaw_gale_command",
+      "name": "Thaw-Gale Command",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "thaw_gale",
+          "duration": 5
+        }
+      ],
+      "description": "Signals Summer's braziers to flare: Humanoid damage and summons Thaw-Gale for 5 rounds."
+    },
+    "solstice_reckoning": {
+      "id": "solstice_reckoning",
+      "name": "Solstice Reckoning",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 42
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Telegraphed. Sun-Marshal Auren drives his bronze standard through your guard for heavy Humanoid damage and Marked for 2 rounds."
+    },
+    "rime_kick": {
+      "id": "rime_kick",
+      "name": "Rime Kick",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "Priority +1. A crisp frost-shod kick dealing Glass-Frozen damage."
+    },
+    "frost_flake_echo": {
+      "id": "frost_flake_echo",
+      "name": "Frost-Flake Echo",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 15
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Sheds frost-chips echoing a forgotten name: Glass-Frozen damage and Marked for 2 rounds."
+    },
+    "hush_hop": {
+      "id": "hush_hop",
+      "name": "Hush Hop",
+      "family": "glass_frozen",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "deflecting",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Priority +1. Darts into a pocket of Rime-Hush, deflecting the next incoming attack."
+    },
+    "carillon_toll": {
+      "id": "carillon_toll",
+      "name": "Carillon Toll",
+      "family": "court_clockwork",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "bell_fog",
+          "duration": 5
+        }
+      ],
+      "description": "Strikes the iron belfry drums: Court-Clockwork damage and summons Bell-Fog for 5 rounds."
+    },
+    "iron_clapper_sweep": {
+      "id": "iron_clapper_sweep",
+      "name": "Iron Clapper Sweep",
+      "family": "court_clockwork",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        }
+      ],
+      "description": "Swings a weighted bronze clapper across the sluice for solid Court-Clockwork damage."
+    },
+    "peal_of_silence": {
+      "id": "peal_of_silence",
+      "name": "Peal of Silence",
+      "family": "court_clockwork",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 44
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Telegraphed. The Grand Carillon looses a deafening bronze peal: heavy Court-Clockwork damage and Stunned for 1 round."
+    },
+    "anchor_hum": {
+      "id": "anchor_hum",
+      "name": "Frozen Resonance",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Pulses with locked-season frost: Glass-Frozen damage and Snared for 1 round."
+    },
+    "crown_echo_rend": {
+      "id": "crown_echo_rend",
+      "name": "Crown-Echo Rend",
+      "family": "unnamed_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        }
+      ],
+      "description": "A sweep of colliding seasonal frost and nameless memory dealing Unnamed Echo damage."
+    },
+    "solstice_bell_toll": {
+      "id": "solstice_bell_toll",
+      "name": "Solstice Bell-Toll",
+      "family": "unnamed_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "bell_fog",
+          "duration": 5
+        }
+      ],
+      "description": "Turns the stalled Wheel: Unnamed Echo damage and shrouds the Dais in Bell-Fog for 5 rounds."
     }
   }
 }

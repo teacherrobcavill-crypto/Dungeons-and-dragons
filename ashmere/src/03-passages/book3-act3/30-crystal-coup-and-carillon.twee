@@ -1,0 +1,112 @@
+:: B3A3_Coup_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "thornwinter/plates/act3-crystal-coup.webp" "Morvath's Crystal Coup" "Act III · Mid-Act Flashpoint · The Crystal Palace" "Morvath's Crystal Coup">>
+<<npcChip "steward-morvath">>
+<p class="has-dropcap">Ice booms across the upper colonnade as heavy crystal portcullises slam shut. <strong>Steward Morvath</strong> stands on the palace gallery flanked by Glazed Halberdiers, proclaiming Queen Orlaith placed under <em>"Solstice Ward for the preservation of Eternal Winter."</em></p>
+<p>Below the parapet, a second column of Morvath's wardens is already marching down the causeway stairs with iron crowbars &mdash; straight toward <strong>The Bell-Vault</strong> to smash Seren's bell-ledger and erase every proof of the Unnamed hamlets before the Conclave meets. Seren grips the waxed register to their chest. "If he takes the ledger, nobody can prove what the Crown costs," they breathe. "Where do we put it?"</p>
+<div class="choices">
+  [[Smuggle Seren's bell-ledger to Alderwick under Keeper Hester Fen (closes Bell-Vault)|B3A3_Coup_Alderwick]]
+  [[Place the bell-ledger under Lady Verene's Solstice Hospitality seal|B3A3_Coup_Verene]]
+  [[Hold the Bell-Vault piers with Queen Orlaith's loyal heralds|B3A3_Coup_HoldVault]]
+</div>
+
+:: B3A3_Coup_Alderwick [nobr]
+<<set $inScene = true>>
+<<set $flags.book3CoupLedgerChoice = "move_alderwick">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", -1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice II</p>
+<h1>Bells in the Mortal Rolls</h1>
+<p class="has-dropcap">You bundle Seren's tagged bells and ledger into oiled canvas and run them down the western slope into Alderwick before Morvath's wardens reach the piers. Keeper Hester Fen locks them inside the oak roll-chest, iron-ink clerks standing shoulder to shoulder at the door. Behind you, Morvath's halberdiers seal the empty Bell-Vault shut &mdash; and from the Season-Gates, a colossal bronze boom shakes the frost off the roofs.</p>
+<div class="callout-box is-success">Pillar recorded: Moved Seren's bell-ledger to Alderwick. Name-Keepers +2, Thornwinter &minus;1. (The Bell-Vault is now closed.) Morvath's <strong>Grand Carillon</strong> is tolling at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[March to the Season-Gates to break the Grand Carillon|Hub_SeasonGates]]
+  [[Rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Coup_Verene [nobr]
+<<set $inScene = true>>
+<<set $flags.book3CoupLedgerChoice = "verene_seal">>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", -1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice II</p>
+<h1>Under Autumn's Wax</h1>
+<p class="has-dropcap">You carry the bell-ledger straight onto the neutral flags and press it into Lady Verene's hands under <em>Solstice Hospitality</em>. Verene stamps the iron clasp with Autumn's bronze wax; Morvath's wardens halt at the chalk line, unable to breach diplomatic sanctuary. Yet before the ink cools, a thunderous bronze peal rolls down from the Season-Gates &mdash; Morvath has woken his lock-engine.</p>
+<div class="callout-box is-success">Pillar recorded: Sealed the bell-ledger under Lady Verene's Hospitality. Sun-Host +2, Name-Keepers &minus;1. Morvath's <strong>Grand Carillon</strong> is tolling at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[March to the Season-Gates to break the Grand Carillon|Hub_SeasonGates]]
+  [[Rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Coup_HoldVault [nobr]
+<<set $inScene = true>>
+<<set $flags.book3CoupLedgerChoice = "hold_vault">>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 2)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice II</p>
+<h1>Loyal Heralds of the Belfry</h1>
+<p class="has-dropcap">Seren rings a sharp silver cadence along the piers, and a dozen lesser winter-heralds who still answer to Queen Orlaith step out of the frost-arches to bar the vault stairs. Morvath's glazed wardens pull back rather than spill winter blood in plain sight of the Concourse. Above the sluices, however, a deafening bronze chime begins to build &mdash; Morvath means to weld the Season-Gates shut forever.</p>
+<div class="callout-box is-success">Pillar recorded: Held the Bell-Vault with Orlaith's loyal heralds. Thornwinter +2. Morvath's <strong>Grand Carillon</strong> is tolling at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[March to the Season-Gates to break the Grand Carillon|Hub_SeasonGates]]
+  [[Rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Carillon_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III Boss &middot; The Season-Gates</p>
+<h1>The Grand Carillon</h1>
+<p class="has-dropcap">Thick, resonant <strong>Bell-Fog</strong> blankets the sluice-bridge. Towering between the locked Season-Gates stands Steward Morvath's masterwork: <strong>The Grand Carillon</strong>, a twelve-foot bronze-and-crystal belfry engine ticking on frost-gears, flanked by a Glazed Halberdier. Every swing of its iron clappers drives thicker ice into the turning-valves.</p>
+<p>"Break the Carillon," Seren calls over the ringing air, lifting their Frost-Bell, "or Winter locks the wheel until every soul in the marches freezes!"</p>
+<div class="choices">
+  [[Step into the Bell-Fog and shatter The Grand Carillon|B3A3_Carillon_Battle]]
+  [[Pull back to rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Carillon_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III Boss &middot; The Season-Gates</p>
+<h1>The Grand Carillon</h1>
+<<battleEncounter "book3:grand-carillon" "B3A3_Carillon_Won" "B3A3_Carillon_Lost" 100 "bell_fog">>
+
+:: B3A3_Carillon_Lost [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III Boss &middot; Defeat</p>
+<h1>Deafened in the Fog</h1>
+<p class="has-dropcap">A bronze peal hammers you to one knee, frost rattling off your collar. Seren's ward catches the follow-up sweep and drags you clear behind the weir buttress while the Carillon winds its springs for another toll.</p>
+<div class="choices">
+  [[Steady your breath and face The Grand Carillon again|B3A3_Carillon_Battle]]
+  [[Fall back to the Solstice Concourse to regroup|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_Carillon_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.grandCarillonDefeated = true>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 1)>>
+<p class="passage-kicker">Act III Boss &middot; Victory</p>
+<h1>The Coup Breaks</h1>
+<p class="has-dropcap">With a shriek of sheared mainsprings and shattering winter-glass, The Grand Carillon pitches sideways into the snowdrifts. The bronze hum dies; the Bell-Fog thins. Up on the Crystal Palace ramparts, Orlaith's loyal heralds throw back the locked portcullises and strip Steward Morvath's staff of office on the gallery steps.</p>
+<p>Across the entire valley, the great Conclave Bells begin to ring &mdash; slow, solemn, and unmistakable.</p>
+<div class="callout-box is-success"><strong>The Grand Carillon defeated.</strong> Morvath's Crystal Coup is broken. Return to the <strong>Solstice Concourse</strong> to answer the Conclave Bells.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_ConclaveBells [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Act3Complete = true>>
+<p class="passage-kicker">Act III Bottleneck &middot; The Solstice Concourse</p>
+<h1>The Conclave Bells</h1>
+<<npcChip "queen-orlaith">>
+<p class="has-dropcap">The high palace doors open. <strong>Queen Orlaith</strong> descends the marble stairs unescorted, carrying the glittering <strong>Solstice Crown</strong> bare-handed toward the northern causeway. Behind her, Sun-Marshal Auren's bronze columns and Joren Briar's iron-armed marches-folk converge along opposite ridges &mdash; the whole realm pouring toward the Wheel-Chamber.</p>
+<<if $flags.backWayArchKnown && $flags.recruitedRimeHare>>
+  <p>Your <strong>rime-hare</strong> darts ahead along the lower pier, frost-chips ringing a clean trail straight to the hidden <strong>back-way bell-arch</strong> you uncovered at the Unnamed Hamlet. You slip beneath the colliding armies without drawing a blade.</p>
+<<else>>
+  <p>Seren presses their Frost-Bell against the base of the north pier and listens to the answering hum. "Here &mdash; an old herald's <strong>back-way bell-arch</strong>," they say, prying the frosted grille wide. "Straight into the Solstice Dais before the armies jam the bridge."</p>
+  <<set $flags.backWayArchKnown = true>>
+<</if>>
+<div class="callout-box is-success"><strong>Act III Complete.</strong> Ahead lies <strong>Act IV: The Solstice Dais</strong>. Once you pass the bell-arch, there is no turning back to the Concourse.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Step through the back-way bell-arch into Act IV|B3A4_Approach]]
+  [[Stay on the Concourse a little longer to prepare|Hub_SolsticeConcourse]]
+</div>

@@ -204,6 +204,9 @@ export type PassiveName =
   | "mechanical_failsafe"
   | "brass_automaton_wound_spring"
   | "harvest_born_reseeding"
+  | "court_clockwork_chime_wound"
+  | "glass_frozen_brittle_shell"
+  | "unnamed_echo_borrowed_name"
   | "marked_prey"
   | "dragons_sign"
   | "invulnerable";
@@ -358,6 +361,8 @@ export type TurnEvent =
       unitName: string;
       phaseId: string;
       banner: string;
+      phaseBackdrop?: string;
+      phaseSprite?: string;
     }
   | {
       type: "TELEGRAPH_STARTED";

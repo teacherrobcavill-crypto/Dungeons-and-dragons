@@ -38,6 +38,9 @@ export interface FloatingCallout {
 export interface StageOptions {
   container: HTMLElement;
   arenaBackdropUrl?: string;
+  arenaForegroundUrl?: string;
+  phaseBackdrops?: Readonly<Record<string, string>>;
+  weatherBackdrops?: Readonly<Record<string, string>>;
   cameraMode?: CameraMode;
   /** Override mobile detection (defaults to viewport/pointer heuristic). */
   isMobile?: boolean;
@@ -61,6 +64,8 @@ export interface BattleStageController {
   setReserves?(playerReserves: readonly StageUnitSpec[], enemyReserves: readonly StageUnitSpec[]): void;
   swapUnit(side: Side, unit: StageUnitSpec): Promise<void>;
   setWeather(weatherId: string | null): void;
+  setArenaBackdrop?(keyOrUrl: string): void;
+  setUnitSprite?(side: Side, url: string): void;
   setCameraMode(mode: CameraMode): void;
   getCameraMode(): CameraMode;
   playEvents(events: readonly TurnEvent[], context?: PlayEventsContext): Promise<void>;

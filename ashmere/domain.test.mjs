@@ -224,3 +224,94 @@ describe("Book 2 Act II storylet gates", () => {
     assert.equal(domain.adjustGiltGrain(v, 20), 9);
   });
 });
+
+describe("Book 3 Act II: The Bell-Ledger storylet gates and helpers", () => {
+  const ids = (v, d) => domain.getAvailableStorylets(v, d).map((s) => s.id);
+
+  it("gates The Quiet Bell, Unnaming Audit, Joren's Raid, and Trial of Hospitality in order", () => {
+    const v = domain.applyBook3Start(domain.createInitialState());
+    v.act = 2;
+    assert.ok(ids(v, "solstice-concourse").includes("b3a2_quiet_bell"));
+    assert.ok(ids(v, "thaw-border-camp").includes("b3a2_thornfox"));
+    assert.ok(!ids(v, "bell-vault").includes("b3a2_unnaming_audit"));
+    assert.ok(!ids(v, "season-gates").includes("b3a2_joren_raid"));
+    assert.ok(!ids(v, "thaw-border-camp").includes("b3a2_trial_hospitality"));
+
+    v.flags.quietBellDone = true;
+    v.flags.bellVaultUnlocked = true;
+    assert.ok(ids(v, "bell-vault").includes("b3a2_unnaming_audit"));
+    assert.ok(!ids(v, "season-gates").includes("b3a2_joren_raid"));
+
+    v.flags.book3RollChoice = "confront_orlaith";
+    assert.ok(!ids(v, "bell-vault").includes("b3a2_unnaming_audit"));
+    assert.ok(ids(v, "season-gates").includes("b3a2_joren_raid"));
+    assert.ok(!ids(v, "thaw-border-camp").includes("b3a2_trial_hospitality"));
+
+    v.flags.book3Act2FlashpointChoice = "mediate";
+    assert.ok(ids(v, "thaw-border-camp").includes("b3a2_trial_hospitality"));
+
+    v.flags.book3Act2Complete = true;
+    assert.ok(!ids(v, "thaw-border-camp").includes("b3a2_trial_hospitality"));
+  });
+
+  it("switches Seren portrait on Trusting and detects active squad membership for Wren", () => {
+    const v = domain.applyBook3Start(domain.createInitialState());
+    assert.equal(domain.serenTrustTier(v), "Wary");
+    assert.equal(domain.npcPortrait(v, "seren-frostbell"), "assets/art/thornwinter/portraits/seren-frostbell.webp");
+
+    domain.adjustNpcTrust(v, "seren-frostbell", 1);
+    assert.equal(domain.serenTrustTier(v), "Trusting");
+    assert.equal(domain.npcPortrait(v, "seren-frostbell"), "assets/art/thornwinter/portraits/seren-frostbell-unmasked.webp");
+
+    v.campaign = { lastSquadIds: ["ashmere:surveyor", "book3:seren-frostbell"] };
+    assert.equal(domain.isInActiveSquad(v, "book2:wren-ashby"), false);
+    v.campaign.lastSquadIds.push("book2:wren-ashby");
+    assert.equal(domain.isInActiveSquad(v, "book2:wren-ashby"), true);
+  });
+});
+
+describe("Book 3 Acts III & IV: The Queen's Refusal storylet gates and helpers", () => {
+  const ids = (v, d) => domain.getAvailableStorylets(v, d).map((s) => s.id);
+
+  it("gates Blank Gallery, Spoken Name, Rime-Hare, Crystal Coup, Grand Carillon, and Conclave Bells", () => {
+    const v = domain.applyBook3Start(domain.createInitialState());
+    v.act = 3;
+    v.flags.quietBellDone = true;
+    v.flags.bellVaultUnlocked = true;
+    v.flags.book3RollChoice = "confront_orlaith";
+    v.flags.book3Act2FlashpointChoice = "mediate";
+    v.flags.book3Act2Complete = true;
+
+    assert.ok(ids(v, "blank-gallery").includes("b3a3_blank_gallery"));
+    assert.ok(!ids(v, "bell-vault").includes("b3a3_spoken_name"));
+    assert.ok(!ids(v, "unnamed-hamlet").includes("b3a3_rime_hare"));
+    assert.ok(!ids(v, "crystal-palace").includes("b3a3_crystal_coup"));
+
+    v.flags.book3ConfessionChoice = "carry_hester";
+    assert.ok(ids(v, "bell-vault").includes("b3a3_spoken_name"));
+    assert.ok(ids(v, "unnamed-hamlet").includes("b3a3_rime_hare"));
+    assert.ok(ids(v, "crystal-palace").includes("b3a3_crystal_coup"));
+    assert.ok(!ids(v, "season-gates").includes("b3a3_grand_carillon"));
+
+    v.flags.book3CoupLedgerChoice = "move_alderwick";
+    assert.ok(!ids(v, "bell-vault").includes("b3a3_spoken_name"));
+    assert.ok(ids(v, "season-gates").includes("b3a3_grand_carillon"));
+    assert.ok(!ids(v, "solstice-concourse").includes("b3a3_conclave_bells"));
+
+    v.flags.grandCarillonDefeated = true;
+    assert.ok(ids(v, "solstice-concourse").includes("b3a3_conclave_bells"));
+  });
+
+  it("applies Act III opening Hush Status shifts including lost-Trial penalty and resolves Book 3 Mark names", () => {
+    const v = domain.applyBook3Start(domain.createInitialState());
+    v.flags.book3TrialOutcome = "lost";
+    domain.applyB3Act3Opening(v);
+    assert.equal(v.hushStatus["crystal-palace"], "glazed");
+    assert.equal(v.hushStatus["thaw-border-camp"], "hushed");
+    assert.equal(v.hushStatus["alderwick"], "hushed");
+    assert.equal(domain.book3MarkName("renew"), "Crown-Restorer");
+    assert.equal(domain.book3MarkName("break"), "Wheel-Breaker");
+    assert.equal(domain.book3MarkName("seat"), "Solstice-Keeper");
+    assert.equal(domain.book3MarkName("merge"), "Name-Bearer");
+  });
+});

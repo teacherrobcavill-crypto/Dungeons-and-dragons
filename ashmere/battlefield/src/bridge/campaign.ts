@@ -157,6 +157,65 @@ export function createBook2FreshStartCampaign(pack?: ContentPack): CampaignState
   return campaign;
 }
 
+export const BOOK3_FRESH_START_LEVEL = 13;
+export const BOOK3_STARTER_IDS: readonly string[] = [
+  STORY_STARTER_ID,
+  "ashmere:nessa-kestrel",
+  "ashmere:wyrmling",
+  "book2:wren-ashby",
+  "book2:gilt-hare"
+];
+export const BOOK3_STARTER_TRINKET_ID = "solstice-bell-charm";
+
+/**
+ * "Begin at Book III" fresh start (book3-bible §12):
+ * Lv 13 Surveyor, Nessa, Wren (benched in Margin via lastSquadIds), wyrmling, and gilt-hare,
+ * with Tallyman's Chalk-Mark and Solstice Bell-Charm unlocked.
+ */
+export function createBook3FreshStartCampaign(pack?: ContentPack): CampaignState {
+  const campaign = buildCampaignFromIds(BOOK3_STARTER_IDS, pack, "book3");
+  for (const unit of campaign.compendium) {
+    unit.level = BOOK3_FRESH_START_LEVEL;
+    unit.hp = getCompendiumUnitMaxHp(unit, pack);
+  }
+  // Keep Wren benched in the Margin by default so her Act II Margin step-out is immediately testable.
+  campaign.lastSquadIds = [STORY_STARTER_ID, "ashmere:nessa-kestrel", "ashmere:wyrmling"];
+  unlockTrinket(campaign, BOOK2_STARTER_TRINKET_ID);
+  unlockTrinket(campaign, BOOK3_STARTER_TRINKET_ID);
+  equipTrinket(campaign, STORY_STARTER_ID, BOOK2_STARTER_TRINKET_ID);
+  equipTrinket(campaign, "ashmere:nessa-kestrel", BOOK3_STARTER_TRINKET_ID);
+  return campaign;
+}
+
+/**
+ * Transitions an existing Book 2 carry-over campaign cleanly into Book 3:
+ * preserves carried-over companions and trinkets, sets bookId to "book3",
+ * ensures Nessa and Wren are present (at least Lv 13), and unlocks Solstice Bell-Charm.
+ */
+export function prepareBook3CarryOverCampaign(
+  campaign: CampaignState,
+  pack?: ContentPack
+): CampaignState {
+  campaign.bookId = "book3";
+  if (!Array.isArray(campaign.compendium)) {
+    campaign.compendium = [];
+  }
+  const required = [STORY_STARTER_ID, "ashmere:nessa-kestrel", "book2:wren-ashby"];
+  for (const unitId of required) {
+    if (!campaign.compendium.some((u) => u.unitId === unitId)) {
+      recruitCompanion(campaign, unitId, pack, { minLevel: BOOK3_FRESH_START_LEVEL });
+    }
+  }
+  for (const unit of campaign.compendium) {
+    if (unit.level < BOOK3_FRESH_START_LEVEL) {
+      unit.level = BOOK3_FRESH_START_LEVEL;
+    }
+    unit.hp = getCompendiumUnitMaxHp(unit, pack);
+  }
+  unlockTrinket(campaign, BOOK3_STARTER_TRINKET_ID);
+  return campaign;
+}
+
 export function ensureCampaign(
   raw: unknown,
   pack?: ContentPack,

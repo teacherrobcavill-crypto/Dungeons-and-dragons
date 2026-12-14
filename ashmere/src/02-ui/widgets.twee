@@ -9,11 +9,38 @@
   </figure>
 <</widget>>
 
-/* Slim 21:9 District Hub Banner with dynamic Ward Lantern CSS mood filter */
+/* Book 3 Hero Bleed Header for Key-Beat Milestone Plates (degrades cleanly to plain heading if image missing) */
+<<widget "heroPlate">>
+  <<set _hpSrc = "assets/art/" + _args[0]>>
+  <<set _hpCap = _args[1] || "The Thornwinter Court">>
+  <<set _hpKicker = _args[2] || "">>
+  <<set _hpTitle = _args[3] || "">>
+  <div class="hero-bleed-header" @data-lightbox-src="_hpSrc" @data-lightbox-caption="_hpCap">
+    <div class="hero-bleed-media art-hide-on-error">
+      <img class="art-img" @src="_hpSrc" @alt="_hpCap" />
+    </div>
+    <div class="hero-bleed-copy">
+      <<if _hpKicker>><p class="passage-kicker"><<= _hpKicker>></p><</if>>
+      <<if _hpTitle>><h1><<= _hpTitle>></h1><</if>>
+    </div>
+  </div>
+<</widget>>
+
+/* Slim 21:9 District Hub Banner (or Book 3 Hero Bleed Banner with State-Reactive Art) */
 <<widget "districtBanner">>
   <<set _did = _args[0]>>
   <<set _d = setup.DISTRICTS[_did]>>
-  <<if _d && _d.book>>
+  <<set _fallback = "">>
+  <<set _extraCls = "">>
+  <<if _d && _d.book === "book3">>
+    <<set _hush = $hushStatus[_did] || _d.defaultHush || "chimed">>
+    <<set _ward = _d.noField ? "lit" : setup.domain.hushStatusMood(_hush)>>
+    <<set _artInfo = setup.domain.districtArt(State.variables, _did)>>
+    <<set _src = _artInfo.src>>
+    <<set _fallback = _artInfo.fallback>>
+    <<set _extraCls = " is-hero-bleed" + (_artInfo.hasStateArt ? " is-state-art" : "")>>
+    <<set _cap = _d.name + (_d.noField ? "" : " (" + setup.domain.hushStatusLabel(_hush) + ")")>>
+  <<elseif _d && _d.book>>
     <<set _field = $fieldStatus[_did] || _d.defaultField || "gilded">>
     <<set _ward = setup.domain.fieldStatusMood(_field)>>
     <<set _src = _d.art>>
@@ -23,9 +50,9 @@
     <<set _src = "assets/art/districts/" + _did + ".webp">>
     <<set _cap = (_d ? _d.name : _did) + " (" + setup.wardLabel(_ward) + ")">>
   <</if>>
-  <<set _cls = "art-district-banner art-hide-on-error ward-" + _ward>>
+  <<set _cls = "art-district-banner art-hide-on-error ward-" + _ward + _extraCls>>
   <div @class="_cls" @data-lightbox-src="_src" @data-lightbox-caption="_cap">
-    <img class="art-img" @src="_src" @alt="_cap" />
+    <img class="art-img" @src="_src" @alt="_cap" @data-fallback-src="_fallback" />
   </div>
 <</widget>>
 
@@ -34,9 +61,11 @@
   <<set _nid = _args[0]>>
   <<set _npc = setup.NPCS[_nid]>>
   <<if _npc>>
-    <<set _npc = Object.assign({}, _npc, { portrait: setup.domain.npcPortrait(State.variables, _nid) })>>
-    <div class="art-portrait-chip art-hide-on-error" @data-lightbox-src="_npc.portrait" @data-lightbox-caption="_npc.name">
-      <img class="art-img" @src="_npc.portrait" @alt="_npc.name" />
+    <<set _basePortrait = _npc.portrait>>
+    <<set _curPortrait = setup.domain.npcPortrait(State.variables, _nid)>>
+    <<set _npcFallback = _curPortrait !== _basePortrait ? _basePortrait : "">>
+    <div class="art-portrait-chip art-hide-on-error" @data-lightbox-src="_curPortrait" @data-lightbox-caption="_npc.name">
+      <img class="art-img" @src="_curPortrait" @alt="_npc.name" @data-fallback-src="_npcFallback" />
       <div class="art-chip-meta">
         <span class="art-chip-name">_npc.name</span>
         <span class="art-chip-role">_npc.faction</span>

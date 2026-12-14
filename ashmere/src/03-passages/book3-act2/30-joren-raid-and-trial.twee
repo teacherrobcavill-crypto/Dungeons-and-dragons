@@ -1,0 +1,133 @@
+:: B3A2_JorenRaid_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Mid-Act Flashpoint &middot; The Season-Gates</p>
+<h1>Joren's Raid on the Amber-Weirs</h1>
+<<npcChip "joren-briar">>
+<p class="has-dropcap">Sparks shower off the Winter sluice-wall. <strong>Joren Briar</strong> and a dozen Alderwick border-smiths are swinging sledges against the main Amber-Weir valve, iron faces lit amber-orange by the leaking resin. "If the Courts are burning our names to stay warm," Joren roars, "we'll crack every pipe before they touch Alderwick!"</p>
+<p>Up the frozen ramp, <strong>Sun-Marshal Auren's</strong> bronze outriders and a gilded Clockwork Banner-Guard are lowering their lances to sweep the smiths off the wall. Keeper Hester Fen is shouting for Joren to stand down while Lady Verene watches from the ridge, hand on her parchment seal. If the weir shatters, Rime-Hush will flood the gates &mdash; if Auren charges, Alderwick's smiths bleed on the ice.</p>
+<div class="choices">
+  [[Shield the Name-Keepers and drive Auren's outriders back (Battle)|B3A2_JorenRaid_Battle]]
+  [[Step between them and mediate under Solstice Hospitality with Hester Fen and Lady Verene|B3A2_JorenRaid_Mediate]]
+  [[Stop Joren from shattering the weir to contain the Rime-Hush|B3A2_JorenRaid_Stop]]
+</div>
+
+:: B3A2_JorenRaid_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II Flashpoint &middot; The Season-Gates</p>
+<h1>The Amber-Weir Clash</h1>
+<<battleEncounter "book3:joren-weir-clash" "B3A2_JorenRaid_Shield" "B3A2_JorenRaid_Defeat" 100 "star_clear">>
+
+:: B3A2_JorenRaid_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II Flashpoint &middot; Defeat</p>
+<h1>Pressed Back to the Sluice</h1>
+<p class="has-dropcap">A bronze lance-butt knocks your breath out against the frosted stone. Seren's Frost-Bell rings a sharp ward, pulling you and Joren's smiths back behind the buttress long enough to regroup.</p>
+<div class="choices">
+  [[Steady your line and face Auren's outriders again|B3A2_JorenRaid_Battle]]
+  [[Step back to choose another way to end the clash|B3A2_JorenRaid_Start]]
+</div>
+
+:: B3A2_JorenRaid_Shield [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Act2FlashpointChoice = "shield_keepers">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 2)>>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", -2)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>Iron Before Bronze</h1>
+<p class="has-dropcap">You hold the causeway lip until Auren's lancers wheel back in sparks and cursing, giving Joren's smiths room to pull off the weir intact. Joren lowers his sledge and nods once, soot-streaked and fierce. "Didn't think a Court Herald had mud on their boots," he mutters. Across the snowline, Sun-Marshal Auren's war-horn sounds a single, furious challenge.</p>
+<div class="callout-box is-success">Pillar recorded: Shielded the Name-Keepers. Name-Keepers +2, Sun-Host &minus;2. Sun-Marshal Auren has summoned you to the <strong>Thaw-Border Camp</strong>.</div>
+<div class="choices">
+  [[March to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_JorenRaid_Mediate [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Act2FlashpointChoice = "mediate">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>Under the Herald's Line</h1>
+<p class="has-dropcap">You plant yourself dead-centre between iron sledges and bronze lances and invoke <em>Solstice Hospitality</em>, pulling Hester Fen and Lady Verene forward to countersign a truce on the spot. Both moderates seize the opening to disarm the wall. Joren spits in the snow and Auren's jaw locks tight &mdash; neither hawk forgives the delay, and before the smoke clears, Auren's herald cries a formal challenge from the camp.</p>
+<div class="callout-box is-success">Pillar recorded: Mediated under Solstice Hospitality. Name-Keepers +1, Sun-Host +1. Sun-Marshal Auren has summoned you to the <strong>Thaw-Border Camp</strong>.</div>
+<div class="choices">
+  [[March to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_JorenRaid_Stop [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Act2FlashpointChoice = "stop_joren">>
+<<if $hushStatus["season-gates"] === "hushed">><<set $hushStatus["season-gates"] = "glazed">><</if>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", -2)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>Holding the Weir</h1>
+<p class="has-dropcap">You catch Joren's sledge-haft mid-swing and brace the cracked valve shut before the Rime-Hush can burst the sluices. "Crack this pipe and Alderwick freezes before midnight," you tell him. Joren wrenches his hammer free, eyes dark with betrayal, and leads his smiths off the wall. The Season-Gates hold steady &mdash; yet Summer's horn still sounds from the border camp, demanding proof that the Mortal Herald can hold the line.</p>
+<div class="callout-box">Pillar recorded: Stopped Joren to contain the Rime-Hush. Thornwinter +1, Sun-Host +1, Name-Keepers &minus;2. Season-Gates held. Sun-Marshal Auren summons you to the <strong>Thaw-Border Camp</strong>.</div>
+<div class="choices">
+  [[March to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Rest at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_Trial_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "thornwinter/plates/act2-trial-hospitality.webp" "The Trial of Hospitality" "Act II Bottleneck · The Thaw-Border Camp" "The Trial of Hospitality">>
+<<npcChip "sun-marshal-auren">>
+<p class="has-dropcap">A warm, howling <strong>Thaw-Gale</strong> whips sparks off the Sun-Host's braziers as you reach the Hospitality boundary-stone. <strong>Sun-Marshal Auren</strong> stands dismounted in burnished bronze, a tall <strong>Clockwork Banner-Guard</strong> ticking at his left flank. Lady Verene watches from the pavilion steps, parchment rolled tight in her fist.</p>
+<p>"Nine winters of paper and frost," Auren calls over the wind, planting his bronze standard into the churned mud. "Under the old Compact, if a Mortal Herald cannot hold the Hospitality line by deed, Summer takes the Crown by steel. Step across the chalk, Herald &mdash; let's see if your writ has weight."</p>
+<div class="choices">
+  [[Step onto the chalk line and meet Auren in the Trial of Hospitality|B3A2_Trial_Battle]]
+  [[Pull back to rest and prepare at the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A2_Trial_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II Boss &middot; The Thaw-Border Camp</p>
+<h1>The Trial of Hospitality</h1>
+<<battleEncounter "book3:trial-of-hospitality" "B3A2_Trial_Won" "B3A2_Trial_Lost" 100 "thaw_gale">>
+
+:: B3A2_Trial_Won [nobr]
+<<set $inScene = true>>
+<<set $flags.book3TrialOutcome = "won">>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 1)>>
+<p class="passage-kicker">Act II Bottleneck &middot; Victory</p>
+<h1>The Line Holds</h1>
+<<npcChip "lady-verene">>
+<p class="has-dropcap">With a sharp metallic snap, Auren's Clockwork Banner-Guard locks down on one knee, and Sun-Marshal Auren catches his bronze standard just shy of the chalk line. He breathes hard in the thaw-wind, looks down at the unbroken boundary-stone, and salutes with two gauntleted fingers. "Fairly held, Herald."</p>
+<p>Lady Verene exhales &mdash; a rare, genuine loosening of her shoulders &mdash; and steps forward to reclaim command of the camp's envoys. "The Sun-Host abides by Hospitality until the Conclave," she announces. The Concourse breathes for one more night.</p>
+<div class="callout-box is-success"><strong>Trial of Hospitality Won.</strong> Sun-Host +1. Lady Verene retains diplomatic control of the Sun-Host heading into Act III.</div>
+<div class="choices">
+  [[Turn back toward the Crystal Palace as the bells begin to toll|B3A2_Act2_End]]
+</div>
+
+:: B3A2_Trial_Lost [nobr]
+<<set $inScene = true>>
+<<set $flags.book3TrialOutcome = "lost">>
+<<set $hushStatus["thaw-border-camp"] = "glazed">>
+<<if $hushStatus["solstice-concourse"] === "glazed">><<set $hushStatus["solstice-concourse"] = "hushed">><</if>>
+<p class="passage-kicker">Act II Bottleneck &middot; Defeat</p>
+<h1>Summer's Hawks Take the Field</h1>
+<<npcChip "sun-marshal-auren">>
+<p class="has-dropcap">Auren's bronze standard sweeps your guard wide, driving you back across the chalk line into the slush while the Thaw-Gale roars overhead. He stops short of a killing blow &mdash; <em>Solstice Hospitality</em> still binds even Summer's hawks, and your Cover as Mortal Herald cannot be stripped by steel.</p>
+<p>"You keep your title, Herald," Auren says coldly, turning his back on Lady Verene's protest. "But the Conclave meets on Summer's terms now." Along the ridge, braziers dim as war-banners go up; the frost creeps tighter across the Concourse behind you.</p>
+<div class="callout-box"><strong>Trial of Hospitality Lost (story continues).</strong> Your Cover holds, but Summer's hawks seize the initiative &mdash; the Thaw-Border Camp turns cold in Act III and frost deepens across the Concourse.</div>
+<div class="choices">
+  [[Turn back toward the Crystal Palace as the bells begin to toll|B3A2_Act2_End]]
+</div>
+
+:: B3A2_Act2_End [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Act2Complete = true>>
+<p class="passage-kicker">Book III &middot; End of Act II</p>
+<h1>The Bell-Ledger &mdash; Complete</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">Before the thaw-wind dies, a heavy iron groan echoes down from the heights: <strong>Steward Morvath</strong> has barred the Crystal Palace gates and cried from the parapet that Winter will never yield the Solstice Crown. Torchlight flares along both armies' lines.</p>
+<p>In the shadow of the Concourse arcade, Seren catches your sleeve, unmasked and breathless. They press a single unfrosted iron key into your palm. "Not from Morvath," Seren whispers. "From Queen Orlaith herself. She broke the wax on <strong>The Blank Gallery</strong> tonight &mdash; and she wants the Mortal Herald inside before dawn."</p>
+<div class="callout-box is-success"><strong>Book III, Act II Complete.</strong> Seren is <strong>Trusting</strong>; The Bell-Vault is open; The Unnaming is exposed.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Enter Act III: The Queen's Refusal|B3A3_Opening]]
+  [[Continue exploring the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>

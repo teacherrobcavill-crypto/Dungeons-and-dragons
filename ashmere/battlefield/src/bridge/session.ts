@@ -226,9 +226,12 @@ export async function startBattleSession(
       hud.appendLogEntry?.({ round: 1, text: WEATHERED_NOTICE, tone: "weather" });
     }
     if (state.objectiveCount > 0 && state.objectivesBroken > 0) {
+      const leadIn = options.encounterId.startsWith("book3:")
+        ? "Seren rings the Frost-Bell under their chosen name"
+        : "Pip steps away from the rite";
       hud.appendLogEntry?.({
         round: 1,
-        text: `Pip steps away from the rite — ${state.objectiveLabel}: ${state.objectivesBroken} / ${state.objectiveCount}.`,
+        text: `${leadIn} — ${state.objectiveLabel}: ${state.objectivesBroken} / ${state.objectiveCount}.`,
         tone: "system"
       });
     }
@@ -377,6 +380,9 @@ export async function startBattleSession(
   stage = stageFactory({
     container: hud.getStageContainer(),
     arenaBackdropUrl: arena.backdrop,
+    arenaForegroundUrl: arena.foregroundLayer,
+    phaseBackdrops: arena.phaseBackdrops,
+    weatherBackdrops: arena.weatherBackdrops,
     cameraMode: campaign.cameraMode,
     onCallout: (callout) => {
       if (!disposed) {

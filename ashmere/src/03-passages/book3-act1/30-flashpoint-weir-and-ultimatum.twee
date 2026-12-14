@@ -1,0 +1,173 @@
+:: B3A1_Flashpoint_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "thornwinter/plates/act1-frost-strangers.webp" "Frost-Strangers at the Gates" "Act I · Mid-Act Flashpoint · The Solstice Concourse" "Frost-Strangers at the Gates">>
+<<npcChip "steward-morvath">>
+<p class="has-dropcap">A dozen hollow-eyed townsfolk in frost-stiff coats have drifted up the causeway to the palace gates. None of them can answer when Seren asks where they came from; one woman holds a stitched apron and asks gently if anyone remembers whose name was sewn on the hem.</p>
+<p>Steward Morvath marches down the stairs with glazed halberdiers behind him. "Sweep them back past the outer markers," he orders. "The Sun-Host's envoys are watching." Keeper Hester Fen pushes through the crowd with a lantern, begging for shelter, while Lady Verene watches from the arcade with a clerk's pen poised.</p>
+<p>Every eye turns to the Mortal Herald. Under <em>Solstice Hospitality</em>, your word decides where these people go tonight.</p>
+<div class="choices">
+  [[Shelter the Frost-Strangers in Alderwick under Hester Fen's care|B3A1_Flashpoint_Alderwick]]
+  [[Hold them on the Solstice Concourse under Solstice Hospitality|B3A1_Flashpoint_Concourse]]
+  [[Let Morvath escort them to Winter's outer hospice|B3A1_Flashpoint_Hospice]]
+</div>
+
+:: B3A1_Flashpoint_Alderwick [nobr]
+<<set $inScene = true>>
+<<set $flags.book3FlashpointFired = true>>
+<<set $flags.book3Act1FlashpointChoice = "alderwick">>
+<<set $hushStatus["solstice-concourse"] = "glazed">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", -1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>Down the Valley Road</h1>
+<p class="has-dropcap">You step between the halberds and wave Hester's lantern forward. "They walk with the Name-Keepers," you say. Morvath's jaw hardens, but he cannot break Hospitality on the Concourse. Behind you, frost spiderwebs the glass arcade as Winter's pressure spikes &mdash; and a sharp crack echoes from the Season-Gates.</p>
+<div class="callout-box is-success">Pillar recorded: Frost-Strangers sheltered in Alderwick. Name-Keepers +1, Thornwinter &minus;1. Solstice Concourse is now <strong>Glazed</strong>. New Core Lead at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+  [[Head straight to the Season-Gates|Hub_SeasonGates]]
+</div>
+
+:: B3A1_Flashpoint_Concourse [nobr]
+<<set $inScene = true>>
+<<set $flags.book3FlashpointFired = true>>
+<<set $flags.book3Act1FlashpointChoice = "concourse">>
+<<set $hushStatus["solstice-concourse"] = "glazed">>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>Under the Herald's Roof</h1>
+<p class="has-dropcap">"They stay on neutral slate under my writ," you declare. Lady Verene inclines her head in cool approval &mdash; nothing embarrasses Thornwinter like nameless witnesses sitting in plain view of all Four Courts. Nessa is already dragging wool blankets from the Hearth-Chamber as a deep, resonant crack booms from the Season-Gates.</p>
+<div class="callout-box is-success">Pillar recorded: Frost-Strangers held under Solstice Hospitality. Sun-Host +1. Solstice Concourse is now <strong>Glazed</strong>. New Core Lead at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+  [[Head straight to the Season-Gates|Hub_SeasonGates]]
+</div>
+
+:: B3A1_Flashpoint_Hospice [nobr]
+<<set $inScene = true>>
+<<set $flags.book3FlashpointFired = true>>
+<<set $flags.book3Act1FlashpointChoice = "hospice">>
+<<set $hushStatus["solstice-concourse"] = "glazed">>
+<<run setup.domain.adjustFaction(State.variables, "thornwinter", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", -1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>Behind Winter's Guards</h1>
+<p class="has-dropcap">You hold your hand back and let Morvath's halberdiers form a cordon around the bewildered townsfolk. "Orderly," Morvath mutters, leading them toward the outer hospice. Hester Fen's eyes burn with quiet anger. Before the last cloak clears the stair, a thunderous crack splits the air from the Season-Gates.</p>
+<div class="callout-box">Pillar recorded: Morvath escorted the Frost-Strangers. Thornwinter +1, Name-Keepers &minus;1. Solstice Concourse is now <strong>Glazed</strong>. New Core Lead at the <strong>Season-Gates</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+  [[Head straight to the Season-Gates|Hub_SeasonGates]]
+</div>
+
+:: B3A1_Weir_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "thornwinter/plates/act1-cracked-weir.webp" "The Cracked Amber-Weir" "Act I · Boss · The Season-Gates" "The Cracked Amber-Weir">>
+<p class="has-dropcap">Glass-Sleet lashes the colossal stone sluices. Halfway up the Winter arch, an amber-veined weir has split wide, spilling warm resin across the frost. Wherever the amber hits the air, faint half-spoken names drift out like steam.</p>
+<p>Before you can reach the valve, the frozen glaze around the sluice heaves upward into a towering crystal colossus &mdash; <strong>The Amber-Weir Sentinel</strong>, its chest packed with glowing resin and jagged ice. Seren raises their Frost-Bell. "Break its brittle shell before the sleet buries us!"</p>
+<div class="choices">
+  [[Face The Amber-Weir Sentinel in the Glass-Sleet|B3A1_Weir_Battle]]
+  [[Pull back to prepare at the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Weir_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I Boss &middot; The Season-Gates</p>
+<h1>The Amber-Weir Sentinel</h1>
+<<battleEncounter "book3:amber-weir-sentinel" "B3A1_Weir_Victory" "B3A1_Weir_Defeat" 100 "glass_sleet">>
+
+:: B3A1_Weir_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I Boss &middot; Defeat</p>
+<h1>Shaken by the Sleet</h1>
+<p class="has-dropcap">A sweeping amber-glazed blow sends you skidding across the sluice-lip. Seren's Frost-Bell chimes a sharp ward, buying Nessa enough breath to haul the squad behind a bronze buttress.</p>
+<div class="choices">
+  [[Catch your breath and challenge the Sentinel again|B3A1_Weir_Battle]]
+  [[Retreat to the Herald's Hearth-Chamber to rest|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Weir_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.weirSentinelDefeated = true>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II &middot; The Season-Gates</p>
+<h1>The Whispering Leak</h1>
+<p class="has-dropcap">With a chime like a collapsing chandelier, the Sentinel shatters into dull ice and cooling amber. Behind its fallen shoulder, the cracked weir still weeps warm Hearth-Amber &mdash; and if you lean close, the resin whispers fragments of mortal names.</p>
+<p>You have minutes before the sleet seals the breach on its own. You can clamp the weir and pipe its warmth straight down to Alderwick (saving the town from freezing, though you'll lose a clean physical audit sample); leave it tapped long enough to record the whispered names and bottle a sample (letting the Rime-Hush settle over the Gates); or turn the weir over to Lady Verene's surveyors.</p>
+<div class="choices">
+  [[Seal the weir and pipe the Hearth-Amber to Alderwick|B3A1_Weir_Seal]]
+  [[Leave the weir tapped and record the whispered names|B3A1_Weir_Tap]]
+  [[Turn the cracked weir over to Lady Verene's surveyors|B3A1_Weir_Verene]]
+</div>
+
+:: B3A1_Weir_Seal [nobr]
+<<set $inScene = true>>
+<<set $flags.book3WeirChoice = "seal_alderwick">>
+<<set $hushStatus["alderwick"] = "chimed">>
+<<set $hushStatus["season-gates"] = "glazed">>
+<<run setup.domain.adjustFaction(State.variables, "nameKeepers", 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II</p>
+<h1>Warmth for Alderwick</h1>
+<p class="has-dropcap">You crank the iron gate-wheel until the amber-flow diverts down the valley channel. Below, Alderwick's hearths flare bright against the night, keeping the town Chimed &mdash; though the last whispering residue seals behind thick frost before you can bottle a clean sample.</p>
+<p>Horns blow from the eastern snowline. Summer's vanguard is marching to the Hospitality line.</p>
+<div class="callout-box is-success">Pillar recorded: Weir sealed for Alderwick. Alderwick remains <strong>Chimed</strong>; Name-Keepers +1. Head to the <strong>Thaw-Border Camp</strong> for the Act I Bottleneck.</div>
+<div class="choices">
+  [[March to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Return to the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Weir_Tap [nobr]
+<<set $inScene = true>>
+<<set $flags.book3WeirChoice = "tap_record">>
+<<set $hushStatus["season-gates"] = "hushed">>
+<<set $hushStatus["alderwick"] = "glazed">>
+<<run setup.domain.gainItem(State.variables, "weir-amber-sample")>>
+<<run setup.domain.adjustHearthAmber(State.variables, 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II</p>
+<h1>Names in Resin</h1>
+<p class="has-dropcap">You hold a glass phial to the crack and copy down twelve half-whispered syllables as the warm resin fills the bottle. By the time you cork it, the drained sluice goes dead quiet: Rime-Hush rolls across the Season-Gates, and frost creeps across Alderwick's roofs below.</p>
+<p>War-horns echo from the thaw-border. The Sun-Host is done waiting.</p>
+<div class="callout-box is-success">Pillar recorded: Weir tapped for evidence. Key Item: <strong>Whispering Weir-Amber Sample</strong>; Hearth-Amber +1. Season-Gates is now <strong>Hushed</strong>; Alderwick is <strong>Glazed</strong>. Head to the <strong>Thaw-Border Camp</strong>.</div>
+<div class="choices">
+  [[March to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Return to the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Weir_Verene [nobr]
+<<set $inScene = true>>
+<<set $flags.book3WeirChoice = "verene_surveyors">>
+<<set $hushStatus["season-gates"] = "hushed">>
+<<set $hushStatus["alderwick"] = "glazed">>
+<<run setup.domain.adjustFaction(State.variables, "sunHost", 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II</p>
+<h1>Autumn's Seal</h1>
+<p class="has-dropcap">You signal Verene's surveyors waiting at the causeway bend. They wax-stamp the sluice valves in Autumn bronze and log every drop of resin &mdash; while the pressure drop lets the Rime-Hush creep over the Season-Gates and frost glaze Alderwick below.</p>
+<p>From the east, bronze horns summon the Mortal Herald to the thaw-border.</p>
+<div class="callout-box">Pillar recorded: Weir turned over to Verene's surveyors. Sun-Host +1. Season-Gates is now <strong>Hushed</strong>; Alderwick is <strong>Glazed</strong>. Head to the <strong>Thaw-Border Camp</strong>.</div>
+<div class="choices">
+  [[March to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+  [[Return to the Solstice Concourse first|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A1_Ultimatum_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "sun-marshal-auren")>>
+<<run setup.domain.gainItem(State.variables, "writ-of-conclave")>>
+<<heroPlate "thornwinter/plates/act1-thaw-ultimatum.webp" "The Thaw-Border Ultimatum" "Act I Bottleneck · The Thaw-Border Camp" "The Thaw-Border Ultimatum">>
+<<npcChip "sun-marshal-auren">>
+<p class="has-dropcap"><strong>Sun-Marshal Auren</strong> stops his bronze-armoured horse an inch shy of the carved <em>Solstice Hospitality</em> boundary-stone. Behind him, Summer's pikes catch the brazier-glare like a wall of embers. No steel is drawn &mdash; yet.</p>
+<p>Lady Verene steps past Auren's stirrup and presses a heavy bronze-sealed scroll into your hand: the <strong>Writ of Conclave</strong>. "No more stalling, Mortal Herald," she announces so both armies hear. "Produce your audit of the Solstice Roll for the Conclave, or Summer takes the Crown by steel."</p>
+<p>High on the crystal parapet above the Concourse, Queen Orlaith watches the torches below. Her voice carries clear across the frost-wind, meant for your ears alone: <em>"Audit all you wish, Herald. You will not like what turns the wheel."</em></p>
+<div class="choices">
+  [[Accept the Writ of Conclave and close Act I|B3A1_Act1_End]]
+</div>
+
+:: B3A1_Act1_End [nobr]
+<<set $inScene = true>>
+<<set $flags.book3Act1Complete = true>>
+<p class="passage-kicker">Book III &middot; End of Act I</p>
+<h1>Nine Winters Late &mdash; Complete</h1>
+<p class="has-dropcap">The Writ of Conclave sits heavy in your coat beside Alderwick's blank vellum. Across the Concourse, envoys lock their shutters and Nessa banks the stove for a long diplomatic standoff. Seren adjusts their frost-mask and glances down toward the causeway piers &mdash; as if deciding whether you can finally be trusted with what they keep beneath the ice.</p>
+<div class="callout-box is-success"><strong>Book III, Act I Complete.</strong> Key Item: <strong>Writ of Conclave</strong>. Seren of the Frost-Bell is with you (Wary).</div>
+<<backupNudge>>
+<div class="choices">
+  [[Begin Act II: The Bell-Ledger|B3A2_TitleCard]]
+  [[Explore the Solstice Concourse a little longer|Hub_SolsticeConcourse]]
+</div>

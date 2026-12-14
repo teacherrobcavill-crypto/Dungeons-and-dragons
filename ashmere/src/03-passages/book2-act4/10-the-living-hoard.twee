@@ -336,15 +336,16 @@
 
 :: B2A4_Leap [nobr]
 <<set $inScene = true>>
+<<run setup.domain.recordBook2Completion(State.variables)>>
 <<set _mark = setup.domain.book2MarkName($flags.book2Ending)>>
 <p class="passage-kicker">The Wyrmtithe Marches &middot; The End</p>
 <h1>The Leap</h1>
 <p class="has-dropcap">The fog takes you, the way it always does: cold, then nothing, then a long way down. Wren's hand is in yours. Nessa is grumbling somewhere behind.</p>
-<p>And then, out of the white, a voice you've never heard before, warm and certain, as if it's been waiting for you a long time.</p>
-<p><em>"There you are. Welcome back, ..."</em></p>
-<p>It calls you by a title you don't recognise.</p>
-<div class="callout-box">Book II complete. Ending: <strong>_mark</strong>. Wren: <<= setup.domain.wrenTrustTier(State.variables)>>. Open Account — Fragment II recovered. Book III is coming next.</div>
+<p>When the white thins, your boots meet black ice laid down like flagstones under a star-lit crystal sky. A frost-masked figure waits on the causeway ahead and rings a single silver bell.</p>
+<p><em>"Nine winters late, Mortal Herald. The Courts are waiting."</em></p>
+<div class="callout-box">Book II complete. Ending: <strong>_mark</strong>. Wren: <<= setup.domain.wrenTrustTier(State.variables)>>. Open Account — Fragment II recovered.</div>
 <<backupNudge>>
 <div class="choices">
+  [[Step onto the frozen causeway (Book III)|B3_CarryOver]]
   [[Return to the title|Title]]
 </div>

@@ -27,6 +27,16 @@
         return true;
       });
     }
+    if (v && v.book === "book3" && domain.DISTRICT_ORDER_BOOK3) {
+      return domain.DISTRICT_ORDER_BOOK3.filter(function (id) {
+        var d = domain.DISTRICTS[id];
+        if (!d) return true;
+        var fl = v.flags || {};
+        if (d.hiddenUntilFlag && !fl[d.hiddenUntilFlag]) return false;
+        if (d.hiddenWhenFlag && fl[d.hiddenWhenFlag.key] === d.hiddenWhenFlag.value) return false;
+        return true;
+      });
+    }
     var ids = domain.DISTRICT_ORDER.slice();
     if (v && (v.vaultsUnlocked || v.act >= 3)) {
       ids.push("drowned-vaults");
@@ -34,8 +44,13 @@
     return ids;
   }
 
-  // Book 2 districts have no Ward Lantern: their mood comes from Field Status.
+  // Book 2 districts use Field Status; Book 3 districts use Hush Status.
   function getNodeMood(v, d, domain) {
+    if (d.book === "book3") {
+      if (d.noField) return "lit";
+      var hush = (v.hushStatus && v.hushStatus[d.id]) || d.defaultHush || "chimed";
+      return domain.hushStatusMood ? domain.hushStatusMood(hush) : "lit";
+    }
     if (d.book) {
       var field = (v.fieldStatus && v.fieldStatus[d.id]) || d.defaultField || "gilded";
       return domain.fieldStatusMood ? domain.fieldStatusMood(field) : "lit";
@@ -46,7 +61,10 @@
   function getBookDistrictInspectorModel(v, d, domain) {
     var did = d.id;
     var isCurrent = v.location === did;
-    var field = (v.fieldStatus && v.fieldStatus[did]) || d.defaultField || "gilded";
+    var isBook3 = d.book === "book3";
+    var statusVal = isBook3
+      ? ((v.hushStatus && v.hushStatus[did]) || d.defaultHush || "chimed")
+      : ((v.fieldStatus && v.fieldStatus[did]) || d.defaultField || "gilded");
     var lead = domain.getActiveLead(v, did);
     var barred = !d.passage || (Boolean(d.barred) && !(d.openFromAct && (v.act || 1) >= d.openFromAct));
     var canTravel = !isCurrent && !v.inScene && !barred;
@@ -58,6 +76,18 @@
       else lockText = "Finish what's before you first.";
     }
 
+    var metaText = d.noField
+      ? (isBook3 ? "Outside the Rime-Hush" : "Outside the greying")
+      : (isBook3
+          ? "Hush Status: " + domain.hushStatusLabel(statusVal)
+          : "Field Status: " + domain.fieldStatusLabel(statusVal));
+
+    var noteText = isCurrent
+      ? (lead || "You are here.")
+      : (isBook3 && statusVal === "hushed" && !d.noField
+          ? "Rime-Hush settled in — entering risks Stillness Exposure without Hearth-Amber." + (lead ? " " + lead : "")
+          : (lead ? "Next step: " + lead : d.rumor));
+
     return {
       id: did,
       name: d.name,
@@ -66,8 +96,8 @@
       isVault: false,
       ward: getNodeMood(v, d, domain),
       lead: lead,
-      metaText: d.noField ? "Outside the greying" : "Field Status: " + domain.fieldStatusLabel(field),
-      noteText: isCurrent ? (lead || "You are here.") : (lead ? "Next step: " + lead : d.rumor),
+      metaText: metaText,
+      noteText: noteText,
       canTravel: canTravel,
       lockText: lockText
     };
@@ -130,15 +160,18 @@
   function buildRegionMapSvg(v, selectedDistrictId, domain) {
     var selId = selectedDistrictId || (v && v.location) || "lantern-square";
     var isBook2 = Boolean(v && v.book === "book2");
+    var isBook3 = Boolean(v && v.book === "book3");
     var ids = getVisibleDistrictIds(v, domain);
     var visibleSet = {};
     for (var k = 0; k < ids.length; k++) {
       visibleSet[ids[k]] = true;
     }
 
+    var mapLabel = isBook3
+      ? "Clickable map of the Thornwinter Court"
+      : (isBook2 ? "Clickable map of the Wyrmtithe Marches" : "Clickable map of Ashmere districts");
     var parts = [
-      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="' +
-        (isBook2 ? "Clickable map of the Wyrmtithe Marches" : "Clickable map of Ashmere districts") + '">'
+      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="' + mapLabel + '">'
     ];
 
     // Derive road lines directly from canonical district coordinates & connections

@@ -1,0 +1,80 @@
+:: B3A3_SpokenName_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "thornwinter/plates/act3-spoken-name.webp" "The Spoken Name" "Act III · Companion Vigil · The Bell-Vault" "The Spoken Name">>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">Down beneath the causeway piers, the Bell-Vault smells of dry stone and cold silver. <strong>Seren</strong> sits cross-legged on the flags with an untagged handbell in their lap, unmasked, frost-light catching the thinning edge of their collar.</p>
+<p>"Every bell on these shelves holds a town the Courts erased," Seren says softly. "Mine isn't here. I checked every shelf twice. Whatever childhood I had before the Court put the frost-mask on me is already gone to the Rime-Hush." They look up, steady and raw. "If I ring this bell with a name I choose myself &mdash; not a Court title, not a debt &mdash; will you stay and hear it? A name only holds if someone else remembers it."</p>
+<div class="choices">
+  [[Stay through the vigil and bear witness to Seren's chosen name|B3A3_SpokenName_Stay]]
+  [[Tell Seren the Conclave cannot wait and leave them to the bells|B3A3_SpokenName_Leave]]
+</div>
+
+:: B3A3_SpokenName_Stay [nobr]
+<<set $inScene = true>>
+<<set $flags.spokenNameDone = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "seren-frostbell", 1)>>
+<p class="passage-kicker">Act III &middot; The Bell-Vault &middot; Seren Sworn</p>
+<h1>The Spoken Name</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">You sit beside them on the cold stone and let the hours run while frost ticks along the piers overhead. When Seren finally lifts the silver Frost-Bell and strikes it once, the note is warm and clear as spring thaw. They speak their chosen name into the ringing air &mdash; quiet, unhurried, and theirs alone.</p>
+<p>You repeat it back so the vault holds it. Seren exhales, shoulders dropping for the first time since the causeway. "Then the Court doesn't own me anymore," they say, tucking the bell at their belt. "When we reach the Solstice Dais, I will ring that name against the Wheel itself. I walk the Ledger with you, $name."</p>
+<div class="callout-box is-success"><strong>Seren of the Frost-Bell is now Sworn.</strong> At the Solstice Dais, Seren can ring one Silent Season-Anchor free with their chosen name.</div>
+<div class="choices">
+  [[Climb back up to the Bell-Vault|Hub_BellVault]]
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_SpokenName_Leave [nobr]
+<<set $inScene = true>>
+<<set $flags.spokenNameDone = true>>
+<p class="passage-kicker">Act III &middot; The Bell-Vault</p>
+<h1>The Unrung Bell</h1>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">"Morvath is already moving," you say gently. "We don't have an hour to spare."</p>
+<p>Seren's fingers tighten around the untagged bell, then relax. They set it back on the lowest shelf and rise with practiced herald's poise. "Of course. Duty first, Herald." The frost-mask stays at their hip, yet something closed quietly behind their eyes.</p>
+<div class="callout-box">Seren remains <strong>Trusting</strong>.</div>
+<div class="choices">
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_RimeHare_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Side Quest &middot; The Unnamed Hamlet</p>
+<h1>The Frost-Chipped Hare</h1>
+<p class="has-dropcap">Where the hamlet's scrubbed crossroads disappears into knee-deep Rime-Hush, a slender hare of translucent winter-ice sits upright in the snow. Every time it twitches an ear, tiny frost-chips flake off its ribs and chime against the cobbles with half-remembered mortal names &mdash; <em>Tomas, Maren, Brin</em>.</p>
+<<if setup.domain.hasCompanion(State.variables, "book2:gilt-hare")>>
+  <p>Your gilt-hare steps forward from your heel, warm gold against clear glass, ears pricked in quiet recognition &mdash; two creatures spun from two different stolen debts.</p>
+<</if>>
+<p>The rime-hare is thinning at the edges, ready to dissolve back into the white mist unless someone anchors it with a real name spoken aloud.</p>
+<div class="choices">
+  [[Kneel and speak a remembered name to steady the rime-hare|B3A3_RimeHare_Keep]]
+  [[Step back and let it dissolve peacefully into the Rime-Hush|B3A3_RimeHare_Dissolve]]
+</div>
+
+:: B3A3_RimeHare_Keep [nobr]
+<<set $inScene = true>>
+<<set $flags.rimeHareOutcome = "kept">>
+<<set $flags.recruitedRimeHare = true>>
+<<set $flags.backWayArchKnown = true>>
+<<run setup.battle.recruit("book3:rime-hare", { minLevel: 16 })>>
+<p class="passage-kicker">Act III &middot; Companion Recruited</p>
+<h1>The Back-Way Bell-Arch</h1>
+<p class="has-dropcap">You kneel in the snow and speak a plain, remembered name into the white hush. The rime-hare's flaking edges knit tight into clear, ringing crystal. It noses your glove once, darts between two collapsed dry-stone walls, and paws at a half-buried silver arch humming with faint belfry resonance.</p>
+<p>Seren bends to brush the rime off the lintel, eyes wide. "A herald's <strong>back-way bell-arch</strong>," they whisper. "It runs straight beneath the Season-Gates into the Solstice Dais. Even if Morvath and Auren lock every bridge, we have a way in."</p>
+<div class="callout-box is-success"><strong>Rime-Hare</strong> (Glass-Frozen) joined your roster! Secret route discovered: <strong>The Back-Way Bell-Arch</strong> into Act IV.</div>
+<div class="choices">
+  [[Return to the Unnamed Hamlet|Hub_UnnamedHamlet]]
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: B3A3_RimeHare_Dissolve [nobr]
+<<set $inScene = true>>
+<<set $flags.rimeHareOutcome = "dissolved">>
+<p class="passage-kicker">Act III &middot; The Unnamed Hamlet</p>
+<h1>Returned to the Mist</h1>
+<p class="has-dropcap">You leave the creature uncalled. It lowers its glass ears, sheds one last chime of silver flakes, and thins cleanly into the white hush until only snow-prints remain.</p>
+<div class="callout-box">The Rime-Hare dissolved into the Rime-Hush (not recruited).</div>
+<div class="choices">
+  [[Return to the Unnamed Hamlet|Hub_UnnamedHamlet]]
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>

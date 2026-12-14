@@ -7,6 +7,7 @@
 <<set _callingLabel = setup.callingLabel($calling)>>
 <<set _displayName = $name ? ($pronouns.honorific + " " + $name) : "The Surveyor">>
 <<set _isBook2 = $book === "book2">>
+<<set _isBook3 = $book === "book3">>
 <<set _statCap = setup.domain.getStatCap(State.variables)>>
 <<set _gritPips = setup.statPips($stats.grit, _statCap)>>
 <<set _insightPips = setup.statPips($stats.insight, _statCap)>>
@@ -18,6 +19,9 @@
 <<set _councilTier = setup.factionTierLabel($factions.council || 0)>>
 <<set _brethrenTier = setup.factionTierLabel($factions.brethren || 0)>>
 <<set _chapterTier = setup.factionTierLabel($factions.chapter || 0)>>
+<<set _thornwinterTier = setup.factionTierLabel($factions.thornwinter || 0)>>
+<<set _sunHostTier = setup.factionTierLabel($factions.sunHost || 0)>>
+<<set _nameKeepersTier = setup.factionTierLabel($factions.nameKeepers || 0)>>
 <<set _audioUi = setup.audioResolver.getAudioHudModel(setup.audio)>>
 <<set _rosterRows = setup.battle ? setup.battle.getRosterRows(State.variables) : []>>
 
@@ -30,7 +34,9 @@
     </button>
     <button type="button" class="sheet-toggle" data-toggle-sheet="true" @aria-expanded="_sheetOpen">
       <span>Sheet</span>
-      <<if _isBook2>>
+      <<if _isBook3>>
+        <span class="sheet-summary">Amber $hearthAmber &middot; _stillLabel</span>
+      <<elseif _isBook2>>
         <span class="sheet-summary">Gilt-grain $giltGrain &middot; _stillLabel</span>
       <<else>>
         <span class="sheet-summary">Salt $cinderSalt &middot; _stillLabel</span>
@@ -51,7 +57,7 @@
 
   <!-- Block 2: Stats & Cinder-Salt -->
   <div class="sheet-block">
-    <<if _isBook2>>
+    <<if _isBook2 || _isBook3>>
       <p class="sheet-block-title">Capabilities</p>
     <<else>>
       <p class="sheet-block-title">Capabilities &amp; Cinder-Salt</p>
@@ -62,7 +68,20 @@
       <div class="sheet-stat-row"><span>Guile</span><span class="sheet-stat-pips">_guilePips</span></div>
       <div class="sheet-stat-row"><span>Resolve</span><span class="sheet-stat-pips">_resolvePips</span></div>
     </div>
-    <<if _isBook2>>
+    <<if _isBook3>>
+      <div class="sheet-salt-row">
+        <span>Hearth-Amber</span>
+        <span class="sheet-salt-val">$hearthAmber</span>
+      </div>
+      <div class="sheet-salt-row">
+        <span><<= setup.domain.reconciliationMarkName($ending)>></span>
+        <span class="sheet-salt-val">Book I Mark</span>
+      </div>
+      <div class="sheet-salt-row">
+        <span><<= setup.domain.book2MarkName($ledgerBook2Ending)>></span>
+        <span class="sheet-salt-val">Book II Mark</span>
+      </div>
+    <<elseif _isBook2>>
       <div class="sheet-salt-row">
         <span>Gilt-grain</span>
         <span class="sheet-salt-val">$giltGrain</span>
@@ -83,7 +102,11 @@
   <div class="sheet-block">
     <p class="sheet-block-title">Faction Standing</p>
     <div class="sheet-factions">
-      <<if _isBook2>>
+      <<if _isBook3>>
+        <div class="sheet-faction-row"><span>The Thornwinter Court</span><span class="faction-tier">_thornwinterTier</span></div>
+        <div class="sheet-faction-row"><span>The Sun-Host</span><span class="faction-tier">_sunHostTier</span></div>
+        <div class="sheet-faction-row"><span>The Name-Keepers</span><span class="faction-tier">_nameKeepersTier</span></div>
+      <<elseif _isBook2>>
         <div class="sheet-faction-row"><span>The Banner Council</span><span class="faction-tier">_councilTier</span></div>
         <div class="sheet-faction-row"><span>The Hedge-Brethren</span><span class="faction-tier">_brethrenTier</span></div>
         <div class="sheet-faction-row"><span>The Ring Chapter</span><span class="faction-tier">_chapterTier</span></div>
@@ -118,9 +141,12 @@
         <<for _npcId, _npcState range $npcs>>
           <<if _npcState.met>>
             <<set _metCount = _metCount + 1>>
-            <<set _npcMeta = Object.assign({}, setup.NPCS[_npcId], { portrait: setup.domain.npcPortrait(State.variables, _npcId) })>>
+            <<set _baseNpcPortrait = setup.NPCS[_npcId].portrait>>
+            <<set _curNpcPortrait = setup.domain.npcPortrait(State.variables, _npcId)>>
+            <<set _npcFallbackPortrait = _curNpcPortrait !== _baseNpcPortrait ? _baseNpcPortrait : "">>
+            <<set _npcMeta = Object.assign({}, setup.NPCS[_npcId], { portrait: _curNpcPortrait })>>
             <div class="sheet-npc-card">
-              <img class="sheet-npc-avatar art-img" @src="_npcMeta.portrait" @alt="_npcMeta.name" @data-lightbox-src="_npcMeta.portrait" @data-lightbox-caption="_npcMeta.name" />
+              <img class="sheet-npc-avatar art-img" @src="_npcMeta.portrait" @alt="_npcMeta.name" @data-fallback-src="_npcFallbackPortrait" @data-lightbox-src="_npcMeta.portrait" @data-lightbox-caption="_npcMeta.name" />
               <div class="sheet-npc-info">
                 <div>
                   <span class="sheet-npc-name">_npcMeta.name</span>

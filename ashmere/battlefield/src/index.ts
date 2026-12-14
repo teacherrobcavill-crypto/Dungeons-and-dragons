@@ -13,6 +13,7 @@ import {
 } from "./data/index.js";
 import {
   createBook2FreshStartCampaign,
+  createBook3FreshStartCampaign,
   createDefaultCampaign,
   createStoryCampaign,
   ensureCampaign,
@@ -21,6 +22,7 @@ import {
   getCampaignRosterRows,
   getDownedCount as countDownedCompanions,
   importCampaignCode as decodeCampaignCode,
+  prepareBook3CarryOverCampaign as transitionBook3CarryOver,
   recruitCompanion as recruitUnitIntoCampaign,
   restCompendium as healCompendium,
   rotateUnitLoadout as rotateCampaignUnitLoadout,
@@ -52,6 +54,8 @@ export interface AshmereBattlefieldAPI {
   createDefaultCampaign(bookId?: string): CampaignState;
   createStoryCampaign(bookId?: string): CampaignState;
   createBook2FreshStartCampaign(): CampaignState;
+  createBook3FreshStartCampaign(): CampaignState;
+  prepareBook3CarryOverCampaign(campaign: unknown): CampaignState;
   recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean;
   setUnitLoadout(campaign: unknown, unitId: string, loadout: [string, string, string]): boolean;
   rotateUnitLoadout(campaign: unknown, unitId: string, abilityId: string): boolean;
@@ -138,6 +142,14 @@ export function createBattlefieldAPI(loaderOptions?: ContentLoaderOptions): Ashm
     },
     createBook2FreshStartCampaign(): CampaignState {
       return createBook2FreshStartCampaign(cachedPacks.get("book2"));
+    },
+    createBook3FreshStartCampaign(): CampaignState {
+      return createBook3FreshStartCampaign(cachedPacks.get("book3"));
+    },
+    prepareBook3CarryOverCampaign(campaign: unknown): CampaignState {
+      const ctx = resolveCampaignContext(campaign);
+      if (!ctx) return createBook3FreshStartCampaign(cachedPacks.get("book3"));
+      return transitionBook3CarryOver(ctx.state, cachedPacks.get("book3"));
     },
     recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean {
       const ctx = resolveCampaignContext(campaign);

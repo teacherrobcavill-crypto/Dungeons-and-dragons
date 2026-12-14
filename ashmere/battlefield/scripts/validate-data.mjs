@@ -16,7 +16,10 @@ export const CANONICAL_FAMILIES = new Set([
   "dragonkin",
   "brass_automaton",
   "harvest_born",
-  "hollowed_year"
+  "hollowed_year",
+  "court_clockwork",
+  "glass_frozen",
+  "unnamed_echo"
 ]);
 
 const ABILITY_STYLES = new Set(["melee", "spell", "buff"]);
@@ -425,6 +428,28 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
       } else if (ashmereRoot && !fs.existsSync(path.join(ashmereRoot, arena.backdrop))) {
         warnings.push(`${prefix}: backdrop file not found at "${arena.backdrop}"`);
       }
+      if (arena.foregroundLayer !== undefined) {
+        if (!isNonEmptyString(arena.foregroundLayer)) {
+          errors.push(`${prefix}: foregroundLayer must be a non-empty string when provided`);
+        } else if (ashmereRoot && !fs.existsSync(path.join(ashmereRoot, arena.foregroundLayer))) {
+          warnings.push(`${prefix}: foregroundLayer file not found at "${arena.foregroundLayer}"`);
+        }
+      }
+      for (const mapKey of ["phaseBackdrops", "weatherBackdrops"]) {
+        if (arena[mapKey] !== undefined) {
+          if (!isPlainObject(arena[mapKey])) {
+            errors.push(`${prefix}: ${mapKey} must be an object`);
+          } else {
+            for (const [k, url] of Object.entries(arena[mapKey])) {
+              if (!isNonEmptyString(url)) {
+                errors.push(`${prefix}.${mapKey}["${k}"]: must be a non-empty string`);
+              } else if (ashmereRoot && !fs.existsSync(path.join(ashmereRoot, url))) {
+                warnings.push(`${prefix}.${mapKey}["${k}"]: file not found at "${url}"`);
+              }
+            }
+          }
+        }
+      }
       arenaIds.add(key);
     }
   }
@@ -614,6 +639,16 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
                 }
                 if (phase.ensureWeather !== undefined && !weatherIds.has(phase.ensureWeather)) {
                   errors.push(`${pPrefix}: ensureWeather "${phase.ensureWeather}" not found in core.weathers`);
+                }
+                if (phase.backdrop !== undefined && !isNonEmptyString(phase.backdrop)) {
+                  errors.push(`${pPrefix}: backdrop must be a non-empty string when provided`);
+                }
+                if (phase.sprite !== undefined) {
+                  if (!isNonEmptyString(phase.sprite)) {
+                    errors.push(`${pPrefix}: sprite must be a non-empty string when provided`);
+                  } else if (ashmereRoot && !fs.existsSync(path.join(ashmereRoot, phase.sprite))) {
+                    warnings.push(`${pPrefix}: sprite file not found at "${phase.sprite}"`);
+                  }
                 }
                 if (phase.script !== undefined && Array.isArray(phase.script)) {
                   phase.script.forEach((rule, rIdx) => {

@@ -1,0 +1,189 @@
+:: B3A1_Arrival [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "seren-frostbell")>>
+<<set _nessaTier = setup.nessaTrustLabelBook2($npcs["nessa-kestrel"].trust)>>
+<<heroPlate "thornwinter/plates/act1-frozen-causeway.webp" "The Frozen Causeway" "Book III · Act I · Nine Winters Late" "The Frozen Causeway">>
+<<npcChip "seren-frostbell">>
+<p class="has-dropcap">You step out of the Rime-Hush onto black ice cut like flagstones beneath a star-lit crystal sky. A frost-masked winter-elf waits beside a silver lantern-post and rings a small handbell once. The note hangs in the air without fading.</p>
+<p>"Nine winters late, Mortal Herald," the herald says, inclining a masked head. "Seren of the Frost-Bell, assigned to your conduct. The Four Courts are waiting in the Crystal Palace, and the Solstice Crown has not moved since the last autumn froze."</p>
+<<if _nessaTier === "Warm">>
+  <p>Nessa pulls her collar high, breath smoking. "Wheatfields to a chandelier with teeth," she mutters, eyeing the palace spires. "Stay close, $name. Fae courtesy always costs double."</p>
+<<elseif _nessaTier === "Guarded">>
+  <p>Nessa studies the silver bell and the frost-mask without blinking. "Before we cross any threshold," she says quietly, "ask yourself who's paying for all this ice."</p>
+<<else>>
+  <p>Nessa's mouth tightens. "Another title nobody asked you if you wanted. Let's see how long this one keeps its manners."</p>
+<</if>>
+<<if $flags.book3Newcomer>>
+  <p>She jerks her chin back toward the mist. "Same rule as Ashmere and the Marches: there's always a hidden debt under the polite paperwork. Wren's holding back in the Margin till we need her."</p>
+<</if>>
+<<if setup.domain.hasCompanion(State.variables, "ashmere:wyrmling")>>
+  <p>Seren's gaze flickers to the wyrmling curled warm on your shoulder. "A creature from an older season," they murmur, almost reverent.</p>
+<</if>>
+<div class="callout-box">Cover active: <strong>Mortal Herald of the Solstice</strong>. <em>Solstice Hospitality</em> grants safe-conduct across all Four Courts.</div>
+<div class="choices">
+  [[Walk the causeway into the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: Hub_SolsticeConcourse [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "solstice-concourse")>>
+<<set _hush = $hushStatus["solstice-concourse"] || "chimed">>
+<<districtBanner "solstice-concourse">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Solstice Concourse &middot; <<= setup.domain.hushStatusLabel(_hush)>></p>
+<h1>The Solstice Concourse</h1>
+<<if _first>>
+  <p class="has-dropcap">A terraced courtyard of pale slate and frost-veined glass opens between the palace spires and the mortal marches below. Copper braziers hiss with warm amber resin; envoys in autumn bronze and winter silver keep carefully to opposite arcades under <em>Solstice Hospitality</em>.</p>
+<<elseif _hush === "hushed">>
+  <p class="has-dropcap">Dead-quiet Rime-Hush pools along the frost-cracked arcade. Envoys whisper behind gloved palms while nameless Frost-Strangers huddle on the outer steps, listening for anyone to call a name aloud.</p>
+<<elseif _hush === "glazed">>
+  <p class="has-dropcap">Thin frost-cracks spiderweb the arcade glass now. Courtiers hurry past with gloved hands pressed to their mouths, and the silver bells above the gates sound duller than they did an hour ago.</p>
+<<else>>
+  <p class="has-dropcap">Lantern-bells chime softly along the glass arcade. Through the crystal arches you can see the palace above, the thaw-border smoke to the east, and Alderwick's timber roofs huddled in the valley west.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "solstice-concourse">>
+  <<if $flags.bellVaultUnlocked && $flags.book3CoupLedgerChoice !== "move_alderwick">>[[Descend beneath the causeway to the Bell-Vault|Hub_BellVault]]<</if>>
+  <<if $act >= 3>>[[Walk to the unsealed doors of the Blank Gallery|Hub_BlankGallery]]<</if>>
+  [[Rest at the Herald's Hearth-Chamber (Nessa's stove)|B3A1_HearthChamber]]
+  [[Walk up to the Crystal Palace|Hub_CrystalPalace]]
+  [[Visit Alderwick in the mortal marches|Hub_Alderwick]]
+  [[Check the Season-Gates (The Amber-Weirs)|Hub_SeasonGates]]
+  [[Ride to the Thaw-Border Camp|Hub_ThawBorderCamp]]
+</div>
+<<mapTrigger>>
+
+:: B3A1_HearthChamber [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll(State.variables)>>
+<<set _b2Mark = setup.domain.book2MarkName($ledgerBook2Ending)>>
+<p class="passage-kicker">The Solstice Concourse &middot; Safe Quarters</p>
+<h1>The Herald's Hearth-Chamber</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">Nessa has commandeered a plain stone alcove off the arcade and hauled in a squat iron stove that smells of real birchwood instead of court perfume. A dented tin kettle rattles on the hob.</p>
+<p>"No crystal teacups," she says, sliding you a tin mug. "And no fae amber in my stove. You look like you've been audited by three sovereigns at once." She glances at the faint seal-echo at your cuff &mdash; <em>_b2Mark</em>. "Whatever you broke or kept in the Marches, it didn't make you any quieter. Drink up."</p>
+<div class="callout-box is-success">Companions rested and restored to full HP.</div>
+<div class="choices">
+  [[Step back out onto the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+
+:: Hub_CrystalPalace [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "crystal-palace")>>
+<<set _hush = $hushStatus["crystal-palace"] || "chimed">>
+<<districtBanner "crystal-palace">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Inner Court &middot; <<= setup.domain.hushStatusLabel(_hush)>></p>
+<h1>The Crystal Palace</h1>
+<<if _first>>
+  <p class="has-dropcap">Vaulted ribs of clear winter-ice rise overhead like a cathedral built out of chandelier glass. Every footstep rings back twice. Lesser winter-fae stand stiffly along the columns, watching your boots leave wet mortal prints across the marble.</p>
+<<else>>
+  <p class="has-dropcap">The inner galleries glitter under starlight filtered through ice. Courtiers speak in clipped whispers behind frost-masks, careful not to stand still too long where the chill pools thickest.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "crystal-palace">>
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>
+
+:: Hub_Alderwick [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "alderwick")>>
+<<set _hush = $hushStatus["alderwick"] || "chimed">>
+<<districtBanner "alderwick">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Mortal Marches &middot; <<= setup.domain.hushStatusLabel(_hush)>></p>
+<h1>Alderwick</h1>
+<<if _first>>
+  <p class="has-dropcap">Below the crystal causeway, Alderwick smells of wet oak, coal smoke, and nine years of stunted autumn turnips. Iron-ink placards hang beside every doorframe &mdash; family names painted thick so nobody can pretend they weren't here.</p>
+<<elseif _hush === "glazed">>
+  <p class="has-dropcap">Rime coats Alderwick's thatch and shutters. Townsfolk huddle near the smithy coals, calling out each other's names twice as loud as usual whenever the white mist drifts near the lane.</p>
+<<else>>
+  <p class="has-dropcap">Hearth-smoke rises steady over Alderwick's timber roofs. The town's archivists keep the brazier lit outside the hall of rolls, inkhorns warmed over peat embers.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "alderwick">>
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>
+
+:: Hub_SeasonGates [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "season-gates")>>
+<<set _hush = $hushStatus["season-gates"] || "glazed">>
+<<districtBanner "season-gates">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Amber-Weirs &middot; <<= setup.domain.hushStatusLabel(_hush)>></p>
+<h1>The Season-Gates</h1>
+<<if _hush === "hushed">>
+  <p class="has-dropcap">Dead-quiet Rime-Hush blankets the colossal stone sluices where the seasons ought to turn. Thick amber-red resin drips from a hairline split in the weir-wall; when the frost-mist touches it, you almost hear a child's name whispered in the steam.</p>
+  <<if $hearthAmber <= 0>>
+    <div class="callout-box is-fail">This district is <strong>Hushed</strong> and you carry no Hearth-Amber. Any battle here starts weathered.</div>
+  <<else>>
+    <div class="callout-box">Your Hearth-Amber vial warms against your ribs &mdash; faint, half-forgotten syllables murmur inside the glass.</div>
+  <</if>>
+<<else>>
+  <p class="has-dropcap">Four colossal arches of carved frost and bronze stand locked shut above the valley. Tapped pipes of warm Hearth-Amber hiss along the masonry, straining under nine winters of stalled pressure.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "season-gates">>
+  [[Walk out toward the Unnamed Hamlet|Hub_UnnamedHamlet]]
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>
+
+:: Hub_ThawBorderCamp [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "thaw-border-camp")>>
+<<set _hush = $hushStatus["thaw-border-camp"] || "chimed">>
+<<districtBanner "thaw-border-camp">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Sun-Host &middot; <<= setup.domain.hushStatusLabel(_hush)>></p>
+<h1>The Thaw-Border Camp</h1>
+<<if _first>>
+  <p class="has-dropcap">Where Winter's snowline meets churned mud, rows of copper-ribbed pavilions glow like banked coals. Summer pikemen oil their blades beside Autumn clerks drafting parchment writs, while Spring outriders watch the palace heights.</p>
+<<else>>
+  <p class="has-dropcap">The Sun-Host's braziers roar against the sleet. Banners of bronze, green, and gold snap along the Hospitality line, waiting for the Mortal Herald's word.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "thaw-border-camp">>
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>
+
+:: Hub_UnnamedHamlet [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "unnamed-hamlet")>>
+<<set _hush = $hushStatus["unnamed-hamlet"] || "hushed">>
+<<districtBanner "unnamed-hamlet">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Outer Marches &middot; <<= setup.domain.hushStatusLabel(_hush)>></p>
+<h1>The Unnamed Hamlet</h1>
+<p class="has-dropcap">A cluster of stone cottages sits half-buried in dead-quiet white mist. The signpost at the crossroads is scrubbed smooth as bone; even the well-bucket hangs mid-swing in a skim of clear ice.</p>
+<<if $hearthAmber <= 0>>
+  <div class="callout-box is-fail"><strong>Hushed District:</strong> You carry no Hearth-Amber. Entering combat here starts weathered (-10% HP).</div>
+<<else>>
+  <div class="callout-box">Hearth-Amber warms your palm, holding the Rime-Hush back &mdash; though a stranger's half-remembered name seems to sigh from the resin.</div>
+<</if>>
+<div class="choices">
+  <<hubStorylets "unnamed-hamlet">>
+  [[Retreat to the Season-Gates|Hub_SeasonGates]]
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>
+
+:: Hub_BlankGallery [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "blank-gallery")>>
+<<districtBanner "blank-gallery">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Blank Gallery &middot; Outside the Rime-Hush</p>
+<h1>The Blank Gallery</h1>
+<<if $flags.blankGalleryVisited>>
+  <p class="has-dropcap">The ash-grey stone hall stands cold and dry beneath its frost-free threshold. Smoothed portraits stare down at the hearth where the Bailiff's grey-lead seal once hung, untouched by Winter's snow.</p>
+<<else>>
+  <p class="has-dropcap">Winter's wax lies broken on the flagstones. Beyond the iron sill, nine years of snow stop dead in a razor-straight line; inside, the air is dry, ash-grey, and utterly silent.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "blank-gallery">>
+  [[Return to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>
+
+:: Hub_BellVault [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "bell-vault")>>
+<<districtBanner "bell-vault">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Hidden Belfry</p>
+<h1>The Bell-Vault</h1>
+<p class="has-dropcap">Beneath the solstice causeway's frost-ribbed piers, a dry stone vault hums with faint silver resonance. Shelves of small handbells line the walls, each tied with a waxed parchment tag bearing the name of a hamlet the Four Courts no longer remember.</p>
+<div class="choices">
+  <<hubStorylets "bell-vault">>
+  [[Climb back up to the Solstice Concourse|Hub_SolsticeConcourse]]
+</div>
+<<mapTrigger>>

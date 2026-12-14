@@ -11,7 +11,7 @@ Ashmere
 
 :: StoryInit
 <<set _init = setup.domain.createInitialState()>>
-/* Which Book this run is in ("ashmere" | "book2") */
+/* Which Book this run is in ("ashmere" | "book2" | "book3") */
 <<set $book = _init.book>>
 /* Identity & Calling */
 <<set $name = _init.name>>
@@ -25,6 +25,7 @@ Ashmere
 <<set $secondaryStat = _init.secondaryStat>>
 <<set $cinderSalt = _init.cinderSalt>>
 <<set $giltGrain = _init.giltGrain>>
+<<set $hearthAmber = _init.hearthAmber>>
 <<set $stillness = _init.stillness>>
 <<set $combat = _init.combat>>
 <<set $campaign = _init.campaign>>
@@ -38,6 +39,7 @@ Ashmere
 <<set $visited = _init.visited>>
 <<set $wards = _init.wards>>
 <<set $fieldStatus = _init.fieldStatus>>
+<<set $hushStatus = _init.hushStatus>>
 <<set $vaultsUnlocked = _init.vaultsUnlocked>>
 
 /* Factions (-2=Hostile, -1=Wary, 0=Neutral, 1=Trusted, 2=Devoted) */
@@ -57,6 +59,9 @@ Ashmere
 <<set $reconciliationMark = _init.reconciliationMark>>
 <<set $fragment1 = _init.fragment1>>
 <<set $ledgerNessa = _init.ledgerNessa>>
+/* Book 3: Book 2's closed account & Wren's tier carried onto the 2-book Tallyman ledger */
+<<set $ledgerBook2Ending = _init.ledgerBook2Ending>>
+<<set $ledgerWren = _init.ledgerWren>>
 
 :: StoryScript [script]
 // SugarCube v2.37.3+ Saves & History Configuration
@@ -121,10 +126,25 @@ $(document).on(":passagestart", function () {
   setup.uiSheetOpen = false;
 });
 
-// Silent missing-image hiding (so ungenerated Nano Banana art never shows broken icons)
+// Graceful fallback & silent missing-image hiding (supports state-reactive art & ungenerated NB3 assets)
 document.addEventListener("error", function (ev) {
   var target = ev.target;
   if (target && target.tagName === "IMG" && target.classList.contains("art-img")) {
+    var fallback = target.getAttribute("data-fallback-src");
+    if (fallback && target.getAttribute("data-fallback-tried") !== "1") {
+      target.setAttribute("data-fallback-tried", "1");
+      target.setAttribute("src", fallback);
+      var box = target.closest("[data-lightbox-src]");
+      if (box) {
+        box.setAttribute("data-lightbox-src", fallback);
+        box.classList.remove("is-state-art");
+      }
+      return;
+    }
+    var hero = target.closest(".hero-bleed-header");
+    if (hero) {
+      hero.classList.add("is-plain");
+    }
     var wrapper = target.closest(".art-hide-on-error");
     if (wrapper) {
       wrapper.style.display = "none";

@@ -11,6 +11,11 @@ assets/audio/wyrmtithe/beds/
 assets/audio/wyrmtithe/cues/
 assets/audio/wyrmtithe/setpieces/
 assets/audio/wyrmtithe/stingers/
+assets/audio/thornwinter/_raw/
+assets/audio/thornwinter/beds/
+assets/audio/thornwinter/cues/
+assets/audio/thornwinter/setpieces/
+assets/audio/thornwinter/stingers/
 battlefield/node_modules/
 __pycache__/
 *.pyc
