@@ -73,6 +73,8 @@
 
 ## 6. Assets for Gemini (all optional; stand-ins ship now)
 
+> **Art: done (2026-12-15).** Every plate, portrait, district banner, unit sprite and arena below is in and wired. Sera Lind keeps Maren's unmasked sprite and Lantern Square keeps Book I's arena, both on purpose. The Triad sprite is scaled 1.3 so all three figures fit on a phone. **Music is still on stand-ins.**
+
 **Drop-in (no code change; hidden until the file exists)** — `assets/art/book5/`:
 - `plates/`: `title-book5`, `act1-crossing`, `act1-chalk-pier`, `act1-weigh-engine`, `act2-greaves-tally`, `act2-breach`, `act3-margin-camp`, `act3-blank-gallery`, `act3-tallyman-trial`, `act4-first-page`, `act4-final-audit`, `ending-renew`, `ending-break`, `ending-seat`, `ending-merge`, `closing-card`
 - `portraits/`: `veren-quill`, `darrow-slate`, `archivist-beryl`, `the-blot`, `the-tallyman`, `the-triad`
