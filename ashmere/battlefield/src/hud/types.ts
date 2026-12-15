@@ -78,6 +78,10 @@ export interface BattleHudOptions {
 export interface BattleHudController {
   /** Returns the inner stage mount container where BattleStage attaches its canvas. */
   getStageContainer(): HTMLElement;
+  /** Updates the full-bleed arena background enveloping the battle card (crossfades on change). */
+  setArenaBackdrop?(url: string): void;
+  /** Applies gentle horizontal parallax offset to the full-bleed arena background. */
+  setBackdropParallax?(offsetX: number): void;
   /** Renders live BattleState into unit frames, weather pill, dock, and swap drawer. */
   renderBattle(state: BattleState, inputLocked?: boolean): void;
   /** Appends formatted tactical feed entries from TurnEvents. */

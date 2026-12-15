@@ -181,7 +181,7 @@ export class WeatherController {
 
     this.fog = new THREE.FogExp2(this.targetPreset.fogColor, this.targetPreset.fogDensity);
     this.scene.fog = this.fog;
-    this.scene.background = new THREE.Color(this.targetPreset.fogColor);
+    this.scene.background = null;
 
     this.positions = new Float32Array(PARTICLE_COUNT * 3);
     for (let i = 0; i < PARTICLE_COUNT; i++) {

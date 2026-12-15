@@ -54,6 +54,8 @@ export class BattleStage implements BattleStageController {
   private readonly player: TurnEventPlayer;
   private readonly onCallout?: (callout: FloatingCallout) => void;
   private readonly onEvent?: (event: TurnEvent) => void;
+  private readonly onBackdropChange?: (url: string) => void;
+  private readonly onParallaxChange?: (offsetX: number) => void;
   private readonly phaseBackdrops: Readonly<Record<string, string>>;
   private readonly weatherBackdrops: Readonly<Record<string, string>>;
 
@@ -85,6 +87,8 @@ export class BattleStage implements BattleStageController {
     this.cameraMode = options.cameraMode ?? "gentle_pan";
     this.onCallout = options.onCallout;
     this.onEvent = options.onEvent;
+    this.onBackdropChange = options.onBackdropChange;
+    this.onParallaxChange = options.onParallaxChange;
     this.phaseBackdrops = options.phaseBackdrops ?? {};
     this.weatherBackdrops = options.weatherBackdrops ?? {};
 
@@ -92,12 +96,13 @@ export class BattleStage implements BattleStageController {
     const width = Math.max(1, this.container.clientWidth || 800);
     const height = Math.max(1, this.container.clientHeight || 450);
 
-    // WebGL Renderer with iPhone Safari guards (DPR <= 2, powerPreference, alpha)
+    // WebGL Renderer with iPhone Safari guards (DPR <= 2, powerPreference, transparent alpha)
     this.renderer = new THREE.WebGLRenderer({
       antialias: !isMobile,
-      alpha: false,
+      alpha: true,
       powerPreference: "high-performance"
     });
+    this.renderer.setClearColor(0x000000, 0);
     const dpr = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(width, height, false);
@@ -331,6 +336,7 @@ export class BattleStage implements BattleStageController {
     if (this.disposed || !keyOrUrl) return;
     const resolved = this.phaseBackdrops[keyOrUrl] ?? keyOrUrl;
     this.arena.setBackdrop(resolved);
+    this.onBackdropChange?.(resolved);
   }
 
   public setUnitSprite(side: Side, url: string): void {
@@ -342,7 +348,9 @@ export class BattleStage implements BattleStageController {
     if (this.disposed) return;
     this.weather.setWeather(weatherId);
     if (weatherId && this.weatherBackdrops[weatherId]) {
-      this.arena.setBackdrop(this.weatherBackdrops[weatherId]!);
+      const nextUrl = this.weatherBackdrops[weatherId]!;
+      this.arena.setBackdrop(nextUrl);
+      this.onBackdropChange?.(nextUrl);
     }
   }
 
@@ -459,9 +467,11 @@ export class BattleStage implements BattleStageController {
       this.shakeIntensity
     );
 
+    const parallaxX = this.cameraMode === "static" ? 0 : offset.x;
     if (this.arena) {
-      this.arena.setParallaxOffset(this.cameraMode === "static" ? 0 : offset.x);
+      this.arena.setParallaxOffset(parallaxX);
     }
+    this.onParallaxChange?.(parallaxX);
 
     this.camera.position.set(
       this.framing.x + offset.x,

@@ -374,6 +374,10 @@ export async function startBattleSession(
     }
   });
 
+  if (arena.backdrop) {
+    hud.setArenaBackdrop?.(arena.backdrop);
+  }
+
   const stageFactory =
     options.createStage ?? ((stageOpts) => new BattleStage(stageOpts));
 
@@ -387,6 +391,16 @@ export async function startBattleSession(
     onCallout: (callout) => {
       if (!disposed) {
         hud?.showCallout(callout);
+      }
+    },
+    onBackdropChange: (url) => {
+      if (!disposed) {
+        hud?.setArenaBackdrop?.(url);
+      }
+    },
+    onParallaxChange: (offsetX) => {
+      if (!disposed) {
+        hud?.setBackdropParallax?.(offsetX);
       }
     }
   });

@@ -48,6 +48,10 @@ export interface StageOptions {
   onCallout?: (callout: FloatingCallout) => void;
   /** Optional callback fired before each TurnEvent beat starts (for HUD live sync). */
   onEvent?: (event: TurnEvent) => void;
+  /** Optional callback fired when the arena backdrop shifts (e.g. Boss Phase 2 / Weather). */
+  onBackdropChange?: (url: string) => void;
+  /** Optional callback fired on camera pan so a full-bleed DOM backdrop stays in parallax sync. */
+  onParallaxChange?: (offsetX: number) => void;
 }
 
 export interface PlayEventsContext {

@@ -15,7 +15,7 @@ export const AB_HUD_CSS = /* css */ `
   width: 100%;
   height: 100%;
   min-height: 540px;
-  background: #12100e;
+  background: #0d1016;
   color: #eae0d0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
@@ -25,6 +25,61 @@ export const AB_HUD_CSS = /* css */ `
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
+  border-radius: 10px;
+}
+
+/* ── Full-Bleed Enveloping Arena Backdrop ─────────────────────────────────── */
+.ab-arena-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ab-arena-bg-img,
+.ab-arena-bg-fade {
+  position: absolute;
+  inset: -4% -6%;
+  width: 112%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.ab-arena-bg-img {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.ab-arena-bg-img.is-loaded {
+  opacity: 1;
+}
+
+.ab-arena-bg-fade {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.ab-arena-bg-fade.is-visible {
+  opacity: 1;
+}
+
+.ab-arena-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.72) 0%,
+      rgba(10, 12, 16, 0.16) 24%,
+      rgba(10, 12, 16, 0.08) 56%,
+      rgba(10, 12, 16, 0.78) 100%
+    ),
+    radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 45%, rgba(8, 10, 14, 0.55) 100%);
 }
 
 .ab-root *,
@@ -41,8 +96,8 @@ export const AB_HUD_CSS = /* css */ `
   flex-direction: column;
   gap: 6px;
   padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
-  background: linear-gradient(180deg, rgba(18, 16, 14, 0.96) 0%, rgba(22, 19, 16, 0.88) 100%);
-  border-bottom: 1px solid rgba(122, 92, 50, 0.45);
+  background: linear-gradient(180deg, rgba(12, 14, 18, 0.76) 0%, rgba(14, 16, 20, 0.42) 100%);
+  border-bottom: 1px solid rgba(154, 124, 78, 0.3);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -164,8 +219,8 @@ export const AB_HUD_CSS = /* css */ `
   gap: 4px;
   padding: 7px 9px;
   border-radius: 8px;
-  background: rgba(30, 27, 23, 0.9);
-  border: 1px solid rgba(122, 92, 50, 0.35);
+  background: rgba(18, 19, 24, 0.68);
+  border: 1px solid rgba(154, 124, 78, 0.34);
   min-width: 0;
 }
 
@@ -369,10 +424,11 @@ export const AB_HUD_CSS = /* css */ `
 /* ── Stage Viewport ──────────────────────────────────────────────────────── */
 .ab-stage-wrap {
   position: relative;
+  z-index: 5;
   flex: 1 1 auto;
-  min-height: 220px;
+  min-height: 240px;
   overflow: hidden;
-  background: #141210;
+  background: transparent;
 }
 
 .ab-stage-slot {
@@ -596,8 +652,10 @@ export const AB_HUD_CSS = /* css */ `
   flex-direction: column;
   gap: 8px;
   padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(0deg, rgba(16, 14, 12, 0.98) 0%, rgba(24, 21, 17, 0.94) 100%);
-  border-top: 1px solid rgba(122, 92, 50, 0.45);
+  background: linear-gradient(0deg, rgba(12, 14, 18, 0.82) 0%, rgba(16, 18, 22, 0.48) 100%);
+  border-top: 1px solid rgba(154, 124, 78, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .ab-dock-banner {
@@ -657,9 +715,9 @@ export const AB_HUD_CSS = /* css */ `
   min-height: 56px;
   padding: 8px 10px;
   border-radius: 9px;
-  border: 1px solid rgba(122, 92, 50, 0.5);
+  border: 1px solid rgba(154, 124, 78, 0.45);
   border-left-width: 4px;
-  background: linear-gradient(180deg, rgba(39, 34, 28, 0.96) 0%, rgba(28, 24, 20, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(24, 24, 28, 0.78) 0%, rgba(16, 16, 20, 0.84) 100%);
   color: #f2e8d8;
   text-align: left;
   cursor: pointer;
@@ -669,7 +727,7 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-action-btn:hover:not(:disabled) {
   border-color: #d8a24c;
-  background: linear-gradient(180deg, rgba(50, 43, 34, 0.98) 0%, rgba(35, 30, 24, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(38, 35, 32, 0.88) 0%, rgba(24, 22, 20, 0.9) 100%);
 }
 
 .ab-action-btn:active:not(:disabled) {

@@ -44,6 +44,10 @@ export class BattleHud implements BattleHudController {
   private readonly callbacks: BattleHudCallbacks;
 
   private readonly root: HTMLDivElement;
+  private readonly arenaBgImg: HTMLImageElement;
+  private readonly arenaBgFade: HTMLImageElement;
+  private currentBackdropUrl = "";
+  private backdropSwapTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly roundBadge: HTMLSpanElement;
   private readonly weatherPill: HTMLDivElement;
   private readonly objectivePill: HTMLDivElement;
@@ -107,6 +111,19 @@ export class BattleHud implements BattleHudController {
     injectHudStyles();
 
     this.root = el("div", "ab-root");
+
+    // ── Full-Bleed Enveloping Arena Backdrop ─────────────────────────────
+    const arenaBg = el("div", "ab-arena-bg");
+    this.arenaBgImg = document.createElement("img");
+    this.arenaBgImg.className = "ab-arena-bg-img";
+    this.arenaBgImg.alt = "";
+    this.arenaBgImg.decoding = "async";
+    this.arenaBgFade = document.createElement("img");
+    this.arenaBgFade.className = "ab-arena-bg-fade";
+    this.arenaBgFade.alt = "";
+    this.arenaBgFade.decoding = "async";
+    const arenaVignette = el("div", "ab-arena-bg-vignette");
+    arenaBg.append(this.arenaBgImg, this.arenaBgFade, arenaVignette);
 
     // ── Top Bar ──────────────────────────────────────────────────────────
     const topBar = el("header", "ab-top-bar");
@@ -241,7 +258,7 @@ export class BattleHud implements BattleHudController {
     this.teamOverlay = el("div", "ab-overlay ab-hidden");
     this.resultOverlay = el("div", "ab-overlay ab-hidden");
 
-    this.root.append(topBar, stageWrap, dock, this.teamOverlay, this.resultOverlay);
+    this.root.append(arenaBg, topBar, stageWrap, dock, this.teamOverlay, this.resultOverlay);
     this.container.appendChild(this.root);
 
     this.onKeyDownBound = (e: KeyboardEvent) => this.handleKeyDown(e);
@@ -252,6 +269,49 @@ export class BattleHud implements BattleHudController {
 
   public getStageContainer(): HTMLElement {
     return this.stageSlot;
+  }
+
+  public setArenaBackdrop(url: string): void {
+    if (this.disposed || !url || url === this.currentBackdropUrl) return;
+    if (!this.currentBackdropUrl) {
+      this.currentBackdropUrl = url;
+      this.arenaBgImg.onload = () => {
+        this.arenaBgImg.classList.add("is-loaded");
+      };
+      this.arenaBgImg.src = url;
+      if (this.arenaBgImg.complete) {
+        this.arenaBgImg.classList.add("is-loaded");
+      }
+      return;
+    }
+
+    // Crossfade smoothly to new Boss Phase 2 / Weather backdrop
+    if (this.backdropSwapTimer !== null) {
+      clearTimeout(this.backdropSwapTimer);
+      this.backdropSwapTimer = null;
+    }
+    this.currentBackdropUrl = url;
+    this.arenaBgFade.classList.remove("is-visible");
+    this.arenaBgFade.onload = () => {
+      if (this.disposed) return;
+      this.arenaBgFade.classList.add("is-visible");
+      this.backdropSwapTimer = setTimeout(() => {
+        if (this.disposed) return;
+        this.arenaBgImg.src = url;
+        this.arenaBgImg.classList.add("is-loaded");
+        this.arenaBgFade.classList.remove("is-visible");
+        this.backdropSwapTimer = null;
+      }, 460);
+    };
+    this.arenaBgFade.src = url;
+  }
+
+  public setBackdropParallax(offsetX: number): void {
+    if (this.disposed) return;
+    const px = Math.max(-18, Math.min(18, -offsetX * 14));
+    const transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
+    this.arenaBgImg.style.transform = transform;
+    this.arenaBgFade.style.transform = transform;
   }
 
   public renderBattle(state: BattleState, inputLocked = false): void {
@@ -766,6 +826,10 @@ export class BattleHud implements BattleHudController {
     if (this.holdTimer) {
       clearTimeout(this.holdTimer);
       this.holdTimer = null;
+    }
+    if (this.backdropSwapTimer !== null) {
+      clearTimeout(this.backdropSwapTimer);
+      this.backdropSwapTimer = null;
     }
     for (const timer of this.calloutTimers) {
       clearTimeout(timer);
@@ -1318,6 +1382,10 @@ export class BattleHud implements BattleHudController {
     if (this.holdTimer) {
       clearTimeout(this.holdTimer);
       this.holdTimer = null;
+    }
+    if (this.backdropSwapTimer !== null) {
+      clearTimeout(this.backdropSwapTimer);
+      this.backdropSwapTimer = null;
     }
   }
 }
