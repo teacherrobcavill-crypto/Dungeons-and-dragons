@@ -24,7 +24,10 @@ export const CANONICAL_FAMILY_IDS = [
   "unnamed_echo",
   "drag_wrought",
   "wind_born",
-  "sky_beast"
+  "sky_beast",
+  "assessor_clerk",
+  "ledger_construct",
+  "chalk_echo"
 ] as const;
 
 export type FamilyId = (typeof CANONICAL_FAMILY_IDS)[number];
@@ -48,7 +51,10 @@ export const CANONICAL_FAMILY_NAMES: Readonly<Record<FamilyId, string>> = {
   unnamed_echo: "Unnamed Echo",
   drag_wrought: "Drag-Wrought",
   wind_born: "Wind-Born",
-  sky_beast: "Sky-Beast"
+  sky_beast: "Sky-Beast",
+  assessor_clerk: "Assessor-Clerk",
+  ledger_construct: "Ledger-Construct",
+  chalk_echo: "Chalk-Echo"
 };
 
 export type AbilityStyle = "melee" | "spell" | "buff";

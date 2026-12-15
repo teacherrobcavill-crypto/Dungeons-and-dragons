@@ -1,0 +1,84 @@
+:: B5A4_Farewells [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book5Ending>>
+<<set _t = setup.domain.b5WitnessTiers(State.variables)>>
+<p class="passage-kicker">Epilogue &middot; The Witnesses</p>
+<h1>Going Home</h1>
+<<npcChip "nessa-kestrel">>
+<<if _end === "seat">>
+  <p class="has-dropcap"><strong>Nessa</strong> goes home to the Tallow &amp; Tin. Every night, in the upper window, she keeps a lantern lit for you.<<if _t.nessa === "warm">> Your cup is always on your old table.<<elseif _t.nessa === "guarded">> She doesn't say who it's for. Everyone knows.<<else>> She says it's for the street. It isn't.<</if>></p>
+<<elseif _t.nessa === "warm">>
+  <p class="has-dropcap"><strong>Nessa</strong> is behind the bar of the Tallow &amp; Tin the night you come home. She pours a drink and sets it at your old table by the window, and sits down across from you, and doesn't say anything for a long time. She doesn't have to.</p>
+<<elseif _t.nessa === "guarded">>
+  <p class="has-dropcap"><strong>Nessa</strong> settles the last tally between you the night you come home: a page of figures, both columns, ruled off. "Square," she says. And then, after a moment, "Thank you."</p>
+<<else>>
+  <p class="has-dropcap"><strong>Nessa</strong> nods to you across the square the night you come home. Your debts are square. That's what she wanted, and she has it.</p>
+<</if>>
+<<npcChip "wren-ashby">>
+<p><strong>Wren Ashby</strong> goes back to the Marches. <<if _t.wren === "sworn">>Before she goes, she leaves her notched tithe-coin on the bar for you, and doesn't look round as she walks out.<<elseif _t.wren === "trusting">>She shakes your hand, once, firmly, and goes.<<else>>She goes without looking back. That's her way.<</if>></p>
+<<npcChip "seren-frostbell">>
+<p><strong>Seren of the Frost-Bell</strong> goes home to Alderwick. <<if _t.seren === "sworn">>At the door they say their chosen name, and then yours, together, like a promise.<<elseif _t.seren === "trusting">>They leave a frost-bell chime on your windowsill. It rings, now and then, when nobody's touched it.<<else>>They go politely and in silence.<</if>></p>
+<<npcChip "pell-halyard">>
+<p><strong>Pell Halyard</strong> goes back to the Isles, <<= $ledgerPellStance === "sky" ? "up to the wind" : "down to Caldra and solid ground">>. <<if _t.pell === "sworn">>He gives you a length of braided chain-cord first, and ties it round your wrist himself.<<elseif _t.pell === "trusting">>He waves from the fog-line until you can't see him.<<else>>He goes straight back to the rigging, as if he'd never left it.<</if>></p>
+<<if _end === "break">>
+  <p>The doors of the Seat close behind all of them. Everyone chose home.</p>
+<</if>>
+<<npcChip "sera-lind">>
+<<if $flags.b5SeraAlly>>
+  <p><strong>Sera Lind</strong> walks out under her own name. <<if _end === "renew" || _end === "merge">>She stays on in the Keeping for a while, helping Beryl unbar the Galleries one by one.<<else>>She goes to a quiet port somewhere, and starts over, and nobody there has ever heard of a Bailiff.<</if>></p>
+<<else>>
+  <p><strong>Sera Lind</strong> goes alone, into the fog, carrying her name like an old scar.</p>
+<</if>>
+<div class="choices">
+  [[The roll-call|B5A4_RollCall]]
+</div>
+
+:: B5A4_RollCall [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book5Ending>>
+<p class="passage-kicker">Epilogue &middot; Roll-Call</p>
+<h1>Hearthside</h1>
+<p class="has-dropcap"><<if _end === "seat">>The Tallow &amp; Tin's hearth is crowded the first winter after. Nessa keeps it that way, for you.<<else>>The Tallow &amp; Tin's hearth is crowded the first winter after.<</if>> The Silt-Wyrmling sleeps in the ashes, the way it always wanted to. The gilt-hare has the warm spot under the bench and won't give it up.</p>
+<p>The clockwork songbird sings again, every morning, a little out of tune. The brass gull drums one message over and over into its own brass and keeps it: <em>home</em>.</p>
+<p>The others went with their Witnesses, or stayed by the fire; the Companion Log doesn't mind which. Every one of them is inked in.</p>
+<<if $flags.recruitedInkMoth>>
+  <p>And the ink-moth rests on the closed spine of the Ledger<<if _end === "break">>'s last broken piece, which you kept<</if>>, wings folded, the handwriting on them quite still.</p>
+<</if>>
+<div class="choices">
+  [[A season later|B5A4_Closing]]
+</div>
+
+:: B5A4_Closing [nobr]
+<<set $inScene = true>>
+<<set $flags.b5Complete = true>>
+<<set _end = $flags.book5Ending>>
+<<heroPlate "book5/plates/closing-card.webp" "Final Account Closed" "Epilogue · A Season Later" "We Remember Each Other">>
+<<if _end === "seat">>
+  <p class="has-dropcap">A season later, at the Seat of the Ledger, the light is gentler than it was. You've opened the windows. Through them, a very long way off, you can see the estuary at Ashmere, and its lanterns burning clear, and one lantern in one upper window that never goes out.</p>
+<<else>>
+  <p class="has-dropcap">A season later, the fog comes in off the estuary at Ashmere the way it always does. The lanterns burn clear through it. Nobody's name is fading. Nobody is weighed.</p>
+<</if>>
+<p>In the Regency's register, on the last line of the last page, somebody has written the Surveyor's name in honest ink. Under it, in a hand you know, the Tallyman's, there's one more line.</p>
+<p style="text-align:center;font-size:1.3em;margin:1.5em 0;"><em>We remember each other.</em></p>
+<p style="text-align:center;font-size:1.6em;font-weight:bold;margin:1em 0;">The End &mdash; Final Account Closed</p>
+<div class="choices">
+  [[Close the book|B5A4_EndScreen]]
+</div>
+
+:: B5A4_EndScreen [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book5Ending>>
+<<set _t = setup.domain.b5WitnessTiers(State.variables)>>
+<p class="passage-kicker">Book V &middot; The Final Audit</p>
+<h1>The Surveyor Saga Complete</h1>
+<div class="callout-box is-success">
+  <p><strong><<= setup.domain.book5EndingTitle(_end)>></strong> &middot; <<= setup.domain.book5MarkName(_end)>></p>
+  <p>Marks carried: <<= setup.domain.reconciliationMarkName($ending)>> &middot; <<= setup.domain.book2MarkName($ledgerBook2Ending)>> &middot; <<= setup.domain.book3MarkName($ledgerBook3Ending)>> &middot; <<= setup.domain.book4MarkName($ledgerBook4Ending)>></p>
+  <p>Nessa: <<= _t.nessa.toUpperFirst()>> &middot; Wren: <<= _t.wren.toUpperFirst()>> &middot; Seren: <<= _t.seren.toUpperFirst()>> &middot; Pell: <<= _t.pell.toUpperFirst()>></p>
+  <p>Sera Lind: <<= $flags.b5SeraAlly ? "testified, and walked free" : "named, and gone">>.</p>
+  <p>Open Account &mdash; all five Fragments. Settled.</p>
+</div>
+<<backupNudge>>
+<div class="choices">
+  [[Begin a New Survey|Title]]
+</div>

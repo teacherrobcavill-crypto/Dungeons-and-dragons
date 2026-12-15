@@ -196,6 +196,56 @@
         "wind_born": 0.15
       },
       "description": "The cloud-sea floods over the deck. Everyone's accuracy drops 10%, and Sky-Beasts and Wind-Born deal 15% more damage."
+    },
+    "lamp_clear": {
+      "id": "lamp_clear",
+      "name": "Lamp-Clear",
+      "duration": 99,
+      "description": "Honest lamplight over a named street. No effect on the fight."
+    },
+    "chalk_still": {
+      "id": "chalk_still",
+      "name": "Chalk-Still",
+      "duration": 99,
+      "accuracyMod": -0.1,
+      "familyDamageBonus": {
+        "assessor_clerk": 0.15,
+        "ledger_construct": 0.15
+      },
+      "description": "Dry grey-lead dust settles over everything. Everyone's accuracy drops 10%, and Assessor-Clerks and Ledger-Constructs deal 15% more damage."
+    },
+    "lead_squall": {
+      "id": "lead_squall",
+      "name": "Lead-Squall",
+      "duration": 5,
+      "accuracyMod": -0.05,
+      "familyDamageBonus": {
+        "assessor_clerk": 0.2,
+        "beast": 0.1
+      },
+      "description": "A driving rain of grey-lead flakes. Everyone's accuracy drops 5%, Assessor-Clerks deal 20% more damage and Beasts 10% more."
+    },
+    "vault_hush": {
+      "id": "vault_hush",
+      "name": "Vault-Hush",
+      "duration": 99,
+      "familyDamageBonus": {
+        "ledger_construct": 0.15,
+        "chalk_echo": 0.15
+      },
+      "description": "The stillness of the banked vaults. Ledger-Constructs and Chalk-Echoes deal 15% more damage."
+    },
+    "audit_glare": {
+      "id": "audit_glare",
+      "name": "Audit-Glare",
+      "duration": 99,
+      "accuracyMod": 0.05,
+      "familyDamageBonus": {
+        "assessor_clerk": 0.1,
+        "ledger_construct": 0.1,
+        "chalk_echo": 0.1
+      },
+      "description": "The hard white light of the Final Audit. Everyone's accuracy rises 5%, and every Keeping family deals 10% more damage."
     }
   },
   "statuses": {
@@ -4084,6 +4134,534 @@
         }
       ],
       "description": "A cutter's saw still turning with no one aboard: damage, and the target is Marked."
+    },
+    "true_ink_counter_seal": {
+      "id": "true_ink_counter_seal",
+      "name": "True-Ink Counter-Seal",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        },
+        {
+          "kind": "cleanse",
+          "count": 1
+        }
+      ],
+      "description": "Strikes with a seal inked in remembered names: Humanoid damage, and clears 1 debuff or DoT from yourself."
+    },
+    "stamp_strike": {
+      "id": "stamp_strike",
+      "name": "Stamp-Strike",
+      "family": "assessor_clerk",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A grey-lead stamp brought down like a hammer: Assessor-Clerk damage."
+    },
+    "tally_mark": {
+      "id": "tally_mark",
+      "name": "Tally-Mark",
+      "family": "assessor_clerk",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Chalks a tally on the target: damage, and the target is Marked for 2 rounds."
+    },
+    "foreclosure_stamp": {
+      "id": "foreclosure_stamp",
+      "name": "Foreclosure Stamp",
+      "family": "assessor_clerk",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "foreclosed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Stamps the target for collection: damage, and the target is Foreclosed (can't be healed) for 2 rounds."
+    },
+    "ledger_slam": {
+      "id": "ledger_slam",
+      "name": "Ledger-Slam",
+      "family": "ledger_construct",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "An iron-bound ledger slammed shut on the target: Ledger-Construct damage."
+    },
+    "iron_tally": {
+      "id": "iron_tally",
+      "name": "Iron Tally",
+      "family": "ledger_construct",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "deflecting",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Locks its iron covers: deflects the next attack this round."
+    },
+    "counterweight": {
+      "id": "counterweight",
+      "name": "Counterweight",
+      "family": "ledger_construct",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 28
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Drops a counterweight on the target: heavy damage, and the target is Rooted for a round."
+    },
+    "erase_touch": {
+      "id": "erase_touch",
+      "name": "Erase-Touch",
+      "family": "chalk_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A chalk-white hand that rubs out what it touches: Chalk-Echo damage."
+    },
+    "smudge_veil": {
+      "id": "smudge_veil",
+      "name": "Smudge-Veil",
+      "family": "chalk_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Chalk dust across the eyes: damage, and the target is Blinded for 2 rounds."
+    },
+    "blank_wail": {
+      "id": "blank_wail",
+      "name": "Blank Wail",
+      "family": "chalk_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "dot",
+          "base": 12,
+          "duration": 3,
+          "statusId": "withering"
+        }
+      ],
+      "description": "The cry of a name being erased: damage, and the target Withers for 3 rounds."
+    },
+    "margin_lunge": {
+      "id": "margin_lunge",
+      "name": "Margin-Lunge",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 3,
+          "statusId": "bleeding"
+        }
+      ],
+      "description": "An ink-black lunge from the edge of the page: Beast damage and Bleeding for 3 rounds."
+    },
+    "ink_rend": {
+      "id": "ink_rend",
+      "name": "Ink-Rend",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "Claws dripping iron-gall ink: Beast damage."
+    },
+    "weigh_down": {
+      "id": "weigh_down",
+      "name": "Weigh Down",
+      "family": "ledger_construct",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 44
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "The Weigh-Engine drops its whole scale on the target: massive damage, and the target is Rooted. Always telegraphed.",
+      "isBossOnly": true
+    },
+    "scale_tip": {
+      "id": "scale_tip",
+      "name": "Scale-Tip",
+      "family": "ledger_construct",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "The scale-pan tips and swats: damage, and the target is Stunned.",
+      "isBossOnly": true
+    },
+    "accelerated_writ": {
+      "id": "accelerated_writ",
+      "name": "Accelerated Writ",
+      "family": "assessor_clerk",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 40
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "foreclosed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Darrow Slate signs your collection early: massive damage, and the target is Foreclosed. Always telegraphed.",
+      "isBossOnly": true
+    },
+    "chief_stamp": {
+      "id": "chief_stamp",
+      "name": "Chief's Stamp",
+      "family": "assessor_clerk",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "The Chief Assessor's own stamp: damage, and the target is Stunned.",
+      "isBossOnly": true
+    },
+    "censor_strike": {
+      "id": "censor_strike",
+      "name": "Censor-Strike",
+      "family": "ledger_construct",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 46
+        }
+      ],
+      "description": "A black bar drawn straight through the target: massive damage. Always telegraphed.",
+      "isBossOnly": true
+    },
+    "redact": {
+      "id": "redact",
+      "name": "Redact",
+      "family": "ledger_construct",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Inks out the target's sight: damage, and the target is Blinded.",
+      "isBossOnly": true
+    },
+    "weighers_toll": {
+      "id": "weighers_toll",
+      "name": "The Weigher's Toll",
+      "family": "ledger_construct",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 42
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "foreclosed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "The Triad weighs you and finds you wanting: massive damage, and the target is Foreclosed. Always telegraphed.",
+      "isBossOnly": true
+    },
+    "seal_of_closure": {
+      "id": "seal_of_closure",
+      "name": "Seal of Closure",
+      "family": "ledger_construct",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "A closing seal pressed into the air: damage, and the target is Stunned.",
+      "isBossOnly": true
+    },
+    "custodial_strike": {
+      "id": "custodial_strike",
+      "name": "Custodial Strike",
+      "family": "ledger_construct",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        }
+      ],
+      "description": "An ink-robed arm sweeps down like a closing ledger: Ledger-Construct damage."
+    },
+    "ink_blot": {
+      "id": "ink_blot",
+      "name": "Ink-Blot",
+      "family": "elemental",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "dot",
+          "base": 12,
+          "duration": 3,
+          "statusId": "burning"
+        }
+      ],
+      "description": "Spits a blot of living ink that keeps eating: Elemental damage, and the target Burns for 3 rounds."
+    },
+    "moth_dust": {
+      "id": "moth_dust",
+      "name": "Moth-Dust",
+      "family": "elemental",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A cloud of grey wing-dust: light damage, and the target is Blinded for 2 rounds."
+    },
+    "margin_flutter": {
+      "id": "margin_flutter",
+      "name": "Margin-Flutter",
+      "family": "elemental",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "Flutters at the edge of the page and strikes: Elemental damage."
+    },
+    "page_turn": {
+      "id": "page_turn",
+      "name": "Page-Turn",
+      "family": "elemental",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "count": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "deflecting",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Turns the page on its troubles: clears 2 debuffs or DoTs and deflects the next attack."
+    },
+    "seal_holds": {
+      "id": "seal_holds",
+      "name": "Seal Holds",
+      "family": "mechanical",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "deflecting",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "The Seal holds its place. (It never acts.)"
     }
   }
 }

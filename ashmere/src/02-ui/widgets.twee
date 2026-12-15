@@ -32,7 +32,13 @@
   <<set _d = setup.DISTRICTS[_did]>>
   <<set _fallback = "">>
   <<set _extraCls = "">>
-  <<if _d && _d.book === "book4">>
+  <<if _d && _d.book === "book5">>
+    <<set _led = ($ledgerStatus && $ledgerStatus[_did]) || _d.defaultLedger || "named">>
+    <<set _ward = _d.noField ? "lit" : setup.domain.ledgerStatusMood(_led)>>
+    <<set _src = _d.art>>
+    <<set _extraCls = " is-hero-bleed">>
+    <<set _cap = _d.name + (_d.noField ? "" : " (" + setup.domain.ledgerStatusLabel(_led) + ")")>>
+  <<elseif _d && _d.book === "book4">>
     <<set _chain = $chainStatus[_did] || _d.defaultChain || "singing">>
     <<set _ward = _d.noField ? "lit" : setup.domain.chainStatusMood(_chain)>>
     <<set _artInfo = setup.domain.districtArt(State.variables, _did)>>

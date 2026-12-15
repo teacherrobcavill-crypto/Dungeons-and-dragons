@@ -1,0 +1,212 @@
+:: B5A1_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book V &middot; The Final Audit</p>
+<h1>Act I: <em>The Weighing of Ashmere</em></h1>
+<p class="has-dropcap">You've been everywhere the Ledger sent you. Now it's sending you back where you started, with a bill for the place.</p>
+<div class="choices">
+  [[Into the white|B5A1_Crossing]]
+</div>
+
+:: B5A1_Crossing [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "the-tallyman")>>
+<<if !$flags.b5Fragment5>>
+  <<set $flags.b5Fragment5 = true>>
+  <<run setup.domain.gainItem(State.variables, "open-account-fragment-5")>>
+<</if>>
+<<set _terms = { "ex-warden": "weighs a town's walls, its lanterns and everyone who stands behind them", "archivist": "weighs every name in the town register and every line in every record", "fixer": "weighs every debt anyone in the town owes, and every favour too" }[$calling] || "weighs everything">>
+<<heroPlate "book5/plates/act1-crossing.webp" "The Crossing" "Act I · The Crossing" "Fragment V">>
+<<npcChip "the-tallyman">>
+<p class="has-dropcap">The Stillness is thinner than you remember. There's grey lead in it, like veins in marble. Halfway across, the Tallyman steps out of nothing and falls into step beside you. There's a countermark burned into the back of his hand, and a fine grey chain runs from it back into the white.</p>
+<p>He doesn't slow down. He presses a slip of paper into your palm and closes your fingers over it.</p>
+<p>"The fifth," he says. "Read it before they do. A Collection of Surety on your Open Account. They're taking the first world you settled, because it's the one you'd miss most. Your terms say the Collector <<= _terms>>."</p>
+<p>The chain goes tight. He looks back along it. "They think you'll do it to keep yourself free. Make them wrong."</p>
+<p>Then the chain pulls, and he's gone.</p>
+<div class="callout-box is-success">Key Item: <strong>Open Account — Fragment V</strong>. If the account defaults, Ashmere is Foreclosed whole.</div>
+<div class="choices">
+  [[Walk on toward the sound of the sea|B5A1_Arrival]]
+</div>
+
+:: B5A1_Arrival [nobr]
+<<set $inScene = true>>
+<<set $location = "b5-docks">>
+<<run setup.domain.gainItem(State.variables, "collectors-foreclosure-writ")>>
+<<heroPlate "book5/plates/act1-chalk-pier.webp" "The Chalk-Still Pier" "Act I · The Pier" "The Collector of Surety">>
+<p class="has-dropcap">The fog lifts onto a pier you know. Salt-rusted iron rings. The lantern at the end, half its glass gone grey. But the fog here isn't fog. It's chalk: dry and colourless and perfectly still, and it lies across the estuary like dust on a closed book.</p>
+<p>A grey-lead post has been driven through the pier boards beside the lantern. Its face is stamped with a number. Further along there's another, and another, all the way to the harbour wall.</p>
+<p>Someone in a slate-grey coat steps out of the Chalk-Still, with no face to speak of, holding a clipboard. It salutes you.</p>
+<p><em>"Collector of Surety. We've been expecting you. The town is ready to be weighed."</em></p>
+<p>There's a writ in your coat that you didn't put there. It's signed in your hand. The Assessor waits for you to tell it where to start.</p>
+<div class="callout-box">Your <strong>Cover</strong>: the Assessors take you for the Custodians' own Collector. It never breaks. You can use it, or work around it.</div>
+<div class="choices">
+  [["Start with the square." Walk into town|B5A1_Homecoming]]
+</div>
+
+:: B5A1_Homecoming [nobr]
+<<set $inScene = true>>
+<<set $location = "b5-lantern-square">>
+<<run setup.domain.meetNpc(State.variables, "tamsin-rook")>>
+<<run setup.domain.meetNpc(State.variables, "garrick-fenner")>>
+<<npcChip "nessa-kestrel">>
+<p class="passage-kicker">Act I &middot; Lantern Square</p>
+<h1>Homecoming</h1>
+<<if $ending === "renew">>
+  <p class="has-dropcap">Lantern Square is just as orderly as you left it. The ward-lanterns stand in their rows, trimmed and lit, and the Compact's new seal still hangs over the Regency door. A Surety-Post has been hammered into the cobbles right under it.</p>
+<<elseif $ending === "break">>
+  <p class="has-dropcap">Lantern Square still runs itself. Its people tore the seal down and never put another up, and the bunting from that night is still strung between the lamp-posts, faded now. A Surety-Post stands in the middle of the dancing-ground.</p>
+<<elseif $ending === "seat">>
+  <p class="has-dropcap">The plinth at the centre of Lantern Square is still empty. You left it that way, and nobody's dared put anything on it. Somebody has now. A Surety-Post, grey and new, stamped with a number.</p>
+<<else>>
+  <p class="has-dropcap">The streets of Ashmere are quiet the way you left them, shared with the dead: a chair left out for someone, a second cup poured. The Chalk-Still has got in among them, and the remembered dead don't stand in it. They flicker.</p>
+<</if>>
+<p>Nessa stops dead in the middle of the square. The Tallow &amp; Tin is right there, shutters up, sign creaking. She walks straight across to it and puts her hand on the door as if she's checking it's real.</p>
+<p>Tamsin Rook is on the inn steps with a lantern-pole. She stares at you, then at your coat, then at the writ sticking out of your pocket. "You," she says. "With them?"</p>
+<p>Garrick Fenner doesn't ask. He's halfway across the square with his fists up before Tamsin catches his sleeve. "That's their writ," he says. "That's their <em>seal</em> on it."</p>
+<<if $flags.book5Newcomer>>
+  <p>"Ashmere," Nessa says quietly, for your benefit. "Where all this started. The Regency, the lanterns, the drowned town under the town. Everyone here owes you something, or thinks you owe them."</p>
+<</if>>
+<p>"It's a Cover," you tell them. "It's the only reason they let me in."</p>
+<p>Tamsin looks at you for a long time. Then she lowers Garrick's arm for him. "Then you'd better use it well," she says.</p>
+<div class="choices">
+  [[Look around Lantern Square|Hub_B5Square]]
+</div>
+
+:: Hub_B5Square [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "b5-lantern-square")>>
+<<set _led = $ledgerStatus["b5-lantern-square"] || "named">>
+<<districtBanner "b5-lantern-square">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Lantern Square &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>Lantern Square</h1>
+<<if $act >= 2 && $flags.b5RollCallDone>>
+  <p class="has-dropcap">The Roll-Call is over. The master register is <<if $flags.b5RollCallChoice === "ink">>still whole, every name in it gone over in True-Ink by Tamsin's people overnight<<elseif $flags.b5RollCallChoice === "stay">>under a stay-of-collection, signed by Veren Quill and nailed to the Regency door<<else>>safe, after a fashion: there are bruises on half the Remnant and chalk on the other half<</if>>. The Sluice is open. Everyone knows what that means.</p>
+<<elseif $act >= 2>>
+  <p class="has-dropcap">Slate's decree is nailed to every door: <em>Accelerated Collection.</em> The Assessors have started taking a roll of the square every hour, and every hour people answer a little more quietly. A few have stopped answering at all.</p>
+<<elseif $flags.b5PostRaidDone>>
+  <p class="has-dropcap">Since Garrick's raid, the Assessors walk the square in pairs. They still salute you. People have noticed that they salute you.</p>
+<<else>>
+  <p class="has-dropcap">The square is half its usual noise. People keep glancing at the Surety-Post and away again. The Great Lantern burns at the top of its tower, but its light falls short now, as if something is drinking the end of every beam.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "b5-lantern-square">>
+  [[Rest at the Tallow & Tin|B5_TallowTin]]
+  [[Go down to the Docks|Hub_B5Docks]]
+  [[Walk to the Old Quarter|Hub_B5OldQuarter]]
+  [[Go to the Sluice|Hub_B5Sluice]]
+</div>
+<<mapTrigger>>
+
+:: B5_TallowTin [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll(State.variables)>>
+<<set _nessaTier = setup.domain.nessaTrustTierB5(State.variables)>>
+<p class="passage-kicker">Lantern Square &middot; Safe Quarters</p>
+<h1>The Tallow &amp; Tin</h1>
+<<npcChip "nessa-kestrel">>
+<<if !$flags.b5FirstRestDone>>
+  <<set $flags.b5FirstRestDone = true>>
+  <p class="has-dropcap">The inn's keeper is still here: older, slower, the same apron. When Nessa comes through the door the keeper puts down a tankard and doesn't say a word, just holds out both arms. Nessa walks into them.</p>
+  <<if _nessaTier === "Warm">>
+    <p>Later she sets two cups on your old table by the window without asking. "Same seat," she says. "Some things you don't change."</p>
+  <<elseif _nessaTier === "Guarded">>
+    <p>Later she sets a cup in front of you and sits at the next table over. It's the closest she's come in years, and you both know it.</p>
+  <<else>>
+    <p>Later she nods to you across the room. She doesn't come over. She doesn't leave, either.</p>
+  <</if>>
+  <p>In the Companion Log, three names glow faintly: Wren, Seren, Pell. Waiting in the Margin. Listening.</p>
+<<else>>
+  <p class="has-dropcap">The stove's going. Someone has scraped the chalk off the windows. "Eat," Nessa says. "Then go and be the Collector. Badly."</p>
+<</if>>
+<div class="callout-box is-success">Companions rested and restored to full HP.</div>
+<div class="choices">
+  <<if $act >= 3>>[[Back to Margin Camp|Hub_MarginCamp]]<<else>>[[Step back out onto the square|Hub_B5Square]]<</if>>
+</div>
+
+:: B5_BlankedGate [nobr]
+<<set $inScene = true>>
+<<set _gd = setup.DISTRICTS[$flags.b5GateTarget]>>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; <<= _gd ? _gd.name : "Blanked">> &middot; Blanked</p>
+<h1>A Blanked Street</h1>
+<p class="has-dropcap">The Chalk-Still has taken this place. The street-names are gone from the lintels. Doors have no numbers. The people you pass look at you as if they're trying to remember a word.</p>
+<p>A line of True-Ink across the threshold would hold your name together while you're in there. Without it, the blank gets into you.</p>
+<div class="choices">
+  <<if $trueInk > 0>>
+    <<link "Draw a line of True-Ink and go in. (True-Ink &minus;1)">><<run setup.domain.adjustTrueInk(State.variables, -1)>><<set $flags.b5GatePaid[$flags.b5GateTarget] = $act>><<goto _gd.passage>><</link>>
+  <</if>>
+  <<link "Push through the blank. (Stillness +1)">><<run setup.domain.adjustStillness(State.variables, 1)>><<set $flags.b5GatePaid[$flags.b5GateTarget] = $act>><<goto _gd.passage>><</link>>
+  <<if $act >= 3>>[[Turn back to Margin Camp|Hub_MarginCamp]]<<else>>[[Turn back to Lantern Square|Hub_B5Square]]<</if>>
+</div>
+
+:: Hub_B5Docks [nobr]
+<<if setup.domain.isB5Blanked(State.variables, "b5-docks") && !($flags.b5GatePaid && $flags.b5GatePaid["b5-docks"] === $act)>>
+  <<set $flags.b5GateTarget = "b5-docks">><<if !$flags.b5GatePaid>><<set $flags.b5GatePaid = {}>><</if>>
+  <<goto "B5_BlankedGate">>
+<<else>>
+<<set _first = setup.domain.enterHub(State.variables, "b5-docks")>>
+<<set _led = $ledgerStatus["b5-docks"] || "weighed">>
+<<districtBanner "b5-docks">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Docks &amp; Pier &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>The Docks &amp; Pier</h1>
+<<if _led === "blanked">>
+  <p class="has-dropcap">The Docks have gone blank. The boats still float, but nobody can tell you their names. The harbour-master stands at her desk staring at an empty page.</p>
+<<elseif $flags.b5EngineDone>>
+  <p class="has-dropcap">The Weigh-Engine's crane hangs dead over the pier, its scale-pan tipped and empty. The Surety-Posts are still here, but they've stopped humming. People are writing their boats' names back onto the bows in paint.</p>
+<<else>>
+  <p class="has-dropcap">The Surety-Posts run the length of the pier, each one humming. At the end, on the old cargo crane, something huge has been built: a beam, a scale, a pan big enough to hold a house. Every so often the pan dips, and somewhere in the Docks somebody forgets a name.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "b5-docks">>
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+<<mapTrigger>>
+<</if>>
+
+:: Hub_B5OldQuarter [nobr]
+<<if setup.domain.isB5Blanked(State.variables, "b5-old-quarter") && !($flags.b5GatePaid && $flags.b5GatePaid["b5-old-quarter"] === $act)>>
+  <<set $flags.b5GateTarget = "b5-old-quarter">><<if !$flags.b5GatePaid>><<set $flags.b5GatePaid = {}>><</if>>
+  <<goto "B5_BlankedGate">>
+<<else>>
+<<set _first = setup.domain.enterHub(State.variables, "b5-old-quarter")>>
+<<set _led = $ledgerStatus["b5-old-quarter"] || "weighed">>
+<<districtBanner "b5-old-quarter">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Old Quarter &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>The Old Quarter</h1>
+<<if _led === "blanked">>
+  <p class="has-dropcap">The Lantern Ward has gone blank since Garrick's raid. Every lintel is clean stone. People walk to the wrong doors and stand there, puzzled, until somebody leads them home.</p>
+<<else>>
+  <p class="has-dropcap">The Lantern Ward is the oldest part of Ashmere, and every house still has its name cut into the lintel. Or had. Some of the names are going pale, a letter at a time, as if someone is rubbing them out with a thumb.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "b5-old-quarter">>
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+<<mapTrigger>>
+<</if>>
+
+:: Hub_B5Sluice [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "b5-sluice")>>
+<<set _led = $ledgerStatus["b5-sluice"] || "sealed">>
+<<districtBanner "b5-sluice">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Sluice &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>The Sluice</h1>
+<<if $act >= 2>>
+  <p class="has-dropcap">Slate's decree has opened the Sluice. The Master Seal Vault's gate stands wide, and below it the conduit runs down into the dark: not water any more but chalk, pouring slowly downward toward somewhere that isn't Ashmere.</p>
+<<else>>
+  <p class="has-dropcap">The Sluice gate is shut, and across it someone has hung a seal the size of a cartwheel. Grey lead. The Custodians' mark. Water still runs under it, but it runs quiet.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "b5-sluice">>
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+<<mapTrigger>>
+
+:: B5A1_SluiceTease [nobr]
+<<set $inScene = true>>
+<<set $flags.b5SluiceTeased = true>>
+<p class="passage-kicker">Act I &middot; Rumour &middot; The Sluice</p>
+<h1>The Surety-Seal</h1>
+<p class="has-dropcap">Up close, the seal is warm. There's writing round its rim, very small: <em>HELD IN SURETY AGAINST THE OPEN ACCOUNT. NOT TO BE BROKEN EXCEPT BY ORDER.</em></p>
+<p>Under the seal, in older ink that the lead doesn't quite cover, someone has written a single word on the gate. It's been there a long time. <em>Greaves.</em></p>
+<div class="callout-box">The Sluice stays <strong>Sealed</strong> for now.</div>
+<div class="choices">
+  [[Back to the Sluice|Hub_B5Sluice]]
+</div>

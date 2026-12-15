@@ -1,0 +1,84 @@
+:: B5A4_Finale [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Final Audit</p>
+<h1>The Final Audit</h1>
+<<if $flags.b5SeraAlly>>
+  <p class="has-dropcap">Sera Lind draws her blade and drives it into the Seal marked <em>Seal</em>. It cracks from edge to edge and falls in two halves. "One," she says.</p>
+  <<battleEncounter "book5:final-audit" "B5A4_MasterLedger" "B5A4_Finale_Retry" 100 "audit_glare" 1>>
+<<else>>
+  <<battleEncounter "book5:final-audit" "B5A4_MasterLedger" "B5A4_Finale_Retry" 100 "audit_glare">>
+<</if>>
+
+:: B5A4_Finale_Retry [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll(State.variables)>>
+<p class="passage-kicker">Act IV &middot; The Final Audit</p>
+<h1>Not Yet Closed</h1>
+<p class="has-dropcap">The Weigher's toll knocks you flat, and the Glare goes white, and for a moment you can't remember why you came. Then Nessa says your name, and Wren, and Seren, and Pell, one after another, and the Tallyman says it last. You remember.</p>
+<p>The Seals are whole again. The Triad is waiting.</p>
+<div class="callout-box">The Final Audit starts again from the beginning. Companions restored.</div>
+<div class="choices">
+  [[Break the Seals|B5A4_Finale]]
+</div>
+
+:: B5A4_MasterLedger [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Master Ledger</p>
+<h1>The Master Ledger</h1>
+<p class="has-dropcap">The third Seal breaks, and the Triad's masks crack with it, all three at once. Behind the grey lead there are faces, very old and very tired and very frightened, and they don't remember their own names.</p>
+<p>Between them, where the Seals were, the Master Ledger lies open. Every Compact, every Open Account, every banked world. There's a pen on it. The ink in the pen is True-Ink. The page is ruled into four columns, and the Tallyman, standing beside you, says quietly: "Any of them. All of them spare Ashmere. But you only get to write once."</p>
+<div class="callout-box is-fail">This choice is final.</div>
+<div class="choices">
+  <<link "<strong>Renew</strong> — Keep the Ledger, strike out Foreclosure forever, and take the Custodians off their seats." "B5A4_End_Renew">><</link>>
+  <<link "<strong>Break</strong> — Shatter the Master Ledger. No more Compacts, no more Foreclosures, no more Margin-roads." "B5A4_End_Break">><</link>>
+  <<link "<strong>Seat</strong> — Take the Seat yourself, and carry the First Compact's weight alone, so everyone else goes free." "B5A4_End_Seat">><</link>>
+  <<link "<strong>Merge</strong> — Fold the Margin and every banked memory back into the living worlds." "B5A4_End_Merge">><</link>>
+</div>
+
+:: B5A4_End_Renew [nobr]
+<<set $inScene = true>>
+<<set $flags.book5Ending = "renew">>
+<<run setup.domain.recordBook5Completion(State.variables)>>
+<<heroPlate "book5/plates/ending-renew.webp" "The Honest Ledger" "The Final Audit · Renew" "The Honest Ledger">>
+<p class="has-dropcap">You write it in the first column. <em>Foreclosure: struck out.</em> Then you turn to the very first page, the blank line, and you write the Custodians' names back in, the ones the Tallyman reads to you from a list he's kept for a thousand years.</p>
+<p>The Triad stand up from their stools and step down, three old people in grey coats, and walk out of the hall without looking back. The Tallyman takes up the pen. Beryl comes in with the Unwritten behind her, and they start ruling new margins, wide and honest.</p>
+<p>In the Galleries, the chalk begins to thaw. On the last page of your Open Account, in plain black ink, the Tallyman writes: <em>Settled in Full.</em></p>
+<div class="choices">
+  [[Farewells|B5A4_Farewells]]
+</div>
+
+:: B5A4_End_Break [nobr]
+<<set $inScene = true>>
+<<set $flags.book5Ending = "break">>
+<<run setup.domain.recordBook5Completion(State.variables)>>
+<<heroPlate "book5/plates/ending-break.webp" "The Unbound Worlds" "The Final Audit · Break" "The Unbound Worlds">>
+<p class="has-dropcap">You don't write. You put both hands under the Master Ledger and lift it, and it's heavier than anything you've ever carried, and you throw it down on the floor of the hall.</p>
+<p>It breaks like ice. Every Compact, every Foreclosure, every Margin-road snaps at once, and you feel them go, all through the worlds, like a held breath let out. In the Galleries the chalk falls away, and the banked worlds sigh and settle and go, gently, to rest.</p>
+<p>The grey chain on the Tallyman's hand drops off. He looks at his empty wrist for a long while. The doors of the Seat begin, very slowly, to close. Whoever's staying has to choose now.</p>
+<div class="choices">
+  [[Farewells|B5A4_Farewells]]
+</div>
+
+:: B5A4_End_Seat [nobr]
+<<set $inScene = true>>
+<<set $flags.book5Ending = "seat">>
+<<run setup.domain.recordBook5Completion(State.variables)>>
+<<heroPlate "book5/plates/ending-seat.webp" "The Last Custodian" "The Final Audit · Seat" "The Last Custodian">>
+<p class="has-dropcap">You know what the Lamplighter told you. You sit down in the middle stool anyway.</p>
+<p>The weight of the First Compact comes down on you all at once: every world, every account. You hold it. And with your first act as Custodian you write in the Ledger: <em>All banked worlds released. All sureties returned. The Tallyman, the Bailiff and every Witness free.</em></p>
+<p>The weight tries, very gently, to take your name. You don't let it. You say it to yourself, and then you say Nessa's, and Wren's, and Seren's, and Pell's, and Ashmere's. <em>We remember each other.</em> It's enough. It'll have to be.</p>
+<div class="choices">
+  [[Farewells|B5A4_Farewells]]
+</div>
+
+:: B5A4_End_Merge [nobr]
+<<set $inScene = true>>
+<<set $flags.book5Ending = "merge">>
+<<run setup.domain.recordBook5Completion(State.variables)>>
+<<heroPlate "book5/plates/ending-merge.webp" "The Shared Margin" "The Final Audit · Merge" "The Shared Margin">>
+<p class="has-dropcap">You write one line across all four columns. <em>We remember each other.</em> Then you fold the page.</p>
+<p>The Margin folds with it. The white edge of every book in the Keeping turns inward and runs back into the worlds it came from, and every banked memory goes with it, home. Places that were Foreclosed come back as border-country: a harbour at the edge of a map, a hill-town nobody can quite find twice.</p>
+<p>Your seal dissolves on your cuff, and runs, and soaks into the paper. The Tallyman takes off his chain and puts on a travelling coat. "I've always wanted to see the places I was writing about," he says.</p>
+<div class="choices">
+  [[Farewells|B5A4_Farewells]]
+</div>

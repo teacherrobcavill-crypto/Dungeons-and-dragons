@@ -1,0 +1,140 @@
+:: B5A3_Torch_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "the-blot">>
+<p class="passage-kicker">Act III &middot; Flashpoint &middot; The Chalk-Galleries</p>
+<h1>The Blot's Torch</h1>
+<p class="has-dropcap">There's smoke in the Galleries. The Blot has climbed onto the ledge above the nearest bay with a torch made of burning ledger-pages, and two margin-hounds at his heels. "Watch the Custodians come running," he shouts down. "Burn their surety and they've got nothing to weigh!"</p>
+<p>Beryl is at the foot of the ledge with True-Ink on her hands. "If he burns the chalk, he burns the worlds inside it," she says. "Everything they remember. Help me hold the line."</p>
+<div class="choices">
+  <<if $trueInk > 0>>
+    <<link "Back Beryl. Draw a True-Ink line round the bays. (True-Ink &minus;1)" "B5A3_Torch_Ink">><<run setup.domain.adjustTrueInk(State.variables, -1)>><</link>>
+  <<else>>
+    <span class="choice-disabled">Back Beryl with True-Ink (you have no True-Ink)</span>
+  <</if>>
+  [[Let it burn. The Custodians will come running, away from the Seat.|B5A3_Torch_Burn]]
+  [[Raise a barricade and take the torch off him.|B5A3_Torch_Battle]]
+</div>
+
+:: B5A3_Torch_Ink [nobr]
+<<set $inScene = true>>
+<<set $flags.b5TorchDone = true>>
+<<set $flags.b5TorchChoice = "ink">>
+<<run setup.domain.adjustFaction(State.variables, "unwritten", 1)>>
+<p class="passage-kicker">Act III &middot; Flashpoint &middot; The Line Holds</p>
+<h1>Beryl's Line</h1>
+<p class="has-dropcap">You draw it together, you and Beryl, round bay after bay. When the Blot's torch comes down, the fire runs along the ink and stops there, and burns itself out against it. The chalk behind the line doesn't even darken.</p>
+<p>The Blot stares down at you from the ledge. Then he throws the torch out into the hall, where it falls a long way and goes out. "Fine," he says. "Fine! Keep them. But you'd better set them <em>free</em>."</p>
+<div class="callout-box is-success">The Galleries are safe. The Unwritten +1.</div>
+<div class="choices">
+  [[Back to the Galleries|Hub_ChalkGalleries]]
+</div>
+
+:: B5A3_Torch_Burn [nobr]
+<<set $inScene = true>>
+<<set $flags.b5TorchDone = true>>
+<<set $flags.b5TorchChoice = "burn">>
+<<run setup.domain.adjustFaction(State.variables, "unwritten", -1)>>
+<<run setup.domain.setLedgerStatus(State.variables, "chalk-galleries", "blanked")>>
+<<run setup.domain.adjustStillness(State.variables, 1)>>
+<p class="passage-kicker">Act III &middot; Flashpoint &middot; The Galleries Burn</p>
+<h1>Scorched Earth</h1>
+<p class="has-dropcap">You let him. The fire runs along the chalk like it's been waiting, and the near bays go up in a long white-gold sheet. Somewhere far above, alarms you can't hear start ringing: you feel them in your teeth. The Assessors all over the Keeping turn and run toward the smoke.</p>
+<p>When it's over, the near galleries are grey ash and very faint. The worlds inside aren't gone. But they're less.</p>
+<p>Beryl doesn't speak to you for a long time.</p>
+<div class="callout-box is-fail">The Chalk-Galleries are <strong>Blanked</strong>. The Unwritten &minus;1. Stillness +1.</div>
+<div class="choices">
+  [[Back to Margin Camp|Hub_MarginCamp]]
+</div>
+
+:: B5A3_Torch_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Flashpoint &middot; The Chalk-Galleries</p>
+<h1>The Blot's Torch</h1>
+<<battleEncounter "book5:blot-torch" "B5A3_Torch_Victory" "B5A3_Torch_Defeat" 100 "chalk_still">>
+
+:: B5A3_Torch_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Smoke</h1>
+<p class="has-dropcap">The margin-hounds drag you down in the smoke. Beryl pulls you clear and slaps ink on your burns. "Again," she says. "Quickly."</p>
+<div class="choices">
+  [[Back to the barricade|B5A3_Torch_Battle]]
+  [[Back to camp to rest|B5_CampRest]]
+</div>
+
+:: B5A3_Torch_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5TorchDone = true>>
+<<set $flags.b5TorchChoice = "barricade">>
+<p class="passage-kicker">Act III &middot; Flashpoint &middot; The Barricade Holds</p>
+<h1>Torch Taken</h1>
+<p class="has-dropcap">You take the torch off him and stamp it out on the ledge. The Blot sits down hard and glares at you, soot-faced. "You'd let them keep everything," he says.</p>
+<p>"No," you say. "I'd let them <em>go</em>. Not burn."</p>
+<p>He thinks about that for a long moment. "Prove it," he says.</p>
+<div class="callout-box is-success">The Galleries are safe.</div>
+<div class="choices">
+  [[Back to the Galleries|Hub_ChalkGalleries]]
+</div>
+
+:: B5A3_Censor_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Boss &middot; The Unwritten Margin</p>
+<h1>The Vault-Censor</h1>
+<p class="has-dropcap">Beryl finds you at camp, breathless. "The Custodians have sent the Censor," she says. "For the proof. It's coming through the Margin, blanking everything as it goes."</p>
+<p>You meet it at the threshold of the stair to the Seat: an iron thing the height of a house, its face a single black bar. Where it walks, the page behind it goes white. A Chalk-Echo walks beside it, smoothing the edges.</p>
+<div class="choices">
+  [[Fight the Vault-Censor|B5A3_Censor_Battle]]
+  [[Fall back to camp to prepare|Hub_MarginCamp]]
+</div>
+
+:: B5A3_Censor_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Boss &middot; The Threshold</p>
+<h1>The Vault-Censor</h1>
+<<battleEncounter "book5:vault-censor" "B5A3_Censor_Victory" "B5A3_Censor_Defeat" 100 "vault_hush">>
+
+:: B5A3_Censor_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Redacted</h1>
+<p class="has-dropcap">The black bar comes down across your eyes and for a moment there's nothing on the page but you. Then the Unwritten pull you back into the margin. "Again," Beryl says. "It can't blank what it can't find."</p>
+<div class="choices">
+  [[Back to the threshold|B5A3_Censor_Battle]]
+  [[Back to camp to rest|B5_CampRest]]
+</div>
+
+:: B5A3_Censor_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5CensorDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "unwritten", 1)>>
+<p class="passage-kicker">Act III &middot; Boss Defeated</p>
+<h1>The Black Bar Breaks</h1>
+<p class="has-dropcap">The Censor's black bar cracks down the middle and falls off its face. Behind it there's nothing at all, and the construct stands there blind for a moment before it topples. Where it fell, the white page begins, very slowly, to fill back in.</p>
+<p>The First Compact proof is still in your coat. Still whole.</p>
+<div class="callout-box is-success">The proof is safe. The Unwritten +1.</div>
+<div class="choices">
+  [[Back to Margin Camp|B5A3_AllHands]]
+</div>
+
+:: B5A3_AllHands [nobr]
+<<set $inScene = true>>
+<<set $location = "margin-camp">>
+<<set $flags.b5SeatOpen = true>>
+<<run setup.battle.restAll(State.variables)>>
+<<set _t = setup.domain.b5WitnessTiers(State.variables)>>
+<p class="passage-kicker">Act III &middot; Margin Camp</p>
+<h1>All Hands</h1>
+<p class="has-dropcap">They step out of the Margin all at once, for the first time. Wren, with her snare-twine and her short temper. Seren, frost on their collar. Pell, still looking up for a sky. And Nessa, who never left, ladling barley out of the pot for all of them.</p>
+<p>Nobody makes a speech. Wren says, "<<if _t.wren === "sworn">>I'd follow you down a wyrm's throat. I nearly have.<<else>>Let's get it counted.<</if>>" Seren says, "<<if _t.seren === "sworn">>Whatever you choose up there, I'll stand by it.<<else>>We'll be listening.<</if>>" Pell says, "<<if _t.pell === "sworn">>Anywhere you jump, I'll jump.<<else>>Mind the drop.<</if>>"</p>
+<p>Nessa says, "<<if _t.nessa === "warm">>Eat first.<<elseif _t.nessa === "guarded">>Finish it. Then we'll talk.<<else>>Go on, then.<</if>>"</p>
+<p>Up the long stair at the top of the hall, the doors of the Seat of the Ledger stand shut.</p>
+<<if $flags.recruitedInkMoth>>
+  <p>On your cuff, the ink-moth stirs and flutters off toward the wall beside the stair, toward a seam in the stone so narrow you'd never have seen it. A margin-arch. A back way.</p>
+<</if>>
+<div class="callout-box is-success">Companions rested and restored to full HP.</div>
+<div class="choices">
+  <<link "Climb the stair to the main gate" "B5A4_TitleCard">><<set $flags.b5Route = "gate">><</link>>
+  <<if $flags.recruitedInkMoth>>
+    <<link "Follow the ink-moth through the margin-arch" "B5A4_TitleCard">><<set $flags.b5Route = "arch">><</link>>
+  <</if>>
+</div>

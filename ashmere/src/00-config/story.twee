@@ -66,6 +66,13 @@ Ashmere
 <<set $ledgerWren = _init.ledgerWren>>
 <<set $ledgerBook3Ending = _init.ledgerBook3Ending>>
 <<set $ledgerSeren = _init.ledgerSeren>>
+/* Book 5: True-Ink, per-district Ledger Status, and Book 4's carried account */
+<<set $trueInk = _init.trueInk>>
+<<set $ledgerStatus = _init.ledgerStatus>>
+<<set $ledgerBook4Ending = _init.ledgerBook4Ending>>
+<<set $ledgerPell = _init.ledgerPell>>
+<<set $ledgerPellStance = _init.ledgerPellStance>>
+<<set $ledgerBailiff = _init.ledgerBailiff>>
 
 :: StoryScript [script]
 // SugarCube v2.37.3+ Saves & History Configuration

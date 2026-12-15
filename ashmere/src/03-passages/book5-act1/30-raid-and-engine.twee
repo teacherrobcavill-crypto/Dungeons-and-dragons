@@ -1,0 +1,149 @@
+:: B5A1_PostRaid_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "garrick-fenner">>
+<p class="passage-kicker">Act I &middot; Flashpoint &middot; The Old Quarter</p>
+<h1>Garrick's Post-Raid</h1>
+<p class="has-dropcap">Tallow Lane, after midnight. Garrick has a sledgehammer, and he's already swung it. The Surety-Post is cracked down the middle and the crack is bleeding chalk: thick and white and spreading, rolling down the lane toward the houses. Where it touches a lintel, the name goes.</p>
+<p>Tamsin comes running with a lantern-pole and a pot of True-Ink. Veren Quill comes running from the other way, with two Assessors behind him. Everyone looks at you.</p>
+<div class="choices">
+  <<if $trueInk > 0>>
+    <<link "Help Tamsin draw a True-Ink counter-ward across the lane. (True-Ink &minus;1)" "B5A1_PostRaid_Ward">><<run setup.domain.adjustTrueInk(State.variables, -1)>><</link>>
+  <<else>>
+    <span class="choice-disabled">Draw a True-Ink counter-ward (you have no True-Ink)</span>
+  <</if>>
+  [[Back Garrick. Smash the Assessors and the post together.|B5A1_PostRaid_Battle]]
+  [[Use your Cover. Order everyone to stand down.|B5A1_PostRaid_Cover]]
+</div>
+
+:: B5A1_PostRaid_Ward [nobr]
+<<set $inScene = true>>
+<<set $flags.b5PostRaidDone = true>>
+<<set $flags.b5RaidChoice = "ward">>
+<<set $flags.b5VerenRespect = true>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "bureau", 1)>>
+<<run setup.domain.meetNpc(State.variables, "veren-quill")>>
+<p class="passage-kicker">Act I &middot; Flashpoint &middot; The Ward Holds</p>
+<h1>A Line of Ink</h1>
+<p class="has-dropcap">You and Tamsin draw it together, one line of True-Ink right across Tallow Lane, cobble to cobble. The chalk reaches it and stops, piling up against nothing like snow against a door. Behind the line, every name on every lintel holds.</p>
+<p>Veren Quill watches the whole thing without moving. When it's done, he makes a note. "A counter-filing," he says. "In proper ink. That's... legal, Collector. Technically, that's a valid objection." He looks at you with something like respect. "Nobody's filed one in a very long time."</p>
+<div class="callout-box is-success">The Old Quarter holds. Ashmere Remnant +1. Audit Bureau +1. <strong>Veren Quill</strong> respects you.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A1_PostRaid_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Flashpoint &middot; Tallow Lane</p>
+<h1>Garrick's Post-Raid</h1>
+<<battleEncounter "book5:post-raid" "B5A1_PostRaid_Victory" "B5A1_PostRaid_Defeat" 100 "chalk_still">>
+
+:: B5A1_PostRaid_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Chalk to the Knees</h1>
+<p class="has-dropcap">The chalk takes your legs out from under you and you go down in it, and for a moment the lane is quiet and white and very peaceful. Garrick drags you out by the arm. "Not yet," he says. "Up."</p>
+<div class="choices">
+  [[Back into the lane|B5A1_PostRaid_Battle]]
+  [[Rest at the Tallow & Tin first|B5_TallowTin]]
+</div>
+
+:: B5A1_PostRaid_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5PostRaidDone = true>>
+<<set $flags.b5RaidChoice = "force">>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "bureau", -1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "garrick-fenner", 1)>>
+<<run setup.domain.setLedgerStatus(State.variables, "b5-old-quarter", "blanked")>>
+<p class="passage-kicker">Act I &middot; Flashpoint &middot; The Post Falls</p>
+<h1>Broken Lead</h1>
+<p class="has-dropcap">The post comes down in three pieces and the Assessors with it. Garrick stands in the wreckage breathing hard, grinning. Then the grin goes, because the chalk hasn't stopped. It's settled over the whole Ward now, smooth and white. Every lintel on Tallow Lane is blank.</p>
+<p>Veren Quill closes his notebook. "Resisting collection," he says, without heat. "I'm obliged to log it."</p>
+<div class="callout-box is-fail">The Old Quarter is <strong>Blanked</strong>. Ashmere Remnant +1. Audit Bureau &minus;1.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A1_PostRaid_Cover [nobr]
+<<set $inScene = true>>
+<<set $flags.b5PostRaidDone = true>>
+<<set $flags.b5RaidChoice = "cover">>
+<<run setup.domain.adjustFaction(State.variables, "bureau", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", -1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "garrick-fenner", -1)>>
+<p class="passage-kicker">Act I &middot; Flashpoint &middot; The Collector Speaks</p>
+<h1>By Order of the Collector</h1>
+<p class="has-dropcap">"Stand down." It comes out in a voice that isn't quite yours. The Assessors stop. The chalk stops. Even Garrick stops, the hammer halfway up. The writ in your coat is warm.</p>
+<p>The Assessors seal the cracked post with a band of grey lead and walk away. The lane is quiet. Nobody's name has gone.</p>
+<p>Garrick puts the hammer down very carefully. "They <em>listen</em> to you," he says. He doesn't make it sound like a good thing.</p>
+<div class="callout-box">The Old Quarter holds. Audit Bureau +1. Ashmere Remnant &minus;1. Garrick's Trust &minus;1.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A1_Engine_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "book5/plates/act1-weigh-engine.webp" "The Harbour Weigh-Engine" "Act I · Boss · The Docks" "The Harbour Weigh-Engine">>
+<p class="has-dropcap">Veren Quill finds you on the pier. "The Chief Assessor has ordered the Weigh-Engine run at full load tonight," he says. "The whole Docks in one weighing. I'm told to give you the key to the crane." He holds it out, then doesn't let go of it straight away. "Collector. The writ that authorises tonight's weighing is dated three days ago. I signed the logbook this morning. There was no writ in it then."</p>
+<p>You climb. The crane's ladder goes up through the Chalk-Still and comes out on top of the beam, where the great scale-pan hangs over the black water. An Assessor stands guard at the pivot. The Engine turns its iron face toward you.</p>
+<div class="callout-box">Win or lose, the Engine's writ is exposed tonight. Losing costs the Docks.</div>
+<div class="choices">
+  [[Fight the Weigh-Engine|B5A1_Engine_Battle]]
+  [[Climb down and prepare first|Hub_B5Docks]]
+</div>
+
+:: B5A1_Engine_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Boss &middot; The Crane</p>
+<h1>The Harbour Weigh-Engine</h1>
+<<battleEncounter "book5:weigh-engine" "B5A1_Engine_Victory" "B5A1_Engine_Defeat" 100 "chalk_still">>
+
+:: B5A1_Engine_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5EngineDone = true>>
+<<set $flags.b5EngineWon = true>>
+<<run setup.domain.gainItem(State.variables, "backdated-writ-copy")>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.setLedgerStatus(State.variables, "b5-docks", "named")>>
+<p class="passage-kicker">Act I &middot; Boss Defeated</p>
+<h1>The Scale Tips</h1>
+<p class="has-dropcap">The Engine's counterweights tear loose and fall into the estuary with a sound like a slammed book. The scale-pan swings, empties, and hangs still. All along the pier the Surety-Posts go quiet, one after another.</p>
+<p>Down on the boards, people are saying their boats' names out loud, to see if they still can. They can.</p>
+<p>Veren Quill climbs up after you and stands looking at the wreckage. Then he hands you a copy of the Engine's writ. "Backdated," he says. "Signed D.S. I've made three copies. One for my report, one for the Bureau's archive, and one for you." He hesitates. "That's as far as the letter lets me go."</p>
+<div class="callout-box is-success">The Docks are <strong>Named</strong> again. Key Item: <strong>Backdated Writ (copy)</strong>. Ashmere Remnant +1.</div>
+<div class="choices">
+  [[Back down to the square|B5A1_Decree]]
+</div>
+
+:: B5A1_Engine_Defeat [nobr]
+<<set $inScene = true>>
+<<set $flags.b5EngineDone = true>>
+<<set $flags.b5EngineWon = false>>
+<<run setup.domain.gainItem(State.variables, "backdated-writ-copy")>>
+<<run setup.domain.setLedgerStatus(State.variables, "b5-docks", "blanked")>>
+<<run setup.battle.restAll(State.variables)>>
+<p class="passage-kicker">Act I &middot; Boss &middot; The Docks Are Weighed</p>
+<h1>Weighed and Found Wanting</h1>
+<p class="has-dropcap">The scale-pan comes down. You feel it all along the pier: a long soft pull, as if the whole harbour has breathed out. When it's over, the boats are still there and the people are still there, but nobody can tell you anyone's name.</p>
+<p>Somebody pulls you off the crane's beam before you fall. It's Veren Quill. He's shaking. He pushes a folded paper into your hand. "The Engine's writ. Backdated. Signed D.S." He looks out at the blank harbour. "I didn't think they'd actually run it. Not with the writ like that. Take it. Please."</p>
+<div class="callout-box is-fail">The Docks are <strong>Blanked</strong>. You still have the proof: Key Item <strong>Backdated Writ (copy)</strong>. Companions restored.</div>
+<div class="choices">
+  [[Back up to the square|B5A1_Decree]]
+</div>
+
+:: B5A1_Decree [nobr]
+<<set $inScene = true>>
+<<set $location = "b5-lantern-square">>
+<<run setup.domain.meetNpc(State.variables, "darrow-slate")>>
+<<npcChip "darrow-slate">>
+<p class="passage-kicker">Act I &middot; Bottleneck &middot; Lantern Square</p>
+<h1>Slate's Decree</h1>
+<p class="has-dropcap">He arrives at dawn in a carriage with no horses. Chief Assessor Darrow Slate: tall, grey, buttoned to the chin, with a stamp on a chain round his neck the size of a fist. He has a face, and he doesn't use it for much.</p>
+<p>Veren Quill tries to show him the backdated writ. Slate doesn't look at it. "Noted," he says. "Overruled. The surety is in arrears, Senior Clerk. In arrears, the Bureau may accelerate."</p>
+<p>He turns to the whole square and raises his stamp. "By order: <em>Accelerated Collection.</em> The Sluice will be opened. Ashmere will be conveyed to the Custodians' keeping in full, by the end of the season."</p>
+<p>The stamp comes down on the decree. Across the square, from the direction of the Sluice, there's a long grinding groan as the Master Seal Vault's gate swings open.</p>
+<p>Slate looks at you on his way back to the carriage. "Collector," he says pleasantly. "Do try to keep up."</p>
+<div class="choices">
+  [[Act II|B5A2_TitleCard]]
+</div>

@@ -220,6 +220,39 @@ export function createBook4FreshStartCampaign(pack?: ContentPack): CampaignState
   return campaign;
 }
 
+export const BOOK5_FRESH_START_LEVEL = 25;
+export const BOOK5_STARTER_IDS: readonly string[] = [
+  STORY_STARTER_ID,
+  "ashmere:nessa-kestrel",
+  "ashmere:wyrmling",
+  "book2:wren-ashby",
+  "book3:seren-frostbell",
+  "book4:pell-halyard",
+  "book2:gilt-hare",
+  "book3:clockwork-songbird",
+  "book4:brass-gull"
+];
+export const BOOK5_STARTER_TRINKET_ID = "collectors-ink-seal";
+
+/**
+ * "Begin at Book V" fresh start (docs/book5/build-spec.md): Lv 25 Surveyor, all four
+ * Witnesses and four signature pets; Surveyor + Nessa + wyrmling active. Chalk-Mark and
+ * the Collector's Ink-Seal unlocked.
+ */
+export function createBook5FreshStartCampaign(pack?: ContentPack): CampaignState {
+  const campaign = buildCampaignFromIds(BOOK5_STARTER_IDS, pack, "book5");
+  for (const unit of campaign.compendium) {
+    unit.level = BOOK5_FRESH_START_LEVEL;
+    unit.hp = getCompendiumUnitMaxHp(unit, pack);
+  }
+  campaign.lastSquadIds = [STORY_STARTER_ID, "ashmere:nessa-kestrel", "ashmere:wyrmling"];
+  unlockTrinket(campaign, BOOK2_STARTER_TRINKET_ID);
+  unlockTrinket(campaign, BOOK5_STARTER_TRINKET_ID);
+  equipTrinket(campaign, STORY_STARTER_ID, BOOK5_STARTER_TRINKET_ID);
+  equipTrinket(campaign, "ashmere:nessa-kestrel", BOOK2_STARTER_TRINKET_ID);
+  return campaign;
+}
+
 /**
  * Transitions an existing Book 2 carry-over campaign cleanly into Book 3:
  * preserves carried-over companions and trinkets, sets bookId to "book3",

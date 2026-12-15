@@ -539,7 +539,10 @@ const FAMILY_PASSIVE_BRIEF: Readonly<Record<FamilyId, string>> = {
   unnamed_echo: "Borrowed Name: hits Mortal / Fae-Court foes hard",
   drag_wrought: "Undertow: its hits root the target for a round",
   wind_born: "Gust-Shell: halves the first hit it takes each round",
-  sky_beast: "Thermal-Pack: +20% damage in any weather but the Becalm"
+  sky_beast: "Thermal-Pack: +20% damage in any weather but the Becalm",
+  assessor_clerk: "Lead-Stamped: -15% damage from debuffed attackers",
+  ledger_construct: "Iron-Bound: -15% damage from direct hits (DoTs bypass)",
+  chalk_echo: "Smudge: +15% damage vs debuffed targets"
 };
 
 export function summarizeAbilityTags(ab: AbilityDef, pack: ContentPack): string[] {

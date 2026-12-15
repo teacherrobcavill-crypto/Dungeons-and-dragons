@@ -270,6 +270,58 @@ const EXTRA_WEATHER_VISUALS: Readonly<Record<string, WeatherPreset>> = {
     particleSize: 0.32,
     velocity: { x: 0.35, y: 0.9, z: 0.1 },
     swirl: 0.6
+  },
+  // Book 5: Ashmere under the Custodians' collection, then the Keeping itself.
+  lamp_clear: {
+    ...WEATHER_PRESETS.clear
+  },
+  chalk_still: {
+    ...WEATHER_PRESETS.darkness,
+    fogColor: 0x9a9890,
+    fogDensity: 0.045,
+    keyColor: 0xd8d4c8,
+    rimColor: 0x8a8f96,
+    particleColor: 0xc9c6bc,
+    particleOpacity: 0.45,
+    particleSize: 0.12,
+    velocity: { x: 0.05, y: -0.25, z: 0.02 },
+    swirl: 0.08
+  },
+  lead_squall: {
+    ...WEATHER_PRESETS.cleansing_rain,
+    fogColor: 0x2a2c30,
+    fogDensity: 0.04,
+    keyColor: 0xb4b8be,
+    rimColor: 0x6c727a,
+    particleColor: 0x9ea3aa,
+    particleOpacity: 0.75,
+    particleSize: 0.14,
+    velocity: { x: -3.6, y: -4.2, z: 0.2 },
+    swirl: 0.4
+  },
+  vault_hush: {
+    ...WEATHER_PRESETS.darkness,
+    fogColor: 0x1e1c22,
+    fogDensity: 0.05,
+    keyColor: 0xe8c890,
+    rimColor: 0x5b5148,
+    particleColor: 0xf0dcb0,
+    particleOpacity: 0.3,
+    particleSize: 0.08,
+    velocity: { x: 0, y: 0.15, z: 0 },
+    swirl: 0.05
+  },
+  audit_glare: {
+    ...WEATHER_PRESETS.clear,
+    fogColor: 0xe8e6e0,
+    fogDensity: 0.02,
+    keyColor: 0xffffff,
+    rimColor: 0xd8d6cf,
+    particleColor: 0xffffff,
+    particleOpacity: 0.2,
+    particleSize: 0.06,
+    velocity: { x: 0, y: 0.3, z: 0 },
+    swirl: 0.1
   }
 };
 

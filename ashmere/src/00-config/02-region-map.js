@@ -27,6 +27,16 @@
         return true;
       });
     }
+    if (v && v.book === "book5" && domain.DISTRICT_ORDER_BOOK5) {
+      return domain.DISTRICT_ORDER_BOOK5.filter(function (id) {
+        var d = domain.DISTRICTS[id];
+        if (!d) return true;
+        var fl = v.flags || {};
+        if (d.hiddenUntilFlag && !fl[d.hiddenUntilFlag]) return false;
+        if (d.hiddenWhenFlag && fl[d.hiddenWhenFlag.key] === d.hiddenWhenFlag.value) return false;
+        return true;
+      });
+    }
     if (v && v.book === "book4" && domain.DISTRICT_ORDER_BOOK4) {
       return domain.DISTRICT_ORDER_BOOK4.filter(function (id) {
         var d = domain.DISTRICTS[id];
@@ -55,6 +65,11 @@
 
   // Book 2 districts use Field Status; Book 3 districts use Hush Status.
   function getNodeMood(v, d, domain) {
+    if (d.book === "book5") {
+      if (d.noField) return "lit";
+      var led = (v.ledgerStatus && v.ledgerStatus[d.id]) || d.defaultLedger || "named";
+      return domain.ledgerStatusMood ? domain.ledgerStatusMood(led) : "lit";
+    }
     if (d.book === "book4") {
       if (d.noField) return "lit";
       var chain = (v.chainStatus && v.chainStatus[d.id]) || d.defaultChain || "singing";
@@ -77,7 +92,10 @@
     var isCurrent = v.location === did;
     var isBook3 = d.book === "book3";
     var isBook4 = d.book === "book4";
-    var statusVal = isBook4
+    var isBook5 = d.book === "book5";
+    var statusVal = isBook5
+      ? ((v.ledgerStatus && v.ledgerStatus[did]) || d.defaultLedger || "named")
+      : isBook4
       ? ((v.chainStatus && v.chainStatus[did]) || d.defaultChain || "singing")
       : isBook3
       ? ((v.hushStatus && v.hushStatus[did]) || d.defaultHush || "chimed")
@@ -94,7 +112,9 @@
     }
 
     var metaText = d.noField
-      ? (isBook4 ? "Off the chain" : (isBook3 ? "Outside the Rime-Hush" : "Outside the greying"))
+      ? (isBook5 ? "Off the Ledger" : isBook4 ? "Off the chain" : (isBook3 ? "Outside the Rime-Hush" : "Outside the greying"))
+      : isBook5
+        ? "Ledger Status: " + domain.ledgerStatusLabel(statusVal)
       : isBook4
         ? "Chain Status: " + domain.chainStatusLabel(statusVal)
         : (isBook3
@@ -103,6 +123,10 @@
 
     var noteText = isCurrent
       ? (lead || "You are here.")
+      : isBook5 && statusVal === "blanked" && !d.noField
+        ? "Blanked — entering costs 1 True-Ink or a brush with the Stillness." + (lead ? " " + lead : "")
+      : isBook5 && statusVal === "sealed" && !d.noField && !lead
+        ? "Sealed with a grey-lead Surety-Seal."
       : isBook4 && statusVal === "becalmed" && !d.noField
         ? "Becalmed — fights here start weathered (-10% HP) unless you carry Skylight." + (lead ? " " + lead : "")
         : (isBook3 && statusVal === "hushed" && !d.noField
@@ -183,13 +207,16 @@
     var isBook2 = Boolean(v && v.book === "book2");
     var isBook3 = Boolean(v && v.book === "book3");
     var isBook4 = Boolean(v && v.book === "book4");
+    var isBook5 = Boolean(v && v.book === "book5");
     var ids = getVisibleDistrictIds(v, domain);
     var visibleSet = {};
     for (var k = 0; k < ids.length; k++) {
       visibleSet[ids[k]] = true;
     }
 
-    var mapLabel = isBook4
+    var mapLabel = isBook5
+      ? ((v.flags && v.flags.b5BreachCrossed) ? "Clickable map of the Custodians' keeping" : "Clickable map of Ashmere under collection")
+      : isBook4
       ? "Clickable map of the Tethered Isles"
       : isBook3
       ? "Clickable map of the Thornwinter Court"

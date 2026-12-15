@@ -248,6 +248,35 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.2;
   }
 
+  // Book 5 Chalk-Echo Smudge: +15% damage against debuffed/DoT targets
+  if (attacker.family === "chalk_echo" && defenderHasDebuffOrDot) {
+    dmg *= 1.15;
+  }
+
+  // Book 5 Assessor-Clerk Lead-Stamped: -15% damage from an attacker carrying a debuff or DoT
+  const attackerHasDebuffOrDot = attacker.statuses.some((s) => {
+    const kind = pack.core.statuses[s.id]?.kind;
+    return kind === "debuff" || kind === "dot";
+  });
+  if (defender.family === "assessor_clerk" && attackerHasDebuffOrDot) {
+    dmg *= 0.85;
+  }
+
+  // Book 5 Ledger-Construct Iron-Bound: -15% direct ability damage (DoT ticks don't come through here)
+  if (defender.family === "ledger_construct") {
+    dmg *= 0.85;
+  }
+
+  // Book 5 Field Trinket: Collector's Ink-Seal (+15% damage vs Assessor-Clerk, Ledger-Construct or Chalk-Echo)
+  if (
+    attacker.trinketId === "collectors-ink-seal" &&
+    (defender.family === "assessor_clerk" ||
+      defender.family === "ledger_construct" ||
+      defender.family === "chalk_echo")
+  ) {
+    dmg *= 1.15;
+  }
+
   // Book 3 Field Trinket: Solstice Bell-Charm (+15% damage vs Glass-Frozen, Court-Clockwork, or Unnamed Echo)
   const solsticeBellCharmTriggered =
     attacker.trinketId === "solstice-bell-charm" &&

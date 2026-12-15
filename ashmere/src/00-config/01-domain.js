@@ -510,6 +510,70 @@
       y: 280,
       connections: [],
       rumor: "The root of the master chain, in Caldra."
+    },
+    // ---- Book 5: The Final Audit (Ashmere returned, then the Custodians' keeping) ----
+    "b5-lantern-square": {
+      id: "b5-lantern-square", book: "book5", name: "Lantern Square",
+      passage: "Hub_B5Square", art: "assets/art/districts/lantern-square.webp",
+      bed: "bed-lantern-square", defaultLedger: "named", hiddenWhenFlag: { key: "b5BreachCrossed", value: true },
+      x: 170, y: 126, connections: ["b5-docks", "b5-old-quarter", "b5-sluice"],
+      rumor: "The Tallow & Tin, the Great Lantern, and every face you left behind."
+    },
+    "b5-docks": {
+      id: "b5-docks", book: "book5", name: "The Docks & Pier",
+      passage: "Hub_B5Docks", art: "assets/art/districts/silt-docks.webp",
+      bed: "bed-silt-docks", defaultLedger: "weighed", hiddenWhenFlag: { key: "b5BreachCrossed", value: true },
+      x: 268, y: 186, connections: ["b5-lantern-square"],
+      rumor: "Grey-lead Surety-Posts along the pier, and the Weigh-Engine's crane above them."
+    },
+    "b5-old-quarter": {
+      id: "b5-old-quarter", book: "book5", name: "The Old Quarter",
+      passage: "Hub_B5OldQuarter", art: "assets/art/districts/watchtower.webp",
+      bed: "bed-watchtower", defaultLedger: "weighed", hiddenWhenFlag: { key: "b5BreachCrossed", value: true },
+      x: 72, y: 186, connections: ["b5-lantern-square"],
+      rumor: "The Lantern Ward, where the street-names are fading off the lintels."
+    },
+    "b5-sluice": {
+      id: "b5-sluice", book: "book5", name: "The Sluice",
+      passage: "Hub_B5Sluice", art: "assets/art/districts/drowned-vaults.webp",
+      bed: "bed-ward-fog-surge", defaultLedger: "sealed", hiddenWhenFlag: { key: "b5BreachCrossed", value: true },
+      x: 170, y: 236, connections: ["b5-lantern-square"],
+      rumor: "The Master Seal Vault, sealed shut with a grey-lead Surety-Seal."
+    },
+    "margin-camp": {
+      id: "margin-camp", book: "book5", name: "Margin Camp",
+      passage: "Hub_MarginCamp", art: "assets/art/book5/districts/margin-camp.webp",
+      bed: "bed-sunken-archive", defaultLedger: "named", hiddenUntilFlag: "b5BreachCrossed",
+      x: 170, y: 126, connections: ["chalk-galleries", "surety-vaults", "unwritten-margin"],
+      rumor: "A forward camp of lanterns and bedrolls just inside the breach."
+    },
+    "chalk-galleries": {
+      id: "chalk-galleries", book: "book5", name: "The Chalk-Galleries",
+      passage: "Hub_ChalkGalleries", art: "assets/art/book5/districts/chalk-galleries.webp",
+      bed: "bed-blank-gallery", defaultLedger: "weighed", hiddenUntilFlag: "b5BreachCrossed",
+      x: 72, y: 186, connections: ["margin-camp"],
+      rumor: "Whole Foreclosed worlds banked in grey-chalk bays, holding their breath."
+    },
+    "surety-vaults": {
+      id: "surety-vaults", book: "book5", name: "The Surety-Vaults",
+      passage: "Hub_SuretyVaults", art: "assets/art/book5/districts/surety-vaults.webp",
+      bed: "bed-bell-vault", defaultLedger: "weighed", hiddenUntilFlag: "b5BreachCrossed",
+      x: 268, y: 186, connections: ["margin-camp"],
+      rumor: "Glass vaults of signatures and seals. Somewhere in here is the Bailiff's name."
+    },
+    "unwritten-margin": {
+      id: "unwritten-margin", book: "book5", name: "The Unwritten Margin",
+      passage: "Hub_UnwrittenMargin", art: "assets/art/book5/districts/unwritten-margin.webp",
+      bed: "bed-rime-hush", defaultLedger: "weighed", hiddenUntilFlag: "b5BreachCrossed",
+      x: 170, y: 236, connections: ["margin-camp"],
+      rumor: "The blank edge of every page, where the Unwritten live and the Tallyman is on trial."
+    },
+    "seat-of-the-ledger": {
+      id: "seat-of-the-ledger", book: "book5", name: "The Seat of the Ledger",
+      passage: "B5A4_Gate", art: "assets/art/book5/districts/seat-of-the-ledger.webp",
+      bed: "bed-solstice-dais", noField: true, hiddenUntilFlag: "b5SeatOpen",
+      x: 170, y: 46, connections: ["margin-camp"],
+      rumor: "The Custodians' court, where the First Compact is kept."
     }
   };
 
@@ -556,11 +620,24 @@
     "signal-loft"
   ];
 
+  var DISTRICT_ORDER_BOOK5 = [
+    "b5-lantern-square",
+    "b5-docks",
+    "b5-old-quarter",
+    "b5-sluice",
+    "margin-camp",
+    "chalk-galleries",
+    "surety-vaults",
+    "unwritten-margin",
+    "seat-of-the-ledger"
+  ];
+
   var BOOKS = {
     ashmere: { chartTitle: "Ashmere Chart", dialogTitle: "Ashmere — District Chart", order: DISTRICT_ORDER, home: "lantern-square" },
     book2: { chartTitle: "Chart of the Marches", dialogTitle: "The Wyrmtithe Marches — Chart", order: DISTRICT_ORDER_BOOK2, home: "wyrmsfoot" },
     book3: { chartTitle: "Chart of Thornwinter", dialogTitle: "The Thornwinter Court — Chart", order: DISTRICT_ORDER_BOOK3, home: "solstice-concourse" },
-    book4: { chartTitle: "Chart of the Tethered Isles", dialogTitle: "The Tethered Isles — Chart", order: DISTRICT_ORDER_BOOK4, home: "chainhead" }
+    book4: { chartTitle: "Chart of the Tethered Isles", dialogTitle: "The Tethered Isles — Chart", order: DISTRICT_ORDER_BOOK4, home: "chainhead" },
+    book5: { chartTitle: "The Collector's Chart", dialogTitle: "The Final Audit — Chart", order: DISTRICT_ORDER_BOOK5, home: "b5-lantern-square" }
   };
 
   function getBook(v) {
@@ -568,6 +645,48 @@
   }
 
   var NPCS = {
+    "veren-quill": {
+      name: "Senior Clerk Veren Quill",
+      faction: "The Audit Bureau",
+      portrait: "assets/art/book5/portraits/veren-quill.webp",
+      defaultNote: "Follows the letter of the Ledger, and honours a valid counter-filing."
+    },
+    "darrow-slate": {
+      name: "Chief Assessor Darrow Slate",
+      faction: "The Audit Bureau",
+      portrait: "assets/art/book5/portraits/darrow-slate.webp",
+      defaultNote: "Wants Ashmere collected early, and doesn't much mind how."
+    },
+    "sera-lind": {
+      name: "Sera Lind",
+      faction: "The Bailiff",
+      portrait: "assets/art/book4/portraits/maren-crane-unmasked.webp",
+      defaultNote: "The Bailiff — once the Commodore. Her true name is banked in the Surety-Vaults."
+    },
+    "archivist-beryl": {
+      name: "Archivist-Echo Beryl",
+      faction: "The Unwritten",
+      portrait: "assets/art/book5/portraits/archivist-beryl.webp",
+      defaultNote: "Keeps the banked worlds' memories intact until the Final Audit."
+    },
+    "the-blot": {
+      name: "The Blot",
+      faction: "The Unwritten",
+      portrait: "assets/art/book5/portraits/the-blot.webp",
+      defaultNote: "Wants the whole Keeping burned, banked worlds and all."
+    },
+    "the-triad": {
+      name: "The Triad of Custodians",
+      faction: "The Custodians",
+      portrait: "assets/art/book5/portraits/the-triad.webp",
+      defaultNote: "The Weigher, the Sealer and the Closer. They keep the Ledger, and everything in it."
+    },
+    "the-tallyman": {
+      name: "The Tallyman",
+      faction: "The Ledger",
+      portrait: "assets/art/book5/portraits/the-tallyman.webp",
+      defaultNote: "The First Compact's honest clerk, bound into the Ledger's ink."
+    },
     "pell-halyard": {
       name: "Pell Halyard",
       faction: "The Chain-Wrights",
@@ -776,6 +895,30 @@
   };
 
   var ITEMS = {
+    "open-account-fragment-5": {
+      name: "Open Account — Fragment V",
+      note: "The last slip: if the account defaults, Ashmere is Foreclosed whole and the Bailiff goes free."
+    },
+    "collectors-foreclosure-writ": {
+      name: "Collector's Foreclosure Writ",
+      note: "Your Cover: the Custodians' writ to weigh and collect Ashmere. The Assessors salute it."
+    },
+    "backdated-writ-copy": {
+      name: "Backdated Writ (copy)",
+      note: "The Weigh-Engine's writ was signed after the date written on it. Veren Quill has noticed."
+    },
+    "greaves-survey-tally": {
+      name: "Greaves's Unburned Survey-Tally",
+      note: "Proof Greaves drew the Stillness inward for years to hide Ashmere's name from the Custodians."
+    },
+    "sera-lind-name": {
+      name: "A Banked Name: Sera Lind",
+      note: "The Bailiff's true name, taken from the Surety-Vaults."
+    },
+    "first-compact-proof": {
+      name: "The First Compact (original proof)",
+      note: "The Tallyman's honest copy: the Custodians wrote Erasure into the bargain themselves."
+    },
     "regency-writ": {
       name: "Regency Audit Writ",
       note: "Sealed parchment authorizing your inspection of Ashmere's Great Lantern."
@@ -953,6 +1096,7 @@
 
   // Core Stat cap rises +3 per Book (saga bible §5: Ashmere 5, Book 2 8, Book 3 11).
   function getStatCap(v) {
+    if (v && v.book === "book5") return 17;
     if (v && v.book === "book4") return 14;
     if (v && v.book === "book3") return 11;
     return v && v.book === "book2" ? 8 : 5;
@@ -1213,7 +1357,16 @@
       ledgerWren: "trusting",
       // Book 4: Book 3's carried ending & Seren's Trust tier ("trusting" | "sworn").
       ledgerBook3Ending: "renew",
-      ledgerSeren: "trusting"
+      ledgerSeren: "trusting",
+      // Book 5: True-Ink vials carried. Holding none in a Blanked district starts fights in Chalk-Still.
+      trueInk: 0,
+      // Book 5: per-district Ledger Status ("named" | "weighed" | "blanked" | "sealed").
+      ledgerStatus: {},
+      // Book 5: Book 4's carried ending, Pell's tier & stance, and the Bailiff's fate.
+      ledgerBook4Ending: "renew",
+      ledgerPell: "trusting",
+      ledgerPellStance: "sky",
+      ledgerBailiff: "spare"
     };
   }
 
@@ -1765,6 +1918,165 @@
     return (BOOK4_ENDINGS[ending] || BOOK4_ENDINGS.renew).title;
   }
 
+  // ---- Book 5: The Final Audit ----
+  var CALLING_STAT_PRESETS_BOOK5 = {
+    "ex-warden": { grit: 14, insight: 11, guile: 11, resolve: 12 },
+    "archivist": { grit: 11, insight: 14, guile: 11, resolve: 12 },
+    "fixer": { grit: 11, insight: 11, guile: 14, resolve: 12 }
+  };
+  var PELL_TIER_SCORES = { wary: 0, trusting: 1, sworn: 2 };
+  var BOOK5_ENDINGS = {
+    renew: { title: "The Honest Ledger", mark: "Ledger-Keeper" },
+    "break": { title: "The Unbound Worlds", mark: "Ledger-Breaker" },
+    seat: { title: "The Last Custodian", mark: "The Last Custodian" },
+    merge: { title: "The Shared Margin", mark: "Margin-Sharer" }
+  };
+  var BOOK_ENDING_KEYS = ["renew", "break", "seat", "merge"];
+
+  function book5EndingTitle(ending) {
+    return (BOOK5_ENDINGS[ending] || BOOK5_ENDINGS.renew).title;
+  }
+  function book5MarkName(ending) {
+    return (BOOK5_ENDINGS[ending] || BOOK5_ENDINGS.renew).mark;
+  }
+
+  // Pre-fills the four-book ledger from this device's completion records (Book III has none).
+  function prefillBook5Ledger(v, storage) {
+    var a = readAshmereCompletion(storage);
+    var b2 = readBook2Completion(storage);
+    var b4 = readBook4Completion(storage);
+    v.ending = a.ending;
+    v.ledgerNessa = a.nessa;
+    v.ledgerBook2Ending = b2.ending;
+    v.ledgerWren = b2.wren;
+    v.ledgerBook3Ending = "renew";
+    v.ledgerSeren = "trusting";
+    v.ledgerBook4Ending = b4.ending;
+    v.ledgerPell = b4.pell;
+    v.ledgerPellStance = b4.pell === "sworn" ? "sky" : "ground";
+    v.ledgerBailiff = b4.commodore === "exposed" ? "expose" : "spare";
+    return { book1: a.found, book2: b2.found, book4: b4.found };
+  }
+
+  function applyBook5Start(v) {
+    v.book = "book5";
+    if (!CALLINGS[v.calling]) v.calling = "archivist";
+    v.stats = Object.assign({}, CALLING_STAT_PRESETS_BOOK5[v.calling]);
+    v.cinderSalt = 0;
+    v.giltGrain = 0;
+    v.hearthAmber = 0;
+    v.skylight = 0;
+    v.trueInk = 1;
+    v.stillness = 0;
+    v.act = 1;
+    v.location = "b5-lantern-square";
+    v.visited = {};
+    v.items = ["open-account-fragment-1", "open-account-fragment-2", "open-account-fragment-3", "open-account-fragment-4"];
+    v.factions = {
+      guild: 0, siltBreakers: 0, congregation: 0,
+      council: 0, brethren: 0, chapter: 0,
+      thornwinter: 0, sunHost: 0, nameKeepers: 0,
+      admiralty: 0, skyGuilds: 0, chainWrights: 0,
+      remnant: 0, bureau: 0, unwritten: 0
+    };
+    v.ledgerStatus = {};
+    for (var d = 0; d < DISTRICT_ORDER_BOOK5.length; d++) {
+      var did = DISTRICT_ORDER_BOOK5[d];
+      if (DISTRICTS[did].noField) continue;
+      v.ledgerStatus[did] = DISTRICTS[did].defaultLedger || "named";
+    }
+    if (BOOK_ENDING_KEYS.indexOf(v.ending) === -1) v.ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, v.ledgerNessa)) v.ledgerNessa = "warm";
+    if (BOOK_ENDING_KEYS.indexOf(v.ledgerBook2Ending) === -1) v.ledgerBook2Ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(WREN_TIER_SCORES_BOOK3, v.ledgerWren)) v.ledgerWren = "trusting";
+    if (BOOK_ENDING_KEYS.indexOf(v.ledgerBook3Ending) === -1) v.ledgerBook3Ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(SEREN_TIER_SCORES_BOOK4, v.ledgerSeren)) v.ledgerSeren = "trusting";
+    if (BOOK_ENDING_KEYS.indexOf(v.ledgerBook4Ending) === -1) v.ledgerBook4Ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(PELL_TIER_SCORES, v.ledgerPell)) v.ledgerPell = "trusting";
+    if (v.ledgerPellStance !== "ground") v.ledgerPellStance = "sky";
+    if (v.ledgerBailiff !== "expose") v.ledgerBailiff = "spare";
+    v.reconciliationMark = true;
+    v.fragment1 = true;
+    if (v.flags) {
+      v.flags.book2Ending = v.ledgerBook2Ending;
+      v.flags.book3Ending = v.ledgerBook3Ending;
+      v.flags.book4Ending = v.ledgerBook4Ending;
+    }
+    var people = [
+      ["nessa-kestrel", NESSA_TIER_SCORES_BOOK2[v.ledgerNessa], "Home again — and the Tallow & Tin's stove is cold."],
+      ["wren-ashby", WREN_TIER_SCORES_BOOK3[v.ledgerWren], "Waiting in the Margin. Doesn't trust a tally she didn't count herself."],
+      ["seren-frostbell", SEREN_TIER_SCORES_BOOK4[v.ledgerSeren], "Waiting in the Margin. Hates the Chalk-Still more than any frost."],
+      ["pell-halyard", PELL_TIER_SCORES[v.ledgerPell], "Waiting in the Margin, a long way from any sky."],
+      ["tamsin-rook", 1, "Still keeping the Lantern Ward lit."],
+      ["garrick-fenner", 0, "Still swinging first and counting later."]
+    ];
+    for (var i = 0; i < people.length; i++) {
+      var rec = v.npcs && v.npcs[people[i][0]];
+      if (!rec) continue;
+      rec.trust = people[i][1];
+      rec.met = true;
+      rec.note = people[i][2];
+    }
+    return v;
+  }
+
+  function ledgerStatusLabel(status) {
+    return { named: "Named", weighed: "Weighed", blanked: "Blanked", sealed: "Sealed" }[status] || "Named";
+  }
+  function ledgerStatusMood(status) {
+    if (status === "blanked" || status === "sealed") return "dark";
+    if (status === "weighed") return "dim";
+    return "lit";
+  }
+  function setLedgerStatus(v, did, status) {
+    if (!v.ledgerStatus) v.ledgerStatus = {};
+    v.ledgerStatus[did] = status;
+    return status;
+  }
+  function adjustTrueInk(v, delta) {
+    v.trueInk = clamp((v.trueInk || 0) + delta, 0, 9);
+    return v.trueInk;
+  }
+  function isB5Blanked(v, did) {
+    return !!(v && v.ledgerStatus && v.ledgerStatus[did] === "blanked");
+  }
+  // Fights in a Blanked district with no True-Ink in hand start in Chalk-Still.
+  function b5FightWeather(v, did, fallback) {
+    if (isB5Blanked(v, did) && !((v.trueInk || 0) > 0)) return "chalk_still";
+    return fallback || "lamp_clear";
+  }
+  function nessaTrustTierB5(v) {
+    var t = (v && v.npcs && v.npcs["nessa-kestrel"] && v.npcs["nessa-kestrel"].trust) || 0;
+    if (t >= 1) return "Warm";
+    if (t === 0) return "Guarded";
+    return "Strained";
+  }
+  // Every one of the four Witness tiers as a lower-case key, for the farewells.
+  function b5WitnessTiers(v) {
+    return {
+      nessa: nessaTrustTierB5(v).toLowerCase(),
+      wren: wrenTrustTier(v).toLowerCase(),
+      seren: serenTrustTier(v).toLowerCase(),
+      pell: pellTrustTier(v).toLowerCase()
+    };
+  }
+  function b5Act1LeadsDone(v) {
+    var f = (v && v.flags) || {};
+    return !!(f.b5PierheadDone && f.b5LintelsDone);
+  }
+
+  var BOOK5_COMPLETION_KEY = "ashmere.book5.completion";
+  function recordBook5Completion(v, storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store || !v || !v.flags || !v.flags.book5Ending) return false;
+    try {
+      store.setItem(BOOK5_COMPLETION_KEY, JSON.stringify({ ending: v.flags.book5Ending }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   // Rowe stands at Convergence unless the Admiralty is still Hostile on arrival (then Stell).
   function b4AdmiraltyVoice(v) {
     var adm = (v && v.factions && v.factions.admiralty) || 0;
@@ -1924,6 +2236,87 @@
   }
 
   var STORYLETS = [
+    // ---- Book 5 (all carry book: "book5" and only show in Book 5) ----
+    { id: "b5a1_pierhead", book: "book5", act: 1, district: "b5-docks", passage: "B5A1_Pierhead_Start",
+      choiceText: "Inspect the Surety-Posts with Tamsin", tag: "Core Lead",
+      rumor: "Tamsin Rook is counting the Surety-Posts on the pier.",
+      isAvailable: function (v) { return !(v.flags || {}).b5PierheadDone; } },
+    { id: "b5a1_lintels", book: "book5", act: 1, district: "b5-old-quarter", passage: "B5A1_Lintels_Start",
+      choiceText: "Follow the fading street-names", tag: "Core Lead",
+      rumor: "Names are going blank on the Lantern Ward's lintels.",
+      isAvailable: function (v) { return !(v.flags || {}).b5LintelsDone; } },
+    { id: "b5a1_manifest", book: "book5", act: 1, district: "b5-docks", passage: "B5_Manifest_Start",
+      choiceText: "Cross-check the unclaimed manifests", tag: "Side Quest",
+      rumor: "Three harbour manifests are waiting to be stamped blank.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5PierheadDone && !f.b5ManifestDone; } },
+    { id: "b5a1_rubbings", book: "book5", act: 1, district: "b5-old-quarter", passage: "B5_Rubbings_Start",
+      choiceText: "Take rubbings of the fading names", tag: "Side Quest",
+      rumor: "Charcoal and paper might save a few names before they go.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5LintelsDone && !f.b5RubbingsDone; } },
+    { id: "b5a1_sluice_tease", book: "book5", act: 1, district: "b5-sluice", passage: "B5A1_SluiceTease",
+      choiceText: "Look at the Surety-Seal on the Sluice", tag: "Rumour",
+      rumor: "A grey-lead seal across the Master Seal Vault's gate.",
+      isAvailable: function (v) { return !(v.flags || {}).b5SluiceTeased; } },
+    { id: "b5a1_postraid", book: "book5", act: 1, district: "b5-old-quarter", passage: "B5A1_PostRaid_Start",
+      choiceText: "Stop Garrick before he hits a Surety-Post", tag: "Flashpoint", isBottleneck: true,
+      rumor: "Garrick Fenner is going for a Surety-Post tonight.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5PierheadDone && f.b5LintelsDone && !f.b5PostRaidDone; } },
+    { id: "b5a1_engine", book: "book5", act: 1, district: "b5-docks", passage: "B5A1_Engine_Start",
+      choiceText: "Climb to the Weigh-Engine", tag: "Boss", isBottleneck: true,
+      rumor: "The Harbour Weigh-Engine is drinking the Docks' names.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5PostRaidDone && !f.b5EngineDone; } },
+    { id: "b5a2_loophole", book: "book5", act: 2, district: "b5-lantern-square", passage: "B5A2_Loophole",
+      choiceText: "Hear Veren Quill out", tag: "Core Lead",
+      rumor: "Veren Quill wants a quiet word about the law.",
+      isAvailable: function (v) { return !(v.flags || {}).b5LoopholeDone; } },
+    { id: "b5a2_bailiff", book: "book5", act: 2, district: "b5-sluice", passage: "B5A2_Bailiff",
+      choiceText: "Someone is waiting at the Sluice", tag: "Core Lead",
+      rumor: "Someone in a grey coat at the Sluice rim.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5LoopholeDone && !f.b5BailiffMet; } },
+    { id: "b5a2_tally", book: "book5", act: 2, district: "b5-sluice", passage: "B5A2_Tally_Start",
+      choiceText: "Go down into the Master Seal Vault", tag: "Core Lead",
+      rumor: "Something of Greaves's is still down in the Master Seal Vault.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5BailiffMet && !f.b5TallyFound; } },
+    { id: "b5a2_harbourbook", book: "book5", act: 2, district: "b5-docks", passage: "B5_HarbourBook_Start",
+      choiceText: "Help the harbour-master hide her book", tag: "Side Quest",
+      rumor: "The harbour-master's book has every boat's name in it.",
+      isAvailable: function (v) { return !(v.flags || {}).b5HarbourBookDone; } },
+    { id: "b5a2_rollcall", book: "book5", act: 2, district: "b5-lantern-square", passage: "B5A2_RollCall_Start",
+      choiceText: "Stand at the Roll-Call", tag: "Flashpoint", isBottleneck: true,
+      rumor: "The Assessors are sweeping Lantern Square for the master register.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5TallyFound && !f.b5RollCallDone; } },
+    { id: "b5a2_slate", book: "book5", act: 2, district: "b5-sluice", passage: "B5A2_Slate_Start",
+      choiceText: "Face Darrow Slate at the breach", tag: "Boss", isBottleneck: true,
+      rumor: "Darrow Slate is holding the breach open with his own stamp.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5RollCallDone && !f.b5SlateDone; } },
+    { id: "b5a2_breach", book: "book5", act: 2, district: "b5-sluice", passage: "B5A2_Breach", isBottleneck: true,
+      choiceText: "Go to the breach", tag: "Bottleneck",
+      rumor: "Tamsin is waiting at the Sluice rim with a lantern.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5SlateDone && !f.b5BreachCrossed; } },
+    { id: "b5a3_galleries", book: "book5", act: 3, district: "chalk-galleries", passage: "B5A3_Galleries_Start",
+      choiceText: "Walk the banked worlds", tag: "Core Lead",
+      rumor: "Whole Foreclosed worlds, held in grey chalk.",
+      isAvailable: function (v) { return !(v.flags || {}).b5GalleriesDone; } },
+    { id: "b5a3_vaults", book: "book5", act: 3, district: "surety-vaults", passage: "B5A3_Vaults_Start",
+      choiceText: "Search the seal-lines for her name", tag: "Core Lead",
+      rumor: "Sera Lind's name is banked here somewhere.",
+      isAvailable: function (v) { return !(v.flags || {}).b5VaultsDone; } },
+    { id: "b5a3_margin", book: "book5", act: 3, district: "unwritten-margin", passage: "B5A3_Margin_Start",
+      choiceText: "Find the Unwritten", tag: "Core Lead",
+      rumor: "The Unwritten are holding the Tallyman's trial at the edge of the page.",
+      isAvailable: function (v) { return !(v.flags || {}).b5MarginDone; } },
+    { id: "b5a3_torch", book: "book5", act: 3, district: "chalk-galleries", passage: "B5A3_Torch_Start",
+      choiceText: "Stop the Blot's torch", tag: "Flashpoint", isBottleneck: true,
+      rumor: "The Blot has lit a torch in the Chalk-Galleries.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5GalleriesDone && f.b5VaultsDone && f.b5MarginDone && !f.b5TorchDone; } },
+    { id: "b5a3_censor", book: "book5", act: 3, district: "unwritten-margin", passage: "B5A3_Censor_Start",
+      choiceText: "Guard the Tallyman's proof", tag: "Boss", isBottleneck: true,
+      rumor: "The Vault-Censor is coming to erase the First Compact proof.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5TorchDone && !f.b5CensorDone; } },
+    { id: "b5a3_allhands", book: "book5", act: 3, district: "margin-camp", passage: "B5A3_AllHands", isBottleneck: true,
+      choiceText: "Gather everyone for the Seat", tag: "Bottleneck",
+      rumor: "The doors of the Seat stand shut at the top of the stair.",
+      isAvailable: function (v) { var f = v.flags || {}; return f.b5CensorDone && !f.b5Route; } },
     // ---- Book 4 Acts I–II: The Tethered Isles ----
     {
       id: "b4a1_sound_chain",
@@ -3456,6 +3849,7 @@
     var out = [];
     for (var i = 0; i < STORYLETS.length; i++) {
       var s = STORYLETS[i];
+      if (s.book ? v.book !== s.book : v.book === "book5") continue;
       if (s.act === v.act && s.district === districtId && s.isAvailable(v)) {
         out.push(s);
       }
@@ -3587,6 +3981,22 @@
     DISTRICT_ORDER_BOOK2: DISTRICT_ORDER_BOOK2,
     DISTRICT_ORDER_BOOK3: DISTRICT_ORDER_BOOK3,
     DISTRICT_ORDER_BOOK4: DISTRICT_ORDER_BOOK4,
+    DISTRICT_ORDER_BOOK5: DISTRICT_ORDER_BOOK5,
+    BOOK5_ENDINGS: BOOK5_ENDINGS,
+    book5EndingTitle: book5EndingTitle,
+    book5MarkName: book5MarkName,
+    prefillBook5Ledger: prefillBook5Ledger,
+    applyBook5Start: applyBook5Start,
+    ledgerStatusLabel: ledgerStatusLabel,
+    ledgerStatusMood: ledgerStatusMood,
+    setLedgerStatus: setLedgerStatus,
+    adjustTrueInk: adjustTrueInk,
+    isB5Blanked: isB5Blanked,
+    b5FightWeather: b5FightWeather,
+    nessaTrustTierB5: nessaTrustTierB5,
+    b5WitnessTiers: b5WitnessTiers,
+    b5Act1LeadsDone: b5Act1LeadsDone,
+    recordBook5Completion: recordBook5Completion,
     BOOKS: BOOKS,
     getBook: getBook,
     B2_ACT1_CORE_LEADS: B2_ACT1_CORE_LEADS,

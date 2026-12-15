@@ -43,7 +43,13 @@ export const FAMILY_MATRIX: Readonly<Record<FamilyId, FamilyMatchup>> = {
   drag_wrought: { strongAgainst: "flying", weakAgainst: "mechanical" },
   wind_born: { strongAgainst: "humanoid", weakAgainst: "dragonkin" },
   // Sky-Beasts ride the thermals under Wind-Born squalls but tangle in brass rigging.
-  sky_beast: { strongAgainst: "wind_born", weakAgainst: "brass_automaton" }
+  sky_beast: { strongAgainst: "wind_born", weakAgainst: "brass_automaton" },
+  // Book 5: The Final Audit. Assessors out-argue mortals but can't pin a critter down;
+  // Ledger-Constructs crush beasts and rust under elemental weather; Chalk-Echoes
+  // erase spellwork but run in the wet.
+  assessor_clerk: { strongAgainst: "humanoid", weakAgainst: "critter" },
+  ledger_construct: { strongAgainst: "beast", weakAgainst: "elemental" },
+  chalk_echo: { strongAgainst: "magic", weakAgainst: "aquatic" }
 };
 
 export function getEffectiveness(
@@ -85,7 +91,10 @@ export const FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
   unnamed_echo: "#b8c4d4",
   drag_wrought: "#3f5f6e",
   wind_born: "#bfe3f0",
-  sky_beast: "#e8d9b0"
+  sky_beast: "#e8d9b0",
+  assessor_clerk: "#8a8f96",
+  ledger_construct: "#5b5148",
+  chalk_echo: "#d8d6cf"
 };
 
 const PASSIVE_LABELS: Readonly<Record<string, string>> = {
@@ -108,6 +117,9 @@ const PASSIVE_LABELS: Readonly<Record<string, string>> = {
   drag_wrought_undertow: "Undertow",
   wind_born_gust_shell: "Gust-Shell",
   sky_beast_thermal_pack: "Thermal-Pack",
+  assessor_clerk_lead_stamped: "Lead-Stamped",
+  ledger_construct_iron_bound: "Iron-Bound",
+  chalk_echo_smudge: "Smudge",
   rears_back: "Rears Back"
 };
 

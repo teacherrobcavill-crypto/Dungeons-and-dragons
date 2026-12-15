@@ -1,0 +1,130 @@
+:: PrologueSetup_Book5 [nobr]
+<<set $inScene = true>>
+<<set $book = "book5">>
+<<run setup.battle.resetBook5Campaign(State.variables)>>
+<<heroPlate "book5/plates/title-book5.webp" "The Final Audit" "Book V · The Final Audit" "The Surveyor's Papers">>
+<p class="has-dropcap">Four worlds are stamped shut behind you. The desk on nothing is still there, and the oilless lamp. This time there's no fresh commission waiting on it. There's a bill.</p>
+<p>Write your name and Calling one last time. You start seasoned at Lv 25. You know the next world, because it's the first one, and someone has come to collect it.</p>
+<div class="setup-form">
+  <div class="setup-field">
+    <label for="surveyor-name">Chosen Name</label>
+    <<textbox "$name" $name>>
+  </div>
+  <div class="setup-field">
+    <label for="surveyor-calling">Calling (sets your Lv 25 Core Stats, cap 17)</label>
+    <<listbox "$calling" autoselect>>
+      <<option "Ex-Warden (Grit 14, Resolve 12, others 11)" "ex-warden">>
+      <<option "Archivist (Insight 14, Resolve 12, others 11)" "archivist">>
+      <<option "Fixer (Guile 14, Resolve 12, others 11)" "fixer">>
+    <</listbox>>
+  </div>
+</div>
+<div class="choices">
+  [[Carry the signed papers to the Tallyman's lamp|B5_Ledger]]
+</div>
+
+:: B5_Ledger [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applySurveyorSetup(State.variables)>>
+<<set _found = setup.domain.prefillBook5Ledger(State.variables)>>
+<<set _det = { ending: $ending, nessa: $ledgerNessa, b2: $ledgerBook2Ending, wren: $ledgerWren, b4: $ledgerBook4Ending, pell: $ledgerPell, stance: $ledgerPellStance, bailiff: $ledgerBailiff }>>
+<<set $flags.book5Newcomer = !(_found.book1 || _found.book2 || _found.book4)>>
+<<set _b1Titles = { renew: "The Compact Renewed", break: "The Seal Broken", seat: "The New Auditor", merge: "Into the Stillness" }>>
+<<set _b2Titles = { renew: "The Honest Tithe", break: "The Woken Sleeper", seat: "The New Warden", merge: "The Shared Year" }>>
+<<set _b3Titles = { renew: "The Founding Toll", break: "The Unbound Seasons", seat: "The Herald's Vigil", merge: "The Shared Naming" }>>
+<<set _nessaTitles = { warm: "Warm", guarded: "Guarded", strained: "Strained" }>>
+<<set _tierTitles = { wary: "Wary", trusting: "Trusting", sworn: "Sworn" }>>
+<p class="passage-kicker">Between Worlds &middot; The Stillness</p>
+<h1>The Tallyman's Four-Book Ledger</h1>
+<p class="has-dropcap">The Tallyman's ledger has grown a fourth leaf, and it's chained to the desk now. Grey lead runs along the binding. He turns the pages with two fingers, as if someone might be watching how he does it.</p>
+<p>"Four honest balances," he says. "Check them carefully. Somebody else is reading this book now, and they read for mistakes."</p>
+<div class="callout-box">
+  <strong>Book I &mdash; Ashmere:</strong> <<= _b1Titles[$ending]>> &middot; Nessa Kestrel: <<= _nessaTitles[$ledgerNessa]>><br>
+  <strong>Book II &mdash; Wyrmtithe:</strong> <<= _b2Titles[$ledgerBook2Ending]>> &middot; Wren Ashby: <<= _tierTitles[$ledgerWren]>><br>
+  <strong>Book III &mdash; Thornwinter:</strong> <<= _b3Titles[$ledgerBook3Ending]>> &middot; Seren of the Frost-Bell: <<= _tierTitles[$ledgerSeren]>><br>
+  <strong>Book IV &mdash; The Tethered Isles:</strong> <<= setup.domain.book4EndingTitle($ledgerBook4Ending)>> &middot; Pell Halyard: <<= _tierTitles[$ledgerPell]>> (<<= $ledgerPellStance === "sky" ? "took the sky" : "took the ground">>) &middot; The Commodore: <<= $ledgerBailiff === "expose" ? "Exposed" : "Spared">>
+</div>
+<<if $flags.book5Newcomer>>
+  <p class="callout-box">No saved endings were found on this device, so the ledger shows the usual account. Change any line below.</p>
+<</if>>
+<details class="sheet-details">
+  <summary>Amend any Book's entry</summary>
+  <<include "B5_Ledger_Choices">>
+</details>
+<div class="choices">
+  <<link "Stamp as written" "B5_Stamp">><<set $ending = _det.ending>><<set $ledgerNessa = _det.nessa>><<set $ledgerBook2Ending = _det.b2>><<set $ledgerWren = _det.wren>><<set $ledgerBook3Ending = "renew">><<set $ledgerSeren = "trusting">><<set $ledgerBook4Ending = _det.b4>><<set $ledgerPell = _det.pell>><<set $ledgerPellStance = _det.stance>><<set $ledgerBailiff = _det.bailiff>><</link>>
+  [[Stamp with my amendments|B5_Stamp]]
+</div>
+
+:: B5_Ledger_Choices [nobr orphan-ok]
+<div class="setup-form">
+  <div class="setup-field">
+    <span class="setup-label">Book I &mdash; How Ashmere closed</span>
+    <label><<radiobutton "$ending" "renew" autocheck>> The Compact Renewed</label>
+    <label><<radiobutton "$ending" "break" autocheck>> The Seal Broken</label>
+    <label><<radiobutton "$ending" "seat" autocheck>> The New Auditor</label>
+    <label><<radiobutton "$ending" "merge" autocheck>> Into the Stillness</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Nessa Kestrel's Trust</span>
+    <label><<radiobutton "$ledgerNessa" "warm" autocheck>> Warm</label>
+    <label><<radiobutton "$ledgerNessa" "guarded" autocheck>> Guarded</label>
+    <label><<radiobutton "$ledgerNessa" "strained" autocheck>> Strained</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Book II &mdash; How the Marches closed</span>
+    <label><<radiobutton "$ledgerBook2Ending" "renew" autocheck>> The Honest Tithe</label>
+    <label><<radiobutton "$ledgerBook2Ending" "break" autocheck>> The Woken Sleeper</label>
+    <label><<radiobutton "$ledgerBook2Ending" "seat" autocheck>> The New Warden</label>
+    <label><<radiobutton "$ledgerBook2Ending" "merge" autocheck>> The Shared Year</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Wren Ashby's Trust</span>
+    <label><<radiobutton "$ledgerWren" "trusting" autocheck>> Trusting</label>
+    <label><<radiobutton "$ledgerWren" "sworn" autocheck>> Sworn</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Book III &mdash; How Thornwinter closed</span>
+    <label><<radiobutton "$ledgerBook3Ending" "renew" autocheck>> The Founding Toll</label>
+    <label><<radiobutton "$ledgerBook3Ending" "break" autocheck>> The Unbound Seasons</label>
+    <label><<radiobutton "$ledgerBook3Ending" "seat" autocheck>> The Herald's Vigil</label>
+    <label><<radiobutton "$ledgerBook3Ending" "merge" autocheck>> The Shared Naming</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Seren of the Frost-Bell's Trust</span>
+    <label><<radiobutton "$ledgerSeren" "trusting" autocheck>> Trusting</label>
+    <label><<radiobutton "$ledgerSeren" "sworn" autocheck>> Sworn</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Book IV &mdash; How the Tethered Isles closed</span>
+    <label><<radiobutton "$ledgerBook4Ending" "renew" autocheck>> The Honest Anchorage</label>
+    <label><<radiobutton "$ledgerBook4Ending" "break" autocheck>> The Settling</label>
+    <label><<radiobutton "$ledgerBook4Ending" "seat" autocheck>> The Warden's Watch</label>
+    <label><<radiobutton "$ledgerBook4Ending" "merge" autocheck>> The Shared Lift</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">Pell Halyard's Trust, and where he went</span>
+    <label><<radiobutton "$ledgerPell" "trusting" autocheck>> Trusting</label>
+    <label><<radiobutton "$ledgerPell" "sworn" autocheck>> Sworn</label>
+    <label><<radiobutton "$ledgerPellStance" "ground" autocheck>> Took the ground</label>
+    <label><<radiobutton "$ledgerPellStance" "sky" autocheck>> Took the sky</label>
+  </div>
+  <div class="setup-field">
+    <span class="setup-label">The Commodore's fate</span>
+    <label><<radiobutton "$ledgerBailiff" "spare" autocheck>> Spared</label>
+    <label><<radiobutton "$ledgerBailiff" "expose" autocheck>> Exposed</label>
+  </div>
+</div>
+
+:: B5_Stamp [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyBook5Start(State.variables)>>
+<p class="passage-kicker">Between Worlds &middot; The Stillness</p>
+<h1>Four Accounts Carried</h1>
+<p class="has-dropcap">The stamp comes down four times. <strong><<= setup.domain.reconciliationMarkName($ending)>></strong>. <strong><<= setup.domain.book2MarkName($ledgerBook2Ending)>></strong>. <strong><<= setup.domain.book3MarkName($ledgerBook3Ending)>></strong>. <strong><<= setup.domain.book4MarkName($ledgerBook4Ending)>></strong>. Four torn slips are already in your coat pocket: Open Account Fragments I to IV.</p>
+<p>The wyrmling won't settle. The gilt-hare keeps its ears flat. The songbird has wound itself down and won't sing. The brass gull drums one short message against your collar, over and over, and you don't need to read it to know what it says. <em>Home.</em></p>
+<p>In the Margin, three Witnesses wait. Wren is counting something. Seren is very still. Pell has his hand on a rope that isn't there.</p>
+<div class="callout-box is-success">Lv 25 start: Surveyor, Nessa and the Silt-Wyrmling active; Wren, Seren and Pell in the Margin; Gilt-Hare, Clockwork Songbird and Brass Gull in the Companion Log. Trinkets: Chalk-Mark and the Collector's Ink-Seal. True-Ink: 1.</div>
+<div class="choices">
+  [[Step out of the white|B5A1_TitleCard]]
+</div>

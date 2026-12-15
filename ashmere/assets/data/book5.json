@@ -1,0 +1,1388 @@
+{
+  "schemaVersion": 1,
+  "bookId": "book5",
+  "title": "The Final Audit",
+  "levelCap": 30,
+  "weatherDisplayNames": {
+    "lamp_clear": "Lamp-Clear",
+    "chalk_still": "Chalk-Still",
+    "lead_squall": "Lead-Squall",
+    "vault_hush": "Vault-Hush",
+    "audit_glare": "Audit-Glare"
+  },
+  "familyDisplayNames": {
+    "humanoid": "Mortal / Witness",
+    "beast": "Margin-Beast",
+    "assessor_clerk": "Assessor-Clerk",
+    "ledger_construct": "Ledger-Construct",
+    "chalk_echo": "Chalk-Echo"
+  },
+  "trinkets": {
+    "tallymans-chalk-mark": {
+      "id": "tallymans-chalk-mark",
+      "name": "Tallyman's Chalk-Mark",
+      "shortEffect": "+10% dmg vs debuffed/DoT",
+      "description": "Deals +10% damage against targets suffering any active debuff or DoT."
+    },
+    "solstice-bell-charm": {
+      "id": "solstice-bell-charm",
+      "name": "Solstice Bell-Charm",
+      "shortEffect": "+15% dmg vs Thornwinter foes",
+      "description": "Deals +15% damage against Glass-Frozen, Court-Clockwork, or Unnamed Echo targets."
+    },
+    "wardens-sounding-line": {
+      "id": "wardens-sounding-line",
+      "name": "Warden's Sounding-Line",
+      "shortEffect": "+15% dmg vs Rooted/Stunned",
+      "description": "Deals +15% damage against a Rooted or Stunned target: you feel where the footing gives."
+    },
+    "tithe-scale-coin": {
+      "id": "tithe-scale-coin",
+      "name": "Tithe-Scale Coin",
+      "shortEffect": "+20% dmg vs Marked/Snared",
+      "description": "Deals +20% damage against a Marked or Snared target."
+    },
+    "poachers-twine": {
+      "id": "poachers-twine",
+      "name": "Poacher's Twine",
+      "shortEffect": "+20% dmg vs targets <=50% HP",
+      "description": "Deals +20% damage against a target at or below 50% max HP."
+    },
+    "collectors-ink-seal": {
+      "id": "collectors-ink-seal",
+      "name": "Collector's Ink-Seal",
+      "shortEffect": "+15% dmg vs Keeping foes",
+      "description": "Deals +15% damage against Assessor-Clerk, Ledger-Construct and Chalk-Echo targets."
+    }
+  },
+  "arenas": {
+    "chalk-pier": {
+      "id": "chalk-pier",
+      "name": "The Chalk-Still Pier",
+      "backdrop": "assets/art/ashmere/arenas/silt-docks-battle.webp"
+    },
+    "lantern-ward": {
+      "id": "lantern-ward",
+      "name": "The Lantern Ward",
+      "backdrop": "assets/art/ashmere/arenas/cloister-of-ash-battle.webp"
+    },
+    "lantern-square-b5": {
+      "id": "lantern-square-b5",
+      "name": "Lantern Square",
+      "backdrop": "assets/art/ashmere/arenas/lantern-square-battle.webp"
+    },
+    "sluice-vault": {
+      "id": "sluice-vault",
+      "name": "The Master Seal Vault",
+      "backdrop": "assets/art/ashmere/arenas/drowned-vaults-battle.webp"
+    },
+    "chalk-galleries": {
+      "id": "chalk-galleries",
+      "name": "The Chalk-Galleries",
+      "backdrop": "assets/art/ashmere/arenas/sunken-archive-battle.webp"
+    },
+    "surety-vaults": {
+      "id": "surety-vaults",
+      "name": "The Surety-Vaults",
+      "backdrop": "assets/art/ashmere/arenas/sunken-archive-battle.webp"
+    },
+    "unwritten-margin": {
+      "id": "unwritten-margin",
+      "name": "The Unwritten Margin",
+      "backdrop": "assets/art/ashmere/arenas/sunken-archive-battle.webp"
+    },
+    "seat-of-the-ledger": {
+      "id": "seat-of-the-ledger",
+      "name": "The Seat of the Ledger",
+      "backdrop": "assets/art/thornwinter/arenas/solstice-dais-battle.webp"
+    }
+  },
+  "units": {
+    "ashmere:surveyor": {
+      "id": "ashmere:surveyor",
+      "name": "The Surveyor",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 8,
+        "speed": 8
+      },
+      "hpMultiplier": 2,
+      "abilities": [
+        "strike",
+        "deflection",
+        "concuss"
+      ],
+      "abilityPool": [
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 1
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mend",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "ledger_strike",
+          "unlockLevel": 7
+        },
+        {
+          "id": "knights_ward",
+          "unlockLevel": 9
+        },
+        {
+          "id": "tithe_breakers_vow",
+          "unlockLevel": 11
+        },
+        {
+          "id": "wardens_call",
+          "unlockLevel": 19
+        },
+        {
+          "id": "seal_ward",
+          "unlockLevel": 22
+        },
+        {
+          "id": "true_ink_counter_seal",
+          "unlockLevel": 25
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/surveyor.webp",
+      "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
+    },
+    "ashmere:nessa-kestrel": {
+      "id": "ashmere:nessa-kestrel",
+      "name": "Nessa Kestrel",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 7,
+        "power": 8,
+        "speed": 9
+      },
+      "abilities": [
+        "strike",
+        "apotheca_poultice",
+        "salt_vial"
+      ],
+      "abilityPool": [
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "apotheca_poultice",
+          "unlockLevel": 1
+        },
+        {
+          "id": "salt_vial",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 3
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 5
+        },
+        {
+          "id": "measured_dose",
+          "unlockLevel": 7
+        },
+        {
+          "id": "salt_ledger_critique",
+          "unlockLevel": 9
+        },
+        {
+          "id": "clean_ledger",
+          "unlockLevel": 11
+        },
+        {
+          "id": "galley_tonic",
+          "unlockLevel": 19
+        },
+        {
+          "id": "ballast_broth",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp",
+      "attackSprite": "assets/art/ashmere/units/nessa-kestrel-attack.webp",
+      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp"
+    },
+    "ashmere:wyrmling": {
+      "id": "ashmere:wyrmling",
+      "name": "Silt-Wyrmling",
+      "family": "dragonkin",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 8
+      },
+      "abilities": [
+        "breath",
+        "cleansing_rain",
+        "rend"
+      ],
+      "abilityPool": [
+        {
+          "id": "breath",
+          "unlockLevel": 1
+        },
+        {
+          "id": "cleansing_rain",
+          "unlockLevel": 1
+        },
+        {
+          "id": "rend",
+          "unlockLevel": 1
+        },
+        {
+          "id": "scorched_earth",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "dragons_sign",
+          "unlockLevel": 7
+        },
+        {
+          "id": "ember_crest",
+          "unlockLevel": 9
+        },
+        {
+          "id": "true_bone_roar",
+          "unlockLevel": 11
+        },
+        {
+          "id": "updraught",
+          "unlockLevel": 19
+        },
+        {
+          "id": "thermal_dive",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/wyrmling.webp",
+      "attackSprite": "assets/art/ashmere/units/wyrmling-attack.webp",
+      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp"
+    },
+    "book2:wren-ashby": {
+      "id": "book2:wren-ashby",
+      "name": "Wren Ashby",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "sling_shot",
+        "snare_line",
+        "back_path_slip"
+      ],
+      "abilityPool": [
+        {
+          "id": "sling_shot",
+          "unlockLevel": 1
+        },
+        {
+          "id": "snare_line",
+          "unlockLevel": 2
+        },
+        {
+          "id": "back_path_slip",
+          "unlockLevel": 3
+        },
+        {
+          "id": "culling_shot",
+          "unlockLevel": 5
+        },
+        {
+          "id": "brush_the_trail",
+          "unlockLevel": 7
+        },
+        {
+          "id": "dead_fall_snare",
+          "unlockLevel": 9
+        },
+        {
+          "id": "hill_path_volley",
+          "unlockLevel": 11
+        },
+        {
+          "id": "grounding_shot",
+          "unlockLevel": 19
+        },
+        {
+          "id": "line_and_pulley",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/wren-ashby-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/wren-ashby-cast.webp"
+    },
+    "book2:gilt-hare": {
+      "id": "book2:gilt-hare",
+      "name": "Gilt-hare",
+      "family": "beast",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 12
+      },
+      "abilities": [
+        "quick_foot_kick",
+        "gilded_feint",
+        "flank_leap"
+      ],
+      "abilityPool": [
+        {
+          "id": "quick_foot_kick",
+          "unlockLevel": 1
+        },
+        {
+          "id": "gilded_feint",
+          "unlockLevel": 2
+        },
+        {
+          "id": "flank_leap",
+          "unlockLevel": 3
+        },
+        {
+          "id": "hares_turn",
+          "unlockLevel": 5
+        },
+        {
+          "id": "briar_sprint",
+          "unlockLevel": 7
+        },
+        {
+          "id": "sun_bolt_rush",
+          "unlockLevel": 9
+        },
+        {
+          "id": "golden_blur",
+          "unlockLevel": 11
+        },
+        {
+          "id": "sure_foot",
+          "unlockLevel": 19
+        },
+        {
+          "id": "deck_skip",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/gilt-hare-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/gilt-hare-cast.webp"
+    },
+    "book3:seren-frostbell": {
+      "id": "book3:seren-frostbell",
+      "name": "Seren of the Frost-Bell",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "frost_bell_chime",
+        "stagger_toll",
+        "frost_veil"
+      ],
+      "abilityPool": [
+        {
+          "id": "frost_bell_chime",
+          "unlockLevel": 1
+        },
+        {
+          "id": "stagger_toll",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_veil",
+          "unlockLevel": 1
+        },
+        {
+          "id": "shatter_chime",
+          "unlockLevel": 13
+        },
+        {
+          "id": "hush_the_squall",
+          "unlockLevel": 19
+        },
+        {
+          "id": "toll_of_names",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/thornwinter/units/seren-frostbell.webp",
+      "attackSprite": "assets/art/thornwinter/units/seren-frostbell-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/seren-frostbell-cast.webp"
+    },
+    "book3:clockwork-songbird": {
+      "id": "book3:clockwork-songbird",
+      "name": "Clockwork Songbird",
+      "family": "court_clockwork",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "brass_trill",
+        "lullaby_note",
+        "wind_spring"
+      ],
+      "abilityPool": [
+        {
+          "id": "brass_trill",
+          "unlockLevel": 1
+        },
+        {
+          "id": "lullaby_note",
+          "unlockLevel": 1
+        },
+        {
+          "id": "wind_spring",
+          "unlockLevel": 1
+        },
+        {
+          "id": "chain_song",
+          "unlockLevel": 19
+        },
+        {
+          "id": "true_note",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/thornwinter/units/clockwork-songbird.webp",
+      "attackSprite": "assets/art/thornwinter/units/clockwork-songbird-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/clockwork-songbird-cast.webp"
+    },
+    "book4:pell-halyard": {
+      "id": "book4:pell-halyard",
+      "name": "Pell Halyard",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "chain_hammer",
+        "grapple_line",
+        "swing_around"
+      ],
+      "abilityPool": [
+        {
+          "id": "chain_hammer",
+          "unlockLevel": 1
+        },
+        {
+          "id": "grapple_line",
+          "unlockLevel": 2
+        },
+        {
+          "id": "swing_around",
+          "unlockLevel": 3
+        },
+        {
+          "id": "cut_the_rigging",
+          "unlockLevel": 5
+        },
+        {
+          "id": "glide_dodge",
+          "unlockLevel": 19
+        },
+        {
+          "id": "drop_strike",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/book4/units/pell-halyard.webp",
+      "attackSprite": "assets/art/book4/units/pell-halyard-attack.webp",
+      "castSprite": "assets/art/book4/units/pell-halyard-cast.webp"
+    },
+    "book4:brass-gull": {
+      "id": "book4:brass-gull",
+      "name": "Brass Gull",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "brass_beak",
+        "relay",
+        "logbook_drum"
+      ],
+      "abilityPool": [
+        {
+          "id": "brass_beak",
+          "unlockLevel": 1
+        },
+        {
+          "id": "relay",
+          "unlockLevel": 2
+        },
+        {
+          "id": "logbook_drum",
+          "unlockLevel": 3
+        },
+        {
+          "id": "ballast_drop",
+          "unlockLevel": 5
+        },
+        {
+          "id": "message_from_below",
+          "unlockLevel": 19
+        },
+        {
+          "id": "signal_flare",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/book4/units/brass-gull.webp",
+      "attackSprite": "assets/art/book4/units/brass-gull-attack.webp",
+      "castSprite": "assets/art/book4/units/brass-gull-cast.webp"
+    },
+    "book5:assessor": {
+      "id": "book5:assessor",
+      "name": "Assessor",
+      "family": "assessor_clerk",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "stamp_strike",
+        "tally_mark",
+        "foreclosure_stamp"
+      ],
+      "sprite": "assets/art/ashmere/units/drowned-auditor.webp",
+      "castSprite": "assets/art/ashmere/units/drowned-auditor-cast.webp"
+    },
+    "book5:surety-post": {
+      "id": "book5:surety-post",
+      "name": "Surety-Post",
+      "family": "ledger_construct",
+      "baseStats": {
+        "hp": 10,
+        "power": 8,
+        "speed": 7
+      },
+      "abilities": [
+        "ledger_slam",
+        "iron_tally",
+        "counterweight"
+      ],
+      "sprite": "assets/art/ashmere/units/vault-sentinel.webp"
+    },
+    "book5:harbour-weigh-engine": {
+      "id": "book5:harbour-weigh-engine",
+      "name": "The Harbour Weigh-Engine",
+      "family": "ledger_construct",
+      "baseStats": {
+        "hp": 18,
+        "power": 11,
+        "speed": 8
+      },
+      "abilities": [
+        "ledger_slam",
+        "scale_tip",
+        "weigh_down"
+      ],
+      "sprite": "assets/art/ashmere/units/gate-engine.webp",
+      "isBoss": true,
+      "scale": 1.4
+    },
+    "book5:chalk-echo": {
+      "id": "book5:chalk-echo",
+      "name": "Chalk-Echo",
+      "family": "chalk_echo",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "erase_touch",
+        "smudge_veil",
+        "blank_wail"
+      ],
+      "sprite": "assets/art/ashmere/units/stillness-eddy.webp",
+      "castSprite": "assets/art/ashmere/units/stillness-eddy-cast.webp"
+    },
+    "book5:darrow-slate": {
+      "id": "book5:darrow-slate",
+      "name": "Chief Assessor Darrow Slate",
+      "family": "assessor_clerk",
+      "baseStats": {
+        "hp": 16,
+        "power": 12,
+        "speed": 10
+      },
+      "abilities": [
+        "stamp_strike",
+        "chief_stamp",
+        "accelerated_writ"
+      ],
+      "sprite": "assets/art/ashmere/units/tithe-collector.webp",
+      "isBoss": true,
+      "scale": 1.25
+    },
+    "book5:sera-lind": {
+      "id": "book5:sera-lind",
+      "name": "Sera Lind",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 15,
+        "power": 12,
+        "speed": 11
+      },
+      "abilities": [
+        "rapier_riposte",
+        "boarding_line",
+        "grey_lead_seal_strike"
+      ],
+      "sprite": "assets/art/book4/units/commodore-maren-crane-unmasked.webp",
+      "isBoss": true,
+      "scale": 1.2
+    },
+    "book5:margin-hound": {
+      "id": "book5:margin-hound",
+      "name": "Margin-Hound",
+      "family": "beast",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 10
+      },
+      "abilities": [
+        "ink_rend",
+        "margin_lunge",
+        "howl"
+      ],
+      "sprite": "assets/art/ashmere/units/brine-hound.webp"
+    },
+    "book5:vault-construct": {
+      "id": "book5:vault-construct",
+      "name": "Vault-Construct",
+      "family": "ledger_construct",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 8
+      },
+      "abilities": [
+        "ledger_slam",
+        "iron_tally",
+        "counterweight"
+      ],
+      "sprite": "assets/art/ashmere/units/vault-legionary.webp",
+      "castSprite": "assets/art/ashmere/units/vault-legionary-cast.webp"
+    },
+    "book5:vault-censor": {
+      "id": "book5:vault-censor",
+      "name": "The Vault-Censor",
+      "family": "ledger_construct",
+      "baseStats": {
+        "hp": 19,
+        "power": 12,
+        "speed": 9
+      },
+      "abilities": [
+        "ledger_slam",
+        "redact",
+        "censor_strike"
+      ],
+      "sprite": "assets/art/thornwinter/units/amber-weir-sentinel.webp",
+      "isBoss": true,
+      "scale": 1.45
+    },
+    "book5:grey-lead-seal": {
+      "id": "book5:grey-lead-seal",
+      "name": "Grey-Lead Seal",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 12,
+        "power": 1,
+        "speed": 1
+      },
+      "abilities": [
+        "seal_holds",
+        "seal_holds",
+        "seal_holds"
+      ],
+      "sprite": "assets/art/book4/units/tension-lock.webp",
+      "scale": 0.8
+    },
+    "book5:the-triad": {
+      "id": "book5:the-triad",
+      "name": "The Triad of Custodians",
+      "family": "ledger_construct",
+      "baseStats": {
+        "hp": 22,
+        "power": 13,
+        "speed": 10
+      },
+      "abilities": [
+        "custodial_strike",
+        "seal_of_closure",
+        "weighers_toll"
+      ],
+      "sprite": "assets/art/thornwinter/units/unnamed-sovereign.webp",
+      "isBoss": true,
+      "scale": 1.6
+    },
+    "book5:ink-moth": {
+      "id": "book5:ink-moth",
+      "name": "Ink-Moth",
+      "family": "elemental",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "margin_flutter",
+        "ink_blot",
+        "moth_dust"
+      ],
+      "sprite": "assets/art/ashmere/units/tallow-moth.webp",
+      "castSprite": "assets/art/ashmere/units/tallow-moth-cast.webp",
+      "abilityPool": [
+        {
+          "id": "margin_flutter",
+          "unlockLevel": 1
+        },
+        {
+          "id": "ink_blot",
+          "unlockLevel": 2
+        },
+        {
+          "id": "moth_dust",
+          "unlockLevel": 3
+        },
+        {
+          "id": "page_turn",
+          "unlockLevel": 5
+        }
+      ]
+    }
+  },
+  "encounters": {
+    "book5:pierhead-tally": {
+      "id": "book5:pierhead-tally",
+      "title": "The Pierhead Tally",
+      "arenaId": "chalk-pier",
+      "aiProfile": "tactical",
+      "xpReward": 1000,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 25,
+          "rank": 1.8
+        },
+        {
+          "unitId": "book5:surety-post",
+          "level": 25,
+          "rank": 1.75
+        }
+      ]
+    },
+    "book5:lintel-blankers": {
+      "id": "book5:lintel-blankers",
+      "title": "The Blanking Lintels",
+      "arenaId": "lantern-ward",
+      "aiProfile": "tactical",
+      "xpReward": 1000,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 25,
+          "rank": 1.8
+        },
+        {
+          "unitId": "book5:assessor",
+          "level": 25,
+          "rank": 1.8
+        }
+      ]
+    },
+    "book5:post-raid": {
+      "id": "book5:post-raid",
+      "title": "Garrick's Post-Raid",
+      "arenaId": "lantern-ward",
+      "aiProfile": "tactical",
+      "xpReward": 1100,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 25,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book5:assessor",
+          "level": 25,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book5:surety-post",
+          "level": 25,
+          "rank": 1.8
+        }
+      ]
+    },
+    "book5:weigh-engine": {
+      "id": "book5:weigh-engine",
+      "title": "The Harbour Weigh-Engine",
+      "arenaId": "chalk-pier",
+      "aiProfile": "scripted",
+      "xpReward": 1400,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 26,
+          "rank": 1.9,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book5:harbour-weigh-engine",
+          "level": 26,
+          "rank": 2.0,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "weigh_down",
+                "label": "The Engine's great scale-pan swings up over the pier—"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "scale_tip"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "ledger_slam"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "counterweights",
+              "hpBelowPct": 50,
+              "banner": "The Engine drops its counterweights — the whole pier tilts toward the scale, and the Chalk-Still thickens!",
+              "purgeDebuffs": true,
+              "ensureWeather": "chalk_still"
+            }
+          ]
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.3
+    },
+    "book5:sera-ambush": {
+      "id": "book5:sera-ambush",
+      "title": "The Bailiff's Ambush",
+      "arenaId": "sluice-vault",
+      "aiProfile": "scripted",
+      "xpReward": 1100,
+      "enemies": [
+        {
+          "unitId": "book5:sera-lind",
+          "level": 26,
+          "rank": 1.9,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "grey_lead_seal_strike",
+                "label": "Grey lead runs down her blade. She means to seal you."
+              }
+            },
+            {
+              "when": {
+                "turnMod": 2,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "boarding_line"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "rapier_riposte"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "book5:sluice-echoes": {
+      "id": "book5:sluice-echoes",
+      "title": "Echoes in the Sluice",
+      "arenaId": "sluice-vault",
+      "aiProfile": "tactical",
+      "xpReward": 1100,
+      "enemies": [
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 26,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 26,
+          "rank": 1.85
+        }
+      ]
+    },
+    "book5:roll-call": {
+      "id": "book5:roll-call",
+      "title": "The Roll-Call Ambush",
+      "arenaId": "lantern-square-b5",
+      "aiProfile": "tactical",
+      "xpReward": 1200,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 26,
+          "rank": 1.9
+        },
+        {
+          "unitId": "book5:assessor",
+          "level": 26,
+          "rank": 1.9
+        },
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 26,
+          "rank": 1.85
+        }
+      ]
+    },
+    "book5:darrow-slate": {
+      "id": "book5:darrow-slate",
+      "title": "Chief Assessor Darrow Slate",
+      "arenaId": "sluice-vault",
+      "aiProfile": "scripted",
+      "xpReward": 1600,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 27,
+          "rank": 1.9,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 27,
+          "rank": 1.9,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book5:darrow-slate",
+          "level": 27,
+          "rank": 2.1,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "accelerated_writ",
+                "label": "Slate uncaps his pen. He means to sign your collection now."
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "chief_stamp"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "stamp_strike"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "stamp_cracks",
+              "hpBelowPct": 50,
+              "banner": "Slate's Foreclosure stamp cracks across its face — he rips it free and the Lead-Squall breaks over the vault!",
+              "purgeDebuffs": true,
+              "ensureWeather": "lead_squall"
+            }
+          ]
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.3
+    },
+    "book5:gallery-echoes": {
+      "id": "book5:gallery-echoes",
+      "title": "The Galleries' Echoes",
+      "arenaId": "chalk-galleries",
+      "aiProfile": "tactical",
+      "xpReward": 1300,
+      "enemies": [
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 27,
+          "rank": 1.9
+        },
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 27,
+          "rank": 1.9
+        }
+      ]
+    },
+    "book5:vault-keepers": {
+      "id": "book5:vault-keepers",
+      "title": "The Vault-Keepers",
+      "arenaId": "surety-vaults",
+      "aiProfile": "tactical",
+      "xpReward": 1300,
+      "enemies": [
+        {
+          "unitId": "book5:vault-construct",
+          "level": 27,
+          "rank": 1.9
+        },
+        {
+          "unitId": "book5:assessor",
+          "level": 27,
+          "rank": 1.9
+        }
+      ]
+    },
+    "book5:sera-duel": {
+      "id": "book5:sera-duel",
+      "title": "Sera Lind's Duel",
+      "arenaId": "surety-vaults",
+      "aiProfile": "scripted",
+      "xpReward": 1500,
+      "enemies": [
+        {
+          "unitId": "book5:sera-lind",
+          "level": 28,
+          "rank": 2.0,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "grey_lead_seal_strike",
+                "label": "Grey lead runs down her blade. She has nothing left but the seal."
+              }
+            },
+            {
+              "when": {
+                "turnMod": 2,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "boarding_line"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "rapier_riposte"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "nothing_left",
+              "hpBelowPct": 50,
+              "banner": "She stops pretending she can win. She fights on anyway, because the seal is all she has.",
+              "purgeDebuffs": true
+            }
+          ]
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.2
+    },
+    "book5:blot-torch": {
+      "id": "book5:blot-torch",
+      "title": "The Blot's Torch",
+      "arenaId": "chalk-galleries",
+      "aiProfile": "tactical",
+      "xpReward": 1400,
+      "enemies": [
+        {
+          "unitId": "book5:margin-hound",
+          "level": 27,
+          "rank": 1.9
+        },
+        {
+          "unitId": "book5:margin-hound",
+          "level": 27,
+          "rank": 1.9
+        },
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 27,
+          "rank": 1.9
+        }
+      ]
+    },
+    "book5:vault-censor": {
+      "id": "book5:vault-censor",
+      "title": "The Vault-Censor",
+      "arenaId": "unwritten-margin",
+      "aiProfile": "scripted",
+      "xpReward": 1800,
+      "enemies": [
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 28,
+          "rank": 2.0,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book5:vault-censor",
+          "level": 28,
+          "rank": 2.2,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "censor_strike",
+                "label": "The Censor raises its black bar over the Tallyman's proof—"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "redact"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "ledger_slam"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "blank_page",
+              "hpBelowPct": 50,
+              "banner": "The Censor begins blanking the page around itself — the margins go white and silent!",
+              "purgeDebuffs": true,
+              "ensureWeather": "vault_hush"
+            }
+          ]
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.3
+    },
+    "book5:seat-approach": {
+      "id": "book5:seat-approach",
+      "title": "The Seat's Outer Court",
+      "arenaId": "seat-of-the-ledger",
+      "aiProfile": "tactical",
+      "xpReward": 1500,
+      "enemies": [
+        {
+          "unitId": "book5:assessor",
+          "level": 29,
+          "rank": 2.0
+        },
+        {
+          "unitId": "book5:margin-hound",
+          "level": 29,
+          "rank": 2.0
+        }
+      ]
+    },
+    "book5:seat-doors": {
+      "id": "book5:seat-doors",
+      "title": "The Doors of the Seat",
+      "arenaId": "seat-of-the-ledger",
+      "aiProfile": "tactical",
+      "xpReward": 1600,
+      "enemies": [
+        {
+          "unitId": "book5:chalk-echo",
+          "level": 29,
+          "rank": 2.05
+        },
+        {
+          "unitId": "book5:vault-construct",
+          "level": 29,
+          "rank": 2.05
+        }
+      ]
+    },
+    "book5:final-audit": {
+      "id": "book5:final-audit",
+      "title": "The Final Audit",
+      "arenaId": "seat-of-the-ledger",
+      "aiProfile": "scripted",
+      "xpReward": 2500,
+      "enemies": [
+        {
+          "unitId": "book5:the-triad",
+          "level": 30,
+          "rank": 2.4,
+          "invulnerable": true,
+          "aiProfile": "scripted",
+          "restTurns": 0,
+          "script": [
+            {
+              "when": {
+                "roundsActiveAtLeast": 4
+              },
+              "action": {
+                "type": "SWAP",
+                "targetIndex": 1
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "seal_of_closure"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 1
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "weighers_toll",
+                "label": "The Weigher lifts its scales. The whole hall leans toward you—"
+              }
+            },
+            {
+              "when": {},
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "custodial_strike"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "weight_broken",
+              "hpBelowPct": 0,
+              "objectivesBrokenAtLeast": 1,
+              "banner": "A Grey-Lead Seal shatters! The Weigher's mask cracks, and for a moment there's a face under it."
+            },
+            {
+              "id": "seal_broken",
+              "hpBelowPct": 0,
+              "objectivesBrokenAtLeast": 2,
+              "banner": "A second Seal shatters! The Sealer's mask splits, and the Audit-Glare burns whiter!",
+              "ensureWeather": "audit_glare"
+            }
+          ]
+        },
+        {
+          "unitId": "book5:grey-lead-seal",
+          "level": 30,
+          "rank": 2.5,
+          "isObjectiveTarget": true,
+          "holdsStill": true,
+          "aiProfile": "scripted"
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.25,
+      "objectiveCount": 3,
+      "objectiveLabel": "Seals broken"
+    }
+  }
+}

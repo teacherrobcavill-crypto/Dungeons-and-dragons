@@ -1,0 +1,122 @@
+:: B5A4_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book V &middot; The Final Audit</p>
+<h1>Act IV: <em>The Seat of the Ledger</em></h1>
+<p class="has-dropcap">Every account you've ever settled is filed behind those doors. So is the first one.</p>
+<div class="choices">
+  [[Go up|B5A4_Gate]]
+</div>
+
+:: B5A4_Gate [nobr]
+<<set $inScene = true>>
+<<if $act < 4>>
+  <<set $act = 4>>
+  <<run setup.battle.raiseLevelFloor(28, State.variables)>>
+<</if>>
+<<set $location = "seat-of-the-ledger">>
+<<districtBanner "seat-of-the-ledger">>
+<p class="passage-kicker">Act IV &middot; The Seat of the Ledger</p>
+<h1>The Seat of the Ledger</h1>
+<<if $flags.b5Route === "arch">>
+  <p class="has-dropcap">The ink-moth leads you through the margin-arch: a crack in the stone that runs along the bottom edge of every page in the Keeping. You come out in the Seat's outer court behind the guards, who never turn round.</p>
+  <div class="callout-box">The margin-arch skips the first approach fight.</div>
+  <div class="choices">
+    [[On to the doors|B5A4_Doors_Start]]
+  </div>
+<<else>>
+  <p class="has-dropcap">The stair comes out in a vast outer court under a sky of grey lead. It's raining, fine and heavy: not water, lead, small and cold, ringing on the flagstones. Across the court an Assessor and a margin-hound wait for you, and beyond them the doors.</p>
+  <div class="choices">
+    [[Cross the outer court|B5A4_Approach_Battle]]
+    [[Back to Margin Camp to rest|B5_CampRest]]
+  </div>
+<</if>>
+
+:: B5A4_Approach_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Outer Court</p>
+<h1>The Seat's Outer Court</h1>
+<<battleEncounter "book5:seat-approach" "B5A4_Doors_Start" "B5A4_Approach_Defeat" 100 "lead_squall">>
+
+:: B5A4_Approach_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Defeat</p>
+<h1>Lead Rain</h1>
+<p class="has-dropcap">The rain pins you down. Wren steps out of the Margin long enough to drag you behind a pillar. "Again," she says. "And keep your head down."</p>
+<div class="choices">
+  [[Back across the court|B5A4_Approach_Battle]]
+  [[Back to Margin Camp to rest|B5_CampRest]]
+</div>
+
+:: B5A4_Doors_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Doors</p>
+<h1>The Doors of the Seat</h1>
+<p class="has-dropcap">The doors are iron-bound and taller than the Great Lantern. In front of them, in the hush, a Vault-Construct and a Chalk-Echo stand guard, and the air between them is so quiet you can hear your own pulse.</p>
+<div class="choices">
+  [[Force the doors|B5A4_Doors_Battle]]
+  [[Back to Margin Camp to rest|B5_CampRest]]
+</div>
+
+:: B5A4_Doors_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Doors</p>
+<h1>The Doors of the Seat</h1>
+<<battleEncounter "book5:seat-doors" "B5A4_FirstPage" "B5A4_Doors_Defeat" 100 "vault_hush">>
+
+:: B5A4_Doors_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Defeat</p>
+<h1>Hushed</h1>
+<p class="has-dropcap">The hush closes over you like water. Seren's bell-note brings you back up. "Again," they say. "We're nearly there."</p>
+<div class="choices">
+  [[Back to the doors|B5A4_Doors_Battle]]
+  [[Back to Margin Camp to rest|B5_CampRest]]
+</div>
+
+:: B5A4_FirstPage [nobr]
+<<set $inScene = true>>
+<<if !$flags.b5FirstPageRest>>
+  <<set $flags.b5FirstPageRest = true>>
+  <<run setup.battle.restAll(State.variables)>>
+<</if>>
+<<heroPlate "book5/plates/act4-first-page.webp" "The First Page" "Act IV · Quiet Beat" "The First Page">>
+<<npcChip "the-tallyman">>
+<p class="has-dropcap">The doors open on to an antechamber, and in it, chained to nothing at all now, the Tallyman is waiting for you. There's still chalk on his feet where the trial started. "Beryl's people got me out," he says. "Quite a lot of people, actually. I hadn't known I had that many."</p>
+<p>He walks you to a lectern where a great book lies open at its very first page. It's ruled for names. The first line is blank. Not empty: blanked. Scrubbed smooth, a long time ago, very carefully.</p>
+<p>"The Custodians' own names," the Tallyman says. "They were the first ones Foreclosed. They wrote the clause, and then they used it on themselves, so nobody could ever hold them to account." He looks at you. "The Lamplighter tried to warn you. Whoever takes the Seat starts by forgetting who they were."</p>
+<div class="callout-box is-success">Companions rested and restored to full HP. This is the last rest before the Final Audit.</div>
+<div class="choices">
+  [[Go in to the Hearing|B5A4_Hearing]]
+</div>
+
+:: B5A4_Hearing [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "the-triad")>>
+<<set _b1 = { renew: "Ashmere renewed its Compact in honest ink, and its lanterns burn on what they're owed and nothing more.", break: "Ashmere broke its seal, and it rules itself, and nobody was Foreclosed for it.", seat: "I sat in Ashmere's audit chair and left it empty again. A seat can be given back.", merge: "Ashmere let its dead back in, and lives with them, and the town still stands." }>>
+<<set _b2 = { renew: "The Marches pay an honest tithe now, and every grain is counted twice.", break: "The Marches woke their sleeper, and the hills are wild again, and alive.", seat: "I watched the Marches for a year, and handed the watch on.", merge: "The Marches share their year now. Every harvest, every hunger." }>>
+<<set _b3 = { renew: "Thornwinter paid its founding toll, freely, and named it.", break: "Thornwinter's seasons run free, and nobody owns the winter.", seat: "Thornwinter keeps a Herald's vigil, and the Herald chose it.", merge: "Thornwinter shares its names. Nobody is lost there now." }>>
+<<set _b4 = { renew: "The Isles re-signed their anchorage with every family's consent.", break: "The Isles came down to land, and nobody fell.", seat: "I kept the Isles' watch at the anchor, and came back up.", merge: "The Isles share the lift, above and below." }>>
+<<heroPlate "book5/plates/act4-final-audit.webp" "The Final Audit Hearing" "Act IV · The Seat of the Ledger" "The Final Audit Hearing">>
+<<npcChip "the-triad">>
+<p class="has-dropcap">The hall of the Seat is white and burning with light: the Audit-Glare, sourceless and total. At the far end, on three high stools, sit the Custodians. Three figures in grey, masked in grey lead: the Weigher, the Sealer and the Closer. The Triad.</p>
+<p>"The account of the Surveyor," says the Weigher, "is in arrears. Surety is due. State any objection."</p>
+<p>You state it. Four worlds, one after another.</p>
+<ul>
+  <li><strong><<= setup.domain.reconciliationMarkName($ending)>>:</strong> "<<= _b1[$ending]>>"</li>
+  <li><strong><<= setup.domain.book2MarkName($ledgerBook2Ending)>>:</strong> "<<= _b2[$ledgerBook2Ending]>>"</li>
+  <li><strong><<= setup.domain.book3MarkName($ledgerBook3Ending)>>:</strong> "<<= _b3[$ledgerBook3Ending]>>"</li>
+  <li><strong><<= setup.domain.book4MarkName($ledgerBook4Ending)>>:</strong> "<<= _b4[$ledgerBook4Ending]>>"</li>
+</ul>
+<p>"Four worlds settled honestly," you say. "Without a single Foreclosure. It can be done."</p>
+<<if $flags.b5SeraAlly>>
+  <<npcChip "sera-lind">>
+  <p>Then Sera Lind walks into the light and stands beside you. "I was your Bailiff," she tells the Triad. "My name was banked as surety. I collected for you for a hundred years, and I testify that the surety was taken by fraud." She says her name, clearly, all of it. The Sealer's mask flinches.</p>
+<</if>>
+<p>Last, the Tallyman steps forward and lays the First Compact on the floor of the hall, open at the clause. <em>Erasure, should the Custodians deem it fitting.</em> "In your hand," he says. "From the start."</p>
+<p>The Triad is silent for a long time. Then all three of them stand up.</p>
+<p>"Objection noted," says the Closer. "The account will now be closed."</p>
+<p>Grey-lead seals drop out of the light all round you, three of them, each the size of a millstone: <em>Weight</em>, <em>Seal</em> and <em>Closure</em>. The Triad steps down to guard them.</p>
+<div class="callout-box">The Final Audit: break all <strong>three Grey-Lead Seals</strong>. The Triad can't be harmed. It guards the Seals, then steps back. Every time a Seal breaks, it comes back in.<<if $flags.b5SeraAlly>> Sera Lind breaks one Seal before the fight starts.<</if>></div>
+<div class="choices">
+  [[Break the Seals|B5A4_Finale]]
+</div>

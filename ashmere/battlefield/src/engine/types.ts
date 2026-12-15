@@ -223,6 +223,9 @@ export type PassiveName =
   | "wind_born_gust_shell"
   | "rears_back"
   | "sky_beast_thermal_pack"
+  | "assessor_clerk_lead_stamped"
+  | "ledger_construct_iron_bound"
+  | "chalk_echo_smudge"
   | "marked_prey"
   | "dragons_sign"
   | "invulnerable";

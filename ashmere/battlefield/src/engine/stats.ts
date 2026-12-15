@@ -11,7 +11,7 @@
 import type { BaseStats } from "../data/types.js";
 
 export const MIN_LEVEL = 1;
-export const MAX_LEVEL = 25;
+export const MAX_LEVEL = 30;
 
 export interface ComputedStats {
   maxHp: number;

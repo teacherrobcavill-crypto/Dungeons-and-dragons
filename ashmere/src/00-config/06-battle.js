@@ -55,6 +55,8 @@
       var createFn =
         mode === "arena"
           ? function () { return bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell(); }
+          : vars && vars.book === "book5"
+            ? function () { return bf && bf.createBook5FreshStartCampaign ? bf.createBook5FreshStartCampaign() : createEmptyShell(); }
           : vars && vars.book === "book4"
             ? function () { return bf && bf.createBook4FreshStartCampaign ? bf.createBook4FreshStartCampaign() : createEmptyShell(); }
           : vars && vars.book === "book3"
@@ -113,6 +115,16 @@
       var bf = getBattlefield();
       var fresh = bf && bf.createBook4FreshStartCampaign
         ? bf.createBook4FreshStartCampaign()
+        : createEmptyShell();
+      if (vars) vars.campaign = fresh;
+      return fresh;
+    }
+
+    function resetBook5Campaign(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      var fresh = bf && bf.createBook5FreshStartCampaign
+        ? bf.createBook5FreshStartCampaign()
         : createEmptyShell();
       if (vars) vars.campaign = fresh;
       return fresh;
@@ -238,7 +250,7 @@
           hpLabel +
           "</span></div>";
 
-        var masteryRoman = ["", "I", "II", "III", "IV", "V", "VI"][r.masteryRank] || "";
+        var masteryRoman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"][r.masteryRank] || "";
         if (masteryRoman) {
           html +=
             '<div class="sheet-item-note" data-mastery-rank="' +
@@ -413,6 +425,7 @@
       resetBook2Campaign: resetBook2Campaign,
       resetBook3Campaign: resetBook3Campaign,
       resetBook4Campaign: resetBook4Campaign,
+      resetBook5Campaign: resetBook5Campaign,
       prepareBook3CarryOver: prepareBook3CarryOver,
       recruit: recruit,
       unlockTrinket: unlockTrinket,
@@ -559,6 +572,7 @@
     window.AshmereBattlefield.preload("book2").catch(function () {});
     window.AshmereBattlefield.preload("book3").catch(function () {});
     window.AshmereBattlefield.preload("book4").catch(function () {});
+    window.AshmereBattlefield.preload("book5").catch(function () {});
   }
 
   if (typeof setup !== "undefined") {

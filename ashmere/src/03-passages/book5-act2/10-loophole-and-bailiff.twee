@@ -1,0 +1,132 @@
+:: B5A2_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book V &middot; The Final Audit</p>
+<h1>Act II: <em>The Sluice and the Surety</em></h1>
+<p class="has-dropcap">The Sluice is open, and Ashmere is draining toward somewhere else. There's a season left, and a clerk who reads the small print.</p>
+<div class="choices">
+  [[Wake to the first morning of the collection|B5A2_Opening]]
+</div>
+
+:: B5A2_Opening [nobr]
+<<set $inScene = true>>
+<<if $act < 2>>
+  <<set $act = 2>>
+  <<run setup.battle.raiseLevelFloor(26, State.variables)>>
+  <<run setup.domain.setLedgerStatus(State.variables, "b5-sluice", "weighed")>>
+  <<run setup.domain.setLedgerStatus(State.variables, "b5-lantern-square", "weighed")>>
+<</if>>
+<<set $location = "b5-lantern-square">>
+<p class="passage-kicker">Act II &middot; Lantern Square</p>
+<h1>Accelerated Collection</h1>
+<p class="has-dropcap">The Assessors take a roll of Lantern Square every hour now. They stand at the Great Lantern's foot and read names off a slate, and the people named answer <em>here</em>. Each time, the answers are a little fainter. A boy answers for his grandmother, and then stops, puzzled, because he can't think who she was.</p>
+<p>Nessa has the Tallow &amp; Tin's door wedged open so the stove's warmth reaches the square. "Veren Quill was in at breakfast," she says. "Twice. He wants a word and he won't say what about. He looks like a man who's found a loose thread and is scared to pull it."</p>
+<div class="callout-box">Your squad is raised to at least <strong>Lv 26</strong>.</div>
+<div class="choices">
+  [[Step out onto the square|Hub_B5Square]]
+</div>
+
+:: B5A2_Loophole [nobr]
+<<set $inScene = true>>
+<<set $flags.b5LoopholeDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "bureau", 1)>>
+<<npcChip "veren-quill">>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; Lantern Square</p>
+<h1>The Legal Loophole</h1>
+<p class="has-dropcap">Veren Quill takes you into the Regency's record room and shuts the door. He has a book open on the desk: old, chained, the pages grey at the edges. "The Bureau's own procedure," he says. "Chapter one. Nobody reads chapter one."</p>
+<p>He puts his finger on a line. <em>No surety may be collected while the Compact under which it was pledged stands under audit at the Seat of the Ledger.</em></p>
+<p>"The First Compact," he says. "The original one. Everything else, every world, every Open Account, sits under it. If someone filed an audit of the First Compact itself, every collection would have to stop until the audit was heard." He closes the book. "At the Seat. In front of the Custodians. Nobody has ever done it."</p>
+<p>"Why not?"</p>
+<p>"Because you'd have to go there." He looks toward the window, toward the Sluice. "And now there's a way."</p>
+<<if $flags.b5VerenRespect>>
+  <p>"You filed a counter-ward in True-Ink on Tallow Lane," he adds. "That was the first honest objection the Bureau has had in a century. I'd like to see the second."</p>
+<</if>>
+<div class="callout-box is-success">Core Lead complete: <strong>The Legal Loophole</strong>. An audit of the First Compact would halt every collection. Audit Bureau +1.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A2_Bailiff [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "sera-lind")>>
+<<if $ledgerBailiff === "expose">>
+  <<goto "B5A2_Ambush_Start">>
+<<else>>
+<<set $flags.b5BailiffMet = true>>
+<<npcChip "sera-lind">>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Sluice</p>
+<h1>The Bailiff</h1>
+<p class="has-dropcap">She's sitting on the Sluice wall with her boots over the drop, a grey coat on, no hat. You know the face. You last saw it on the Commodore of the Tethered Isles, unmasked, when you let her walk.</p>
+<p>"I'm the Bailiff," she says before you can speak. "I was the Bailiff before I was the Commodore. They sent me to the Isles to collect, and I got... involved." She smiles a little, not happily. "You spared me. That bought you one honest word. Here it is."</p>
+<p>She points down the conduit. "That's a breach-lock. It opens one way. Once you go through, Ashmere's behind you until it's all over. The Keeping's on the other side: the Custodians' vaults, everything they've ever collected. My name is in there. My real one."</p>
+<p>"What's your real name?"</p>
+<p>"I don't remember." She stands up and dusts off her coat. "That's the point of it. I'll see you inside, Surveyor."</p>
+<p>Then she steps off the wall into the chalk, and it takes her down.</p>
+<div class="callout-box is-success">The Bailiff, spared, has gone ahead into the Keeping.</div>
+<div class="choices">
+  [[Back to the Sluice|Hub_B5Sluice]]
+</div>
+<</if>>
+
+:: B5A2_Ambush_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "sera-lind">>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Sluice</p>
+<h1>The Bailiff's Ambush</h1>
+<p class="has-dropcap">She comes at you out of the chalk on the Sluice wall, rapier first. You know the face. You last saw it on the Commodore of the Tethered Isles, unmasked, when you told the whole of Caldra what she'd done.</p>
+<p>"You exposed me," she says, circling. "Do you know what they do to a Bailiff who's been named in public? They take the rest of her name too." Her blade has grey lead running down the edge. "I'm the Bailiff. I'm all that's left. And I am going to <em>collect</em>."</p>
+<div class="choices">
+  [[Fight the Bailiff|B5A2_Ambush_Battle]]
+</div>
+
+:: B5A2_Ambush_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Sluice</p>
+<h1>The Bailiff's Ambush</h1>
+<<battleEncounter "book5:sera-ambush" "B5A2_Ambush_Victory" "B5A2_Ambush_Defeat" 100 "lead_squall">>
+
+:: B5A2_Ambush_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Sealed</h1>
+<p class="has-dropcap">Her blade touches your cuff and the grey lead spreads across your sleeve like frost. She doesn't finish it. She's waiting for you to get up. "Again," she says. "I want you to see it coming."</p>
+<div class="choices">
+  [[Face her again|B5A2_Ambush_Battle]]
+  [[Fall back and rest first|B5_TallowTin]]
+</div>
+
+:: B5A2_Ambush_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5BailiffMet = true>>
+<p class="passage-kicker">Act II &middot; The Bailiff Retreats</p>
+<h1>Into the Breach</h1>
+<p class="has-dropcap">She breaks off, breathing hard, and backs up onto the Sluice wall. "The breach-lock opens one way," she says. "Once you're through, Ashmere's behind you. I'll be ahead of you the whole way down." She steps backward off the wall into the chalk, and it takes her.</p>
+<div class="callout-box">The Bailiff has retreated into the Keeping. You'll meet her again.</div>
+<div class="choices">
+  [[Back to the Sluice|Hub_B5Sluice]]
+</div>
+
+:: B5_HarbourBook_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Side Quest &middot; The Docks</p>
+<h1>The Harbour-Master's Book</h1>
+<p class="has-dropcap">The harbour-master has kept the mooring book for forty years: every boat, every family, every name. The Assessors want it for the Roll-Call. She wants to burn it before they get it. "If they can't read it," she says, "they can't blank it."</p>
+<p>"If you burn it," you say, "nobody can read it."</p>
+<div class="choices">
+  [[Help her copy it in True-Ink and hide the copy under the Tallow & Tin|B5_HarbourBook_Done]]
+  [[Leave it for now|Hub_B5Docks]]
+</div>
+
+:: B5_HarbourBook_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b5HarbourBookDone = true>>
+<<run setup.domain.adjustStat(State.variables, "guile", 1)>>
+<<run setup.domain.adjustTrueInk(State.variables, 1)>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<p class="passage-kicker">Act II &middot; Side Quest Complete</p>
+<h1>Under the Floorboards</h1>
+<p class="has-dropcap">It takes two nights and every lamp in the Tallow &amp; Tin. Nessa makes the tea. The copy goes under the cellar floor, wrapped in oilcloth, and the original goes back on the harbour-master's desk where the Assessors can find it and blank it all they like.</p>
+<p>The ink left over is yours.</p>
+<div class="callout-box is-success">Side Quest complete. Guile +1. True-Ink +1. Ashmere Remnant +1.</div>
+<div class="choices">
+  [[Back to the Docks|Hub_B5Docks]]
+</div>

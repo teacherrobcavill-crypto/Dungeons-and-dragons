@@ -1104,3 +1104,6 @@ body {
   background-color: var(--bg-elevated);
   border-color: var(--accent-amber);
 }
+
+/* Book 5: a choice you can't take yet, shown with its reason */
+.choices .choice-disabled { display: block; opacity: 0.55; font-style: italic; padding: 0.4em 0; cursor: not-allowed; }

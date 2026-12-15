@@ -1,0 +1,152 @@
+:: B5A1_Pierhead_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "veren-quill")>>
+<<npcChip "tamsin-rook">>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; The Docks</p>
+<h1>The Pierhead Tally</h1>
+<p class="has-dropcap">Tamsin has been counting the Surety-Posts. Forty-one on the pier, she says, and every one of them has a number, and the numbers add up. "To what?" you ask. She points at the crane at the end of the pier, at the scale-pan hanging over the water.</p>
+<p>A clerk in a neat grey coat is taking readings off the nearest post. Unlike the Assessors, he has a face: thin, tired, ink on his cuff. He straightens up when he sees your writ. "Senior Clerk Veren Quill," he says. "Audit Bureau. You'll want the tally, Collector."</p>
+<p>He hands you the board. The figures are wrong. Not obviously. Each post reads a little heavy, every one, the same small amount. Somebody is putting their thumb on Ashmere's scale.</p>
+<<npcChip "wren-ashby">>
+<p>In the Margin, Wren Ashby stands up. You feel her step out beside you before you see her: the green cloak, the snare-twine at her belt, her eyes on the numbers. "That's a short count," she says flatly. "Every post. I've seen tithe-men do it with a bent weight. Same trick." She looks at Veren. "You knew."</p>
+<p>Veren doesn't answer. Two Assessors at the end of the pier turn their blank faces toward you.</p>
+<div class="choices">
+  [[Take the tally off them by force|B5A1_Pierhead_Battle]]
+  [[Back off for now|Hub_B5Docks]]
+</div>
+
+:: B5A1_Pierhead_Battle [nobr]
+<<set $inScene = true>>
+<<set _wx = setup.domain.b5FightWeather(State.variables, "b5-docks")>>
+<p class="passage-kicker">Act I &middot; The Docks</p>
+<h1>The Pierhead Tally</h1>
+<<battleEncounter "book5:pierhead-tally" "B5A1_Pierhead_Victory" "B5A1_Pierhead_Defeat" 100 _wx>>
+
+:: B5A1_Pierhead_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Stamped Down</h1>
+<p class="has-dropcap">The Surety-Post's stamp comes down and the pier boards ring like a bell. When your head clears, Tamsin is hauling you up by your collar. "Again," she says. "And mind the post."</p>
+<div class="choices">
+  [[Go back to the pierhead|B5A1_Pierhead_Battle]]
+  [[Rest at the Tallow & Tin first|B5_TallowTin]]
+</div>
+
+:: B5A1_Pierhead_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5PierheadDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.adjustTrueInk(State.variables, 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "wren-ashby", 1)>>
+<p class="passage-kicker">Act I &middot; Core Lead Complete</p>
+<h1>A Short Count</h1>
+<p class="has-dropcap">The Assessors go down like dropped ledgers and lie there, flat. Veren Quill picks up the tally board, checks the figures against his own, and doesn't argue. "It's heavy," he says. "All of it. I logged that in my report."</p>
+<p>"And?"</p>
+<p>"And my report went to the Chief Assessor." He tucks his pen away. "Collector, the Bureau runs by the letter. If somebody's altered the letter, the Bureau would very much like to know who."</p>
+<p>Wren is already fading back into the Margin. "Bent weight," she says again, on her way out. "Find the hand on it."</p>
+<p>Tamsin scrapes a vial of something black off the post's base. "True-Ink," she says. "Iron-gall. We've been brewing it from old registers. It holds a name together." She gives it to you.</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Pierhead Tally</strong>. Ashmere's tally is rigged heavy. True-Ink +1. Ashmere Remnant +1. Wren's Trust +1.</div>
+<div class="choices">
+  [[Back to the Docks|Hub_B5Docks]]
+</div>
+
+:: B5A1_Lintels_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "garrick-fenner">>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; The Old Quarter</p>
+<h1>The Blanking Lintels</h1>
+<p class="has-dropcap">Garrick takes you up Candle Row in the Lantern Ward without saying a word. He stops at a door: number nine. The lintel above it is clean stone. "My mother's house," he says. "Yesterday it said <em>Fenner</em>."</p>
+<p>Two Assessors are working their way along the row with flat grey paddles, rubbing each lintel smooth. Behind them, the names come off like frost off glass. One of them has a writ pinned to its coat. You can read the date from here.</p>
+<p>It's dated three days before you arrived. The ink is a day old.</p>
+<p>Garrick sees you reading it. "What?"</p>
+<p>"They signed this after the date on it," you say. "It's backdated."</p>
+<p>Garrick cracks his knuckles. "Good. Then they're wrong <em>and</em> they're liars."</p>
+<div class="choices">
+  [[Stop the Assessors|B5A1_Lintels_Battle]]
+  [[Hold Garrick back for now|Hub_B5OldQuarter]]
+</div>
+
+:: B5A1_Lintels_Battle [nobr]
+<<set $inScene = true>>
+<<set _wx = setup.domain.b5FightWeather(State.variables, "b5-old-quarter")>>
+<p class="passage-kicker">Act I &middot; The Old Quarter</p>
+<h1>The Blanking Lintels</h1>
+<<battleEncounter "book5:lintel-blankers" "B5A1_Lintels_Victory" "B5A1_Lintels_Defeat" 100 _wx>>
+
+:: B5A1_Lintels_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Rubbed Out</h1>
+<p class="has-dropcap">A grey paddle catches you across the temple, and for a second you can't remember your own name. Garrick says it for you, loudly, twice, until it sticks. "Again," he says. "I'll do the shouting."</p>
+<div class="choices">
+  [[Back up Candle Row|B5A1_Lintels_Battle]]
+  [[Rest at the Tallow & Tin first|B5_TallowTin]]
+</div>
+
+:: B5A1_Lintels_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5LintelsDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "garrick-fenner", 1)>>
+<p class="passage-kicker">Act I &middot; Core Lead Complete</p>
+<h1>The Backdated Date</h1>
+<p class="has-dropcap">Garrick climbs on a barrel and chalks <em>FENNER</em> back over his mother's door with a lump of coal. It won't last. He knows it won't. He does it anyway.</p>
+<p>You keep the Assessor's writ. Backdated, and signed by someone whose initials are just <em>D.S.</em></p>
+<p>"There's a post on Tallow Lane," Garrick says, still on the barrel. "The one feeding this row. I'm going to break it."</p>
+<p>"If you break it, they'll call it resisting collection."</p>
+<p>"Let them." He jumps down. "Tonight. You coming or not?"</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Blanking Lintels</strong>. The writs are backdated, signed <em>D.S.</em> Ashmere Remnant +1.</div>
+<div class="choices">
+  [[Back to the Old Quarter|Hub_B5OldQuarter]]
+</div>
+
+:: B5_Manifest_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; The Docks</p>
+<h1>The Unclaimed Manifest</h1>
+<p class="has-dropcap">The harbour office has three cargo manifests the Assessors marked <em>UNCLAIMED</em>. Unclaimed goods go to the Collector, and the Collector is you. The crates are full of a fishing family's whole life: nets, a cradle, a box of letters.</p>
+<p>The family's name has gone pale on every page. But the cargo marks match a boat in the outer moorings, and the boat's bow still has three letters of its name on it.</p>
+<div class="choices">
+  [[Cross-check the marks and write the name back in|B5_Manifest_Done]]
+  [[Leave it for now|Hub_B5Docks]]
+</div>
+
+:: B5_Manifest_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b5ManifestDone = true>>
+<<run setup.domain.adjustStat(State.variables, "insight", 1)>>
+<<run setup.domain.adjustTrueInk(State.variables, 1)>>
+<<run setup.battle.unlockTrinket("tithe-scale-coin", State.variables)>>
+<p class="passage-kicker">Act I &middot; Side Quest Complete</p>
+<h1>Claimed</h1>
+<p class="has-dropcap">It takes an afternoon. You match marks to boats, boats to moorings, moorings to a woman mending nets who stares at you when you say her name out loud. <em>Corran.</em> She says it back, and her face changes.</p>
+<p>She gives you a vial of True-Ink from her own stores, and a little brass scale-coin that has been in her family since before the Regency. "For weighing honest," she says.</p>
+<div class="callout-box is-success">Side Quest complete. Insight +1. True-Ink +1. Trinket unlocked: <strong>Tithe-Scale Coin</strong>.</div>
+<div class="choices">
+  [[Back to the Docks|Hub_B5Docks]]
+</div>
+
+:: B5_Rubbings_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Side Quest &middot; The Old Quarter</p>
+<h1>The Quiet Lintel-Rubbings</h1>
+<p class="has-dropcap">An old schoolteacher on Candle Row has had an idea: paper, charcoal, and every lintel in the Ward rubbed before it goes. She has a box of paper, no charcoal, and bad knees.</p>
+<div class="choices">
+  [[Spend an evening taking rubbings with her|B5_Rubbings_Done]]
+  [[Leave it for now|Hub_B5OldQuarter]]
+</div>
+
+:: B5_Rubbings_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b5RubbingsDone = true>>
+<<run setup.domain.adjustStat(State.variables, "resolve", 1)>>
+<<run setup.domain.adjustTrueInk(State.variables, 1)>>
+<<run setup.battle.unlockTrinket("poachers-twine", State.variables)>>
+<p class="passage-kicker">Act I &middot; Side Quest Complete</p>
+<h1>Two Hundred Names</h1>
+<p class="has-dropcap">By midnight you have two hundred rubbings, rolled and tied with twine. The schoolteacher reads each name aloud as you finish it, and some of the doors open as she does, and people look out to see who's calling.</p>
+<p>She boils the charcoal dust down with gall-nuts into a vial of True-Ink and gives it to you, along with the last of the twine.</p>
+<div class="callout-box is-success">Side Quest complete. Resolve +1. True-Ink +1. Trinket unlocked: <strong>Poacher's Twine</strong>.</div>
+<div class="choices">
+  [[Back to the Old Quarter|Hub_B5OldQuarter]]
+</div>

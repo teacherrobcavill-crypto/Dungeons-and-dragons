@@ -1,0 +1,205 @@
+:: B5A2_Tally_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "nessa-kestrel">>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Sluice</p>
+<h1>The Master Seal Vault</h1>
+<p class="has-dropcap">The Master Seal Vault has been open for days now. The water's gone. The chalk pours past the old seal-niches, slow and dry, and down where the floor used to be there's only a long grey slope into dark.</p>
+<p>Nessa comes down with you. She knows the vault. "Greaves used to come down here alone," she says. "Every winter. Said he was checking the seals. Came up looking like he'd carried something heavy." She finds the niche he always went to. It's full of chalk.</p>
+<p>The chalk moves. Two shapes stand up out of it, white and faceless, and turn toward the niche as if they're guarding it.</p>
+<div class="choices">
+  [[Clear the Chalk-Echoes|B5A2_Tally_Battle]]
+  [[Climb out and prepare first|Hub_B5Sluice]]
+</div>
+
+:: B5A2_Tally_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Master Seal Vault</p>
+<h1>Echoes in the Sluice</h1>
+<<battleEncounter "book5:sluice-echoes" "B5A2_Tally_Victory" "B5A2_Tally_Defeat" 100 "vault_hush">>
+
+:: B5A2_Tally_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Smudged</h1>
+<p class="has-dropcap">A white hand passes through your chest and for a while you aren't anyone. Nessa holds your face in both hands and says your name until you're someone again. "Again," she says. "I want what's in that niche."</p>
+<div class="choices">
+  [[Go back down|B5A2_Tally_Battle]]
+  [[Climb out and rest first|B5_TallowTin]]
+</div>
+
+:: B5A2_Tally_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5TallyFound = true>>
+<<run setup.domain.gainItem(State.variables, "greaves-survey-tally")>>
+<<set _tier = setup.domain.nessaTrustTierB5(State.variables)>>
+<<heroPlate "book5/plates/act2-greaves-tally.webp" "Greaves's Survey-Tally" "Act II · Core Lead · The Sluice" "Greaves's Unburned Tally">>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">In the niche, under the chalk, there's a tin box, and in the box there's a survey-tally in Greaves's square hand. Years of it. Every winter, the same entry: <em>Drew the Stillness in another yard. Ashmere still off the map.</em></p>
+<p>He wasn't letting the fog in by accident. He was pulling it in on purpose, close around the town, so the Custodians' surveyors couldn't find Ashmere to weigh it. For years. Alone. Until it killed him.</p>
+<p>Nessa reads it over your shoulder. She doesn't say anything for a long time.</p>
+<<if _tier === "Warm">>
+  <p>Then she sits down on the step of the vault and laughs, wet-eyed. "The old fool," she says. "The stubborn old fool. He was <em>hiding</em> us." She holds out her hand for the tally and you give it to her, and she holds it against her chest. "Thank you for finding him."</p>
+<<elseif _tier === "Guarded">>
+  <p>"So he was trying," she says at last. "All that time." She folds the tally carefully along its old creases. "That settles something. Not everything. Something."</p>
+<<else>>
+  <p>"I hated him," she says flatly. "For years. For the fog." She hands the tally back without looking at it. "I don't know what to do with this. Keep it for me."</p>
+<</if>>
+<div class="choices">
+  <<link "Tell her Greaves would have wanted her to have it" "B5A2_Tally_Close">><<run setup.domain.adjustNpcTrust(State.variables, "nessa-kestrel", 1)>><<set $flags.b5NessaGreaves = "gave">><</link>>
+  <<link "Say nothing. Let her decide what it means" "B5A2_Tally_Close">><<set $flags.b5NessaGreaves = "silent">><</link>>
+</div>
+
+:: B5A2_Tally_Close [nobr]
+<<set $inScene = true>>
+<<set _tier = setup.domain.nessaTrustTierB5(State.variables)>>
+<p class="passage-kicker">Act II &middot; Core Lead Complete</p>
+<h1>Greaves's Account</h1>
+<<if $flags.b5NessaGreaves === "gave">>
+  <p class="has-dropcap">Nessa takes the tally and puts it inside her coat, next to her heart, and buttons the coat up over it. "He'd have hated being thanked," she says. "So I'll do it for him. Thank you."</p>
+<<else>>
+  <p class="has-dropcap">Nessa looks at the tally a long time. Then she puts it in her coat. "He kept us off their map," she says. "So we'd better stay off it."</p>
+<</if>>
+<div class="callout-box is-success">Core Lead complete: <strong>Greaves's Unburned Survey-Tally</strong>. Key Item gained. Nessa: <strong>_tier</strong>.</div>
+<div class="choices">
+  [[Back to the Sluice|Hub_B5Sluice]]
+</div>
+
+:: B5A2_RollCall_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "tamsin-rook">>
+<p class="passage-kicker">Act II &middot; Flashpoint &middot; Lantern Square</p>
+<h1>The Lantern Square Roll-Call</h1>
+<p class="has-dropcap">The Assessors have come for the master register. Twenty of them in a ring round the Great Lantern, slates up, and in the middle of them the register itself on a stand: every name in Ashmere, all in one book. One reading, start to finish, and the whole town goes blank.</p>
+<p>Tamsin has a pot of True-Ink and a brush. Garrick has thirty dockhands with cudgels in the alley behind the Tallow &amp; Tin. Veren Quill is standing at the edge of the ring with his notebook shut, looking at you.</p>
+<div class="choices">
+  <<if $trueInk > 0>>
+    <<link "Help Tamsin anchor the register in True-Ink. (True-Ink &minus;1)" "B5A2_RollCall_Ink">><<run setup.domain.adjustTrueInk(State.variables, -1)>><</link>>
+  <<else>>
+    <span class="choice-disabled">Anchor the register in True-Ink (you have no True-Ink)</span>
+  <</if>>
+  [[Give Garrick the signal. Ambush the Roll-Call.|B5A2_RollCall_Battle]]
+  <<if $flags.b5VerenRespect || $factions.bureau >= 2>>
+    [[Compel Veren Quill to log a stay-of-collection.|B5A2_RollCall_Stay]]
+  <<else>>
+    <span class="choice-disabled">Compel Veren Quill to log a stay (needs the Bureau's respect)</span>
+  <</if>>
+</div>
+
+:: B5A2_RollCall_Ink [nobr]
+<<set $inScene = true>>
+<<set $flags.b5RollCallDone = true>>
+<<set $flags.b5RollCallChoice = "ink">>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "tamsin-rook", 1)>>
+<<run setup.domain.setLedgerStatus(State.variables, "b5-lantern-square", "named")>>
+<p class="passage-kicker">Act II &middot; Flashpoint &middot; The Register Holds</p>
+<h1>Every Name, Twice</h1>
+<p class="has-dropcap">You walk straight through the ring with your writ held up, and the Assessors salute and let you pass, and Tamsin walks in behind you. While they read, she writes. Every name they read out, she goes over in True-Ink, right there on the page, a beat behind them.</p>
+<p>When they reach the end, the register isn't blank. It's darker than when they started. The Assessors stand there with their slates, looking at it. Then they go.</p>
+<div class="callout-box is-success">Lantern Square is <strong>Named</strong> again. Ashmere Remnant +1. Tamsin's Trust +1.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A2_RollCall_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Flashpoint &middot; Lantern Square</p>
+<h1>The Roll-Call Ambush</h1>
+<<battleEncounter "book5:roll-call" "B5A2_RollCall_Victory" "B5A2_RollCall_Defeat" 100 "lead_squall">>
+
+:: B5A2_RollCall_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Roll Called</h1>
+<p class="has-dropcap">The grey lead rains down and you lose your footing in it. Garrick's dockhands drag you into the Tallow &amp; Tin's doorway. "Again," he says. "They're still reading."</p>
+<div class="choices">
+  [[Back into the square|B5A2_RollCall_Battle]]
+  [[Rest inside first|B5_TallowTin]]
+</div>
+
+:: B5A2_RollCall_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5RollCallDone = true>>
+<<set $flags.b5RollCallChoice = "ambush">>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "bureau", -1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "garrick-fenner", 1)>>
+<p class="passage-kicker">Act II &middot; Flashpoint &middot; The Ring Breaks</p>
+<h1>Cudgels and Chalk</h1>
+<p class="has-dropcap">The ring breaks. Garrick's dockhands carry the register off down an alley in a fish crate. The Assessors don't chase it. They stand in the wreck of their ring and start, patiently, to write down the names of everyone who hit them.</p>
+<div class="callout-box">The register is safe. Ashmere Remnant +1. Audit Bureau &minus;1. Lantern Square stays <strong>Weighed</strong>.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A2_RollCall_Stay [nobr]
+<<set $inScene = true>>
+<<set $flags.b5RollCallDone = true>>
+<<set $flags.b5RollCallChoice = "stay">>
+<<run setup.domain.adjustFaction(State.variables, "bureau", 1)>>
+<<npcChip "veren-quill">>
+<p class="passage-kicker">Act II &middot; Flashpoint &middot; Stay of Collection</p>
+<h1>By the Letter</h1>
+<p class="has-dropcap">You walk over to Veren and hold out the backdated writ. "Chapter one," you say. "And this was signed after its own date. Log it."</p>
+<p>He opens his notebook. His hand shakes, and then it doesn't. He writes for a long time. Then he walks into the middle of the ring and reads it aloud: <em>Stay of collection, pending review of irregular writ.</em> He tears it out and nails it to the Regency door.</p>
+<p>The Assessors stop reading. By the letter, they have to.</p>
+<div class="callout-box is-success">The Roll-Call is stayed. Audit Bureau +1. Lantern Square stays <strong>Weighed</strong>.</div>
+<div class="choices">
+  [[Back to Lantern Square|Hub_B5Square]]
+</div>
+
+:: B5A2_Slate_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "darrow-slate">>
+<p class="passage-kicker">Act II &middot; Boss &middot; The Sluice</p>
+<h1>Chief Assessor Darrow Slate</h1>
+<p class="has-dropcap">Slate is waiting for you at the bottom of the Master Seal Vault, where the breach opens into the dark. He's holding it open himself: his stamp pressed to the edge of the breach, his arm locked straight. "Collector," he says. "You've been obstructive."</p>
+<p>"You backdated your writs."</p>
+<p>"I accelerated them." He doesn't move his arm. "The Custodians want Ashmere. The Custodians will have Ashmere. Whether the date's a few days out is of no interest to anybody but Senior Clerk Quill." He takes his stamp off the breach, and it stays open. "Shall we settle it?"</p>
+<div class="choices">
+  [[Fight Darrow Slate|B5A2_Slate_Battle]]
+  [[Climb out and prepare first|Hub_B5Sluice]]
+</div>
+
+:: B5A2_Slate_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Boss &middot; The Breach</p>
+<h1>Chief Assessor Darrow Slate</h1>
+<<battleEncounter "book5:darrow-slate" "B5A2_Slate_Victory" "B5A2_Slate_Defeat" 100 "lead_squall">>
+
+:: B5A2_Slate_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Foreclosed</h1>
+<p class="has-dropcap">His stamp comes down on your shoulder and you feel the word go through you: <em>Foreclosed.</em> But it doesn't hold. Somewhere above, Ashmere is still saying your name. "Again," Slate says, almost bored. "If you must."</p>
+<div class="choices">
+  [[Face him again|B5A2_Slate_Battle]]
+  [[Climb out and rest first|B5_TallowTin]]
+</div>
+
+:: B5A2_Slate_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5SlateDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "remnant", 1)>>
+<p class="passage-kicker">Act II &middot; Boss Defeated</p>
+<h1>The Stamp Breaks</h1>
+<p class="has-dropcap">Slate's stamp cracks across its face. He looks down at it in his hand, and for the first time he looks like a man with a face, and the face is frightened. "That was the Custodians' seal," he says. "Do you know what you've—"</p>
+<p>Veren Quill comes down the slope behind you with his notebook open. "Stay of collection," he says, loud and clear, "pending an audit of the First Compact at the Seat of the Ledger. Filed by the Collector. Witnessed by me." He looks at Slate. "By the letter, Chief Assessor."</p>
+<p>Slate says nothing. Above you, very faintly, the Great Lantern's light reaches the end of its beam again.</p>
+<div class="callout-box is-success">Ashmere is held in a <strong>stay of collection</strong> until the audit is heard. Ashmere Remnant +1.</div>
+<div class="choices">
+  [[Climb up to the Sluice rim|B5A2_Breach]]
+</div>
+
+:: B5A2_Breach [nobr]
+<<set $inScene = true>>
+<<heroPlate "book5/plates/act2-breach.webp" "The Breach" "Act II · The Sluice Rim" "Hold the Lanterns">>
+<<npcChip "tamsin-rook">>
+<p class="has-dropcap">Tamsin is waiting at the Sluice rim with a lantern on a pole. Half the Remnant is behind her, every one of them holding a light. The breach is open below you, one way only.</p>
+<p>"Somebody has to stay and keep the town lit," she says. "That's me. Somebody has to go and stop this at the source. That's you." She hands you the lantern. "Bring it back. Or don't, and I'll come and get it."</p>
+<p>Behind her, Garrick raises a hand. Veren Quill nods. Nessa is beside you with her pack on.</p>
+<div class="callout-box is-fail">Crossing the breach is <strong>one-way</strong>. Ashmere's districts leave your map until it's over. Rest and set your squad first.</div>
+<div class="choices">
+  [[Step into the breach|B5A3_TitleCard]]
+  [[Not yet. Go back to Lantern Square.|Hub_B5Square]]
+</div>

@@ -22,7 +22,10 @@ export const CANONICAL_FAMILIES = new Set([
   "unnamed_echo",
   "drag_wrought",
   "wind_born",
-  "sky_beast"
+  "sky_beast",
+  "assessor_clerk",
+  "ledger_construct",
+  "chalk_echo"
 ]);
 
 const ABILITY_STYLES = new Set(["melee", "spell", "buff"]);
@@ -382,8 +385,8 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
     }
   }
 
-  if (book.levelCap !== undefined && (!isPositiveInt(book.levelCap) || book.levelCap > 25)) {
-    errors.push(`${label}: levelCap must be an integer between 1 and 25`);
+  if (book.levelCap !== undefined && (!isPositiveInt(book.levelCap) || book.levelCap > 30)) {
+    errors.push(`${label}: levelCap must be an integer between 1 and 30`);
   }
 
   if (book.trinkets !== undefined) {
@@ -578,8 +581,8 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
           if (!unitMap.has(enemy.unitId)) {
             errors.push(`${ePrefix}: unitId "${enemy.unitId}" not found in book.units`);
           }
-          if (!isPositiveInt(enemy.level) || enemy.level > 25) {
-            errors.push(`${ePrefix}: level must be an integer between 1 and 25`);
+          if (!isPositiveInt(enemy.level) || enemy.level > 30) {
+            errors.push(`${ePrefix}: level must be an integer between 1 and 30`);
           }
           if (!isPositiveNumber(enemy.rank)) {
             errors.push(`${ePrefix}: rank must be a positive number`);

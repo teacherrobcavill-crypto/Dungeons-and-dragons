@@ -1,0 +1,302 @@
+:: B5A3_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book V &middot; The Final Audit</p>
+<h1>Act III: <em>The Unwritten Margin</em></h1>
+<p class="has-dropcap">On the other side of the breach is everything the Custodians have ever collected. They keep it very carefully. They have to: it's what they're worth.</p>
+<div class="choices">
+  [[Go down|B5A3_Opening]]
+</div>
+
+:: B5A3_Opening [nobr]
+<<set $inScene = true>>
+<<if $act < 3>>
+  <<set $act = 3>>
+  <<set $flags.b5BreachCrossed = true>>
+  <<run setup.battle.raiseLevelFloor(27, State.variables)>>
+<</if>>
+<<set $location = "margin-camp">>
+<<heroPlate "book5/plates/act3-margin-camp.webp" "Margin Camp" "Act III · The Keeping" "Margin Camp">>
+<p class="has-dropcap">You come out of the breach onto a ledge of grey stone at the edge of an enormous hall. It goes up out of sight. It goes down out of sight. Along its walls, in bays the size of valleys, there are whole places held in chalk: a harbour, a hill-town, a forest, all perfectly still, all perfectly kept.</p>
+<p>Nessa sets Tamsin's lantern on the ledge and starts unpacking bedrolls. "Camp," she says. "Here. Where we can see the way back."</p>
+<p>The wyrmling has gone quiet on your shoulder. The gilt-hare won't come out of your coat. The clockwork songbird winds itself up, tries a note, and stops, because the hush here swallows it whole. The brass gull drums once, very softly, against your collar: <em>here</em>.</p>
+<div class="callout-box">Your squad is raised to at least <strong>Lv 27</strong>. The Ashmere districts have left your map.</div>
+<div class="choices">
+  [[Look around Margin Camp|Hub_MarginCamp]]
+</div>
+
+:: Hub_MarginCamp [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "margin-camp")>>
+<<districtBanner "margin-camp">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Margin Camp</p>
+<h1>Margin Camp</h1>
+<<if $flags.b5CensorDone>>
+  <p class="has-dropcap">The camp is packed. The lantern is lit. Ahead, up the long stair at the top of the hall, the doors of the Seat of the Ledger stand shut, waiting.</p>
+<<elseif $flags.b5TorchDone>>
+  <p class="has-dropcap">There's smoke in the hall now, high up, drifting. The Unwritten have started coming to the edge of the lantern-light to look at you. They don't come any closer.</p>
+<<else>>
+  <p class="has-dropcap">Tamsin's lantern burns on the ledge, the only warm colour in the whole hall. Nessa has the bedrolls out and a pot on a little spirit-stove. Below, the banked worlds sit in their chalk, holding their breath.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "margin-camp">>
+  [[Rest by the lantern|B5_CampRest]]
+  [[Go to the Chalk-Galleries|Hub_ChalkGalleries]]
+  [[Go to the Surety-Vaults|Hub_SuretyVaults]]
+  [[Go to the Unwritten Margin|Hub_UnwrittenMargin]]
+</div>
+<<mapTrigger>>
+
+:: B5_CampRest [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll(State.variables)>>
+<p class="passage-kicker">Margin Camp &middot; Safe Quarters</p>
+<h1>By the Lantern</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">The spirit-stove ticks. Nessa ladles out something with barley in it, the same as always. Out in the dark of the hall, things that used to be places sit very still in their chalk.</p>
+<p>"Eat," she says. "They've had their fill of this place. We haven't had ours."</p>
+<div class="callout-box is-success">Companions rested and restored to full HP.</div>
+<div class="choices">
+  [[Back to camp|Hub_MarginCamp]]
+</div>
+
+:: Hub_ChalkGalleries [nobr]
+<<if setup.domain.isB5Blanked(State.variables, "chalk-galleries") && !($flags.b5GatePaid && $flags.b5GatePaid["chalk-galleries"] === $act)>>
+  <<set $flags.b5GateTarget = "chalk-galleries">><<if !$flags.b5GatePaid>><<set $flags.b5GatePaid = {}>><</if>>
+  <<goto "B5_BlankedGate">>
+<<else>>
+<<set _first = setup.domain.enterHub(State.variables, "chalk-galleries")>>
+<<set _led = $ledgerStatus["chalk-galleries"] || "weighed">>
+<<districtBanner "chalk-galleries">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Chalk-Galleries &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>The Chalk-Galleries</h1>
+<<if _led === "blanked">>
+  <p class="has-dropcap">The fire is out. The near galleries are ash-grey now, not chalk-white, and the worlds in them have gone very faint, like a drawing someone has tried to rub out and given up on.</p>
+<<else>>
+  <p class="has-dropcap">Bay after bay of Foreclosed worlds, each one held in chalk. You walk past a fishing village with its nets half hauled. A market with its awnings lifted in a wind that stopped a hundred years ago. Every one of them is perfect. Every one of them is waiting.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "chalk-galleries">>
+  [[Back to Margin Camp|Hub_MarginCamp]]
+</div>
+<<mapTrigger>>
+<</if>>
+
+:: Hub_SuretyVaults [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "surety-vaults")>>
+<<set _led = $ledgerStatus["surety-vaults"] || "weighed">>
+<<districtBanner "surety-vaults">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Surety-Vaults &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>The Surety-Vaults</h1>
+<p class="has-dropcap">Glass cases, endless rows of them, each with a seal or a signature inside. Every surety ever pledged is kept here: a name, a promise, a piece of someone. The cases hum faintly when you walk past, as if the names inside can hear you.</p>
+<div class="choices">
+  <<hubStorylets "surety-vaults">>
+  [[Back to Margin Camp|Hub_MarginCamp]]
+</div>
+<<mapTrigger>>
+
+:: Hub_UnwrittenMargin [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "unwritten-margin")>>
+<<set _led = $ledgerStatus["unwritten-margin"] || "weighed">>
+<<districtBanner "unwritten-margin">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Unwritten Margin &middot; <<= setup.domain.ledgerStatusLabel(_led)>></p>
+<h1>The Unwritten Margin</h1>
+<p class="has-dropcap">The hall runs out here. Not into a wall: into white, the blank edge of a page. People live in it. They're pale and soft at the edges, half-drawn, and they move between the margins of the Custodians' great books like mice between floorboards.</p>
+<div class="choices">
+  <<hubStorylets "unwritten-margin">>
+  [[Back to Margin Camp|Hub_MarginCamp]]
+</div>
+<<mapTrigger>>
+
+:: B5A3_Galleries_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "seren-frostbell">>
+<p class="passage-kicker">Act III &middot; Core Lead &middot; The Chalk-Galleries</p>
+<h1>The Banked Worlds</h1>
+<p class="has-dropcap">Seren steps out of the Margin beside you without being called. Their breath frosts in the still air. They're looking at one of the bays: a noble house, silent, the frost stopping dead at the sill. The Blank Gallery, from Thornwinter, banked here whole.</p>
+<p>"I knew it," Seren says. "I knew they hadn't let it go." They put a hand flat against the chalk. "They're not dead, Surveyor. Listen. They're <em>holding their breath</em>."</p>
+<p>Two Chalk-Echoes rise out of the floor between you and the bay, smooth and white, and turn toward Seren's hand.</p>
+<div class="choices">
+  [[Drive off the Chalk-Echoes|B5A3_Galleries_Battle]]
+  [[Fall back to camp for now|Hub_MarginCamp]]
+</div>
+
+:: B5A3_Galleries_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Chalk-Galleries</p>
+<h1>The Galleries' Echoes</h1>
+<<battleEncounter "book5:gallery-echoes" "B5A3_Galleries_Victory" "B5A3_Galleries_Defeat" 100 "vault_hush">>
+
+:: B5A3_Galleries_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Held Breath</h1>
+<p class="has-dropcap">For a moment the hush has you too, and you're as still as the worlds in their bays. Seren's bell-note brings you back: one clear cold chime. "Again," they say. "Breathe first."</p>
+<div class="choices">
+  [[Face the echoes again|B5A3_Galleries_Battle]]
+  [[Back to camp to rest|B5_CampRest]]
+</div>
+
+:: B5A3_Galleries_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5GalleriesDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "unwritten", 1)>>
+<<run setup.domain.adjustNpcTrust(State.variables, "seren-frostbell", 1)>>
+<<heroPlate "book5/plates/act3-blank-gallery.webp" "The Blank Gallery, Banked" "Act III · Core Lead Complete" "Holding Their Breath">>
+<p class="has-dropcap">The echoes smudge away into the floor. Seren stays with their hand on the Blank Gallery's chalk, and through it, faintly, you can hear something: a room full of people, a long way off, all waiting for someone to say a word.</p>
+<p>"They keep them like this because they need the weight," Seren says. "Intact. Every memory. That's what a surety is worth." They take their hand away. "Which means whatever happens at the Seat, these worlds are part of the account. Don't forget them."</p>
+<p>Then they step back into the Margin, and the frost goes with them.</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Banked Worlds</strong>. Foreclosed worlds are held whole, their memories intact. The Unwritten +1. Seren's Trust +1.</div>
+<div class="choices">
+  [[Back to the Galleries|Hub_ChalkGalleries]]
+</div>
+
+:: B5A3_Vaults_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "pell-halyard">>
+<p class="passage-kicker">Act III &middot; Core Lead &middot; The Surety-Vaults</p>
+<h1>The Seal-Lines</h1>
+<p class="has-dropcap">Pell steps out of the Margin and stops dead in the aisle. In the nearest case there's a length of iron chain, one link of it, labelled in grey ink: <em>Anchorage of the Tethered Isles. Surety.</em></p>
+<p>"That's ours," he says. "That's a link of the master chain." <<if $ledgerPellStance === "sky">>He's lived in the wind since the Isles settled; down here, with no sky, he keeps looking up.<<else>>He's stood on solid ground since the Isles settled; down here, he keeps testing the floor with his heel.<</if>> "They had us on the books the whole time."</p>
+<p>Further down the aisle, there's a case with a blank label and a woman's signature inside it, crossed through. A Vault-Construct stands in front of it, with an Assessor at its elbow.</p>
+<div class="choices">
+  [[Get to the case|B5A3_Vaults_Battle]]
+  [[Fall back to camp for now|Hub_MarginCamp]]
+</div>
+
+:: B5A3_Vaults_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Surety-Vaults</p>
+<h1>The Vault-Keepers</h1>
+<<battleEncounter "book5:vault-keepers" "B5A3_Vaults_Victory" "B5A3_Vaults_Defeat" 100 "vault_hush">>
+
+:: B5A3_Vaults_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Iron-Bound</h1>
+<p class="has-dropcap">The construct shuts on you like a ledger. Pell gets a line round your waist and hauls you out of the aisle. "Again," he says. "Low, this time. It's slow to turn."</p>
+<div class="choices">
+  [[Back down the aisle|B5A3_Vaults_Battle]]
+  [[Back to camp to rest|B5_CampRest]]
+</div>
+
+:: B5A3_Vaults_Victory [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "sera-lind-name")>>
+<<run setup.domain.adjustNpcTrust(State.variables, "pell-halyard", 1)>>
+<p class="passage-kicker">Act III &middot; The Surety-Vaults</p>
+<h1>A Banked Name</h1>
+<p class="has-dropcap">The case opens at your touch. Inside, under the crossed-through signature, the name is still there, faint but whole: <em>Sera Lind</em>. The Bailiff's name. Banked here as surety the day they made her.</p>
+<p>Pell looks at it, then at you. "You know whose that is," he says. It isn't a question. Then the Margin calls him back.</p>
+<<if $ledgerBailiff === "expose">>
+  <p>Footsteps in the aisle behind you. Grey coat, rapier drawn, grey lead running down the blade.</p>
+  <div class="choices">
+    [[Turn and face her|B5A3_SeraDuel_Start]]
+  </div>
+<<else>>
+  <p>Footsteps in the aisle behind you. Grey coat, no hat. She stops when she sees what's in your hand.</p>
+  <div class="choices">
+    [[Give her back her name|B5A3_SeraReturn]]
+  </div>
+<</if>>
+
+:: B5A3_SeraReturn [nobr]
+<<set $inScene = true>>
+<<set $flags.b5VaultsDone = true>>
+<<set $flags.b5SeraAlly = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "sera-lind", 2)>>
+<<run setup.domain.setNpcNote(State.variables, "sera-lind", "Has her name back. Will stand at the Final Audit and testify.")>>
+<<npcChip "sera-lind">>
+<p class="passage-kicker">Act III &middot; Core Lead Complete</p>
+<h1>Sera Lind</h1>
+<p class="has-dropcap">You hold it out. She doesn't take it at first. Then she does, and says it aloud, once, very quietly. "Sera. Sera Lind." Her voice cracks on it.</p>
+<p>"They'll know," she says. "The moment I say it in front of them, they'll know I'm not their Bailiff any more." She folds the slip into her coat. "Good. I'll say it at the Seat. Loudly. And when you go for the Seals, I'll take one of them myself."</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Seal-Lines</strong>. Sera Lind will stand with you at the Final Audit and break one Grey-Lead Seal herself.</div>
+<div class="choices">
+  [[Back to the Vaults|Hub_SuretyVaults]]
+</div>
+
+:: B5A3_SeraDuel_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "sera-lind">>
+<p class="passage-kicker">Act III &middot; The Surety-Vaults</p>
+<h1>The Bailiff's Duel</h1>
+<p class="has-dropcap">"Put it back," she says. "That's not yours. That's the Custodians' surety." She raises the blade. "It's all I've got left that's mine, and it isn't even mine. Put it back."</p>
+<div class="choices">
+  [[Fight her|B5A3_SeraDuel_Battle]]
+</div>
+
+:: B5A3_SeraDuel_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Surety-Vaults</p>
+<h1>Sera Lind's Duel</h1>
+<<battleEncounter "book5:sera-duel" "B5A3_SeraDuel_Victory" "B5A3_SeraDuel_Defeat" 100 "vault_hush">>
+
+:: B5A3_SeraDuel_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>The Seal Strikes</h1>
+<p class="has-dropcap">The grey-lead blade finds you and the seal spreads. She stands over you, breathing hard, and doesn't finish it. "Get up," she says. "Get up, damn you."</p>
+<div class="choices">
+  [[Get up|B5A3_SeraDuel_Battle]]
+  [[Back to camp to rest|B5_CampRest]]
+</div>
+
+:: B5A3_SeraDuel_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b5VaultsDone = true>>
+<<set $flags.b5SeraAlly = false>>
+<<run setup.domain.setNpcNote(State.variables, "sera-lind", "Named, and stood down. Walked away alone.")>>
+<<npcChip "sera-lind">>
+<p class="passage-kicker">Act III &middot; Core Lead Complete</p>
+<h1>A Quiet Stand-Down</h1>
+<p class="has-dropcap">Her blade goes skittering down the aisle. You don't pick it up. You hold out the slip instead and say it for her: "Sera Lind."</p>
+<p>She goes very still. Then she sits down on the floor between the cases, and stays there.</p>
+<p>"I'm not going to the Seat," she says after a while. "I'm not standing up in front of them. I can't." She takes the slip, and holds it like it might burn. "But I won't stand against you either. That's all I've got."</p>
+<p>When you look back from the end of the aisle, she's gone.</p>
+<div class="callout-box">Core Lead complete: <strong>The Seal-Lines</strong>. Sera Lind has her name back, and has stood down.</div>
+<div class="choices">
+  [[Back to the Vaults|Hub_SuretyVaults]]
+</div>
+
+:: B5A3_Margin_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "archivist-beryl")>>
+<<run setup.domain.meetNpc(State.variables, "the-blot")>>
+<<npcChip "archivist-beryl">>
+<p class="passage-kicker">Act III &middot; Core Lead &middot; The Unwritten Margin</p>
+<h1>The Unwritten</h1>
+<p class="has-dropcap">The Unwritten meet you at the edge of the white. Two of them come forward. One is a tall, careful woman in a coat made of library slips. "Archivist-Echo Beryl," she says. "I keep the banked worlds' memories in order, so that when they're let go they'll still know who they are."</p>
+<<npcChip "the-blot">>
+<p>The other is a smudge of a person, all soot and sharp edges. "The Blot," he says, and grins. "I'd burn every gallery in the Keeping tomorrow if they'd let me. Let the worlds go and the Custodians go hungry."</p>
+<p>"They won't let him," Beryl says drily. "Neither will I." She turns. "You've come at a bad time, Collector. Or a very good one. The Custodians are putting the Tallyman on trial."</p>
+<div class="choices">
+  [[Ask about the trial|B5A3_InkMoth]]
+</div>
+
+:: B5A3_InkMoth [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Unwritten Margin</p>
+<h1>The Ink-Moth</h1>
+<p class="has-dropcap">On the way to the trial, a moth lands on your cuff. It's grey, the size of your palm, and its wings are covered in tiny handwriting that changes as it breathes. It's drinking from the ink stain on your sleeve.</p>
+<p>"An ink-moth," Beryl says. "They live in the margins and eat what's left over. It knows the back ways through every book in the Keeping." She watches it. "It likes you. That's rare."</p>
+<div class="choices">
+  <<link "Let it stay. Offer it a drop of True-Ink." "B5A3_Trial">><<set $flags.recruitedInkMoth = true>><<run setup.battle.recruit("book5:ink-moth", { minLevel: 27, scaleToMedian: true })>><</link>>
+  <<link "Shake it off gently and go on." "B5A3_Trial">><</link>>
+</div>
+
+:: B5A3_Trial [nobr]
+<<set $inScene = true>>
+<<set $flags.b5MarginDone = true>>
+<<run setup.domain.gainItem(State.variables, "first-compact-proof")>>
+<<run setup.domain.adjustFaction(State.variables, "unwritten", 1)>>
+<<heroPlate "book5/plates/act3-tallyman-trial.webp" "The Tallyman's Trial" "Act III · Core Lead · The Unwritten Margin" "The Erasure-Trial">>
+<<npcChip "the-tallyman">>
+<<if $flags.recruitedInkMoth>><div class="callout-box is-success">The <strong>Ink-moth</strong> has joined your Companion Log.</div><</if>>
+<p class="has-dropcap">The Tallyman stands in a ring of chalk with his grey chain fixed to the floor. Three Assessors read the charge: <em>keeping a false margin; aiding a debtor; disclosure.</em> The sentence is erasure. They've already started on his feet.</p>
+<p>He sees you in the crowd and smiles. Then, very deliberately, he puts his hand inside his coat and drops something on the floor of the ring, and kicks it out of the chalk toward you.</p>
+<p>It's a page. Old, older than anything you've seen. The First Compact. The original. And in the original there's a clause that every later copy has smoothed over: <em>Erasure, should the Custodians deem it fitting.</em> In their own hand. The Custodians wrote Foreclosure into the bargain themselves, from the very start.</p>
+<p>The Assessors turn toward you. Beryl steps in front of you. Behind her, quietly, so do a hundred of the Unwritten.</p>
+<p>"Go," the Tallyman calls. "I've waited a long time. I can wait for you."</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Erasure-Trial</strong>. Key Item: <strong>The First Compact (original proof)</strong>. The Unwritten +1.</div>
+<div class="choices">
+  [[Back to the Margin|Hub_UnwrittenMargin]]
+</div>
