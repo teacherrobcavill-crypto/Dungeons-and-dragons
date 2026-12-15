@@ -58,37 +58,37 @@
     "salt-refinery": {
       "id": "salt-refinery",
       "name": "The Salt-Refinery",
-      "backdrop": "assets/art/districts/salt-refinery.webp"
+      "backdrop": "assets/art/ashmere/arenas/salt-refinery-battle.webp"
     },
     "silt-docks": {
       "id": "silt-docks",
       "name": "The Silt Docks",
-      "backdrop": "assets/art/districts/silt-docks.webp"
+      "backdrop": "assets/art/ashmere/arenas/silt-docks-battle.webp"
     },
     "lantern-square": {
       "id": "lantern-square",
       "name": "Lantern Square",
-      "backdrop": "assets/art/districts/lantern-square.webp"
+      "backdrop": "assets/art/ashmere/arenas/lantern-square-battle.webp"
     },
     "high-terrace": {
       "id": "high-terrace",
       "name": "The High Terrace",
-      "backdrop": "assets/art/districts/high-terrace.webp"
+      "backdrop": "assets/art/ashmere/arenas/high-terrace-battle.webp"
     },
     "sunken-archive": {
       "id": "sunken-archive",
       "name": "The Sunken Archive",
-      "backdrop": "assets/art/districts/sunken-archive.webp"
+      "backdrop": "assets/art/ashmere/arenas/sunken-archive-battle.webp"
     },
     "cloister-of-ash": {
       "id": "cloister-of-ash",
       "name": "The Cloister of Ash",
-      "backdrop": "assets/art/districts/cloister-of-ash.webp"
+      "backdrop": "assets/art/ashmere/arenas/cloister-of-ash-battle.webp"
     },
     "drowned-vaults": {
       "id": "drowned-vaults",
       "name": "The Drowned Vaults",
-      "backdrop": "assets/art/districts/drowned-vaults.webp"
+      "backdrop": "assets/art/ashmere/arenas/drowned-vaults-battle.webp"
     }
   },
   "units": {
@@ -169,7 +169,9 @@
           "unlockLevel": 5
         }
       ],
-      "sprite": "assets/art/ashmere/units/lantern-jack.webp"
+      "sprite": "assets/art/ashmere/units/lantern-jack.webp",
+      "attackSprite": "assets/art/ashmere/units/lantern-jack-attack.webp",
+      "castSprite": "assets/art/ashmere/units/lantern-jack-cast.webp"
     },
     "ashmere:ash-wisp": {
       "id": "ashmere:ash-wisp",
@@ -207,7 +209,9 @@
           "unlockLevel": 5
         }
       ],
-      "sprite": "assets/art/ashmere/units/ash-wisp.webp"
+      "sprite": "assets/art/ashmere/units/ash-wisp.webp",
+      "attackSprite": "assets/art/ashmere/units/ash-wisp-attack.webp",
+      "castSprite": "assets/art/ashmere/units/ash-wisp-cast.webp"
     },
     "ashmere:brine-hound": {
       "id": "ashmere:brine-hound",
@@ -245,7 +249,9 @@
           "unlockLevel": 5
         }
       ],
-      "sprite": "assets/art/ashmere/units/brine-hound.webp"
+      "sprite": "assets/art/ashmere/units/brine-hound.webp",
+      "attackSprite": "assets/art/ashmere/units/brine-hound-attack.webp",
+      "castSprite": "assets/art/ashmere/units/brine-hound-cast.webp"
     },
     "ashmere:sluice-crow": {
       "id": "ashmere:sluice-crow",
@@ -283,7 +289,9 @@
           "unlockLevel": 5
         }
       ],
-      "sprite": "assets/art/ashmere/units/sluice-crow.webp"
+      "sprite": "assets/art/ashmere/units/sluice-crow.webp",
+      "attackSprite": "assets/art/ashmere/units/sluice-crow-attack.webp",
+      "castSprite": "assets/art/ashmere/units/sluice-crow-cast.webp"
     },
     "ashmere:nessa-kestrel": {
       "id": "ashmere:nessa-kestrel",
@@ -361,7 +369,9 @@
           "unlockLevel": 5
         }
       ],
-      "sprite": "assets/art/ashmere/units/tallow-moth.webp"
+      "sprite": "assets/art/ashmere/units/tallow-moth.webp",
+      "attackSprite": "assets/art/ashmere/units/tallow-moth-attack.webp",
+      "castSprite": "assets/art/ashmere/units/tallow-moth-cast.webp"
     },
     "ashmere:pier-mastiff": {
       "id": "ashmere:pier-mastiff",
@@ -399,7 +409,9 @@
           "unlockLevel": 5
         }
       ],
-      "sprite": "assets/art/ashmere/units/pier-mastiff.webp"
+      "sprite": "assets/art/ashmere/units/pier-mastiff.webp",
+      "attackSprite": "assets/art/ashmere/units/pier-mastiff-attack.webp",
+      "castSprite": "assets/art/ashmere/units/pier-mastiff-cast.webp"
     },
     "ashmere:wyrmling": {
       "id": "ashmere:wyrmling",
@@ -455,7 +467,15 @@
         "immolate",
         "conflagrate"
       ],
-      "sprite": "assets/art/ashmere/units/cinder-burner.webp"
+      "sprite": "assets/art/ashmere/units/cinder-burner.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/cinder-burner-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.96
+      }
     },
     "ashmere:brine-ooze": {
       "id": "ashmere:brine-ooze",
@@ -471,7 +491,15 @@
         "regenerate",
         "whirlpool"
       ],
-      "sprite": "assets/art/ashmere/units/brine-ooze.webp"
+      "sprite": "assets/art/ashmere/units/brine-ooze.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/brine-ooze-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.7
+      }
     },
     "ashmere:salt-rat": {
       "id": "ashmere:salt-rat",
@@ -487,7 +515,15 @@
         "flurry",
         "rend"
       ],
-      "sprite": "assets/art/ashmere/units/salt-rat.webp"
+      "sprite": "assets/art/ashmere/units/salt-rat.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/salt-rat-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.44
+      }
     },
     "ashmere:dock-enforcer": {
       "id": "ashmere:dock-enforcer",
@@ -503,7 +539,15 @@
         "mend",
         "concuss"
       ],
-      "sprite": "assets/art/ashmere/units/dock-enforcer.webp"
+      "sprite": "assets/art/ashmere/units/dock-enforcer.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/dock-enforcer-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.7
+      }
     },
     "ashmere:dredge-automaton": {
       "id": "ashmere:dredge-automaton",
@@ -519,7 +563,15 @@
         "sandstorm",
         "deflection"
       ],
-      "sprite": "assets/art/ashmere/units/dredge-automaton.webp"
+      "sprite": "assets/art/ashmere/units/dredge-automaton.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/dredge-automaton-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.42
+      }
     },
     "ashmere:drowned-mariner": {
       "id": "ashmere:drowned-mariner",
@@ -535,7 +587,15 @@
         "darkness",
         "howl"
       ],
-      "sprite": "assets/art/ashmere/units/drowned-mariner.webp"
+      "sprite": "assets/art/ashmere/units/drowned-mariner.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/drowned-mariner-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.92
+      }
     },
     "ashmere:hull-peeler": {
       "id": "ashmere:hull-peeler",
@@ -552,7 +612,15 @@
         "nocturnal_strike"
       ],
       "sprite": "assets/art/ashmere/units/hull-peeler.webp",
-      "scale": 1.35
+      "scale": 1.35,
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/hull-peeler-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.84
+      }
     },
     "ashmere:curfew-warden": {
       "id": "ashmere:curfew-warden",
@@ -568,7 +636,15 @@
         "deflection",
         "concuss"
       ],
-      "sprite": "assets/art/ashmere/units/curfew-warden.webp"
+      "sprite": "assets/art/ashmere/units/curfew-warden.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/curfew-warden-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.48
+      }
     },
     "ashmere:clockwork-bell-ringer": {
       "id": "ashmere:clockwork-bell-ringer",
@@ -584,7 +660,15 @@
         "concuss",
         "arcane_winds"
       ],
-      "sprite": "assets/art/ashmere/units/clockwork-bell-ringer.webp"
+      "sprite": "assets/art/ashmere/units/clockwork-bell-ringer.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/clockwork-bell-ringer-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.71
+      }
     },
     "ashmere:peeler-spawn": {
       "id": "ashmere:peeler-spawn",
@@ -600,7 +684,15 @@
         "darkness",
         "nocturnal_strike"
       ],
-      "sprite": "assets/art/ashmere/units/peeler-spawn.webp"
+      "sprite": "assets/art/ashmere/units/peeler-spawn.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/peeler-spawn-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.61
+      }
     },
     "ashmere:tithe-collector": {
       "id": "ashmere:tithe-collector",
@@ -616,7 +708,15 @@
         "howl",
         "mend"
       ],
-      "sprite": "assets/art/ashmere/units/tithe-collector.webp"
+      "sprite": "assets/art/ashmere/units/tithe-collector.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/tithe-collector-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.79
+      }
     },
     "ashmere:vault-sentinel": {
       "id": "ashmere:vault-sentinel",
@@ -632,7 +732,15 @@
         "arcane_surge",
         "deflection"
       ],
-      "sprite": "assets/art/ashmere/units/vault-sentinel.webp"
+      "sprite": "assets/art/ashmere/units/vault-sentinel.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/vault-sentinel-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.78
+      }
     },
     "ashmere:bunker-governor": {
       "id": "ashmere:bunker-governor",
@@ -650,7 +758,15 @@
       ],
       "isBoss": true,
       "sprite": "assets/art/ashmere/units/bunker-governor.webp",
-      "scale": 1.4
+      "scale": 1.4,
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/bunker-governor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.71
+      }
     },
     "ashmere:ink-wraith": {
       "id": "ashmere:ink-wraith",
@@ -666,7 +782,15 @@
         "darkness",
         "nocturnal_strike"
       ],
-      "sprite": "assets/art/ashmere/units/ink-wraith.webp"
+      "sprite": "assets/art/ashmere/units/ink-wraith.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/ink-wraith-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.82
+      }
     },
     "ashmere:sluice-reaver": {
       "id": "ashmere:sluice-reaver",
@@ -682,7 +806,15 @@
         "whirlpool",
         "cleansing_rain"
       ],
-      "sprite": "assets/art/ashmere/units/sluice-reaver.webp"
+      "sprite": "assets/art/ashmere/units/sluice-reaver.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/sluice-reaver-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2
+      }
     },
     "ashmere:urn-wisp": {
       "id": "ashmere:urn-wisp",
@@ -698,7 +830,15 @@
         "arcane_surge",
         "arcane_winds"
       ],
-      "sprite": "assets/art/ashmere/units/urn-wisp.webp"
+      "sprite": "assets/art/ashmere/units/urn-wisp.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/urn-wisp-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.76
+      }
     },
     "ashmere:grave-mouse": {
       "id": "ashmere:grave-mouse",
@@ -714,7 +854,15 @@
         "flurry",
         "rend"
       ],
-      "sprite": "assets/art/ashmere/units/grave-mouse.webp"
+      "sprite": "assets/art/ashmere/units/grave-mouse.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/grave-mouse-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.07
+      }
     },
     "ashmere:silt-wyrm": {
       "id": "ashmere:silt-wyrm",
@@ -732,7 +880,15 @@
       ],
       "isBoss": true,
       "sprite": "assets/art/ashmere/units/silt-wyrm.webp",
-      "scale": 1.45
+      "scale": 1.45,
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/silt-wyrm-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.02
+      }
     },
     "ashmere:vault-legionary": {
       "id": "ashmere:vault-legionary",
@@ -748,7 +904,9 @@
         "darkness",
         "nocturnal_strike"
       ],
-      "sprite": "assets/art/ashmere/units/vault-legionary.webp"
+      "sprite": "assets/art/ashmere/units/vault-legionary.webp",
+      "attackSprite": "assets/art/ashmere/units/vault-legionary-attack.webp",
+      "castSprite": "assets/art/ashmere/units/vault-legionary-cast.webp"
     },
     "ashmere:gate-engine": {
       "id": "ashmere:gate-engine",
@@ -764,7 +922,15 @@
         "deflection",
         "concuss"
       ],
-      "sprite": "assets/art/ashmere/units/gate-engine.webp"
+      "sprite": "assets/art/ashmere/units/gate-engine.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/gate-engine-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.71
+      }
     },
     "ashmere:stillness-eddy": {
       "id": "ashmere:stillness-eddy",
@@ -780,7 +946,9 @@
         "arcane_surge",
         "sandstorm"
       ],
-      "sprite": "assets/art/ashmere/units/stillness-eddy.webp"
+      "sprite": "assets/art/ashmere/units/stillness-eddy.webp",
+      "attackSprite": "assets/art/ashmere/units/stillness-eddy-attack.webp",
+      "castSprite": "assets/art/ashmere/units/stillness-eddy-cast.webp"
     },
     "ashmere:ash-revenant": {
       "id": "ashmere:ash-revenant",
@@ -796,7 +964,9 @@
         "immolate",
         "conflagrate"
       ],
-      "sprite": "assets/art/ashmere/units/ash-revenant.webp"
+      "sprite": "assets/art/ashmere/units/ash-revenant.webp",
+      "attackSprite": "assets/art/ashmere/units/ash-revenant-attack.webp",
+      "castSprite": "assets/art/ashmere/units/ash-revenant-cast.webp"
     },
     "ashmere:drowned-auditor": {
       "id": "ashmere:drowned-auditor",
@@ -814,7 +984,9 @@
       ],
       "isBoss": true,
       "sprite": "assets/art/ashmere/units/drowned-auditor.webp",
-      "scale": 1.45
+      "scale": 1.45,
+      "attackSprite": "assets/art/ashmere/units/drowned-auditor-attack.webp",
+      "castSprite": "assets/art/ashmere/units/drowned-auditor-cast.webp"
     }
   },
   "encounters": {
