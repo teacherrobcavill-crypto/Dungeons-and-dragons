@@ -10,7 +10,7 @@
 import type { CameraMode } from "./types.js";
 
 export const DESKTOP_CAMERA_POS = { x: 0, y: 4.1, z: 11.8 } as const;
-export const CAMERA_LOOK_AT = { x: 0, y: 1.35, z: 0 } as const;
+export const CAMERA_LOOK_AT = { x: 0, y: 2.35, z: 0 } as const;
 
 export interface CameraFraming {
   x: number;
@@ -57,7 +57,7 @@ export function computeCameraFraming(width: number, height: number): CameraFrami
     y: Number(y.toFixed(3)),
     z: Number(z.toFixed(3)),
     lookAtX: 0,
-    lookAtY: Number((CAMERA_LOOK_AT.y + t * 0.25).toFixed(3)),
+    lookAtY: Number((CAMERA_LOOK_AT.y - t * 1.15).toFixed(3)),
     lookAtZ: 0,
     fov: Number(fov.toFixed(2)),
     isPortrait: aspect < 1.0

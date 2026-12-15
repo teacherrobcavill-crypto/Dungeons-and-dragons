@@ -49,7 +49,7 @@ export const AB_HUD_CSS = /* css */ `
   max-width: none;
   max-height: none;
   object-fit: cover;
-  object-position: center 54%;
+  object-position: center 42%;
   display: block;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
@@ -213,6 +213,7 @@ export const AB_HUD_CSS = /* css */ `
 .ab-frames-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
   gap: 8px;
 }
 
@@ -395,7 +396,10 @@ export const AB_HUD_CSS = /* css */ `
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  min-height: 16px;
+}
+
+.ab-status-row:empty {
+  display: none;
 }
 
 .ab-unit-frame.ab-enemy .ab-status-row {
@@ -465,7 +469,7 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-callout {
   position: absolute;
-  top: 42%;
+  top: 52%;
   transform: translate(-50%, 0);
   font-family: "Iowan Old Style", Georgia, serif;
   font-size: 19px;
