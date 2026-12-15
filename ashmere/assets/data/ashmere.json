@@ -106,7 +106,9 @@
         { "id": "mend", "unlockLevel": 3 },
         { "id": "howl", "unlockLevel": 5 }
       ],
-      "sprite": "assets/art/ashmere/units/surveyor.webp"
+      "sprite": "assets/art/ashmere/units/surveyor.webp",
+      "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
     },
     "ashmere:lantern-jack": {
       "id": "ashmere:lantern-jack",

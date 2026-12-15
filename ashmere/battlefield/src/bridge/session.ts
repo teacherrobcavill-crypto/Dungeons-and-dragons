@@ -89,13 +89,17 @@ function getGlobalJQuery(): JQueryLike | undefined {
   return typeof g.jQuery === "function" ? g.jQuery : typeof g.$ === "function" ? g.$ : undefined;
 }
 
-function toStageUnitSpec(unit: CombatantState): StageUnitSpec {
+function toStageUnitSpec(unit: CombatantState, pack?: ContentPack): StageUnitSpec {
+  const def = pack?.getUnit(unit.unitId);
   return {
     side: unit.side,
     unitId: unit.unitId,
     name: unit.name,
     family: unit.family,
     sprite: unit.sprite,
+    attackSprite: def?.attackSprite,
+    castSprite: def?.castSprite,
+    attackSheet: def?.attackSheet,
     scale: unit.scale,
     isBoss: unit.isBoss,
     hp: unit.hp,
@@ -183,17 +187,17 @@ export async function startBattleSession(
     if (!state) return undefined;
     const team = side === "player" ? state.player : state.enemy;
     const unit = team.units.find((u) => u.unitId === unitId);
-    return unit ? toStageUnitSpec(unit) : undefined;
+    return unit ? toStageUnitSpec(unit, pack) : undefined;
   };
 
   const syncStageReserves = () => {
     if (!state || !stage || !stage.setReserves) return;
     const playerReserves = state.player.units
       .filter((u, idx) => idx !== state!.player.activeIndex && u.hp > 0)
-      .map(toStageUnitSpec);
+      .map((u) => toStageUnitSpec(u, pack));
     const enemyReserves = state.enemy.units
       .filter((u, idx) => idx !== state!.enemy.activeIndex && u.hp > 0)
-      .map(toStageUnitSpec);
+      .map((u) => toStageUnitSpec(u, pack));
     stage.setReserves(playerReserves, enemyReserves);
   };
 
@@ -215,7 +219,7 @@ export async function startBattleSession(
     const activePlayer = getActiveUnit(state, "player");
     const activeEnemy = getActiveUnit(state, "enemy");
 
-    stage.setUnits(toStageUnitSpec(activePlayer), toStageUnitSpec(activeEnemy));
+    stage.setUnits(toStageUnitSpec(activePlayer, pack), toStageUnitSpec(activeEnemy, pack));
     syncStageReserves();
     stage.setWeather(state.weather?.id ?? null);
 
@@ -377,7 +381,6 @@ export async function startBattleSession(
   if (arena.backdrop) {
     hud.setArenaBackdrop?.(arena.backdrop);
   }
-  hud.setArenaAtmosphere?.(encounter.arenaId);
 
   const stageFactory =
     options.createStage ?? ((stageOpts) => new BattleStage(stageOpts));

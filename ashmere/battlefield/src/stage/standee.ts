@@ -1,10 +1,10 @@
 /**
- * 2.5D Bottom-Center Standee Plinths, Auto-Mirrored Enemies,
- * and Procedural Placeholder Fallback for Missing WebPs.
+ * 2.5D Grounded Standee Rigs with Crisp Un-Muddied Retina Rendering,
+ * Multi-Pose Action Keyframes (Attack / Cast), and Spritesheet Attack Playback.
  */
 
 import * as THREE from "three";
-import { CANONICAL_FAMILY_NAMES, type FamilyId } from "../data/types.js";
+import { CANONICAL_FAMILY_NAMES, type FamilyId, type SpriteSheetDef } from "../data/types.js";
 import { FAMILY_COLORS } from "../engine/families.js";
 import type { Side } from "../engine/types.js";
 import type { StageUnitSpec } from "./types.js";
@@ -32,6 +32,15 @@ export const BACKLINE_POSITIONS: Readonly<
 const PLINTH_HEIGHT = 0.015;
 const PLINTH_RADIUS = 0.92;
 const BASE_STANDEE_HEIGHT = 3.1;
+
+function configureCrispTexture(tex: THREE.Texture): THREE.Texture {
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
 
 function createUnitShadowTexture(): THREE.CanvasTexture | null {
   if (typeof document === "undefined") return null;
@@ -76,7 +85,6 @@ export function createPlaceholderTexture(
   const accent = FAMILY_COLORS[family] ?? "#c8b07a";
   ctx.clearRect(0, 0, 512, 512);
 
-  // Dark fantasy upright standee silhouette with 5% bottom margin
   const padBottom = 26;
   const cardX = 96;
   const cardY = 48;
@@ -96,7 +104,6 @@ export function createPlaceholderTexture(
   ctx.strokeStyle = accent;
   ctx.stroke();
 
-  // Subtle inner crest circle
   ctx.beginPath();
   ctx.arc(256, 200, 74, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,255,255,0.06)";
@@ -105,7 +112,6 @@ export function createPlaceholderTexture(
   ctx.strokeStyle = accent;
   ctx.stroke();
 
-  // Initials inside crest
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -118,21 +124,17 @@ export function createPlaceholderTexture(
   ctx.textBaseline = "middle";
   ctx.fillText(initials || "?", 256, 202);
 
-  // Unit Name
   ctx.fillStyle = "#f2ead8";
   ctx.font = "700 30px Georgia, serif";
   ctx.fillText(name.slice(0, 18), 256, 336);
 
-  // Canonical Family Name
   ctx.fillStyle = accent;
   ctx.font = "600 22px system-ui, sans-serif";
   ctx.fillText(CANONICAL_FAMILY_NAMES[family].toUpperCase(), 256, 382);
   ctx.restore();
 
   const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.needsUpdate = true;
-  return texture;
+  return configureCrispTexture(texture) as THREE.CanvasTexture;
 }
 
 export class StandeeRig {
@@ -144,21 +146,31 @@ export class StandeeRig {
   private readonly ringMesh: THREE.Mesh;
   private readonly spritePivot: THREE.Group;
   private readonly spriteMesh: THREE.Mesh;
-  private readonly spriteMaterial: THREE.MeshStandardMaterial;
+  private readonly spriteMaterial: THREE.MeshBasicMaterial;
   private readonly textureLoader: THREE.TextureLoader;
 
   private currentTexture: THREE.Texture | null = null;
+  private attackTexture: THREE.Texture | null = null;
+  private castTexture: THREE.Texture | null = null;
+  private attackSheetTexture: THREE.Texture | null = null;
+  private attackSheetDef: SpriteSheetDef | null = null;
+  private activePose: "idle" | "attack" | "cast" | "sheet" = "idle";
+  private poseTimer = 0;
+  private sheetElapsed = 0;
+
   private currentUnitId: string | null = null;
   private loadToken = 0;
   private basePos: { x: number; z: number };
   private readonly rigScaleMult: number;
   private readonly isReserve: boolean;
+  private readonly baseTint: THREE.Color;
+  private readonly tmpColor = new THREE.Color();
   private baseScale = 1.0;
   private isPlaceholder = true;
 
   // Animation state
   private dashTimer = 0;
-  private readonly dashDuration = 0.48;
+  private readonly dashDuration = 0.52;
   private swapSlideOffset = 0;
   private targetSwapSlide = 0;
   private recoilOffset = 0;
@@ -182,6 +194,7 @@ export class StandeeRig {
     this.basePos = options?.position ?? STANDEE_POSITIONS[side];
     this.rigScaleMult = options?.scaleMult ?? 1.0;
     this.isReserve = Boolean(options?.isReserve);
+    this.baseTint = new THREE.Color(this.isReserve ? 0xc8c3bb : 0xffffff);
     this.textureLoader = new THREE.TextureLoader();
 
     this.group = new THREE.Group();
@@ -199,7 +212,8 @@ export class StandeeRig {
       map: this.shadowTexture ?? undefined,
       transparent: true,
       opacity: this.isReserve ? 0.72 : 0.94,
-      depthWrite: false
+      depthWrite: false,
+      fog: false
     });
     this.plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
     this.plinthMesh.position.y = 0.01;
@@ -213,7 +227,8 @@ export class StandeeRig {
       transparent: true,
       opacity: this.isReserve ? 0.22 : 0.38,
       side: THREE.DoubleSide,
-      depthWrite: false
+      depthWrite: false,
+      fog: false
     });
     this.ringMesh = new THREE.Mesh(ringGeo, ringMat);
     this.ringMesh.position.y = 0.014;
@@ -228,12 +243,12 @@ export class StandeeRig {
     const planeGeo = new THREE.PlaneGeometry(BASE_STANDEE_HEIGHT, BASE_STANDEE_HEIGHT);
     planeGeo.translate(0, BASE_STANDEE_HEIGHT / 2 - 0.155, 0);
 
-    this.spriteMaterial = new THREE.MeshStandardMaterial({
-      color: this.isReserve ? 0xbdb8b0 : 0xffffff,
+    // Un-fogged MeshBasicMaterial keeps crisp 1024px inkwork vivid and never muddied by scene fog
+    this.spriteMaterial = new THREE.MeshBasicMaterial({
+      color: this.baseTint.clone(),
       transparent: true,
-      alphaTest: 0.18,
-      roughness: 0.78,
-      metalness: 0.05,
+      alphaTest: 0.12,
+      fog: false,
       side: THREE.DoubleSide
     });
 
@@ -254,6 +269,19 @@ export class StandeeRig {
     }
   }
 
+  private clearActionTextures(): void {
+    this.attackTexture?.dispose();
+    this.attackTexture = null;
+    this.castTexture?.dispose();
+    this.castTexture = null;
+    this.attackSheetTexture?.dispose();
+    this.attackSheetTexture = null;
+    this.attackSheetDef = null;
+    this.activePose = "idle";
+    this.poseTimer = 0;
+    this.sheetElapsed = 0;
+  }
+
   public setUnit(unit: StageUnitSpec): void {
     if (this.disposed) return;
 
@@ -267,15 +295,13 @@ export class StandeeRig {
     this.currentOpacity = this.targetOpacity;
     this.targetTiltZ = unit.hp > 0 ? 0 : this.side === "player" ? 0.55 : -0.55;
     this.currentTiltZ = this.targetTiltZ;
+    this.clearActionTextures();
 
-    // Update plinth family color ring
     const ringMat = this.ringMesh.material as THREE.MeshBasicMaterial;
     ringMat.color.set(FAMILY_COLORS[unit.family] ?? "#d4a65a");
 
-    // Apply immediate procedural placeholder so there is never a blank frame
     this.applyPlaceholder(unit.name, unit.family);
 
-    // Load WebP sprite if provided
     const token = ++this.loadToken;
     if (unit.sprite) {
       this.textureLoader.load(
@@ -285,15 +311,71 @@ export class StandeeRig {
             tex.dispose();
             return;
           }
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
+          configureCrispTexture(tex);
           this.setTexture(tex, false);
         },
         undefined,
         () => {
           // Keep procedural placeholder fallback cleanly on load error
         }
+      );
+    }
+
+    // Preload optional Option-A action poses (crisp Attack / Cast keyframes)
+    if (!this.isReserve && unit.attackSprite) {
+      this.textureLoader.load(
+        unit.attackSprite,
+        (tex) => {
+          if (this.disposed || token !== this.loadToken) {
+            tex.dispose();
+            return;
+          }
+          configureCrispTexture(tex);
+          this.attackTexture?.dispose();
+          this.attackTexture = tex;
+        },
+        undefined,
+        () => {}
+      );
+    }
+    if (!this.isReserve && unit.castSprite) {
+      this.textureLoader.load(
+        unit.castSprite,
+        (tex) => {
+          if (this.disposed || token !== this.loadToken) {
+            tex.dispose();
+            return;
+          }
+          configureCrispTexture(tex);
+          this.castTexture?.dispose();
+          this.castTexture = tex;
+        },
+        undefined,
+        () => {}
+      );
+    }
+
+    // Preload optional Option-B animated attack spritesheet
+    if (!this.isReserve && unit.attackSheet?.url) {
+      const sheetDef = unit.attackSheet;
+      this.attackSheetDef = sheetDef;
+      this.textureLoader.load(
+        sheetDef.url,
+        (tex) => {
+          if (this.disposed || token !== this.loadToken) {
+            tex.dispose();
+            return;
+          }
+          configureCrispTexture(tex);
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.repeat.set(1 / sheetDef.cols, 1 / sheetDef.rows);
+          tex.offset.set(0, 1 - 1 / sheetDef.rows);
+          this.attackSheetTexture?.dispose();
+          this.attackSheetTexture = tex;
+        },
+        undefined,
+        () => {}
       );
     }
   }
@@ -312,9 +394,7 @@ export class StandeeRig {
           tex.dispose();
           return;
         }
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.minFilter = THREE.LinearMipmapLinearFilter;
-        tex.magFilter = THREE.LinearFilter;
+        configureCrispTexture(tex);
         this.setTexture(tex, false);
       },
       undefined,
@@ -337,47 +417,99 @@ export class StandeeRig {
     }
     this.currentTexture = tex;
     this.isPlaceholder = isPlaceholder;
-    this.spriteMaterial.map = tex;
-    this.spriteMaterial.needsUpdate = true;
+    if (this.activePose === "idle") {
+      this.spriteMaterial.map = tex;
+      this.spriteMaterial.needsUpdate = true;
+    }
     this.applyScaleAndMirror();
   }
 
   private applyScaleAndMirror(): void {
-    // Auto-mirror enemy WebP sprites so they face LEFT toward the player.
-    // Keep procedural placeholder text unmirrored so labels remain readable.
     const mirrorSign = this.side === "enemy" && !this.isPlaceholder ? -1 : 1;
-    this.spriteMesh.scale.set(mirrorSign * this.baseScale, this.baseScale, 1);
+    const poseMult =
+      this.activePose === "sheet" && this.attackSheetDef?.scaleMult
+        ? this.attackSheetDef.scaleMult
+        : 1;
+    const s = this.baseScale * poseMult;
+    this.spriteMesh.scale.set(mirrorSign * s, s, 1);
+  }
+
+  private showIdleTexture(): void {
+    this.activePose = "idle";
+    this.poseTimer = 0;
+    if (this.currentTexture) {
+      this.spriteMaterial.map = this.currentTexture;
+      this.spriteMaterial.needsUpdate = true;
+    }
+    this.applyScaleAndMirror();
   }
 
   public triggerLunge(): void {
     this.dashTimer = this.dashDuration;
-    this.hopOffset = 0.16;
+    if (this.attackSheetTexture && this.attackSheetDef) {
+      this.activePose = "sheet";
+      this.sheetElapsed = 0;
+      const fps = this.attackSheetDef.fps ?? 18;
+      this.poseTimer = this.attackSheetDef.frames / fps;
+      this.spriteMaterial.map = this.attackSheetTexture;
+      this.spriteMaterial.needsUpdate = true;
+      this.applyScaleAndMirror();
+      return;
+    }
+    if (this.attackTexture) {
+      this.activePose = "attack";
+      this.poseTimer = 0.56;
+      this.spriteMaterial.map = this.attackTexture;
+      this.spriteMaterial.needsUpdate = true;
+      this.applyScaleAndMirror();
+    }
   }
 
   public triggerCastLift(): void {
-    this.hopOffset = 0.42;
-    this.flashColor.set(0xf5d488);
-    this.flashTimer = 0.32;
+    if (this.castTexture) {
+      this.activePose = "cast";
+      this.poseTimer = 0.58;
+      this.spriteMaterial.map = this.castTexture;
+      this.spriteMaterial.needsUpdate = true;
+      this.applyScaleAndMirror();
+      return;
+    }
+    if (this.attackSheetTexture && this.attackSheetDef) {
+      this.activePose = "sheet";
+      this.sheetElapsed = 0;
+      const fps = this.attackSheetDef.fps ?? 18;
+      this.poseTimer = this.attackSheetDef.frames / fps;
+      this.spriteMaterial.map = this.attackSheetTexture;
+      this.spriteMaterial.needsUpdate = true;
+      this.applyScaleAndMirror();
+      return;
+    }
+    this.hopOffset = 0.18;
   }
 
-  public triggerHitFlash(kind: "normal" | "strong" | "weak"): void {
-    this.recoilOffset = this.side === "player" ? -0.52 : 0.52;
-    this.flashColor.set(kind === "strong" ? 0xff5a3a : kind === "weak" ? 0x99b3cc : 0xffffff);
-    this.flashTimer = kind === "strong" ? 0.35 : 0.22;
+  public triggerHitFlash(kind: "normal" | "strong" | "weak" | "dot" = "normal"): void {
+    this.recoilOffset = this.side === "player" ? -0.42 : 0.42;
+    this.flashTimer = 0.28;
+    if (kind === "strong") {
+      this.flashColor.set(0xffe09e);
+    } else if (kind === "dot") {
+      this.flashColor.set(0xff8e78);
+    } else {
+      this.flashColor.set(0xffffff);
+    }
   }
 
   public triggerHealPulse(): void {
-    this.hopOffset = 0.26;
-    this.flashColor.set(0x5ee89b);
-    this.flashTimer = 0.36;
+    this.flashTimer = 0.32;
+    this.flashColor.set(0x88f2ae);
   }
 
   public triggerDodge(): void {
     this.recoilOffset = this.side === "player" ? -0.65 : 0.65;
-    this.hopOffset = 0.24;
   }
 
   public triggerKO(): void {
+    this.showIdleTexture();
     this.targetOpacity = 0.18;
     this.targetTiltZ = this.side === "player" ? 0.65 : -0.65;
   }
@@ -403,6 +535,28 @@ export class StandeeRig {
   public update(dt: number, elapsedSec: number): void {
     if (this.disposed) return;
 
+    // Step Option-A pose hold or Option-B frame-by-frame attack spritesheet
+    if (this.activePose === "sheet" && this.attackSheetTexture && this.attackSheetDef) {
+      this.sheetElapsed += dt;
+      const fps = this.attackSheetDef.fps ?? 18;
+      const frameIdx = Math.floor(this.sheetElapsed * fps);
+      if (frameIdx >= this.attackSheetDef.frames) {
+        this.showIdleTexture();
+      } else {
+        const col = frameIdx % this.attackSheetDef.cols;
+        const row = Math.floor(frameIdx / this.attackSheetDef.cols);
+        this.attackSheetTexture.offset.set(
+          col / this.attackSheetDef.cols,
+          1 - (row + 1) / this.attackSheetDef.rows
+        );
+      }
+    } else if (this.activePose === "attack" || this.activePose === "cast") {
+      this.poseTimer = Math.max(0, this.poseTimer - dt);
+      if (this.poseTimer <= 0) {
+        this.showIdleTexture();
+      }
+    }
+
     const damp = Math.min(1, dt * 11);
     let dashOffset = 0;
     let dashTilt = 0;
@@ -410,23 +564,23 @@ export class StandeeRig {
       this.dashTimer = Math.max(0, this.dashTimer - dt);
       const elapsed = this.dashDuration - this.dashTimer;
       const dir = this.side === "player" ? 1 : -1;
-      const reach = 1.65;
-      if (elapsed < 0.16) {
-        // Phase 1: smooth ease-out slide forward into strike
-        const p = elapsed / 0.16;
+      // Spritesheet units animate in-place with subtle forward lean; multi-pose units lunge decisively
+      const reach = this.activePose === "sheet" ? 0.55 : 1.55;
+      const tiltAmt = this.activePose === "sheet" ? 0.04 : 0.14;
+      if (elapsed < 0.15) {
+        const p = elapsed / 0.15;
         const ease = 1 - (1 - p) * (1 - p);
         dashOffset = dir * reach * ease;
-        dashTilt = -dir * 0.18 * ease;
-      } else if (elapsed < 0.24) {
-        // Phase 2: impact hold
+        dashTilt = -dir * tiltAmt * ease;
+      } else if (elapsed < 0.28) {
+        // Impact hold / hit-stop punch
         dashOffset = dir * reach;
-        dashTilt = -dir * 0.18;
+        dashTilt = -dir * tiltAmt;
       } else {
-        // Phase 3: smooth slide back to plinth
-        const p = Math.min(1, (elapsed - 0.24) / (this.dashDuration - 0.24));
+        const p = Math.min(1, (elapsed - 0.28) / (this.dashDuration - 0.28));
         const ease = 1 - p * p * (3 - 2 * p);
         dashOffset = dir * reach * ease;
-        dashTilt = -dir * 0.14 * ease;
+        dashTilt = -dir * (tiltAmt * 0.75) * ease;
       }
     }
 
@@ -439,7 +593,7 @@ export class StandeeRig {
     // Grounded idle: boots stay 100% locked to the floor; subtle bottom-anchored chest breath only
     const phaseOffset = this.side === "player" ? 0 : Math.PI * 0.7;
     const breathScaleY =
-      this.targetOpacity > 0.5 && !this.stunned
+      this.activePose === "idle" && this.targetOpacity > 0.5 && !this.stunned
         ? 1 + Math.sin(elapsedSec * 2.1 + phaseOffset) * 0.014
         : 1;
     const stunSway = this.stunned ? Math.sin(elapsedSec * 7.5) * 0.09 : 0;
@@ -451,21 +605,18 @@ export class StandeeRig {
 
     this.spriteMaterial.opacity = this.currentOpacity;
 
+    // Clean tint modulation (preserves full crisp brightness at rest)
+    this.tmpColor.copy(this.baseTint);
     if (this.flashTimer > 0) {
       this.flashTimer = Math.max(0, this.flashTimer - dt);
       const strength = Math.min(1, this.flashTimer * 3.5);
-      this.spriteMaterial.emissive.copy(this.flashColor);
-      this.spriteMaterial.emissiveIntensity = strength * 0.75;
+      this.tmpColor.lerp(this.flashColor, strength * 0.65);
     } else if (this.deflecting) {
-      this.spriteMaterial.emissive.set(0x7cc8ff);
-      this.spriteMaterial.emissiveIntensity = 0.28 + Math.sin(elapsedSec * 6) * 0.1;
+      this.tmpColor.lerp(new THREE.Color(0x9bd6ff), 0.25 + Math.sin(elapsedSec * 6) * 0.08);
     } else if (this.immortal) {
-      this.spriteMaterial.emissive.set(0x52c788);
-      this.spriteMaterial.emissiveIntensity = 0.32 + Math.sin(elapsedSec * 5) * 0.12;
-    } else {
-      this.spriteMaterial.emissive.set(0x000000);
-      this.spriteMaterial.emissiveIntensity = 0;
+      this.tmpColor.lerp(new THREE.Color(0x7be0a8), 0.28 + Math.sin(elapsedSec * 5) * 0.1);
     }
+    this.spriteMaterial.color.copy(this.tmpColor);
   }
 
   public dispose(): void {
@@ -477,6 +628,7 @@ export class StandeeRig {
       this.currentTexture.dispose();
       this.currentTexture = null;
     }
+    this.clearActionTextures();
     this.shadowTexture?.dispose();
     this.plinthMesh.geometry.dispose();
     (this.plinthMesh.material as THREE.Material).dispose();

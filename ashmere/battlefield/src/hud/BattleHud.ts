@@ -46,7 +46,6 @@ export class BattleHud implements BattleHudController {
   private readonly root: HTMLDivElement;
   private readonly arenaBgImg: HTMLImageElement;
   private readonly arenaBgFade: HTMLImageElement;
-  private readonly arenaAtmo: HTMLDivElement;
   private currentBackdropUrl = "";
   private backdropSwapTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly roundBadge: HTMLSpanElement;
@@ -124,9 +123,7 @@ export class BattleHud implements BattleHudController {
     this.arenaBgFade.alt = "";
     this.arenaBgFade.decoding = "async";
     const arenaVignette = el("div", "ab-arena-bg-vignette");
-    this.arenaAtmo = el("div", "ab-arena-atmo");
-    this.arenaAtmo.append(el("div", "ab-arena-mist"), el("div", "ab-arena-glow"));
-    arenaBg.append(this.arenaBgImg, this.arenaBgFade, this.arenaAtmo, arenaVignette);
+    arenaBg.append(this.arenaBgImg, this.arenaBgFade, arenaVignette);
 
     // ── Top Bar ──────────────────────────────────────────────────────────
     const topBar = el("header", "ab-top-bar");
@@ -314,29 +311,6 @@ export class BattleHud implements BattleHudController {
     const transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
     this.arenaBgImg.style.transform = transform;
     this.arenaBgFade.style.transform = transform;
-  }
-
-  public setArenaAtmosphere(arenaId: string): void {
-    if (this.disposed) return;
-    const mode =
-      arenaId === "season-gates"
-        ? "winter-braziers"
-        : arenaId === "unnamed-hamlet"
-          ? "rime-mist"
-          : arenaId === "thaw-border-camp"
-            ? "thaw-camp"
-            : arenaId === "solstice-dais"
-              ? "starlit-dome"
-              : arenaId === "salt-refinery" || arenaId === "scorched-ring" || arenaId === "living-hoard"
-                ? "ember-hearth"
-                : arenaId === "greenwood" ||
-                    arenaId === "old-harrow-manor" ||
-                    arenaId === "granary-mill" ||
-                    arenaId === "tourney-ground" ||
-                    arenaId === "gaunts-keep"
-                  ? "harvest-sun"
-                  : "estuary-fog";
-    this.arenaAtmo.dataset.atmosphere = mode;
   }
 
   public renderBattle(state: BattleState, inputLocked = false): void {

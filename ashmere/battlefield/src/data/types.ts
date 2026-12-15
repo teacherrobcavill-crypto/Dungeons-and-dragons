@@ -183,6 +183,15 @@ export interface TrinketDef {
   description: string;
 }
 
+export interface SpriteSheetDef {
+  url: string;
+  cols: number;
+  rows: number;
+  frames: number;
+  fps?: number;
+  scaleMult?: number;
+}
+
 export interface UnitDef {
   id: string;
   name: string;
@@ -197,6 +206,12 @@ export interface UnitDef {
   /** Objective target (e.g. Collection-Line): breaking `objectiveCount` wins immediately. */
   isObjectiveTarget?: boolean;
   sprite?: string;
+  /** Optional crisp action pose shown during melee strike lunge. */
+  attackSprite?: string;
+  /** Optional crisp action pose shown during spell cast / ward lift. */
+  castSprite?: string;
+  /** Optional transparent spritesheet animation played on attack. */
+  attackSheet?: SpriteSheetDef;
   scale?: number;
 }
 

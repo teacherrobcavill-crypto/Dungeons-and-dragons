@@ -108,7 +108,9 @@
         { "id": "knights_ward", "unlockLevel": 9 },
         { "id": "tithe_breakers_vow", "unlockLevel": 11 }
       ],
-      "sprite": "assets/art/ashmere/units/surveyor.webp"
+      "sprite": "assets/art/ashmere/units/surveyor.webp",
+      "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
     },
     "ashmere:nessa-kestrel": {
       "id": "ashmere:nessa-kestrel",
@@ -369,6 +371,14 @@
         "amber_glaze_slam"
       ],
       "sprite": "assets/art/thornwinter/units/amber-weir-sentinel.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/amber-weir-sentinel-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.0
+      },
       "scale": 1.4
     },
     "book3:thornfox": {

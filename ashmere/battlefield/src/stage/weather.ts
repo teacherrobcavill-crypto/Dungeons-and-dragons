@@ -230,122 +230,6 @@ interface AmbientParticleLayerSpec {
   readonly additive?: boolean;
 }
 
-function resolveArenaAmbientLayers(arenaId?: string): readonly AmbientParticleLayerSpec[] {
-  switch (arenaId) {
-    case "season-gates":
-      return [
-        // Gentle falling winter snow across the causeway
-        {
-          count: 110,
-          color: 0xdff0ff,
-          opacity: 0.68,
-          size: 0.16,
-          velocity: { x: -0.55, y: -1.15, z: 0.08 },
-          swirl: 0.38
-        },
-        // Warm rising Hearth-Amber brazier embers
-        {
-          count: 34,
-          color: 0xffa63d,
-          opacity: 0.85,
-          size: 0.15,
-          velocity: { x: 0.15, y: 0.95, z: 0.05 },
-          swirl: 0.55,
-          additive: true
-        }
-      ];
-    case "unnamed-hamlet":
-      return [
-        // Slow luminous Rime-Hush snowflakes & frost-motes
-        {
-          count: 120,
-          color: 0xeaf4ff,
-          opacity: 0.62,
-          size: 0.2,
-          velocity: { x: 0.22, y: -0.55, z: 0.06 },
-          swirl: 0.5
-        }
-      ];
-    case "thaw-border-camp":
-      return [
-        // Wind-driven sleet & warm camp sparks
-        {
-          count: 90,
-          color: 0xcbe4f8,
-          opacity: 0.56,
-          size: 0.14,
-          velocity: { x: -1.8, y: -1.45, z: 0.1 },
-          swirl: 0.25
-        },
-        {
-          count: 42,
-          color: 0xff9436,
-          opacity: 0.88,
-          size: 0.15,
-          velocity: { x: -1.35, y: 1.1, z: 0.08 },
-          swirl: 0.65,
-          additive: true
-        }
-      ];
-    case "solstice-dais":
-      return [
-        // Ethereal slow star-lit snow drifting through the crystal dome
-        {
-          count: 130,
-          color: 0xe8f4ff,
-          opacity: 0.72,
-          size: 0.18,
-          velocity: { x: 0.12, y: -0.42, z: 0.04 },
-          swirl: 0.45,
-          additive: true
-        }
-      ];
-    case "salt-refinery":
-    case "scorched-ring":
-    case "living-hoard":
-      return [
-        {
-          count: 55,
-          color: 0xffaa44,
-          opacity: 0.76,
-          size: 0.15,
-          velocity: { x: 0.25, y: 0.95, z: 0.05 },
-          swirl: 0.5,
-          additive: true
-        }
-      ];
-    case "greenwood":
-    case "old-harrow-manor":
-    case "granary-mill":
-    case "tourney-ground":
-    case "gaunts-keep":
-      return [
-        // Warm sunlit golden pollen / wheat-chaff motes
-        {
-          count: 75,
-          color: 0xf6de9c,
-          opacity: 0.55,
-          size: 0.14,
-          velocity: { x: 0.45, y: -0.15, z: 0.05 },
-          swirl: 0.42,
-          additive: true
-        }
-      ];
-    default:
-      // Ashmere / fallback: soft coastal mist motes & sea drizzle
-      return [
-        {
-          count: 80,
-          color: 0xc8d8e6,
-          opacity: 0.48,
-          size: 0.16,
-          velocity: { x: -0.45, y: -0.8, z: 0.06 },
-          swirl: 0.3
-        }
-      ];
-  }
-}
-
 function createSoftParticleTexture(): THREE.CanvasTexture | null {
   if (typeof document === "undefined") return null;
 
@@ -441,32 +325,8 @@ export class WeatherController {
     this.points = new THREE.Points(this.geometry, this.material);
     this.scene.add(this.points);
 
-    // Arena-specific ambient atmosphere layers (independent of mechanical combat weather)
-    const specs = resolveArenaAmbientLayers(arenaId);
-    for (let s = 0; s < specs.length; s++) {
-      const spec = specs[s]!;
-      const pos = new Float32Array(spec.count * 3);
-      for (let i = 0; i < spec.count; i++) {
-        const seed = i + s * 97 + 13;
-        pos[i * 3] = (((seed * 0.6180339) % 1) * 2 - 1) * BOUNDS.x;
-        pos[i * 3 + 1] = ((seed * 0.381966) % 1) * BOUNDS.y + 0.15;
-        pos[i * 3 + 2] = (((seed * 0.754877) % 1) * 2 - 1) * BOUNDS.z;
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      const mat = new THREE.PointsMaterial({
-        color: spec.color,
-        map: this.spriteTexture ?? undefined,
-        size: spec.size,
-        transparent: true,
-        opacity: spec.opacity,
-        depthWrite: false,
-        blending: spec.additive ? THREE.AdditiveBlending : THREE.NormalBlending
-      });
-      const pts = new THREE.Points(geo, mat);
-      this.scene.add(pts);
-      this.ambientLayers.push({ spec, positions: pos, geometry: geo, material: mat, points: pts });
-    }
+    // Ambient backdrop particles intentionally omitted per user preference (keep backdrop clean).
+    void arenaId;
 
     this.applyImmediate(this.targetPreset);
   }

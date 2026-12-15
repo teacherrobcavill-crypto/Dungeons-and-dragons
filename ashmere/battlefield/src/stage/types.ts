@@ -2,7 +2,7 @@
  * Ashmere 2.5D Diorama Stage — Types & Interfaces (Milestone 4).
  */
 
-import type { FamilyId } from "../data/types.js";
+import type { FamilyId, SpriteSheetDef } from "../data/types.js";
 import type { Side, TurnEvent } from "../engine/types.js";
 
 export type CameraMode = "gentle_pan" | "static";
@@ -13,6 +13,9 @@ export interface StageUnitSpec {
   name: string;
   family: FamilyId;
   sprite?: string;
+  attackSprite?: string;
+  castSprite?: string;
+  attackSheet?: SpriteSheetDef;
   scale?: number;
   isBoss?: boolean;
   hp: number;

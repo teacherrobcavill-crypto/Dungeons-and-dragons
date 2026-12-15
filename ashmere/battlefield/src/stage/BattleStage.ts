@@ -35,6 +35,48 @@ export function detectMobileViewport(override?: boolean): boolean {
   return narrow || coarse;
 }
 
+function createSlashVfxTexture(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined") return null;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, 256, 256);
+  ctx.save();
+  ctx.translate(128, 128);
+  ctx.rotate(-0.45);
+
+  // Outer glowing crescent arc
+  const grad = ctx.createLinearGradient(-100, -40, 100, 40);
+  grad.addColorStop(0, "rgba(255, 224, 150, 0)");
+  grad.addColorStop(0.35, "rgba(255, 210, 110, 0.92)");
+  grad.addColorStop(0.75, "rgba(255, 248, 220, 1)");
+  grad.addColorStop(1, "rgba(255, 224, 150, 0)");
+
+  ctx.beginPath();
+  ctx.arc(0, 28, 96, Math.PI * 1.12, Math.PI * 1.88, false);
+  ctx.arc(0, 46, 84, Math.PI * 1.88, Math.PI * 1.12, true);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Sharp white core streak
+  ctx.beginPath();
+  ctx.arc(0, 32, 92, Math.PI * 1.2, Math.PI * 1.82, false);
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 export class BattleStage implements BattleStageController {
   private readonly container: HTMLElement;
   private readonly renderer: THREE.WebGLRenderer;
@@ -51,6 +93,11 @@ export class BattleStage implements BattleStageController {
   private projectileTo: THREE.Vector3 = new THREE.Vector3();
   private projectileTimer = 0;
   private readonly projectileDuration = 0.28;
+  private readonly slashMesh: THREE.Mesh;
+  private readonly slashMat: THREE.MeshBasicMaterial;
+  private readonly slashTex: THREE.CanvasTexture | null;
+  private slashTimer = 0;
+  private readonly slashDuration = 0.26;
   private readonly player: TurnEventPlayer;
   private readonly onCallout?: (callout: FloatingCallout) => void;
   private readonly onEvent?: (event: TurnEvent) => void;
@@ -212,6 +259,22 @@ export class BattleStage implements BattleStageController {
     this.projectileGroup.visible = false;
     this.scene.add(this.projectileGroup);
 
+    // Animated crescent slash-arc VFX mesh
+    this.slashTex = createSlashVfxTexture();
+    this.slashMat = new THREE.MeshBasicMaterial({
+      color: 0xffdf9e,
+      map: this.slashTex ?? undefined,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      fog: false
+    });
+    this.slashMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), this.slashMat);
+    this.slashMesh.visible = false;
+    this.scene.add(this.slashMesh);
+
     // Sequential TurnEvent[] Animation Player
     this.player = new TurnEventPlayer(this.createAnimationDriver());
 
@@ -262,7 +325,10 @@ export class BattleStage implements BattleStageController {
       lunge: (side) => this.standees[side].triggerLunge(),
       castLift: (side) => this.standees[side].triggerCastLift(),
       launchProjectile: (fromSide, family) => this.launchProjectile(fromSide, family),
-      hitFlash: (side, kind) => this.standees[side].triggerHitFlash(kind),
+      hitFlash: (side, kind) => {
+        this.standees[side].triggerHitFlash(kind);
+        this.triggerSlashVfx(side, kind);
+      },
       healPulse: (side) => this.standees[side].triggerHealPulse(),
       dodge: (side) => this.standees[side].triggerDodge(),
       ko: (side) => this.standees[side].triggerKO(),
@@ -321,6 +387,24 @@ export class BattleStage implements BattleStageController {
     if (this.disposed) return;
     rig.setUnit(unit);
     rig.setSwapVisibility(true);
+  }
+
+  public triggerSlashVfx(
+    targetSide: Side,
+    kind: "normal" | "strong" | "weak" | "dot" = "normal"
+  ): void {
+    if (this.disposed || kind === "dot") return;
+    const pos = STANDEE_POSITIONS[targetSide];
+    this.slashMesh.position.set(pos.x, 1.65, pos.z + 0.45);
+    const dir = targetSide === "enemy" ? 1 : -1;
+    this.slashMesh.scale.set(dir * 0.85, 0.85, 1);
+    this.slashMesh.rotation.set(0, 0, dir * 0.25);
+    this.slashMat.color.setHex(
+      kind === "strong" ? 0xffe484 : kind === "weak" ? 0xbfd4e6 : 0xffdfaa
+    );
+    this.slashMat.opacity = 1;
+    this.slashMesh.visible = true;
+    this.slashTimer = this.slashDuration;
   }
 
   public launchProjectile(fromSide: Side, family: FamilyId): void {
@@ -455,6 +539,17 @@ export class BattleStage implements BattleStageController {
         this.projectileGroup.visible = false;
       }
     }
+    if (this.slashTimer > 0) {
+      this.slashTimer = Math.max(0, this.slashTimer - dt);
+      const p = 1 - this.slashTimer / this.slashDuration;
+      const s = 0.75 + p * 0.65;
+      this.slashMesh.scale.set(this.slashMesh.scale.x < 0 ? -s : s, s, 1);
+      this.slashMesh.rotation.z += dt * (this.slashMesh.scale.x < 0 ? 1.8 : -1.8);
+      this.slashMat.opacity = Math.sin(p * Math.PI) * 0.95;
+      if (this.slashTimer <= 0) {
+        this.slashMesh.visible = false;
+      }
+    }
     this.arena.update(dt);
     this.weather.update(dt, this.elapsedSec);
     this.applyCameraPosition(dt);
@@ -524,6 +619,9 @@ export class BattleStage implements BattleStageController {
         rig.dispose();
       }
     }
+    this.slashTex?.dispose();
+    this.slashMesh.geometry.dispose();
+    this.slashMat.dispose();
     this.arena.dispose();
     this.weather.dispose();
 

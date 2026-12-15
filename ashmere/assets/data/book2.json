@@ -120,7 +120,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/ashmere/units/surveyor.webp"
+      "sprite": "assets/art/ashmere/units/surveyor.webp",
+      "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
     },
     "ashmere:nessa-kestrel": {
       "id": "ashmere:nessa-kestrel",
