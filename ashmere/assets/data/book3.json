@@ -92,21 +92,45 @@
         "power": 8,
         "speed": 8
       },
-      "hpMultiplier": 2.0,
+      "hpMultiplier": 2,
       "abilities": [
         "strike",
         "deflection",
         "concuss"
       ],
       "abilityPool": [
-        { "id": "strike", "unlockLevel": 1 },
-        { "id": "deflection", "unlockLevel": 1 },
-        { "id": "concuss", "unlockLevel": 1 },
-        { "id": "mend", "unlockLevel": 3 },
-        { "id": "howl", "unlockLevel": 5 },
-        { "id": "ledger_strike", "unlockLevel": 7 },
-        { "id": "knights_ward", "unlockLevel": 9 },
-        { "id": "tithe_breakers_vow", "unlockLevel": 11 }
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 1
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mend",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "ledger_strike",
+          "unlockLevel": 7
+        },
+        {
+          "id": "knights_ward",
+          "unlockLevel": 9
+        },
+        {
+          "id": "tithe_breakers_vow",
+          "unlockLevel": 11
+        }
       ],
       "sprite": "assets/art/ashmere/units/surveyor.webp",
       "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
@@ -127,16 +151,42 @@
         "salt_vial"
       ],
       "abilityPool": [
-        { "id": "strike", "unlockLevel": 1 },
-        { "id": "apotheca_poultice", "unlockLevel": 1 },
-        { "id": "salt_vial", "unlockLevel": 1 },
-        { "id": "deflection", "unlockLevel": 3 },
-        { "id": "concuss", "unlockLevel": 5 },
-        { "id": "measured_dose", "unlockLevel": 7 },
-        { "id": "salt_ledger_critique", "unlockLevel": 9 },
-        { "id": "clean_ledger", "unlockLevel": 11 }
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "apotheca_poultice",
+          "unlockLevel": 1
+        },
+        {
+          "id": "salt_vial",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 3
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 5
+        },
+        {
+          "id": "measured_dose",
+          "unlockLevel": 7
+        },
+        {
+          "id": "salt_ledger_critique",
+          "unlockLevel": 9
+        },
+        {
+          "id": "clean_ledger",
+          "unlockLevel": 11
+        }
       ],
-      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp",
+      "attackSprite": "assets/art/ashmere/units/nessa-kestrel-attack.webp",
+      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp"
     },
     "ashmere:wyrmling": {
       "id": "ashmere:wyrmling",
@@ -153,16 +203,42 @@
         "rend"
       ],
       "abilityPool": [
-        { "id": "breath", "unlockLevel": 1 },
-        { "id": "cleansing_rain", "unlockLevel": 1 },
-        { "id": "rend", "unlockLevel": 1 },
-        { "id": "scorched_earth", "unlockLevel": 3 },
-        { "id": "howl", "unlockLevel": 5 },
-        { "id": "dragons_sign", "unlockLevel": 7 },
-        { "id": "ember_crest", "unlockLevel": 9 },
-        { "id": "true_bone_roar", "unlockLevel": 11 }
+        {
+          "id": "breath",
+          "unlockLevel": 1
+        },
+        {
+          "id": "cleansing_rain",
+          "unlockLevel": 1
+        },
+        {
+          "id": "rend",
+          "unlockLevel": 1
+        },
+        {
+          "id": "scorched_earth",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "dragons_sign",
+          "unlockLevel": 7
+        },
+        {
+          "id": "ember_crest",
+          "unlockLevel": 9
+        },
+        {
+          "id": "true_bone_roar",
+          "unlockLevel": 11
+        }
       ],
-      "sprite": "assets/art/ashmere/units/wyrmling.webp"
+      "sprite": "assets/art/ashmere/units/wyrmling.webp",
+      "attackSprite": "assets/art/ashmere/units/wyrmling-attack.webp",
+      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp"
     },
     "book2:wren-ashby": {
       "id": "book2:wren-ashby",
@@ -179,15 +255,38 @@
         "back_path_slip"
       ],
       "abilityPool": [
-        { "id": "sling_shot", "unlockLevel": 1 },
-        { "id": "snare_line", "unlockLevel": 2 },
-        { "id": "back_path_slip", "unlockLevel": 3 },
-        { "id": "culling_shot", "unlockLevel": 5 },
-        { "id": "brush_the_trail", "unlockLevel": 7 },
-        { "id": "dead_fall_snare", "unlockLevel": 9 },
-        { "id": "hill_path_volley", "unlockLevel": 11 }
+        {
+          "id": "sling_shot",
+          "unlockLevel": 1
+        },
+        {
+          "id": "snare_line",
+          "unlockLevel": 2
+        },
+        {
+          "id": "back_path_slip",
+          "unlockLevel": 3
+        },
+        {
+          "id": "culling_shot",
+          "unlockLevel": 5
+        },
+        {
+          "id": "brush_the_trail",
+          "unlockLevel": 7
+        },
+        {
+          "id": "dead_fall_snare",
+          "unlockLevel": 9
+        },
+        {
+          "id": "hill_path_volley",
+          "unlockLevel": 11
+        }
       ],
-      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp"
+      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/wren-ashby-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/wren-ashby-cast.webp"
     },
     "book2:brass-falcon": {
       "id": "book2:brass-falcon",
@@ -204,15 +303,38 @@
         "wind_rider"
       ],
       "abilityPool": [
-        { "id": "harrying_dive", "unlockLevel": 1 },
-        { "id": "mark_the_prey", "unlockLevel": 2 },
-        { "id": "wind_rider", "unlockLevel": 3 },
-        { "id": "clockwork_shriek", "unlockLevel": 5 },
-        { "id": "talon_strike", "unlockLevel": 7 },
-        { "id": "mainspring_dive", "unlockLevel": 9 },
-        { "id": "gilded_pinion", "unlockLevel": 11 }
+        {
+          "id": "harrying_dive",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mark_the_prey",
+          "unlockLevel": 2
+        },
+        {
+          "id": "wind_rider",
+          "unlockLevel": 3
+        },
+        {
+          "id": "clockwork_shriek",
+          "unlockLevel": 5
+        },
+        {
+          "id": "talon_strike",
+          "unlockLevel": 7
+        },
+        {
+          "id": "mainspring_dive",
+          "unlockLevel": 9
+        },
+        {
+          "id": "gilded_pinion",
+          "unlockLevel": 11
+        }
       ],
-      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp"
+      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/brass-falcon-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/brass-falcon-cast.webp"
     },
     "book2:chaff-devil": {
       "id": "book2:chaff-devil",
@@ -229,15 +351,38 @@
         "winnowing_gust"
       ],
       "abilityPool": [
-        { "id": "husk_whip", "unlockLevel": 1 },
-        { "id": "blinding_thresh", "unlockLevel": 2 },
-        { "id": "winnowing_gust", "unlockLevel": 3 },
-        { "id": "reap_the_blind", "unlockLevel": 5 },
-        { "id": "scatter_husk", "unlockLevel": 7 },
-        { "id": "golden_squall", "unlockLevel": 9 },
-        { "id": "harvest_hollow", "unlockLevel": 11 }
+        {
+          "id": "husk_whip",
+          "unlockLevel": 1
+        },
+        {
+          "id": "blinding_thresh",
+          "unlockLevel": 2
+        },
+        {
+          "id": "winnowing_gust",
+          "unlockLevel": 3
+        },
+        {
+          "id": "reap_the_blind",
+          "unlockLevel": 5
+        },
+        {
+          "id": "scatter_husk",
+          "unlockLevel": 7
+        },
+        {
+          "id": "golden_squall",
+          "unlockLevel": 9
+        },
+        {
+          "id": "harvest_hollow",
+          "unlockLevel": 11
+        }
       ],
-      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp"
+      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/chaff-devil-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/chaff-devil-cast.webp"
     },
     "book2:gilt-hare": {
       "id": "book2:gilt-hare",
@@ -254,15 +399,38 @@
         "flank_leap"
       ],
       "abilityPool": [
-        { "id": "quick_foot_kick", "unlockLevel": 1 },
-        { "id": "gilded_feint", "unlockLevel": 2 },
-        { "id": "flank_leap", "unlockLevel": 3 },
-        { "id": "hares_turn", "unlockLevel": 5 },
-        { "id": "briar_sprint", "unlockLevel": 7 },
-        { "id": "sun_bolt_rush", "unlockLevel": 9 },
-        { "id": "golden_blur", "unlockLevel": 11 }
+        {
+          "id": "quick_foot_kick",
+          "unlockLevel": 1
+        },
+        {
+          "id": "gilded_feint",
+          "unlockLevel": 2
+        },
+        {
+          "id": "flank_leap",
+          "unlockLevel": 3
+        },
+        {
+          "id": "hares_turn",
+          "unlockLevel": 5
+        },
+        {
+          "id": "briar_sprint",
+          "unlockLevel": 7
+        },
+        {
+          "id": "sun_bolt_rush",
+          "unlockLevel": 9
+        },
+        {
+          "id": "golden_blur",
+          "unlockLevel": 11
+        }
       ],
-      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp"
+      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/gilt-hare-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/gilt-hare-cast.webp"
     },
     "book3:seren-frostbell": {
       "id": "book3:seren-frostbell",
@@ -279,12 +447,26 @@
         "frost_veil"
       ],
       "abilityPool": [
-        { "id": "frost_bell_chime", "unlockLevel": 1 },
-        { "id": "stagger_toll", "unlockLevel": 1 },
-        { "id": "frost_veil", "unlockLevel": 1 },
-        { "id": "shatter_chime", "unlockLevel": 13 }
+        {
+          "id": "frost_bell_chime",
+          "unlockLevel": 1
+        },
+        {
+          "id": "stagger_toll",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_veil",
+          "unlockLevel": 1
+        },
+        {
+          "id": "shatter_chime",
+          "unlockLevel": 13
+        }
       ],
-      "sprite": "assets/art/thornwinter/units/seren-frostbell.webp"
+      "sprite": "assets/art/thornwinter/units/seren-frostbell.webp",
+      "attackSprite": "assets/art/thornwinter/units/seren-frostbell-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/seren-frostbell-cast.webp"
     },
     "book3:clockwork-songbird": {
       "id": "book3:clockwork-songbird",
@@ -301,11 +483,22 @@
         "wind_spring"
       ],
       "abilityPool": [
-        { "id": "brass_trill", "unlockLevel": 1 },
-        { "id": "lullaby_note", "unlockLevel": 1 },
-        { "id": "wind_spring", "unlockLevel": 1 }
+        {
+          "id": "brass_trill",
+          "unlockLevel": 1
+        },
+        {
+          "id": "lullaby_note",
+          "unlockLevel": 1
+        },
+        {
+          "id": "wind_spring",
+          "unlockLevel": 1
+        }
       ],
-      "sprite": "assets/art/thornwinter/units/clockwork-songbird.webp"
+      "sprite": "assets/art/thornwinter/units/clockwork-songbird.webp",
+      "attackSprite": "assets/art/thornwinter/units/clockwork-songbird-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/clockwork-songbird-cast.webp"
     },
     "book3:frost-stranger": {
       "id": "book3:frost-stranger",
@@ -321,7 +514,15 @@
         "strike",
         "deflection"
       ],
-      "sprite": "assets/art/thornwinter/units/frost-stranger.webp"
+      "sprite": "assets/art/thornwinter/units/frost-stranger.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/frost-stranger-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.79
+      }
     },
     "book3:rime-stalker": {
       "id": "book3:rime-stalker",
@@ -337,7 +538,15 @@
         "howl",
         "deflection"
       ],
-      "sprite": "assets/art/thornwinter/units/rime-stalker.webp"
+      "sprite": "assets/art/thornwinter/units/rime-stalker.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/rime-stalker-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.93
+      }
     },
     "book3:glazed-halberdier": {
       "id": "book3:glazed-halberdier",
@@ -353,7 +562,15 @@
         "glass_fang",
         "deflection"
       ],
-      "sprite": "assets/art/thornwinter/units/glazed-halberdier.webp"
+      "sprite": "assets/art/thornwinter/units/glazed-halberdier.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/glazed-halberdier-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.26
+      }
     },
     "book3:amber-weir-sentinel": {
       "id": "book3:amber-weir-sentinel",
@@ -377,7 +594,7 @@
         "rows": 4,
         "frames": 16,
         "fps": 16,
-        "scaleMult": 2.0
+        "scaleMult": 2
       },
       "scale": 1.4
     },
@@ -396,11 +613,22 @@
         "burrow_slip"
       ],
       "abilityPool": [
-        { "id": "briar_snap", "unlockLevel": 1 },
-        { "id": "frost_briar_snare", "unlockLevel": 1 },
-        { "id": "burrow_slip", "unlockLevel": 1 }
+        {
+          "id": "briar_snap",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_briar_snare",
+          "unlockLevel": 1
+        },
+        {
+          "id": "burrow_slip",
+          "unlockLevel": 1
+        }
       ],
-      "sprite": "assets/art/thornwinter/units/thornfox.webp"
+      "sprite": "assets/art/thornwinter/units/thornfox.webp",
+      "attackSprite": "assets/art/thornwinter/units/thornfox-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/thornfox-cast.webp"
     },
     "book3:sun-outrider": {
       "id": "book3:sun-outrider",
@@ -416,7 +644,15 @@
         "ember_bolas",
         "deflection"
       ],
-      "sprite": "assets/art/thornwinter/units/sun-outrider.webp"
+      "sprite": "assets/art/thornwinter/units/sun-outrider.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/sun-outrider-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.82
+      }
     },
     "book3:clockwork-bannerguard": {
       "id": "book3:clockwork-bannerguard",
@@ -432,7 +668,15 @@
         "chime_barrier",
         "brass_trill"
       ],
-      "sprite": "assets/art/thornwinter/units/clockwork-bannerguard.webp"
+      "sprite": "assets/art/thornwinter/units/clockwork-bannerguard.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/clockwork-bannerguard-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.12
+      }
     },
     "book3:sun-marshal-auren": {
       "id": "book3:sun-marshal-auren",
@@ -450,7 +694,15 @@
         "solstice_reckoning"
       ],
       "sprite": "assets/art/thornwinter/units/sun-marshal-auren.webp",
-      "scale": 1.35
+      "scale": 1.35,
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/sun-marshal-auren-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.76
+      }
     },
     "book3:rime-hare": {
       "id": "book3:rime-hare",
@@ -467,11 +719,22 @@
         "hush_hop"
       ],
       "abilityPool": [
-        { "id": "rime_kick", "unlockLevel": 1 },
-        { "id": "frost_flake_echo", "unlockLevel": 1 },
-        { "id": "hush_hop", "unlockLevel": 1 }
+        {
+          "id": "rime_kick",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_flake_echo",
+          "unlockLevel": 1
+        },
+        {
+          "id": "hush_hop",
+          "unlockLevel": 1
+        }
       ],
-      "sprite": "assets/art/thornwinter/units/rime-hare.webp"
+      "sprite": "assets/art/thornwinter/units/rime-hare.webp",
+      "attackSprite": "assets/art/thornwinter/units/rime-hare-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/rime-hare-cast.webp"
     },
     "book3:grand-carillon": {
       "id": "book3:grand-carillon",
@@ -489,7 +752,15 @@
         "peal_of_silence"
       ],
       "sprite": "assets/art/thornwinter/units/grand-carillon.webp",
-      "scale": 1.45
+      "scale": 1.45,
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/grand-carillon-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.05
+      }
     },
     "book3:silent-season-anchor": {
       "id": "book3:silent-season-anchor",
@@ -507,7 +778,15 @@
         "hollow_whisper"
       ],
       "sprite": "assets/art/thornwinter/units/silent-season-anchor.webp",
-      "scale": 1.15
+      "scale": 1.15,
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/silent-season-anchor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.42
+      }
     },
     "book3:unnamed-sovereign": {
       "id": "book3:unnamed-sovereign",
@@ -525,7 +804,15 @@
         "hollow_whisper"
       ],
       "sprite": "assets/art/thornwinter/units/unnamed-sovereign.webp",
-      "scale": 1.45
+      "scale": 1.45,
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/unnamed-sovereign-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.02
+      }
     }
   },
   "encounters": {
@@ -536,8 +823,16 @@
       "aiProfile": "tactical",
       "xpReward": 420,
       "enemies": [
-        { "unitId": "book3:rime-stalker", "level": 13, "rank": 1.5 },
-        { "unitId": "book3:glazed-halberdier", "level": 13, "rank": 1.5 }
+        {
+          "unitId": "book3:rime-stalker",
+          "level": 13,
+          "rank": 1.5
+        },
+        {
+          "unitId": "book3:glazed-halberdier",
+          "level": 13,
+          "rank": 1.5
+        }
       ]
     },
     "book3:frost-stranger-echo": {
@@ -547,8 +842,16 @@
       "aiProfile": "tactical",
       "xpReward": 420,
       "enemies": [
-        { "unitId": "book3:frost-stranger", "level": 13, "rank": 1.5 },
-        { "unitId": "book3:frost-stranger", "level": 13, "rank": 1.4 }
+        {
+          "unitId": "book3:frost-stranger",
+          "level": 13,
+          "rank": 1.5
+        },
+        {
+          "unitId": "book3:frost-stranger",
+          "level": 13,
+          "rank": 1.4
+        }
       ]
     },
     "book3:amber-weir-sentinel": {
@@ -566,11 +869,20 @@
           "rank": 1.7,
           "script": [
             {
-              "when": { "weatherNot": "glass_sleet", "once": true },
-              "action": { "type": "ABILITY", "abilityId": "weir_sleet_surge" }
+              "when": {
+                "weatherNot": "glass_sleet",
+                "once": true
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "weir_sleet_surge"
+              }
             },
             {
-              "when": { "turnMod": 3, "remainder": 0 },
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
               "action": {
                 "type": "TELEGRAPH",
                 "abilityId": "amber_glaze_slam",
@@ -578,8 +890,14 @@
               }
             },
             {
-              "when": { "turnMod": 1, "remainder": 0 },
-              "action": { "type": "ABILITY", "abilityId": "crystal_halberd" }
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "crystal_halberd"
+              }
             }
           ],
           "phases": [
@@ -603,8 +921,16 @@
       "aiProfile": "tactical",
       "xpReward": 480,
       "enemies": [
-        { "unitId": "book3:sun-outrider", "level": 14, "rank": 1.5 },
-        { "unitId": "book3:clockwork-bannerguard", "level": 14, "rank": 1.5 }
+        {
+          "unitId": "book3:sun-outrider",
+          "level": 14,
+          "rank": 1.5
+        },
+        {
+          "unitId": "book3:clockwork-bannerguard",
+          "level": 14,
+          "rank": 1.5
+        }
       ]
     },
     "book3:trial-of-hospitality": {
@@ -622,11 +948,20 @@
           "rank": 1.75,
           "script": [
             {
-              "when": { "weatherNot": "thaw_gale", "once": true },
-              "action": { "type": "ABILITY", "abilityId": "thaw_gale_command" }
+              "when": {
+                "weatherNot": "thaw_gale",
+                "once": true
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "thaw_gale_command"
+              }
             },
             {
-              "when": { "turnMod": 3, "remainder": 0 },
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
               "action": {
                 "type": "TELEGRAPH",
                 "abilityId": "solstice_reckoning",
@@ -634,8 +969,14 @@
               }
             },
             {
-              "when": { "turnMod": 1, "remainder": 0 },
-              "action": { "type": "ABILITY", "abilityId": "sun_lance" }
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "sun_lance"
+              }
             }
           ],
           "phases": [
@@ -670,11 +1011,20 @@
           "rank": 1.85,
           "script": [
             {
-              "when": { "weatherNot": "bell_fog", "once": true },
-              "action": { "type": "ABILITY", "abilityId": "carillon_toll" }
+              "when": {
+                "weatherNot": "bell_fog",
+                "once": true
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "carillon_toll"
+              }
             },
             {
-              "when": { "turnMod": 3, "remainder": 0 },
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
               "action": {
                 "type": "TELEGRAPH",
                 "abilityId": "peal_of_silence",
@@ -682,8 +1032,14 @@
               }
             },
             {
-              "when": { "turnMod": 1, "remainder": 0 },
-              "action": { "type": "ABILITY", "abilityId": "iron_clapper_sweep" }
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "iron_clapper_sweep"
+              }
             }
           ],
           "phases": [
@@ -712,9 +1068,21 @@
       "aiProfile": "tactical",
       "xpReward": 540,
       "enemies": [
-        { "unitId": "book3:frost-stranger", "level": 16, "rank": 1.65 },
-        { "unitId": "book3:frost-stranger", "level": 16, "rank": 1.6 },
-        { "unitId": "book3:rime-stalker", "level": 16, "rank": 1.6 }
+        {
+          "unitId": "book3:frost-stranger",
+          "level": 16,
+          "rank": 1.65
+        },
+        {
+          "unitId": "book3:frost-stranger",
+          "level": 16,
+          "rank": 1.6
+        },
+        {
+          "unitId": "book3:rime-stalker",
+          "level": 16,
+          "rank": 1.6
+        }
       ]
     },
     "book3:dais-wardens-skirmish": {
@@ -724,9 +1092,21 @@
       "aiProfile": "tactical",
       "xpReward": 580,
       "enemies": [
-        { "unitId": "book3:glazed-halberdier", "level": 17, "rank": 1.7 },
-        { "unitId": "book3:clockwork-bannerguard", "level": 17, "rank": 1.7 },
-        { "unitId": "book3:rime-stalker", "level": 16, "rank": 1.65 }
+        {
+          "unitId": "book3:glazed-halberdier",
+          "level": 17,
+          "rank": 1.7
+        },
+        {
+          "unitId": "book3:clockwork-bannerguard",
+          "level": 17,
+          "rank": 1.7
+        },
+        {
+          "unitId": "book3:rime-stalker",
+          "level": 16,
+          "rank": 1.65
+        }
       ]
     },
     "book3:solstice-dais-finale": {
@@ -743,7 +1123,7 @@
         {
           "unitId": "book3:silent-season-anchor",
           "level": 17,
-          "rank": 2.0,
+          "rank": 2,
           "isObjectiveTarget": true,
           "aiProfile": "tactical"
         },
@@ -755,16 +1135,34 @@
           "aiProfile": "scripted",
           "script": [
             {
-              "when": { "weatherNot": "bell_fog", "once": true },
-              "action": { "type": "ABILITY", "abilityId": "solstice_bell_toll" }
+              "when": {
+                "weatherNot": "bell_fog",
+                "once": true
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "solstice_bell_toll"
+              }
             },
             {
-              "when": { "turnMod": 2, "remainder": 0 },
-              "action": { "type": "SWAP", "targetIndex": 0 }
+              "when": {
+                "turnMod": 2,
+                "remainder": 0
+              },
+              "action": {
+                "type": "SWAP",
+                "targetIndex": 0
+              }
             },
             {
-              "when": { "turnMod": 2, "remainder": 1 },
-              "action": { "type": "ABILITY", "abilityId": "crown_echo_rend" }
+              "when": {
+                "turnMod": 2,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "crown_echo_rend"
+              }
             }
           ]
         },

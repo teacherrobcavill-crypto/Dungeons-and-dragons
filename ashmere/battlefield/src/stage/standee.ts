@@ -33,11 +33,18 @@ const PLINTH_HEIGHT = 0.015;
 const PLINTH_RADIUS = 0.92;
 const BASE_STANDEE_HEIGHT = 3.1;
 
+let maxTextureAnisotropy = 8;
+
+export function setStandeeMaxAnisotropy(value: number): void {
+  maxTextureAnisotropy = Math.max(1, Math.min(16, Math.floor(value || 1)));
+}
+
 function configureCrispTexture(tex: THREE.Texture): THREE.Texture {
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.generateMipmaps = false;
-  tex.minFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = maxTextureAnisotropy;
   tex.needsUpdate = true;
   return tex;
 }
@@ -217,6 +224,7 @@ export class StandeeRig {
     });
     this.plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
     this.plinthMesh.position.y = 0.01;
+    this.plinthMesh.renderOrder = 1;
     this.group.add(this.plinthMesh);
 
     // Subtle, tight family ground ring tucked close under the fighter's boots
@@ -232,6 +240,7 @@ export class StandeeRig {
     });
     this.ringMesh = new THREE.Mesh(ringGeo, ringMat);
     this.ringMesh.position.y = 0.014;
+    this.ringMesh.renderOrder = 2;
     this.group.add(this.ringMesh);
 
     // Bottom-center pivot for the standee cutout
@@ -243,11 +252,12 @@ export class StandeeRig {
     const planeGeo = new THREE.PlaneGeometry(BASE_STANDEE_HEIGHT, BASE_STANDEE_HEIGHT);
     planeGeo.translate(0, BASE_STANDEE_HEIGHT / 2 - 0.155, 0);
 
-    // Un-fogged MeshBasicMaterial keeps crisp 1024px inkwork vivid and never muddied by scene fog
+    // Smooth anti-aliased alpha blending (no binary alphaTest jaggies) + un-fogged vivid inkwork
     this.spriteMaterial = new THREE.MeshBasicMaterial({
       color: this.baseTint.clone(),
       transparent: true,
-      alphaTest: 0.12,
+      alphaTest: 0.01,
+      depthWrite: false,
       fog: false,
       side: THREE.DoubleSide
     });
@@ -255,6 +265,7 @@ export class StandeeRig {
     this.spriteMesh = new THREE.Mesh(planeGeo, this.spriteMaterial);
     this.spriteMesh.castShadow = true;
     this.spriteMesh.receiveShadow = false;
+    this.spriteMesh.renderOrder = this.isReserve ? 4 : 6;
     this.spritePivot.add(this.spriteMesh);
   }
 

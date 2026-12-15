@@ -15,7 +15,13 @@ import type { Side, TurnEvent } from "../engine/types.js";
 import { ArenaDiorama } from "./arena.js";
 import { computeCameraFraming, computeCameraOffset, type CameraFraming } from "./camera.js";
 import { TurnEventPlayer, type StageAnimationDriver } from "./eventPlayer.js";
-import { BACKLINE_POSITIONS, FAMILY_COLORS, STANDEE_POSITIONS, StandeeRig } from "./standee.js";
+import {
+  BACKLINE_POSITIONS,
+  FAMILY_COLORS,
+  STANDEE_POSITIONS,
+  StandeeRig,
+  setStandeeMaxAnisotropy
+} from "./standee.js";
 import type {
   BattleStageController,
   CameraMode,
@@ -77,6 +83,31 @@ function createSlashVfxTexture(): THREE.CanvasTexture | null {
   return tex;
 }
 
+function createAuraVfxTexture(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined") return null;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, 256, 256);
+  const rad = ctx.createRadialGradient(128, 128, 36, 128, 128, 120);
+  rad.addColorStop(0, "rgba(255, 255, 255, 0)");
+  rad.addColorStop(0.55, "rgba(255, 255, 255, 0.25)");
+  rad.addColorStop(0.76, "rgba(255, 255, 255, 0.92)");
+  rad.addColorStop(0.88, "rgba(255, 255, 255, 0.3)");
+  rad.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = rad;
+  ctx.fillRect(0, 0, 256, 256);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 export class BattleStage implements BattleStageController {
   private readonly container: HTMLElement;
   private readonly renderer: THREE.WebGLRenderer;
@@ -98,6 +129,11 @@ export class BattleStage implements BattleStageController {
   private readonly slashTex: THREE.CanvasTexture | null;
   private slashTimer = 0;
   private readonly slashDuration = 0.26;
+  private readonly auraMesh: THREE.Mesh;
+  private readonly auraMat: THREE.MeshBasicMaterial;
+  private readonly auraTex: THREE.CanvasTexture | null;
+  private auraTimer = 0;
+  private readonly auraDuration = 0.42;
   private readonly player: TurnEventPlayer;
   private readonly onCallout?: (callout: FloatingCallout) => void;
   private readonly onEvent?: (event: TurnEvent) => void;
@@ -150,6 +186,7 @@ export class BattleStage implements BattleStageController {
       powerPreference: "high-performance"
     });
     this.renderer.setClearColor(0x000000, 0);
+    setStandeeMaxAnisotropy(this.renderer.capabilities.getMaxAnisotropy());
     const dpr = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(width, height, false);
@@ -273,7 +310,25 @@ export class BattleStage implements BattleStageController {
     });
     this.slashMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), this.slashMat);
     this.slashMesh.visible = false;
+    this.slashMesh.renderOrder = 10;
     this.scene.add(this.slashMesh);
+
+    // Animated expanding ward/heal ring VFX mesh
+    this.auraTex = createAuraVfxTexture();
+    this.auraMat = new THREE.MeshBasicMaterial({
+      color: 0x9ce2ff,
+      map: this.auraTex ?? undefined,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      fog: false
+    });
+    this.auraMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), this.auraMat);
+    this.auraMesh.visible = false;
+    this.auraMesh.renderOrder = 9;
+    this.scene.add(this.auraMesh);
 
     // Sequential TurnEvent[] Animation Player
     this.player = new TurnEventPlayer(this.createAnimationDriver());
@@ -323,13 +378,19 @@ export class BattleStage implements BattleStageController {
   private createAnimationDriver(): StageAnimationDriver {
     return {
       lunge: (side) => this.standees[side].triggerLunge(),
-      castLift: (side) => this.standees[side].triggerCastLift(),
+      castLift: (side) => {
+        this.standees[side].triggerCastLift();
+        this.triggerAuraVfx(side, "ward");
+      },
       launchProjectile: (fromSide, family) => this.launchProjectile(fromSide, family),
       hitFlash: (side, kind) => {
         this.standees[side].triggerHitFlash(kind);
         this.triggerSlashVfx(side, kind);
       },
-      healPulse: (side) => this.standees[side].triggerHealPulse(),
+      healPulse: (side) => {
+        this.standees[side].triggerHealPulse();
+        this.triggerAuraVfx(side, "heal");
+      },
       dodge: (side) => this.standees[side].triggerDodge(),
       ko: (side) => this.standees[side].triggerKO(),
       setStatusVisual: (side, statusId, active) =>
@@ -387,6 +448,17 @@ export class BattleStage implements BattleStageController {
     if (this.disposed) return;
     rig.setUnit(unit);
     rig.setSwapVisibility(true);
+  }
+
+  public triggerAuraVfx(side: Side, mode: "ward" | "heal"): void {
+    if (this.disposed) return;
+    const pos = STANDEE_POSITIONS[side];
+    this.auraMesh.position.set(pos.x, 1.55, pos.z + 0.35);
+    this.auraMesh.scale.set(0.55, 0.55, 1);
+    this.auraMat.color.setHex(mode === "heal" ? 0x7ef2a6 : 0x9ad8ff);
+    this.auraMat.opacity = 0.9;
+    this.auraMesh.visible = true;
+    this.auraTimer = this.auraDuration;
   }
 
   public triggerSlashVfx(
@@ -550,6 +622,16 @@ export class BattleStage implements BattleStageController {
         this.slashMesh.visible = false;
       }
     }
+    if (this.auraTimer > 0) {
+      this.auraTimer = Math.max(0, this.auraTimer - dt);
+      const p = 1 - this.auraTimer / this.auraDuration;
+      const s = 0.55 + p * 0.95;
+      this.auraMesh.scale.set(s, s, 1);
+      this.auraMat.opacity = Math.sin(p * Math.PI) * 0.88;
+      if (this.auraTimer <= 0) {
+        this.auraMesh.visible = false;
+      }
+    }
     this.arena.update(dt);
     this.weather.update(dt, this.elapsedSec);
     this.applyCameraPosition(dt);
@@ -622,6 +704,9 @@ export class BattleStage implements BattleStageController {
     this.slashTex?.dispose();
     this.slashMesh.geometry.dispose();
     this.slashMat.dispose();
+    this.auraTex?.dispose();
+    this.auraMesh.geometry.dispose();
+    this.auraMat.dispose();
     this.arena.dispose();
     this.weather.dispose();
 

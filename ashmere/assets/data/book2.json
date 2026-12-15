@@ -80,7 +80,7 @@
         "power": 8,
         "speed": 8
       },
-      "hpMultiplier": 2.0,
+      "hpMultiplier": 2,
       "abilities": [
         "strike",
         "deflection",
@@ -172,7 +172,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp"
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp",
+      "attackSprite": "assets/art/ashmere/units/nessa-kestrel-attack.webp",
+      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp"
     },
     "ashmere:wyrmling": {
       "id": "ashmere:wyrmling",
@@ -222,7 +224,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/ashmere/units/wyrmling.webp"
+      "sprite": "assets/art/ashmere/units/wyrmling.webp",
+      "attackSprite": "assets/art/ashmere/units/wyrmling-attack.webp",
+      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp"
     },
     "book2:wren-ashby": {
       "id": "book2:wren-ashby",
@@ -268,7 +272,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp"
+      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/wren-ashby-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/wren-ashby-cast.webp"
     },
     "book2:brass-falcon": {
       "id": "book2:brass-falcon",
@@ -314,7 +320,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp"
+      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/brass-falcon-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/brass-falcon-cast.webp"
     },
     "book2:hedge-brethren-scout": {
       "id": "book2:hedge-brethren-scout",
@@ -427,7 +435,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp"
+      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/chaff-devil-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/chaff-devil-cast.webp"
     },
     "book2:baronial-man-at-arms": {
       "id": "book2:baronial-man-at-arms",
@@ -524,7 +534,9 @@
           "unlockLevel": 11
         }
       ],
-      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp"
+      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/gilt-hare-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/gilt-hare-cast.webp"
     },
     "book2:hollowed-year-wisp": {
       "id": "book2:hollowed-year-wisp",
@@ -622,17 +634,17 @@
         {
           "unitId": "book2:hedge-brethren-scout",
           "level": 7,
-          "rank": 1.0
+          "rank": 1
         },
         {
           "unitId": "book2:hedge-brethren-scout",
           "level": 7,
-          "rank": 1.0
+          "rank": 1
         },
         {
           "unitId": "book2:woodland-cur",
           "level": 7,
-          "rank": 1.0
+          "rank": 1
         }
       ]
     },
