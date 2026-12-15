@@ -87,6 +87,84 @@ export const AB_HUD_CSS = /* css */ `
     radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(8, 10, 14, 0.36) 100%);
 }
 
+/* ── Ambient Backdrop Atmosphere (mist, brazier glow, starlight) ─────────── */
+.ab-arena-atmo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ab-arena-mist {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 18%;
+  height: 34%;
+  background: radial-gradient(ellipse at 35% 60%, rgba(196, 220, 240, 0.16) 0%, rgba(196, 220, 240, 0) 64%),
+    radial-gradient(ellipse at 72% 50%, rgba(182, 210, 236, 0.13) 0%, rgba(182, 210, 236, 0) 62%);
+  opacity: 0.45;
+  animation: ab-mist-drift 18s ease-in-out infinite alternate;
+}
+
+.ab-arena-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 400ms ease;
+}
+
+.ab-arena-atmo[data-atmosphere="winter-braziers"] .ab-arena-glow,
+.ab-arena-atmo[data-atmosphere="thaw-camp"] .ab-arena-glow,
+.ab-arena-atmo[data-atmosphere="ember-hearth"] .ab-arena-glow {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 6% 48%, rgba(255, 148, 52, 0.24) 0%, rgba(255, 120, 32, 0) 28%),
+    radial-gradient(circle at 94% 48%, rgba(255, 148, 52, 0.24) 0%, rgba(255, 120, 32, 0) 28%);
+  animation: ab-brazier-pulse 3.8s ease-in-out infinite alternate;
+}
+
+.ab-arena-atmo[data-atmosphere="rime-mist"] .ab-arena-mist {
+  opacity: 0.85;
+  bottom: 14%;
+  height: 44%;
+  background: radial-gradient(ellipse at 30% 60%, rgba(224, 236, 248, 0.24) 0%, rgba(224, 236, 248, 0) 65%),
+    radial-gradient(ellipse at 75% 55%, rgba(210, 228, 245, 0.2) 0%, rgba(210, 228, 245, 0) 64%);
+}
+
+.ab-arena-atmo[data-atmosphere="starlit-dome"] .ab-arena-glow {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 24%, rgba(164, 212, 255, 0.16) 0%, rgba(120, 178, 240, 0) 54%);
+  animation: ab-brazier-pulse 6.5s ease-in-out infinite alternate;
+}
+
+.ab-arena-atmo[data-atmosphere="harvest-sun"] .ab-arena-mist {
+  opacity: 0.35;
+  background: radial-gradient(ellipse at 50% 55%, rgba(246, 218, 148, 0.16) 0%, rgba(246, 218, 148, 0) 66%);
+}
+
+@keyframes ab-mist-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes ab-brazier-pulse {
+  0% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
 .ab-root *,
 .ab-root *::before,
 .ab-root *::after {

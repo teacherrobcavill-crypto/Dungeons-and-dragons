@@ -150,7 +150,13 @@ export class BattleStage implements BattleStageController {
     this.arena = new ArenaDiorama(options.arenaBackdropUrl, options.arenaForegroundUrl);
     this.scene.add(this.arena.group);
 
-    this.weather = new WeatherController(this.scene, this.hemiLight, this.keyLight, this.rimLight);
+    this.weather = new WeatherController(
+      this.scene,
+      this.hemiLight,
+      this.keyLight,
+      this.rimLight,
+      options.arenaId
+    );
 
     this.standees = {
       player: new StandeeRig("player"),
@@ -473,9 +479,15 @@ export class BattleStage implements BattleStageController {
     }
     this.onParallaxChange?.(parallaxX);
 
+    // Keep camera Y locked to the painted floor perspective (only shake moves Y, never idle pan)
+    const shakeY =
+      this.cameraMode !== "static" && this.shakeIntensity > 0.001
+        ? Math.cos(this.elapsedSec * 49) * this.shakeIntensity * 0.6
+        : 0;
+
     this.camera.position.set(
       this.framing.x + offset.x,
-      this.framing.y + offset.y,
+      this.framing.y + shakeY,
       this.framing.z + offset.z
     );
     this.camera.lookAt(this.framing.lookAtX, this.framing.lookAtY, this.framing.lookAtZ);

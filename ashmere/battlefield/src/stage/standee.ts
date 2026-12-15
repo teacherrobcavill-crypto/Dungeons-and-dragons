@@ -224,9 +224,9 @@ export class StandeeRig {
     this.spritePivot.position.y = PLINTH_HEIGHT;
     this.group.add(this.spritePivot);
 
-    // Plane geometry shifted up by +0.5 height so local y=0 is bottom-center!
+    // Plane geometry shifted up by +0.5 height so local y=0 is bottom-center right under the boots!
     const planeGeo = new THREE.PlaneGeometry(BASE_STANDEE_HEIGHT, BASE_STANDEE_HEIGHT);
-    planeGeo.translate(0, BASE_STANDEE_HEIGHT / 2 - 0.12, 0);
+    planeGeo.translate(0, BASE_STANDEE_HEIGHT / 2 - 0.155, 0);
 
     this.spriteMaterial = new THREE.MeshStandardMaterial({
       color: this.isReserve ? 0xbdb8b0 : 0xffffff,
@@ -436,13 +436,17 @@ export class StandeeRig {
     this.currentOpacity += (this.targetOpacity - this.currentOpacity) * damp;
     this.currentTiltZ += (this.targetTiltZ - this.currentTiltZ) * damp;
 
-    // Gentle idle breathing bob (slowed/tilted when stunned)
+    // Grounded idle: boots stay 100% locked to the floor; subtle bottom-anchored chest breath only
     const phaseOffset = this.side === "player" ? 0 : Math.PI * 0.7;
-    const idleBob = this.targetOpacity > 0.5 ? Math.sin(elapsedSec * 2.4 + phaseOffset) * 0.045 : 0;
+    const breathScaleY =
+      this.targetOpacity > 0.5 && !this.stunned
+        ? 1 + Math.sin(elapsedSec * 2.1 + phaseOffset) * 0.014
+        : 1;
     const stunSway = this.stunned ? Math.sin(elapsedSec * 7.5) * 0.09 : 0;
 
     this.group.position.x = this.basePos.x + dashOffset + this.swapSlideOffset + this.recoilOffset;
-    this.spritePivot.position.y = PLINTH_HEIGHT + Math.max(0, this.hopOffset) + idleBob;
+    this.spritePivot.position.y = PLINTH_HEIGHT + Math.max(0, this.hopOffset);
+    this.spritePivot.scale.set(1, breathScaleY, 1);
     this.spritePivot.rotation.z = this.currentTiltZ + dashTilt + stunSway;
 
     this.spriteMaterial.opacity = this.currentOpacity;

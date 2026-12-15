@@ -37,6 +37,7 @@ export interface FloatingCallout {
 
 export interface StageOptions {
   container: HTMLElement;
+  arenaId?: string;
   arenaBackdropUrl?: string;
   arenaForegroundUrl?: string;
   phaseBackdrops?: Readonly<Record<string, string>>;

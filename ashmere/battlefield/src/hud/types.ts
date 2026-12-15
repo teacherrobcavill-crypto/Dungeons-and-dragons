@@ -80,6 +80,8 @@ export interface BattleHudController {
   getStageContainer(): HTMLElement;
   /** Updates the full-bleed arena background enveloping the battle card (crossfades on change). */
   setArenaBackdrop?(url: string): void;
+  /** Sets the arena's ambient atmospheric backdrop layer (mist, brazier glow, starlight). */
+  setArenaAtmosphere?(arenaId: string): void;
   /** Applies gentle horizontal parallax offset to the full-bleed arena background. */
   setBackdropParallax?(offsetX: number): void;
   /** Renders live BattleState into unit frames, weather pill, dock, and swap drawer. */

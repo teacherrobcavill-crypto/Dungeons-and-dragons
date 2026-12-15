@@ -377,12 +377,14 @@ export async function startBattleSession(
   if (arena.backdrop) {
     hud.setArenaBackdrop?.(arena.backdrop);
   }
+  hud.setArenaAtmosphere?.(encounter.arenaId);
 
   const stageFactory =
     options.createStage ?? ((stageOpts) => new BattleStage(stageOpts));
 
   stage = stageFactory({
     container: hud.getStageContainer(),
+    arenaId: encounter.arenaId,
     arenaBackdropUrl: arena.backdrop,
     arenaForegroundUrl: arena.foregroundLayer,
     phaseBackdrops: arena.phaseBackdrops,
