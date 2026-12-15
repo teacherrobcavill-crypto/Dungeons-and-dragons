@@ -459,7 +459,9 @@ export class BattleStage implements BattleStageController {
       this.shakeIntensity
     );
 
-    this.arena.setParallaxOffset(this.cameraMode === "static" ? 0 : offset.x);
+    if (this.arena) {
+      this.arena.setParallaxOffset(this.cameraMode === "static" ? 0 : offset.x);
+    }
 
     this.camera.position.set(
       this.framing.x + offset.x,
