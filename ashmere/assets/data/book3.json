@@ -51,7 +51,7 @@
     "thaw-border-camp": {
       "id": "thaw-border-camp",
       "name": "The Thaw-Border Camp",
-      "backdrop": "assets/art/thornwinter/districts/thaw-border-camp.webp"
+      "backdrop": "assets/art/thornwinter/arenas/thaw-border-camp-battle.webp"
     },
     "alderwick": {
       "id": "alderwick",
@@ -61,16 +61,15 @@
     "season-gates": {
       "id": "season-gates",
       "name": "The Season-Gates",
-      "backdrop": "assets/art/thornwinter/districts/season-gates.webp",
-      "foregroundLayer": "assets/art/thornwinter/arenas/season-gates-fg.webp",
+      "backdrop": "assets/art/thornwinter/arenas/season-gates-battle.webp",
       "phaseBackdrops": {
-        "cracked_glaze": "assets/art/thornwinter/districts/season-gates-cracked.webp"
+        "cracked_glaze": "assets/art/thornwinter/arenas/season-gates-cracked-battle.webp"
       }
     },
     "unnamed-hamlet": {
       "id": "unnamed-hamlet",
       "name": "The Unnamed Hamlet",
-      "backdrop": "assets/art/thornwinter/districts/unnamed-hamlet.webp"
+      "backdrop": "assets/art/thornwinter/arenas/unnamed-hamlet-battle.webp"
     },
     "bell-vault": {
       "id": "bell-vault",
@@ -80,7 +79,7 @@
     "solstice-dais": {
       "id": "solstice-dais",
       "name": "The Solstice Dais",
-      "backdrop": "assets/art/thornwinter/districts/solstice-dais.webp"
+      "backdrop": "assets/art/thornwinter/arenas/solstice-dais-battle.webp"
     }
   },
   "units": {

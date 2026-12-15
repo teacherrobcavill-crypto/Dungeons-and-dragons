@@ -42,14 +42,14 @@ export const AB_HUD_CSS = /* css */ `
 .ab-arena-bg-img,
 .ab-arena-bg-fade {
   position: absolute;
-  top: -11%;
-  left: -10%;
-  width: 120%;
-  height: 122%;
+  top: -4%;
+  left: -5%;
+  width: 110%;
+  height: 108%;
   max-width: none;
   max-height: none;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center 54%;
   display: block;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;

@@ -29,8 +29,8 @@ export const BACKLINE_POSITIONS: Readonly<
   ]
 };
 
-const PLINTH_HEIGHT = 0.02;
-const PLINTH_RADIUS = 1.05;
+const PLINTH_HEIGHT = 0.015;
+const PLINTH_RADIUS = 0.92;
 const BASE_STANDEE_HEIGHT = 3.1;
 
 function createUnitShadowTexture(): THREE.CanvasTexture | null {
@@ -43,9 +43,10 @@ function createUnitShadowTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   ctx.clearRect(0, 0, 128, 128);
-  const rad = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
-  rad.addColorStop(0, "rgba(4, 6, 10, 0.72)");
-  rad.addColorStop(0.6, "rgba(4, 6, 10, 0.36)");
+  const rad = ctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+  rad.addColorStop(0, "rgba(4, 6, 10, 0.82)");
+  rad.addColorStop(0.48, "rgba(4, 6, 10, 0.45)");
+  rad.addColorStop(0.78, "rgba(4, 6, 10, 0.14)");
   rad.addColorStop(1, "rgba(4, 6, 10, 0)");
   ctx.fillStyle = rad;
   ctx.fillRect(0, 0, 128, 128);
@@ -191,31 +192,31 @@ export class StandeeRig {
 
     // Soft feathered ground contact shadow (no opaque floating hockey puck)
     this.shadowTexture = createUnitShadowTexture();
-    const plinthGeo = new THREE.CircleGeometry(PLINTH_RADIUS * 1.15, 32);
+    const plinthGeo = new THREE.CircleGeometry(PLINTH_RADIUS * 1.18, 32);
     plinthGeo.rotateX(-Math.PI / 2);
     const plinthMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       map: this.shadowTexture ?? undefined,
       transparent: true,
-      opacity: this.isReserve ? 0.65 : 0.9,
+      opacity: this.isReserve ? 0.72 : 0.94,
       depthWrite: false
     });
     this.plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
     this.plinthMesh.position.y = 0.01;
     this.group.add(this.plinthMesh);
 
-    // Subtle glowing family ground ring flush with the terrain
-    const ringGeo = new THREE.RingGeometry(PLINTH_RADIUS * 0.76, PLINTH_RADIUS * 0.86, 32);
+    // Subtle, tight family ground ring tucked close under the fighter's boots
+    const ringGeo = new THREE.RingGeometry(PLINTH_RADIUS * 0.68, PLINTH_RADIUS * 0.75, 32);
     ringGeo.rotateX(-Math.PI / 2);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xd4a65a,
       transparent: true,
-      opacity: this.isReserve ? 0.38 : 0.62,
+      opacity: this.isReserve ? 0.22 : 0.38,
       side: THREE.DoubleSide,
       depthWrite: false
     });
     this.ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    this.ringMesh.position.y = 0.016;
+    this.ringMesh.position.y = 0.014;
     this.group.add(this.ringMesh);
 
     // Bottom-center pivot for the standee cutout
