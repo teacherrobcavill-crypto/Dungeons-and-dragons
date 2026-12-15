@@ -101,6 +101,8 @@ Run `./build.sh`; it must end with `Built .../dist/index.html`. In the game: the
 
 # Part 3: Wiring the Act III–IV music
 
+**Done (Claude, 2026-12-15): all 13 tracks are wired. Skip this part.**
+
 Every Book 4 passage now has an entry in `src/00-config/04-audio-resolver.js` (the block headed `/* Book 4 — The Tethered Isles ... */`). Where an Act III–IV track didn't exist yet, the entry uses a stand-in. Once each new track is generated and registered in `03-audio-tracks.js` (by `music-prompts/generate_audio.py`, from `music-prompts/book4/03-act3-act4-batch.md`), make these changes inside that Book 4 block only. The build's lint rejects any track id that isn't registered, so only swap in tracks that exist.
 
 ## Beds

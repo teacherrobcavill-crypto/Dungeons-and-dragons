@@ -195,10 +195,10 @@ The Commodore signals her fleet to cut topside without the co-seal (illegal); th
 - [ ] `plates/act3-lamp-house`
 - [ ] Optional: `portraits/maren-crane-unmasked`, `arenas/salvage-nets-battle`, `plates/act3-the-long-drop`, `plates/act3-route-closes`
 
-**Music** (none exists yet; `assets/audio/book4/`). Act I's 11 and Act II's 7 tracks come first. Act III adds:
-- [ ] `beds/bed-undercloud`, `beds/bed-lamp-house`
-- [ ] `cues/cue-the-lamplighter`, `cues/cue-commodore-unmasked` (a variation on `cue-commodore-crane`), `cues/cue-the-long-drop` (on `cue-pell-halyard`)
-- [ ] `stingers/stinger-seal-strike`, `stingers/stinger-route-closes`
+**Music** (`assets/audio/book4/`):
+- [x] `beds/bed-undercloud`, `beds/bed-lamp-house`
+- [x] `cues/cue-the-lamplighter`, `cues/cue-commodore-unmasked` (a variation on `cue-commodore-crane`), `cues/cue-the-long-drop` (on `cue-pell-halyard`)
+- [x] `stingers/stinger-seal-strike`, `stingers/stinger-route-closes`
 
 **No new art**: Rake's cutters, the heirs, the topside opening.
 

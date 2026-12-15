@@ -164,10 +164,10 @@ One screen per beat, each with a single continue link (no choices, no skipping):
 - [x] Optional: `plates/ending-renew`, `-break`, `-seat`, `-merge`; `plates/epilogue-pell-sky`, `-ground`; `districts/caldra`
 
 **Music** (`assets/audio/book4/`):
-- [ ] `beds/bed-caldra`
-- [ ] `cues/cue-anchor-wrought`, `cues/cue-wardens-sounding`
-- [ ] `setpieces/setpiece-book4-epilogue`
-- [ ] `stingers/stinger-lock-set`, `stingers/stinger-bearer`
+- [x] `beds/bed-caldra`
+- [x] `cues/cue-anchor-wrought`, `cues/cue-wardens-sounding`
+- [x] `setpieces/setpiece-book4-epilogue`
+- [x] `stingers/stinger-lock-set`, `stingers/stinger-bearer`
 
 **No new art**: the Act IV Chainhead, Ione's family, the Lamplighter's lanterns.
 
