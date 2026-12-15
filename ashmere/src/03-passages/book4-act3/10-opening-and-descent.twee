@@ -1,0 +1,208 @@
+:: B4A3_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book IV &middot; The Tethered Isles</p>
+<h1>Act III: <em>Seal, Never a Name</em></h1>
+<p class="has-dropcap">Someone stamped the first seal on the founding writ. Somebody else has been using it since. Below the cloud, a lamp is still burning.</p>
+<div class="choices">
+  [[Wake to a listing town|B4A3_Opening]]
+</div>
+
+:: B4A3_Opening [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyB4Act3Opening(State.variables)>>
+<<run setup.battle.raiseLevelFloor(22, State.variables)>>
+<<set $location = "chainhead">>
+<p class="passage-kicker">Act III &middot; Seal, Never a Name &middot; The Chainhead</p>
+<h1>The Becalm at the Rails</h1>
+<p class="has-dropcap">The Chainhead lists now. Not much: a marble set down on the market boards rolls slowly toward the rail. At the outer berths the air has gone dead and still, and the Becalm laps at the edge of the docks like a tide coming in.</p>
+<p>Nobody talks about the lantern. Everybody saw it. Children dare each other to lean over the rail and look for it, and their mothers haul them back.</p>
+<<if $flags.deckDuelOutcome === "lost">>
+  <p>Admiralty marines have closed the Yards. Stell's orders, they say. The Warden isn't welcome. They say it without looking at you.</p>
+<</if>>
+<p>Pell finds you at the Lodge door with a coil of line over one shoulder. "The cloud's still open round the chain," he says. "When you're ready to go down, I'm going with you."</p>
+<div class="callout-box is-success">Your companions have grown to <strong>Lv 22</strong> and learned new moves. Equip them from the Sheet.</div>
+<div class="callout-box">The <strong>Undercloud</strong> is open. Once you go down, you won't come back up until it's done. Finish any errands topside first.</div>
+<div class="choices">
+  [[Step out onto the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A3_Descent_Warning [nobr]
+<<set $inScene = true>>
+<<set _left = setup.domain.b4UnfinishedSideQuests(State.variables)>>
+<p class="passage-kicker">Act III &middot; The Undercloud</p>
+<h1>The Way Down</h1>
+<p class="has-dropcap">The master chain goes down through the cloud like a road into fog. Pell has already clipped on. The heirs' rungs, rusted and older than the Admiralty, run down beside it into the grey.</p>
+<p><em>Once you go down, there's no coming back up until it's done.</em></p>
+<<if _left.length > 0>>
+  <div class="callout-box is-fail">You'll lose: <<= _left.join("; ")>>.</div>
+<<else>>
+  <div class="callout-box">You've no errands left topside.</div>
+<</if>>
+<div class="choices">
+  <<link "Go down" "B4A3_UpperChain">><<set $flags.descentWarned = true>><</link>>
+  [[Not yet|Hub_Chainhead]]
+</div>
+
+:: B4A3_UpperChain [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Descent &middot; The Upper Chain</p>
+<h1>Into the Cloud</h1>
+<p class="has-dropcap">Ten rungs down, the Chainhead's noise is gone. Twenty down, there's no up or down at all, only the chain, the grey, and the cold on your hands. The Becalm is thick here. Nothing moves the air.</p>
+<<if $flags.recruitedStormKite>>
+  <p>Something moves it. The storm-kite drops off your shoulder, tastes the dead air, and finds the one thread of wind still running down the chain. It tugs. Pell laughs out loud. "It's found us a road."</p>
+  <p>You let go of the rungs and ride the kite's wind-path down past a knot of chain-things clinging to the links. They turn their heads to watch you go, and don't follow.</p>
+  <div class="callout-box is-success">Shortcut: the storm-kite's wind-path skips the upper chain.</div>
+  <div class="choices">
+    [[Ride it down|B4A3_Nets_Start]]
+  </div>
+<<else>>
+  <p>Then the chain moves under your hands. The links below you are crawling with drag-wrought things, chain-wrapped and patient, and they're climbing up to meet you.</p>
+  <div class="choices">
+    [[Fight your way down|B4A3_UpperChain_Battle]]
+  </div>
+<</if>>
+
+:: B4A3_UpperChain_Battle [nobr]
+<<set $inScene = true>>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<battleEncounter "book4:upper-chain" "B4A3_UpperChain_Victory" "B4A3_UpperChain_Defeat" 100 "becalm">>
+
+:: B4A3_UpperChain_Victory [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Descent</p>
+<h1>Below the Haulers</h1>
+<p class="has-dropcap">The last hauler lets go and drops into the grey without a sound. Pell hangs off the chain by one hand, breathing hard. "They never come this high," he says. "Something's pulling them up."</p>
+<div class="choices">
+  [[Keep going down|B4A3_Nets_Start]]
+</div>
+
+:: B4A3_UpperChain_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Hanging On</h1>
+<p class="has-dropcap">You end up wrapped round the chain with your arms locked and the haulers still coming. There's no way back up. Only down, through them.</p>
+<div class="choices">
+  [[Go again|B4A3_UpperChain_Battle]]
+</div>
+
+:: B4A3_Nets_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Descent &middot; The Salvage Nets</p>
+<h1>The Salvage Nets</h1>
+<p class="has-dropcap">Below the cloud ceiling there's a second sky, dim and blue, and in it hang the Admiralty's nets: great weighted meshes slung off the chain to catch whatever the Becalm drops. Most hold wreckage. One holds something alive, and it's thrashing.</p>
+<p>The chain heaves under you, slow and enormous, like a ship in a swell. The drag-tide is coming up. Net-automata unfold from their mooring-cradles and turn toward you.</p>
+<div class="choices">
+  [[Fight them on the heaving chain|B4A3_Nets_Battle]]
+</div>
+
+:: B4A3_Nets_Battle [nobr]
+<<set $inScene = true>>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<battleEncounter "book4:salvage-nets" "B4A3_Nets_Victory" "B4A3_Nets_Defeat" 100 "drag_tide">>
+
+:: B4A3_Nets_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Tangled</h1>
+<p class="has-dropcap">A net closes over you and drags. Pell's knife saves you, and only just. The automata are already folding back toward the chain.</p>
+<div class="choices">
+  [[Go again|B4A3_Nets_Battle]]
+</div>
+
+:: B4A3_Nets_Victory [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Salvage Nets</p>
+<h1>What the Net Caught</h1>
+<p class="has-dropcap">The last automaton sinks away on its mooring-line. In the quiet, you can hear the thing in the net breathing.</p>
+<p>It's a cloud-ray: broad as a sail, grey as the cloud it swims in, with a long whip of a tail. It's caught by one wing, and the more it fights the mesh, the tighter the weights pull. It stops fighting when it sees you and just watches.</p>
+<p>Admiralty tags hang off the net. <em>Salvage. Property of the Commodore of Salvage.</em></p>
+<div class="choices">
+  <<link "Cut it free" "B4A3_CloudRay_Freed">><<set $flags.cloudRayOutcome = "freed">><</link>>
+  <<link "Leave it; you can't afford to stop" "B4A3_CloudRay_Left">><<set $flags.cloudRayOutcome = "left">><</link>>
+</div>
+
+:: B4A3_CloudRay_Freed [nobr]
+<<set $inScene = true>>
+<<set $flags.recruitedCloudRay = true>>
+<<run setup.battle.recruit("book4:cloud-ray", { minLevel: 22, scaleToMedian: true })>>
+<p class="passage-kicker">Act III &middot; The Salvage Nets</p>
+<h1>Cloud-Ray</h1>
+<p class="has-dropcap">It takes Pell's knife and yours, and the whole of a drag-tide swell, but the mesh parts. The cloud-ray falls out of the net, drops a hundred feet, and then simply stops falling. It turns a wide, slow loop around the chain and comes back to hang beside you, rippling its wing-edges.</p>
+<p>Pell grins. "That's yours now," he says. "They don't forget."</p>
+<div class="callout-box is-success"><strong>The Cloud-Ray</strong> has joined your squad (Sky-Beast).</div>
+<div class="choices">
+  [[Keep going down|B4A3_LongDrop]]
+</div>
+
+:: B4A3_CloudRay_Left [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Salvage Nets</p>
+<h1>Left in the Net</h1>
+<p class="has-dropcap">You go past it. It doesn't make a sound. When you look back from further down the chain, it has stopped moving, and the net is just a shape in the blue.</p>
+<div class="choices">
+  [[Keep going down|B4A3_LongDrop]]
+</div>
+
+:: B4A3_LongDrop [nobr]
+<<set $inScene = true>>
+<<npcChip "pell-halyard">>
+<p class="passage-kicker">Act III &middot; The Descent &middot; The Ledge</p>
+<h1>The Long Drop</h1>
+<p class="has-dropcap">There's a ledge where the chain passes a broken outcrop of island-root, the first solid thing since the Chainhead. You step down onto it. Pell doesn't.</p>
+<p>He's frozen on the chain above you with both hands locked on the links. The drag-tide is swelling up from below, and the chain is swinging in long, slow arcs over nothing. His face is grey. "I've never," he says. "Not once. Not ever touched ground. My mother didn't. Hers didn't."</p>
+<p>The ledge is a yard wide. Beyond it is a mile of air.</p>
+<div class="choices">
+  <<link "Stay with him until he lets go of the rail himself" "B4A3_LongDrop_Stay">><</link>>
+  <<link "Keep moving; he'll follow when he's ready" "B4A3_LongDrop_Move">><</link>>
+</div>
+
+:: B4A3_LongDrop_Stay [nobr]
+<<set $inScene = true>>
+<<if !$flags.longDropDone>>
+  <<set $flags.longDropDone = true>>
+  <<run setup.domain.adjustNpcTrust(State.variables, "pell-halyard", 1)>>
+<</if>>
+<<npcChip "pell-halyard">>
+<p class="passage-kicker">Act III &middot; The Long Drop</p>
+<h1>He Lets Go</h1>
+<p class="has-dropcap">You sit down on the ledge with your back to the drop and wait. You don't call him. The tide swings him out over the void and back, out and back, for a long time.</p>
+<p>Then he takes one hand off the chain. Then the other. He drops a yard onto rock and stands there with his knees shaking, laughing and crying at once. "It doesn't move," he says. "How do you stand it? It doesn't move at all."</p>
+<p>When you go on, he climbs beside you, not above you.</p>
+<div class="callout-box is-success">Pell Halyard is now <strong><<= setup.domain.pellTrustTier(State.variables)>></strong>.</div>
+<div class="choices">
+  [[Follow the light|B4A3_LampHouse]]
+</div>
+
+:: B4A3_LongDrop_Move [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; The Long Drop</p>
+<h1>Onward</h1>
+<p class="has-dropcap">You climb on past the ledge. After a while you hear the chain ring above you as Pell starts down again. He doesn't say anything about it, and neither do you.</p>
+<div class="choices">
+  [[Follow the light|B4A3_LampHouse]]
+</div>
+
+:: B4A3_LampHouse [nobr]
+<<set $inScene = true>>
+<<npcChip "the-lamplighter">>
+<p class="passage-kicker">Act III &middot; The Descent &middot; The Lamp-House</p>
+<h1>The Lamplighter</h1>
+<p class="has-dropcap">The lantern hangs from the eaves of a hut built into the chain itself, lashed between two great links. There's smoke from a stovepipe. There's a mat at the door. An old woman in a patched grey coat opens it before you knock.</p>
+<p>"Warden," she says. "I lit it for you. I've been lighting it for forty years, but this time it was for you." She steps aside to let you in.</p>
+<p>Inside, every wall is shelves, and every shelf is logs: lamp-logs, tension-logs, a seal-line traced in grey ink across a hundred years of names. She was the Grey Knight's last apprentice, she says, before he went topside and never came back. <em>He went to stand guard over a town by the water. He never said which.</em></p>
+<<if $flags.signalLoftOpen>>
+  <p>She sees the Signal-Loft's mark on your sleeve and smiles. "I answered those," she says. "Every night. Nobody ever answered back."</p>
+<</if>>
+<<if $flags.b4LampHouseRested>>
+  <p>The stove is still warm.</p>
+<<else>>
+  <<set $flags.b4LampHouseRested = true>>
+  <<run setup.battle.restAll(State.variables)>>
+  <p>She feeds you, and lets you sleep by the stove. It's the only warm place you'll find until this is done.</p>
+  <div class="callout-box is-success">The squad is fully rested.</div>
+<</if>>
+<div class="choices">
+  [[Ask her about the writ|B4A3_Writ]]
+</div>

@@ -19,7 +19,10 @@ export const CANONICAL_FAMILIES = new Set([
   "hollowed_year",
   "court_clockwork",
   "glass_frozen",
-  "unnamed_echo"
+  "unnamed_echo",
+  "drag_wrought",
+  "wind_born",
+  "sky_beast"
 ]);
 
 const ABILITY_STYLES = new Set(["melee", "spell", "buff"]);
@@ -634,7 +637,8 @@ export function validateBookData(book, core, { expectedBookId, ashmereRoot } = {
                   errors.push(`${pPrefix}: phase must have string id and banner`);
                   return;
                 }
-                if (typeof phase.hpBelowPct !== "number" || phase.hpBelowPct <= 0 || phase.hpBelowPct > 100) {
+                const lockPhase = Number.isInteger(phase.objectivesBrokenAtLeast) && phase.objectivesBrokenAtLeast > 0;
+                if (!lockPhase && (typeof phase.hpBelowPct !== "number" || phase.hpBelowPct <= 0 || phase.hpBelowPct > 100)) {
                   errors.push(`${pPrefix}: hpBelowPct must be a number in (0, 100]`);
                 }
                 if (phase.ensureWeather !== undefined && !weatherIds.has(phase.ensureWeather)) {

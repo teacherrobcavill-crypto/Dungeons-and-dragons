@@ -127,7 +127,8 @@ export function getEffectiveAccuracy(
   let acc = ability.accuracy;
 
   // Apply weather accuracy penalty unless attacker is Elemental (Weatherproof)
-  if (state.weather && attacker.family !== "elemental") {
+  const attackerIgnoresWeather = attacker.statuses.some((s) => pack.core.statuses[s.id]?.ignoresWeather);
+  if (state.weather && attacker.family !== "elemental" && !attackerIgnoresWeather) {
     const weatherDef = pack.core.weathers[state.weather.id];
     if (weatherDef?.accuracyMod) {
       acc += Math.round(weatherDef.accuracyMod * 100);
@@ -139,7 +140,9 @@ export function getEffectiveAccuracy(
     const mod = pack.core.statuses[s.id]?.accuracyMod;
     if (mod) acc += Math.round(mod * 100);
   }
-  if (defender) {
+  // Book 4 Undertow: a rooted defender can't use its evasion buffs (Glide-Dodge, Updraught).
+  const defenderRooted = Boolean(defender && defender.statuses.some((s) => pack.core.statuses[s.id]?.roots));
+  if (defender && !defenderRooted) {
     for (const s of defender.statuses) {
       const mod = pack.core.statuses[s.id]?.evasionMod;
       if (mod) acc -= Math.round(mod * 100);
@@ -157,6 +160,11 @@ export function selfHpBelowPctMet(unit: CombatantState, pct: number | undefined)
 export function getLegalSwapIndices(state: BattleState, side: Side): number[] {
   const team = getTeam(state, side);
   const indices: number[] = [];
+  // Book 4 Undertow: a rooted active unit can't be swapped out (a KO'd one always can).
+  const active = team.units[team.activeIndex];
+  if (active && isUnitAlive(active) && active.statuses.some((st) => st.id === "rooted")) {
+    return indices;
+  }
   for (let i = 0; i < team.units.length; i++) {
     if (i !== team.activeIndex && isUnitAlive(team.units[i]!)) {
       indices.push(i);
@@ -186,7 +194,12 @@ export function getLegalActions(
   const autoSkip = stunned && legalSwapIndices.length === 0;
   // Pass is legal when stunned with reserves (so player can choose to absorb a hit)
   // or if somehow all abilities are on cooldown.
-  const canPass = (stunned && legalSwapIndices.length > 0) || (!stunned && !anyAbilityUsable);
+  const canPass =
+    (stunned && legalSwapIndices.length > 0) ||
+    (!stunned && !anyAbilityUsable) ||
+    // Book 4: a Tension-Lock never acts; a resting unit (lantern pin, rearing back) loses its turn.
+    Boolean(active.holdsStill) ||
+    (active.restTurns ?? 0) > 0;
 
   return {
     canUseAbility,

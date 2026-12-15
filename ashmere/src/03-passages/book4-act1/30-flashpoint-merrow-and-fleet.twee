@@ -1,0 +1,234 @@
+:: B4A1_Flashpoint_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "book4/plates/act1-drag-tide.webp" "The Drag-Tide" "Act I · Flashpoint · Gannet Reach" "The Drag-Tide">>
+<p class="has-dropcap">The drag-tide comes up through the cloud like a wave you can only see from the side. Gannet Reach lurches. Every rope in the town goes taut at once. A whole terrace of houses slides a yard toward the rail and stops with a crack you feel in your teeth.</p>
+<p>The guild's lift-holds are under the high street, full of ballast that could steady the isle, and they're locked. Ballast-Guards stand on the hatches, with cargo-loaders behind them. "Guild property," one of them shouts. "Nobody draws without a ration-chit."</p>
+<div class="choices">
+  [[Get through the guards to the holds|B4A1_Flashpoint_Battle]]
+</div>
+
+:: B4A1_Flashpoint_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Flashpoint</p>
+<h1>The Drag-Tide Holds</h1>
+<<battleEncounter "book4:drag-tide-holds" "B4A1_Flashpoint_Choice" "B4A1_Flashpoint_Defeat" 100 "sky_clear">>
+
+:: B4A1_Flashpoint_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Held at the Hatches</h1>
+<p class="has-dropcap">A cargo-loader shoves you down the sloping street. You grab a rope and stop. Behind you, the houses are still sliding.</p>
+<div class="choices">
+  [[Go back at the hatches|B4A1_Flashpoint_Battle]]
+</div>
+
+:: B4A1_Flashpoint_Choice [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "hesketh-rowe")>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>Your Chain, Your Fall</h1>
+<p class="has-dropcap">The guards are down and the hatches are yours. The isle is still sliding. Three people are shouting at you at once.</p>
+<p>A guild clerk waves a ration-book: <em>open the holds and the core isles go short.</em> An Admiralty lieutenant points at the berths, where ships wait: <em>get these people off and let the isle go Becalmed.</em> And Pell, already clipping onto the chain: <em>give the wrights an hour and we'll re-tension her by hand.</em></p>
+<p>Everyone's looking at the Warden.</p>
+<div class="choices">
+  [[Force the guild holds open and steady the isle (Sky-Guilds &minus;1)|B4A1_Pillar1_Holds]]
+  [[Evacuate Gannet Reach onto the Admiralty's ships (Admiralty +1; the isle goes Becalmed)|B4A1_Pillar1_Evacuate]]
+  [[Let the Chain-Wrights re-tension the chain by hand (Chain-Wrights +1)|B4A1_Pillar1_Retension]]
+</div>
+
+:: B4A1_Pillar1_Holds [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A1FlashpointFired = true>>
+<<set $flags.b4A1Pillar1 = "force_holds">>
+<<run setup.domain.adjustFaction(State.variables, "skyGuilds", -1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>Ballast for the Reach</h1>
+<p class="has-dropcap">You break the guild seal on the first hatch yourself. Ballast pours down into the trim-tanks, and slowly, groaning, Gannet Reach stops sliding. It doesn't come level. It stays listing, but it stays.</p>
+<p>Across the Exchange, somebody writes your name in a ledger.</p>
+<div class="callout-box">Pillar recorded: guild holds forced open. Sky-Guilds &minus;1. Gannet Reach stays <strong>Listing</strong>. The Chainhead has heard about it.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A1_Pillar1_Evacuate [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A1FlashpointFired = true>>
+<<set $flags.b4A1Pillar1 = "evacuate">>
+<<set $chainStatus["gannet-reach"] = "becalmed">>
+<<run setup.domain.adjustFaction(State.variables, "admiralty", 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>Everyone Off</h1>
+<p class="has-dropcap">The Admiralty's ships come in alongside and the people of Gannet Reach go aboard with what they can carry. The lieutenant is efficient and kind. By dusk the isle is empty, and the Becalm rolls in over it like a sheet over a body.</p>
+<div class="callout-box">Pillar recorded: Gannet Reach evacuated. Admiralty +1. Gannet Reach is now <strong>Becalmed</strong>. The Chainhead has heard about it.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A1_Pillar1_Retension [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A1FlashpointFired = true>>
+<<set $flags.b4A1Pillar1 = "retension">>
+<<run setup.domain.adjustFaction(State.variables, "chainWrights", 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice I</p>
+<h1>By Hand</h1>
+<p class="has-dropcap">Forty Chain-Wrights go over the rail on lines, Pell first. They work the great turnbuckles by hand, singing to keep time, and you stand on the high street and listen to the scream in the chain come down, note by note, to a groan.</p>
+<p>It holds. Gannet Reach still lists, but it holds, and the wrights will remember who trusted them with it.</p>
+<div class="callout-box">Pillar recorded: Chain-Wrights re-tensioned the chain. Chain-Wrights +1. Gannet Reach stays <strong>Listing</strong>. The Chainhead has heard about it.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A1_Dockside_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Chainhead Pier</p>
+<h1>The Dockside Reckoning</h1>
+<p class="has-dropcap">The sky-captain from the anchor-pier is waiting at the end of the dock with his whole crew and a deck-gun on a swivel. They've been drinking to the Warden's health all afternoon, and not kindly.</p>
+<p>"My brother's house went over the rail at the Reach," the captain says. "Your chain. Your fall."</p>
+<div class="choices">
+  [[Settle it on the pier|B4A1_Dockside_Battle]]
+  [[Walk away for now|Hub_Chainhead]]
+</div>
+
+:: B4A1_Dockside_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; The Chainhead Pier</p>
+<h1>The Dockside Reckoning</h1>
+<<battleEncounter "book4:dockside-reckoning" "B4A1_Dockside_Victory" "B4A1_Dockside_Defeat" 100 "sky_clear">>
+
+:: B4A1_Dockside_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Knocked Flat</h1>
+<p class="has-dropcap">You go down hard on the planking. The crew laughs and goes back to its bottles. Nothing's settled.</p>
+<div class="choices">
+  [[Get up and go again|B4A1_Dockside_Battle]]
+  [[Rest at the Lodge first|Hub_Chainhead]]
+</div>
+
+:: B4A1_Dockside_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b4DocksideDone = true>>
+<p class="passage-kicker">Act I &middot; The Chainhead Pier</p>
+<h1>The Captain's Tip</h1>
+<p class="has-dropcap">The captain sits on a bollard holding his jaw. "All right," he says. "All right, Warden." He nods down the pier. "You want somebody to blame? That ship. The <em>Merrow Lark</em>. Came in half-empty, riding <em>low</em>. Guild cargo. Nobody's allowed aboard, and there's a Becalm hanging round her that won't shift."</p>
+<div class="callout-box is-success">The <strong>Merrow Lark</strong> can be boarded from the Chainhead. Once you board, there's no coming back to the hub until the Act turns.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A1_Merrow_Board [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Boss &middot; The Merrow Lark</p>
+<h1>The Merrow Lark</h1>
+<p class="has-dropcap">The <em>Merrow Lark</em> rides low and silent at the end of the pier, half in the Becalm. Her gangway is down. Nobody's on deck. Once you're aboard, everything that follows happens fast: this fight, what you do with her cargo, and whoever is coming out of the cloud behind her.</p>
+<div class="callout-box">Boarding goes straight through to the end of Act I. Unfinished side quests will still be waiting in Act II.</div>
+<div class="choices">
+  [[Board her|B4A1_Merrow_Battle]]
+  [[Not yet|Hub_Chainhead]]
+</div>
+
+:: B4A1_Merrow_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I Boss &middot; The Merrow Lark</p>
+<h1>The Hulk of the Merrow Lark</h1>
+<<battleEncounter "book4:merrow-lark" "B4A1_Merrow_Victory" "B4A1_Merrow_Defeat" 100 "becalm">>
+
+:: B4A1_Merrow_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I Boss &middot; Defeat</p>
+<h1>Dragged to the Rail</h1>
+<p class="has-dropcap">Chain-wrapped hands haul you across the tilting deck to the rail. Pell cuts you loose with a single swing of his chain-hammer, and you all fall back behind the cargo-hatch together, breathing hard.</p>
+<div class="choices">
+  [[Go at the hulk again|B4A1_Merrow_Battle]]
+</div>
+
+:: B4A1_Merrow_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b4MerrowLarkDefeated = true>>
+<<run setup.domain.gainItem(State.variables, "merrow-lark-manifest")>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II &middot; The Merrow Lark</p>
+<h1>What She Was Carrying</h1>
+<p class="has-dropcap">The Drag-Wrought let go of the rail, all at once, and drop back into the cloud. They don't fall. They <em>sink</em>, as if they're going home. The deck comes level with a groan.</p>
+<p>The <em>Merrow Lark</em>'s hold is full of Skylight. Racks and racks of it, far more than any ballast-hold should be allowed to draw, burning like a buried noon. The manifest is nailed to the bulkhead in Quell's own hand.</p>
+<p>You can hear boots on the pier. You've got about a minute.</p>
+<div class="choices">
+  [[Return the cargo to Factor Quell, by the book (Sky-Guilds +1)|B4A1_Pillar2_Return]]
+  [[Keep the manifest as evidence (Sky-Guilds &minus;1)|B4A1_Pillar2_Keep]]
+  [[Crack the Skylight open and blow the Becalm off the pier|B4A1_Pillar2_Crack]]
+</div>
+
+:: B4A1_Pillar2_Return [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A1Pillar2 = "return_quell">>
+<<run setup.domain.consumeItem(State.variables, "merrow-lark-manifest")>>
+<<run setup.domain.adjustFaction(State.variables, "skyGuilds", 1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II</p>
+<h1>By the Book</h1>
+<p class="has-dropcap">Quell arrives with his clerks and thanks you warmly. The cargo goes back into guild hands, and the manifest goes into Quell's coat. He shakes your hand for a long time. You've lost the paper, but not the memory of the numbers.</p>
+<div class="callout-box">Pillar recorded: cargo returned to Quell. Sky-Guilds +1. The manifest is gone.</div>
+<div class="choices">
+  [[Something is coming out of the cloud|B4A1_Bottleneck]]
+</div>
+
+:: B4A1_Pillar2_Keep [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A1Pillar2 = "keep_manifest">>
+<<run setup.domain.adjustFaction(State.variables, "skyGuilds", -1)>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II</p>
+<h1>In Quell's Own Hand</h1>
+<p class="has-dropcap">You fold the manifest into your coat before the clerks reach the hold. Quell sees the empty nail, and his smile goes thin and careful. "Warden," he says. That's all. It's enough.</p>
+<div class="callout-box">Pillar recorded: manifest kept. Key Item: <strong>The Merrow Lark's Manifest</strong>. Sky-Guilds &minus;1.</div>
+<div class="choices">
+  [[Something is coming out of the cloud|B4A1_Bottleneck]]
+</div>
+
+:: B4A1_Pillar2_Crack [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A1Pillar2 = "crack_skylight">>
+<<run setup.domain.consumeItem(State.variables, "merrow-lark-manifest")>>
+<p class="passage-kicker">Act I &middot; Pillar Choice II</p>
+<h1>A Borrowed Noon</h1>
+<p class="has-dropcap">You smash the first rack. Then the next. Light pours out of the hold and the Becalm tears apart like wet paper. Wind comes back to the pier, and with it, all the noise of the Chainhead.</p>
+<p>For a moment, in the blaze of it, you look down over the rail into the cloud, and someone is looking back up. A face. Pale, patient, a long way down. Then the light's gone, and so is the evidence.</p>
+<div class="callout-box">Pillar recorded: Skylight cracked. The Chainhead will hold <strong>Singing</strong> for one more Act. The manifest is lost.</div>
+<div class="choices">
+  [[Something is coming out of the cloud|B4A1_Bottleneck]]
+</div>
+
+:: B4A1_Bottleneck [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyB4Act1Bottleneck(State.variables)>>
+<<run setup.domain.meetNpc(State.variables, "maren-crane")>>
+<<run setup.domain.meetNpc(State.variables, "brannoc-stell")>>
+<<heroPlate "book4/plates/act1-salvage-fleet.webp" "The Salvage Fleet" "Act I Bottleneck · The Chainhead" "Out of the Becalm">>
+<<npcChip "maren-crane">>
+<p class="has-dropcap">They come out of the Becalm in line ahead: black-and-brass chain-cutters, a dozen of them, shears gleaming, and in the middle a three-decked flagship flying the Admiralty's colours. The whole Chainhead stops to watch them moor.</p>
+<p>A woman steps down the flagship's gangway in a Commodore's coat, all brass buttons and good boots. She's tall, easy, smiling. She reaches you before anyone else can and shakes your hand like an old friend.</p>
+<p>"Commodore Maren Crane. Commodore of Salvage." She lifts a packet of letters bound in Admiralty ribbon. "My orders. Gannet Reach is dead weight on a failing chain. The law says it can be cut loose with two seals. The Admiralty's," she touches her own breast, "and the Warden's."</p>
+<p>Behind her, Captain-Commandant Stell nods once, hard. Admiral Rowe, at the back of the crowd, doesn't.</p>
+<<if $ledgerBook3Ending === "break">>
+  <p>"I hear you broke a wheel in Thornwinter," Crane says pleasantly. "I'm only asking you to cut a chain."</p>
+<<elseif $ledgerBook3Ending === "seat">>
+  <p>"I hear you sat a season on a borrowed throne in Thornwinter," Crane says pleasantly. "This is much less to ask."</p>
+<<elseif $ledgerBook3Ending === "merge">>
+  <p>"I hear you gave away a little of yourself in Thornwinter," Crane says pleasantly. "I'm only asking for a signature."</p>
+<<else>>
+  <p>"I hear you're good with crowns," Crane says pleasantly. "Chains should be easy."</p>
+<</if>>
+<p>She hasn't asked you anything about Thornwinter. She just knows. She turns back to her ship and stops at the gangway.</p>
+<p>"Two seals, Warden. One of them is mine. Take your time; the chain won't."</p>
+<div class="choices">
+  [[Close Act I|B4A1_Act1_End]]
+</div>
+
+:: B4A1_Act1_End [nobr]
+<<set $inScene = true>>
+<<set $flags.b4Act1Complete = true>>
+<p class="passage-kicker">Book IV &middot; End of Act I</p>
+<h1>Your Chain, Your Fall &mdash; Complete</h1>
+<p class="has-dropcap">The salvage fleet rides at anchor round the Chainhead, and the master chain sings above it, a little out of tune. In your coat the lantern from below is still burning.</p>
+<div class="callout-box is-success"><strong>Book IV, Act I Complete.</strong> Pell Halyard is with you (Wary).<<if $flags.recruitedBrassGull>> The Brass Gull is with you.<</if>></div>
+<<backupNudge>>
+<div class="choices">
+  [[Begin Act II: Two Seals|B4A2_TitleCard]]
+</div>

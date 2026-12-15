@@ -1,0 +1,105 @@
+:: B4A4_Season [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book4Ending>>
+<p class="passage-kicker">Epilogue &middot; A Season Passes</p>
+<h1>A Season Passes</h1>
+<<if _end === "renew">>
+  <p class="has-dropcap">From the Chainhead pier you watch the Becalm gather around the lowered outer isles. The chain sings again, lower than it used to. Every so often a family comes up it from Caldra, blinking in the light, and the Chainhead makes room.</p>
+<<elseif _end === "break">>
+  <p class="has-dropcap">You stand on the new shoreline, where the settled isles meet risen Caldra. The Becalm rolls in over a sea that, for once, has no wind on it at all. Children from above and below are throwing stones into it together.</p>
+<<elseif _end === "seat">>
+  <p class="has-dropcap">At the end of the season the Master-Anchor lets you go. You take your hand off the iron and it stays where it is. The Lamplighter's last lantern is out. The Becalm rises around the anchor, slow and white, and you let it.</p>
+<<else>>
+  <p class="has-dropcap">You come back to yourself at Caldra's first dawn. The light comes down through the thinning cloud in long gold bars, and the people in the lamp-streets stand still in it with their faces turned up. <em>We remember each other</em>, someone says, and the Becalm thins around you.</p>
+<</if>>
+<div class="choices">
+  [[Pell|B4A4_Pell]]
+</div>
+
+:: B4A4_Pell [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book4Ending>>
+<<set _sworn = setup.domain.pellTrustTier(State.variables) === "Sworn">>
+<<set _keeper = {renew: "Ione, keeper of the consent roll", "break": "the Caldran Halyards", seat: "Elder Linn", merge: "the families of Gannet Reach, to hang at the Chainhead"}[_end] || "Ione">>
+<<npcChip "pell-halyard">>
+<p class="passage-kicker">Epilogue &middot; The Witness</p>
+<h1>Pell Crosses</h1>
+<<if _sworn>>
+  <p class="has-dropcap">He climbs the chain one last time, all the way up to where it meets the cloud. Then he lets go of the rail. Not falling: gliding, arms out, into the Becalm, because he chose to, with no fear left in him at all.</p>
+<<else>>
+  <p class="has-dropcap">He steps down off the last rung on to solid ground, the Caldran Halyards' doorstep, and stands there. Then he takes one step, and another, and walks out into the fog.</p>
+<</if>>
+<p>Before he goes, he gives his lantern to <<= _keeper>>.</p>
+<p>"If the Ledger settles," he tells you, "I come back down. Or up. Whichever's home by then."</p>
+<div class="choices">
+  [[The others|B4A4_Pets]]
+</div>
+
+:: B4A4_Pets [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book4Ending>>
+<p class="passage-kicker">Epilogue &middot; Roll-Call</p>
+<h1>Inked in the Margin</h1>
+<<if $flags.recruitedBrassGull>>
+  <p>The brass gull drums one last message into its own brass and keeps it: <<if _end === "renew">><em>signed again, honestly</em><<elseif _end === "break">><em>we came down; we're home</em><<elseif _end === "seat">><em>the Warden kept the watch</em><<else>><em>everyone gave a little</em><</if>>.</p>
+<</if>>
+<<if $flags.recruitedStormKite>>
+  <p>The storm-kite <<if _end === "break">>is the first wind over the new sea<<elseif _end === "merge">>rides the first dawn wind up out of Caldra<<else>>rides the wind off the Chainhead, as it always has<</if>>.</p>
+<</if>>
+<<if $flags.recruitedCloudRay>>
+  <p>The cloud-ray <<if _end === "break">>dives into open daylight<<elseif _end === "seat">>circles the anchor all season, keeping you company<<else>>swims home between the lamp-chains<</if>>.</p>
+<</if>>
+<p>Your older companions, from Ashmere and the Marches and the Court, fall into step beside them: inked fast in the Margin, none left behind.</p>
+<div class="choices">
+  [[The Tallyman|B4A4_Tallyman]]
+</div>
+
+:: B4A4_Tallyman [nobr]
+<<set $inScene = true>>
+<<if !$flags.b4Fragment4>>
+  <<set $flags.b4Fragment4 = true>>
+  <<run setup.domain.gainItem(State.variables, "open-account-fragment-4")>>
+<</if>>
+<p class="passage-kicker">Epilogue &middot; The Margin</p>
+<h1>Countersigned</h1>
+<p class="has-dropcap">The Tallyman is waiting at the end of the pier as if he's always been there. There's a countermark on the back of his hand now, grey, that wasn't there before. He stamps your account without being asked: <em>"Closed honestly. Countersigned — under protest."</em></p>
+<p>Then he hands you a slip of paper, openly, in front of everyone. The fourth.</p>
+<p>"Four honest balances," he says. "They've stopped reading my margins, Surveyor. Now they're writing in them."</p>
+<div class="callout-box is-success">Key Item: <strong>Open Account — Fragment IV</strong>.</div>
+<div class="choices">
+  [[Step into the Becalm|B4A4_Leap]]
+</div>
+
+:: B4A4_Leap [nobr]
+<<set $inScene = true>>
+<<set $flags.b4Act4Complete = true>>
+<<run setup.domain.recordBook4Completion(State.variables)>>
+<p class="passage-kicker">The Tethered Isles &middot; The Leap</p>
+<h1>The Leap</h1>
+<p class="has-dropcap">The Becalm closes around you, white and still. Nessa's hand is on your shoulder. You wait for the fog to clear on to a new horizon, the way it always has.</p>
+<p>It doesn't.</p>
+<p>The countermark on the Tallyman's slip burns grey in your hand. And a voice that belongs to nowhere you've ever been speaks, not to the Warden, not to the Surveyor, but to the seal on your cuff:</p>
+<p class="leap-bearer" style="text-align:center;font-size:1.4em;margin:1.5em 0;"><em>"Bearer."</em></p>
+<h1>To be continued</h1>
+<div class="choices">
+  [[Close the book|B4A4_EndScreen]]
+</div>
+
+:: B4A4_EndScreen [nobr]
+<<set $inScene = true>>
+<<set _end = $flags.book4Ending>>
+<<set _sworn = setup.domain.pellTrustTier(State.variables) === "Sworn">>
+<p class="passage-kicker">Book IV &middot; The Tethered Isles</p>
+<h1>Book IV Complete</h1>
+<div class="callout-box is-success">
+  <p><strong><<= setup.domain.book4EndingTitle(_end)>></strong> &middot; <<= setup.domain.book4MarkName(_end)>></p>
+  <p>Pell: <<if _sworn>>Sworn &mdash; took the sky<<else>>Trusting &mdash; took the ground<</if>>.</p>
+  <p>The Commodore: <<if $flags.commodoreFate === "exposed">>Exposed<<else>>Spared<</if>>.</p>
+  <p>Open Account &mdash; Fragment IV recovered.</p>
+  <p>Book V is coming next.</p>
+</div>
+<div class="callout-box">Your ending is saved on this device for Book V. On another device, Book V will ask you instead.</div>
+<<backupNudge>>
+<div class="choices">
+  [[Return to the title screen|Title]]
+</div>

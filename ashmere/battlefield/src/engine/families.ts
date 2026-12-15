@@ -37,7 +37,13 @@ export const FAMILY_MATRIX: Readonly<Record<FamilyId, FamilyMatchup>> = {
   // Book 3: The Thornwinter Court families
   court_clockwork: { strongAgainst: "beast", weakAgainst: "elemental" },
   glass_frozen: { strongAgainst: "mechanical", weakAgainst: "dragonkin" },
-  unnamed_echo: { strongAgainst: "humanoid", weakAgainst: "magic" }
+  unnamed_echo: { strongAgainst: "humanoid", weakAgainst: "magic" },
+  // Book 4: The Tethered Isles. Drag-Wrought drag fliers down and founder on machines;
+  // Wind-Born throw people off decks but can't shift a dragon riding the gust.
+  drag_wrought: { strongAgainst: "flying", weakAgainst: "mechanical" },
+  wind_born: { strongAgainst: "humanoid", weakAgainst: "dragonkin" },
+  // Sky-Beasts ride the thermals under Wind-Born squalls but tangle in brass rigging.
+  sky_beast: { strongAgainst: "wind_born", weakAgainst: "brass_automaton" }
 };
 
 export function getEffectiveness(
@@ -76,7 +82,10 @@ export const FAMILY_COLORS: Readonly<Record<FamilyId, string>> = {
   hollowed_year: "#9aa3b5",
   court_clockwork: "#c8b27c",
   glass_frozen: "#8fd4ec",
-  unnamed_echo: "#b8c4d4"
+  unnamed_echo: "#b8c4d4",
+  drag_wrought: "#3f5f6e",
+  wind_born: "#bfe3f0",
+  sky_beast: "#e8d9b0"
 };
 
 const PASSIVE_LABELS: Readonly<Record<string, string>> = {
@@ -95,7 +104,11 @@ const PASSIVE_LABELS: Readonly<Record<string, string>> = {
   hollowed_year_borrowed_time: "Borrowed Time",
   court_clockwork_chime_wound: "Chime-Wound",
   glass_frozen_brittle_shell: "Brittle-Shell",
-  unnamed_echo_borrowed_name: "Borrowed Name"
+  unnamed_echo_borrowed_name: "Borrowed Name",
+  drag_wrought_undertow: "Undertow",
+  wind_born_gust_shell: "Gust-Shell",
+  sky_beast_thermal_pack: "Thermal-Pack",
+  rears_back: "Rears Back"
 };
 
 export function formatPassiveLabel(passive: string): string {

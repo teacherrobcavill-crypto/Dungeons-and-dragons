@@ -1,0 +1,164 @@
+:: B4A2_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book IV &middot; The Tethered Isles</p>
+<h1>Act II: <em>Two Seals</em></h1>
+<p class="has-dropcap">Under Isles law, a master chain can only be cut with two seals. One belongs to the Admiralty. The other is on your cuff.</p>
+<div class="choices">
+  [[Wake up to the fleet|B4A2_Opening]]
+</div>
+
+:: B4A2_Opening [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyB4Act2Opening(State.variables)>>
+<<set $flags.b4A2OpeningDone = true>>
+<<set $location = "chainhead">>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act II &middot; Two Seals &middot; The Chainhead</p>
+<h1>The Occupation</h1>
+<p class="has-dropcap">By morning the salvage fleet has the Chainhead. Admiralty marines stand at every gangway, polite and armed. Chain-cutters ride at every second berth. The Ballast Exchange and the Gantries have started to list.</p>
+<p>The Commodore finds you in the middle of the market, where everyone can see. "Warden!" She embraces you like a cousin. Then, loud enough to carry: "We were just saying. The Reach is failing, and the law's very clear. Two seals and it's done, and nobody else has to fall." She smiles at the crowd. The crowd looks at you.</p>
+<p>"No rush," she says. "Truly." She leaves you standing there with everyone watching.</p>
+<div class="callout-box">The Admiralty Yards and the Salvage Fleet are open. The <strong>Ballast Exchange</strong> and the <strong>Gantries</strong> are now <strong>Listing</strong>.</div>
+<div class="choices">
+  [[Get out of the crowd|Hub_Chainhead]]
+</div>
+
+:: B4A2_Commodore_Chat1 [nobr]
+<<set $inScene = true>>
+<<set $flags.b4CommodoreChat1 = true>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Optional &middot; The Chainhead</p>
+<h1>The Commodore at the Rail</h1>
+<p class="has-dropcap">Crane is leaning on the rail with two cups of coffee and offers you one. She talks about wind, ships, and the best tavern on the Chainhead. She's very good company.</p>
+<p>She mentions the co-seal exactly once, lightly, the way you'd mention the weather. Then she seals a letter to the Admiralty right there on the rail with a stick of wax. It's an odd grey, like pencil lead, and she pockets the stick before you can look properly.</p>
+<div class="choices">
+  [[Thank her for the coffee|Hub_Chainhead]]
+</div>
+
+:: B4A2_Commodore_Chat2 [nobr]
+<<set $inScene = true>>
+<<set $flags.b4CommodoreChat2 = true>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Optional &middot; The Chainhead</p>
+<h1>The Commodore at the Rail</h1>
+<p class="has-dropcap">"You've been reading ledgers," Crane says. She doesn't sound angry. She sounds amused. "And now you think there's someone down there."</p>
+<p>"Maybe there is. Maybe they were somebody once. But this is sentiment about dead rock, Warden. Dead rock pays no tithe, and every year we hold it up, the living pay for it." She smiles. "An account isn't settled by being sorry. It's settled by being <em>closed</em>."</p>
+<div class="choices">
+  [[Leave her at the rail|Hub_Chainhead]]
+</div>
+
+:: B4A2_Commodore_Chat3 [nobr]
+<<set $inScene = true>>
+<<set $flags.b4CommodoreChat3 = true>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Optional &middot; The Chainhead</p>
+<h1>The Commodore at the Rail</h1>
+<p class="has-dropcap">She doesn't bother with the coffee this time. "I want your seal," Crane says. "I've never pretended otherwise. You're stalling, and you're good at it. That vault of bells in Thornwinter must have taught you patience."</p>
+<p>You never told her about the Bell-Vault. You never told anybody up here.</p>
+<p>"Come aboard the <em>Long Reckoning</em>," she says. "We'll settle it like officers. On deck."</p>
+<div class="choices">
+  [[Walk away|Hub_Chainhead]]
+</div>
+
+:: B4A2_Yards_Summons [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "hesketh-rowe")>>
+<<run setup.domain.meetNpc(State.variables, "brannoc-stell")>>
+<<npcChip "hesketh-rowe">>
+<p class="passage-kicker">Act II &middot; The Admiralty Yards</p>
+<h1>The Summons</h1>
+<p class="has-dropcap">Admiral Hesketh Rowe receives you in a drafting-room full of charts. He's weathered and tired, and he gets straight to the point. "The Commodore's orders are real. The law is real. But I'll not cut an isle loose with people still on it, and I'd like a Warden on my side when I say so."</p>
+<p>Captain-Commandant Stell, by the door, says nothing very loudly.</p>
+<p>Before Rowe can go on, the windows go dark. A squall-line is coming across the Yards, a black wall of wind and rain, and in it, tearing at the rigging of the moored cutters, are shapes made of nothing but weather.</p>
+<p>"Squall-spirits," Rowe says, already reaching for his coat. "Wind-Born. Will you help my crews, Warden?"</p>
+<div class="choices">
+  [[Go out into the squall|B4A2_Squall_Battle]]
+</div>
+
+:: B4A2_Squall_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Admiralty Yards</p>
+<h1>Squall at the Yards</h1>
+<<battleEncounter "book4:squall-at-the-yards" "B4A2_Squall_Victory" "B4A2_Squall_Defeat" 100 "squall_line">>
+
+:: B4A2_Squall_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Blown Off Your Feet</h1>
+<p class="has-dropcap">A gust lifts you clean off the parade-deck and drops you against a crane-leg. Rowe's crews drag you into the lee of a hull.</p>
+<div class="choices">
+  [[Back into the squall|B4A2_Squall_Battle]]
+</div>
+
+:: B4A2_Squall_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b4YardsSummonsDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "admiralty", 1)>>
+<p class="passage-kicker">Act II &middot; The Admiralty Yards</p>
+<h1>After the Squall</h1>
+<p class="has-dropcap">The squall dies all at once, the way they do up here. Behind it, the Becalm settles over the Yards for a moment, white and silent. Something small is caught in the rigging of the nearest cutter, its wings tangled in the lines and flickering weakly. It's made of wind, and it's going out.</p>
+<p>A storm-kite. A young one, left behind by the squall.</p>
+<div class="choices">
+  [[Climb up and cut it free|B4A2_StormKite_Shelter]]
+  [[Leave it to the wind|B4A2_StormKite_LetGo]]
+</div>
+
+:: B4A2_StormKite_Shelter [nobr]
+<<set $inScene = true>>
+<<set $flags.stormKiteOutcome = "sheltered">>
+<<set $flags.recruitedStormKite = true>>
+<<run setup.battle.recruit("book4:storm-kite", { minLevel: 19, scaleToMedian: true })>>
+<p class="passage-kicker">Act II &middot; The Admiralty Yards</p>
+<h1>A Pocket of Wind</h1>
+<p class="has-dropcap">You cut the lines and catch it. It weighs nothing at all. For a moment it's just a cold breeze in your cupped hands, and then it gathers itself, flickers bright, and wraps round your shoulders like a scarf. The wyrmling is outraged.</p>
+<div class="callout-box is-success">The <strong>Storm-Kite</strong> joins your squad. Admiralty +1 for helping Rowe's crews.</div>
+<div class="choices">
+  [[Return to the Admiralty Yards|Hub_AdmiraltyYards]]
+</div>
+
+:: B4A2_StormKite_LetGo [nobr]
+<<set $inScene = true>>
+<<set $flags.stormKiteOutcome = "let_go">>
+<p class="passage-kicker">Act II &middot; The Admiralty Yards</p>
+<h1>Gone on the Wind</h1>
+<p class="has-dropcap">You leave it. The next breath of wind takes it out of the rigging and away, and you can't tell if it's flying or falling.</p>
+<div class="callout-box">Admiralty +1 for helping Rowe's crews.</div>
+<div class="choices">
+  [[Return to the Admiralty Yards|Hub_AdmiraltyYards]]
+</div>
+
+:: B4_PressedHands_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "brannoc-stell">>
+<p class="passage-kicker">Side Quest &middot; The Admiralty Yards</p>
+<h1>Pressed Hands</h1>
+<p class="has-dropcap">Stell's recruiting table is set up at the Yards gate, and the line in front of it is made of Gannet Reach refugees. The navy is short of hands, and a man in debt can be pressed.</p>
+<p>At the end of the line is a boy of maybe fourteen with a paper in his hand: his father's debt, signed over to him. His father went over the rail at the Reach.</p>
+<p>"Debt's a debt," Stell says. "The roll's the roll."</p>
+<<set _b2Mark = setup.domain.book2MarkName($ledgerBook2Ending)>>
+<p>His eyes go to your cuff. <em>_b2Mark.</em> Even here, people have heard about that mark and what it says about tithes.</p>
+<div class="choices">
+  <<link "Argue the law: a dead man's debt can't be pressed" "B4_PressedHands_Done">><<set _pressedWay = "argue">><</link>> <<checkTag "insight" 10 "archivist">>
+  <<link "Bluff: the boy's already on a Warden's roll" "B4_PressedHands_Done">><<set _pressedWay = "bluff">><</link>> <<checkTag "guile" 10 "fixer">>
+  <<link "Pull rank: you're the Anchor-Warden" "B4_PressedHands_Done">><<set _pressedWay = "rank">><</link>> <<checkTag "grit" 10 "ex-warden">>
+</div>
+
+:: B4_PressedHands_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b4PressedHandsDone = true>>
+<<run setup.domain.adjustStat(State.variables, "guile", 1)>>
+<<run setup.battle.unlockTrinket("admiralty-pass-token", State.variables)>>
+<p class="passage-kicker">Side Quest Complete</p>
+<h1>Pressed Hands</h1>
+<<if _pressedWay === "argue">>
+  <p class="has-dropcap">You quote the Admiralty's own articles back at Stell, chapter and line. He gets redder with every clause.</p>
+<<elseif _pressedWay === "bluff">>
+  <p class="has-dropcap">You tell Stell, very calmly, that the boy is already on a Warden's roll as a chain-runner, and you'd hate to see the Admiralty in a dispute over him. There's no such roll. Stell doesn't know that.</p>
+<<else>>
+  <p class="has-dropcap">You don't argue. You put your seal on the table between you and wait. Stell looks at it for a long time.</p>
+<</if>>
+<p>He tears the paper in half. The boy runs. A clerk at the end of the table slips you a brass token on the way out, an Admiralty pass. "For next time," she whispers. "There's always a next time."</p>
+<div class="callout-box is-success">Side Quest complete. <strong>Guile +1</strong>. Trinket unlocked: <strong>Admiralty Pass-Token</strong> (+15% damage against bosses).</div>
+<div class="choices">
+  [[Return to the Admiralty Yards|Hub_AdmiraltyYards]]
+</div>

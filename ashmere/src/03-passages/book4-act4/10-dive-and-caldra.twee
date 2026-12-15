@@ -1,0 +1,159 @@
+:: B4A4_TitleCard [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Book IV &middot; The Tethered Isles</p>
+<h1>Act IV: <em>The Warden's Sounding</em></h1>
+<p class="has-dropcap">The heirs' route is shut. There's one way left under the cloud, and it starts at the edge of Gannet Reach.</p>
+<div class="choices">
+  [[Wake to the last morning|B4A4_Opening]]
+</div>
+
+:: B4A4_Opening [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyB4Act4Opening(State.variables)>>
+<<set $location = "chainhead">>
+<p class="passage-kicker">Act IV &middot; The Warden's Sounding &middot; The Chainhead</p>
+<h1>The Last Morning</h1>
+<p class="has-dropcap">Nobody is selling anything on the Chainhead this morning. The market has turned into a queue: families with trunks, crews with coils of line, everyone waiting for a word from someone. Half of them are looking at you.</p>
+<p>Nessa has the stove going at the Lodge and a pot of something on it. Pell is already at the door with his line over his shoulder. "Gannet Reach," he says. "Whenever you're ready. Not before."</p>
+<div class="callout-box">When you're ready, the way down is off the edge of <strong>Gannet Reach</strong>. Rest and set your squad first: once you dive, it ends below.</div>
+<div class="choices">
+  [[Step out onto the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A4_Dive_Warning [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; Gannet Reach</p>
+<h1>The Edge</h1>
+<p class="has-dropcap">The edge of Gannet Reach is just a rail, and past the rail the cloud-sea, white and slow, a mile deep. Somewhere under it, a kingdom is waiting with the lamps lit.</p>
+<p><em>This is the last way down. Once you dive, it ends below.</em></p>
+<div class="choices">
+  <<link "Dive" "B4A4_Dive">><<set $flags.b4DiveCommitted = true>><</link>>
+  [[Not yet|Hub_GannetReach]]
+</div>
+
+:: B4A4_Dive [nobr]
+<<set $inScene = true>>
+<<run setup.battle.raiseLevelFloor(24, State.variables)>>
+<<heroPlate "book4/plates/act4-caldra-dive.webp" "The Dive" "Act IV · Into the Cloud-Sea" "The Dive">>
+<<if $flags.recruitedCloudRay>>
+  <p class="has-dropcap">The cloud-ray comes up under the rail like a raft and waits. You climb on. Nessa holds your coat; Pell laughs out loud. Then it folds its wings and drops, and the cloud closes over your heads like water.</p>
+  <p>It doesn't fall so much as swim: down through the white, through the grey, into a deep blue dark. It knows the way. It's going home.</p>
+<<else>>
+  <p class="has-dropcap">Pell clips you all onto one line and stands at the rail with his toes over the edge. "Breathe in," he says. "Hold it. Trust the current." He steps off. You follow.</p>
+  <p>For a long moment there's nothing but white and the roar of air. Then the current he found takes you, a cold, steady river under the cloud, and carries you down into a deep blue dark.</p>
+<</if>>
+<div class="callout-box is-success">Your companions have grown to <strong>Lv 24</strong>.</div>
+<div class="choices">
+  [[Come down into Caldra|B4A4_Arrival]]
+</div>
+
+:: B4A4_Arrival [nobr]
+<<set $inScene = true>>
+<<districtBanner "master-anchor">>
+<p class="passage-kicker">Act IV &middot; Caldra</p>
+<h1>Caldra</h1>
+<p class="has-dropcap">There are lamps. Thousands of them: in windows, on poles, strung across streets, hung from the chains that run up into the cloud overhead. Under them is a city, a whole kingdom, in a blue twilight that never ends. People look up from their doorsteps to watch you come down. Nobody seems surprised.</p>
+<<if $flags.recruitedCloudRay>>
+  <p>The cloud-ray sets you down in a square and rises again, turning slow loops between the lamp-chains. Other cloud-rays rise to meet it. It's home.</p>
+<</if>>
+<p>Down every street the great chains converge on one place: the Master-Anchor, where the isles' weight comes to rest. And between you and it, the chains are moving.</p>
+<div class="choices">
+  [[Make for the Master-Anchor|B4A4_Approach_Start]]
+</div>
+
+:: B4A4_Approach_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>Hauled Up</h1>
+<p class="has-dropcap">Halfway down the lamp-street the cloud-sea floods in over the cobbles, white and cold to the knee, and out of it heave the drag-wrought: chain-wrapped things the tides have hauled up from the deep, here at the bottom of everything.</p>
+<div class="choices">
+  [[Fight through the surge|B4A4_Approach_Battle]]
+</div>
+
+:: B4A4_Approach_Battle [nobr]
+<<set $inScene = true>>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<battleEncounter "book4:caldra-approach" "B4A4_Approach_Victory" "B4A4_Approach_Defeat" 100 "cloud_surge">>
+
+:: B4A4_Approach_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act IV &middot; Defeat</p>
+<h1>Dragged Back</h1>
+<p class="has-dropcap">The surge knocks you off your feet and the chains drag you back up the street. Caldrans pull you into a doorway until it passes. The way ahead is still blocked.</p>
+<div class="choices">
+  [[Go again|B4A4_Approach_Battle]]
+</div>
+
+:: B4A4_Approach_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b4CaldraApproachDone = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>The Lamp-Street</h1>
+<p class="has-dropcap">The surge drains away between the cobbles and the last drag-wrought sinks with it. A woman leans out of an upper window and calls down something kind in an accent you've never heard.</p>
+<p>Further on, you hear sawing.</p>
+<div class="choices">
+  [[Follow the sound|B4A4_Cutters_Start]]
+</div>
+
+:: B4A4_Cutters_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>No One Aboard</h1>
+<p class="has-dropcap">Three of the Commodore's cutters have come down the chains and fastened on to a lamp-chain over the square, and they're still sawing at it. There's nobody aboard. There's nobody anywhere. Their brass arms just keep working, the way they were told to, and the chain is screaming.</p>
+<p>When you step into the square, the arms stop. The heads turn.</p>
+<div class="choices">
+  [[Stop them|B4A4_Cutters_Battle]]
+</div>
+
+:: B4A4_Cutters_Battle [nobr]
+<<set $inScene = true>>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<battleEncounter "book4:abandoned-cutters" "B4A4_Cutters_Victory" "B4A4_Cutters_Defeat" 100 "drag_tide">>
+
+:: B4A4_Cutters_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act IV &middot; Defeat</p>
+<h1>Thrown Clear</h1>
+<p class="has-dropcap">A brass arm swats you into the gutter. The cutters turn back to the chain and start sawing again. The lamps on it flicker.</p>
+<div class="choices">
+  [[Go again|B4A4_Cutters_Battle]]
+</div>
+
+:: B4A4_Cutters_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b4CuttersDone = true>>
+<p class="passage-kicker">Act IV &middot; The Approach</p>
+<h1>Still</h1>
+<p class="has-dropcap">The last cutter locks up and hangs silent on the chain. The lamps along it steady. A door opens on the far side of the square, and a man with Pell's face, thirty years older, looks out and says, "Oh. There you are. We kept your place."</p>
+<div class="choices">
+  [[Go in|B4A4_HalyardTable]]
+</div>
+
+:: B4A4_HalyardTable [nobr]
+<<set $inScene = true>>
+<<npcChip "pell-halyard">>
+<p class="passage-kicker">Act IV &middot; The Extra Place from Below</p>
+<h1>A Place for Above</h1>
+<p class="has-dropcap">The Caldran Halyards have always laid one more place at their table than they have people: a place <em>for above</em>, for the family they were cut off from. Tonight they lay it for Pell. He sits down in it very carefully, as if it might not hold him, and doesn't say anything for a long time.</p>
+<p>Beside their door stands a tall grey stone, cut with names: the Raising Stone. Caldra's record of its willing signature, the day their grandparents agreed to stay below and hold the isles up. "We signed it," Pell's uncle says. "Nobody made us, then. It could be signed again. Differently."</p>
+<<if $flags.b4A3Pillar1 === "copy_clause">>
+  <p>Nessa turns her wrist over on the table. The lantern-and-salt mark she inked there is carved small at the foot of the Raising Stone too. Nobody at the table knows what it means.</p>
+<</if>>
+<p>Wren sets down her cup. "Two Compacts I've seen break," she says, "and both times the seal-line was in the room. Greaves was in Ashmere. Now she's been here." She looks at you. "Whatever you sign, sign it with your eyes open."</p>
+<p>Seren rings her bell once, softly, for the names on the stone. "Then let it be a name they chose," she says. "Not one that was taken."</p>
+<<if $flags.recruitedStormKite>>
+  <p>The storm-kite curls up small on a windowsill, out of the wind for the first time in its life, and goes to sleep.</p>
+<</if>>
+<<if $flags.recruitedBrassGull>>
+  <p>The brass gull hops on to the table and starts to drum. It's the first lantern message, the one Pell's family sent up a hundred years ago, played back to the people who sent it. Nobody at the table breathes until it's done.</p>
+<</if>>
+<<if !$flags.b4HalyardTableRested>>
+  <<set $flags.b4HalyardTableRested = true>>
+  <<run setup.battle.restAll(State.variables)>>
+  <div class="callout-box is-success">The squad is fully rested. It's the last rest before the end.</div>
+<</if>>
+<div class="choices">
+  [[Go to the Master-Anchor|B4A4_Convergence]]
+</div>

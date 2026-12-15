@@ -1,0 +1,183 @@
+:: B4A2_Flashpoint_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "tobin-rake")>>
+<<npcChip "tobin-rake">>
+<p class="passage-kicker">Act II &middot; Flashpoint &middot; The Gantries</p>
+<h1>Rake's War</h1>
+<p class="has-dropcap">Bosun Tobin Rake has thirty hardliners on the scaffold, and every one of them has a chain-axe. They're going for the drag-lines: the heirs' lines, the ones hauling Caldra's side of the chain. Cut those and the load drops, and the isles rise, and whatever is holding on below goes down for good.</p>
+<p>"They're pulling us down!" Rake bellows over the wind. "So we cut them off! That's not murder, Warden, that's <em>weather</em>!" Somebody has already cut one line. Squall-spirits are pouring up out of the frayed end like water out of a burst pipe.</p>
+<div class="choices">
+  [[Stop the cutters|B4A2_Flashpoint_Battle]]
+</div>
+
+:: B4A2_Flashpoint_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Flashpoint</p>
+<h1>Rake's Cutters</h1>
+<<battleEncounter "book4:rakes-cutters" "B4A2_Flashpoint_Choice" "B4A2_Flashpoint_Defeat" 100 "sky_clear">>
+
+:: B4A2_Flashpoint_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Thrown Back</h1>
+<p class="has-dropcap">A chain-axe bites the beam an inch from your hand, and you fall back along the scaffold. The cutters are still at the lines.</p>
+<div class="choices">
+  [[Go back at them|B4A2_Flashpoint_Battle]]
+</div>
+
+:: B4A2_Flashpoint_Choice [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2FlashpointFired = true>>
+<<npcChip "tobin-rake">>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>The Last Drag-Line</h1>
+<p class="has-dropcap">Rake's cutters are scattered. Rake himself is on the last good drag-line with his axe raised, and nobody else is close enough to stop him. Below the scaffold, the Admiralty's cutters are already coming in to make arrests.</p>
+<div class="choices">
+  [[Stop Rake yourself, here, on the line|B4A2_Pillar2_Stop]]
+  [[Let the Admiralty arrest him (Admiralty +1, Chain-Wrights &minus;1)|B4A2_Pillar2_Arrest]]
+  [[Send a warning lantern down the line to the heirs|B4A2_Pillar2_Lantern]]
+</div>
+
+:: B4A2_Pillar2_Stop [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2Pillar2 = "stop_rake">>
+<<run setup.domain.adjustFaction(State.variables, "chainWrights", -1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>Hand on the Haft</h1>
+<p class="has-dropcap">You get to him before the axe comes down and take the haft in both hands. You're nose to nose with him on the line, and for a moment you're not sure which of you is going over. Then Rake lets go.</p>
+<p>Half the wrights cheer. Half of them turn their backs on you and climb away. The Chain-Wrights are split, and the Gantries are still listing.</p>
+<div class="callout-box">Pillar recorded: you stopped Rake yourself. Chain-Wrights split (&minus;1). The Gantries stay <strong>Listing</strong>.</div>
+<div class="choices">
+  [[Climb down|Hub_Gantries]]
+</div>
+
+:: B4A2_Pillar2_Arrest [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2Pillar2 = "arrest">>
+<<run setup.domain.adjustFaction(State.variables, "admiralty", 1)>>
+<<run setup.domain.adjustFaction(State.variables, "chainWrights", -1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>In Irons</h1>
+<p class="has-dropcap">You step back and let the marines through. They take Rake off the line in irons. He doesn't fight. He looks at you the whole way down. The wrights watch one of their own go aboard an Admiralty cutter, and they don't forget whose nod sent him there.</p>
+<div class="callout-box">Pillar recorded: Rake arrested. Admiralty +1, Chain-Wrights &minus;1.</div>
+<div class="choices">
+  [[Climb down|Hub_Gantries]]
+</div>
+
+:: B4A2_Pillar2_Lantern [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2Pillar2 = "warn_lantern">>
+<<set $chainStatus["chain-wright-gantries"] = "becalmed">>
+<p class="passage-kicker">Act II &middot; Pillar Choice II</p>
+<h1>A Light Going Down</h1>
+<p class="has-dropcap">You light the Still-Lit Lantern's twin from the Gantries store and hook it to the drag-line, and you let it go. It slides down the line into the cloud, burning, a warning to whoever's holding the other end.</p>
+<p>The line goes slack. They've let go. And up the slack line, quick and silent, comes the Becalm, until the whole Gantries are white and still.</p>
+<div class="callout-box">Pillar recorded: warning lantern sent down. The Gantries are now <strong>Becalmed</strong>. The heirs will remember it.</div>
+<div class="choices">
+  [[Climb down|Hub_Gantries]]
+</div>
+
+:: B4_FathersShift_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Side Quest &middot; The Gantries</p>
+<h1>Father's Shift</h1>
+<p class="has-dropcap">There's a boy frozen on the worst stretch of chain, the one the wrights call the Knuckle. He's fifteen, it's his first solo climb, and it's his father's shift. His father died on it last winter. He's been hanging there, unable to go up or down, for an hour.</p>
+<div class="choices">
+  [[Climb out to him|B4_FathersShift_Done]]
+</div>
+
+:: B4_FathersShift_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b4FathersShiftDone = true>>
+<<run setup.domain.adjustStat(State.variables, "grit", 1)>>
+<<run setup.battle.unlockTrinket("wrights-chalk", State.variables)>>
+<p class="passage-kicker">Side Quest Complete</p>
+<h1>Father's Shift</h1>
+<p class="has-dropcap">You clip on beside him and don't tell him not to be afraid. You tell him you're afraid too, which is true, and ask him to show you where his father put his feet. He does. Then he climbs, one hold at a time, all the way up, and you follow him.</p>
+<p>At the top he presses a lump of chalk into your hand, his father's. "For your grip," he says. "It holds."</p>
+<div class="callout-box is-success">Side Quest complete. <strong>Grit +1</strong>. Trinket unlocked: <strong>Wright's Chalk</strong> (can't be Rooted).</div>
+<div class="choices">
+  [[Return to the Gantries|Hub_Gantries]]
+</div>
+
+:: B4_SignedLog_Start [nobr]
+<<set $inScene = true>>
+<<set $flags.b4SignedLogDone = true>>
+<<run setup.domain.adjustFaction(State.variables, "chainWrights", 1)>>
+<<npcChip "agathe-linn">>
+<p class="passage-kicker">Side Quest &middot; The Gantries</p>
+<h1>Signed in the Log</h1>
+<p class="has-dropcap">The forty wrights who re-tensioned the chain at Gannet Reach by hand are waiting at the tension-log with a pen. "We want it written down," Linn says. "Not that the guilds did it. Not that the Admiralty did it. That we did, and a Warden saw."</p>
+<p>You sign it. Then, because it seems right, every one of them signs under you, forty names in forty hands.</p>
+<div class="callout-box is-success">Side Quest complete. Chain-Wrights +1.</div>
+<div class="choices">
+  [[Return to the Gantries|Hub_Gantries]]
+</div>
+
+:: B4A2_Board_Confirm [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Boss &middot; The Salvage Fleet</p>
+<h1>The Long Reckoning</h1>
+<p class="has-dropcap">The Commodore's invitation was very clear. On deck, like officers. If you win, the co-seal is shelved. If you lose, she has the Admiralty's ear and the Exchange's ballast, and you'll have to live with it.</p>
+<div class="callout-box is-fail">This fight <strong>can't be retried</strong>. Win or lose, the story goes on. Losing turns the Admiralty <strong>Hostile</strong> and drops the Ballast Exchange to <strong>Becalmed</strong>.</div>
+<div class="choices">
+  [[Board her|B4A2_Duel_Battle]]
+  [[Not yet|Hub_SalvageFleet]]
+</div>
+
+:: B4A2_Duel_Battle [nobr]
+<<set $inScene = true>>
+<<heroPlate "book4/plates/act2-deck-duel.webp" "The Deck Duel" "Act II Boss · The Long Reckoning" "The Deck Duel">>
+<<battleEncounter "book4:deck-duel" "B4A2_Duel_Victory" "B4A2_Duel_Defeat" 100 "squall_line">>
+
+:: B4A2_Duel_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.deckDuelOutcome = "won">>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act II &middot; Bottleneck</p>
+<h1>She Yields</h1>
+<p class="has-dropcap">The Commodore lowers her blade and smiles at you, a little out of breath, as if you've done her a kindness. "Well fought, Warden. I yield." She salutes. "The co-seal can wait."</p>
+<p>Admiral Rowe keeps his Admiralty. Stell keeps his mouth shut.</p>
+<div class="choices">
+  [[Then the chain moves|B4A2_Bottleneck]]
+</div>
+
+:: B4A2_Duel_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyB4DeckDuelLoss(State.variables)>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act II &middot; Bottleneck</p>
+<h1>On the Deck</h1>
+<p class="has-dropcap">You're on your back on the <em>Long Reckoning</em>'s deck with her rapier at your collar. Crane doesn't press it. She just smiles. "There," she says gently. "Now everyone's seen."</p>
+<p>Your Cover holds. Nobody here sees anything but a Warden who lost a duel. But by nightfall Stell has the Yards, the Admiralty has closed its gates to you, and Quell's ships, emboldened, have stripped the Ballast Exchange bare.</p>
+<div class="callout-box is-fail">The Admiralty is now <strong>Hostile</strong>; the Yards will be closed to you in Act III. The Ballast Exchange is now <strong>Becalmed</strong>.</div>
+<div class="choices">
+  [[Then the chain moves|B4A2_Bottleneck]]
+</div>
+
+:: B4A2_Bottleneck [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Bottleneck</p>
+<h1>A Lantern Answers</h1>
+<p class="has-dropcap">The drag-tide hits every isle at once. The <em>Long Reckoning</em> heels over, the whole Chainhead groans, and the master chain gives a single deep note you feel in your spine.</p>
+<p>Then, far below, through a gap in the cloud, a lantern. Not an heir's signal. Something steadier and older, burning patiently, in the place where the chain goes down into the dark. It's looking up at you. You're sure of it.</p>
+<p>The cloud opens round the master chain like a door. The way into the Undercloud is clear.</p>
+<p>Behind you, you hear the snap of a carabiner. The Commodore has clipped onto a salvage line, and she's watching the lantern too.</p>
+<<if $flags.recruitedStormKite>>
+  <p>The storm-kite tugs at your collar, pulling toward the Undercloud.</p>
+<</if>>
+<div class="choices">
+  [[Close Act II|B4A2_Act2_End]]
+</div>
+
+:: B4A2_Act2_End [nobr]
+<<set $inScene = true>>
+<<set $flags.b4Act2Complete = true>>
+<p class="passage-kicker">Book IV &middot; End of Act II</p>
+<h1>Two Seals &mdash; Complete</h1>
+<p class="has-dropcap">You have one seal. She has the other. Below the cloud, someone has lit a lamp.</p>
+<div class="callout-box is-success"><strong>Book IV, Act II Complete.</strong> Pell Halyard is with you (<<= setup.domain.pellTrustTier(State.variables)>>).<<if $flags.recruitedStormKite>> The Storm-Kite is with you.<</if>></div>
+<<backupNudge>>
+<div class="choices">
+  [[Act III: Seal, Never a Name|B4A3_TitleCard]]
+</div>

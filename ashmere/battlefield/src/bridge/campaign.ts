@@ -187,6 +187,39 @@ export function createBook3FreshStartCampaign(pack?: ContentPack): CampaignState
   return campaign;
 }
 
+export const BOOK4_FRESH_START_LEVEL = 19;
+export const BOOK4_STARTER_IDS: readonly string[] = [
+  STORY_STARTER_ID,
+  "ashmere:nessa-kestrel",
+  "ashmere:wyrmling",
+  "book2:wren-ashby",
+  "book3:seren-frostbell",
+  "book2:gilt-hare",
+  "book3:clockwork-songbird"
+];
+export const BOOK4_STARTER_TRINKET_ID = "wardens-sounding-line";
+
+/**
+ * "Begin at Book IV" fresh start (book4 Act I spec, Part 2):
+ * Lv 19 Surveyor, Nessa, wyrmling active; Wren and Seren benched in the Margin;
+ * gilt-hare and clockwork songbird in the compendium. Chalk-Mark, Bell-Charm and
+ * the Warden's Sounding-Line unlocked.
+ */
+export function createBook4FreshStartCampaign(pack?: ContentPack): CampaignState {
+  const campaign = buildCampaignFromIds(BOOK4_STARTER_IDS, pack, "book4");
+  for (const unit of campaign.compendium) {
+    unit.level = BOOK4_FRESH_START_LEVEL;
+    unit.hp = getCompendiumUnitMaxHp(unit, pack);
+  }
+  campaign.lastSquadIds = [STORY_STARTER_ID, "ashmere:nessa-kestrel", "ashmere:wyrmling"];
+  unlockTrinket(campaign, BOOK2_STARTER_TRINKET_ID);
+  unlockTrinket(campaign, BOOK3_STARTER_TRINKET_ID);
+  unlockTrinket(campaign, BOOK4_STARTER_TRINKET_ID);
+  equipTrinket(campaign, STORY_STARTER_ID, BOOK4_STARTER_TRINKET_ID);
+  equipTrinket(campaign, "ashmere:nessa-kestrel", BOOK2_STARTER_TRINKET_ID);
+  return campaign;
+}
+
 /**
  * Transitions an existing Book 2 carry-over campaign cleanly into Book 3:
  * preserves carried-over companions and trinkets, sets bookId to "book3",

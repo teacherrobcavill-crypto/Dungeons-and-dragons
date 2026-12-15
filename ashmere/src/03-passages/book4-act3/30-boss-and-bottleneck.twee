@@ -1,0 +1,106 @@
+:: B4A3_Boss_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act III Boss &middot; The Undercloud Chain</p>
+<h1>Maren Crane, Unmasked</h1>
+<p class="has-dropcap">She drops off the eaves onto the chain in front of you with the rapier already drawn. Her boarding-automata unfold behind her. The drag-tide is rising, and the whole chain heaves like a deck.</p>
+<p>"I'd have liked you on my side," she says. "I still would. But I'll settle for your seal."</p>
+<<if $chainStatus.chainhead === "becalmed" && $flags.b4A2Pillar1 === "announce">>
+  <p>"You told them the truth," she adds, almost fondly, "and look what it got you: a dead rock and a crowd that won't meet your eye. You lost me the Chainhead, Warden. I won't forget it."</p>
+<</if>>
+<div class="callout-box">Watch for her <strong>grey-lead seal-strike</strong>: it leaves its target <strong>Foreclosed</strong> (no healing for 2 rounds). The Surveyor is immune.</div>
+<div class="choices">
+  [[Fight her on the chain|B4A3_Boss_Battle]]
+</div>
+
+:: B4A3_Boss_Battle [nobr]
+<<set $inScene = true>>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<battleEncounter "book4:commodore-unmasked" "B4A3_Boss_Victory" "B4A3_Boss_Defeat" 100 "drag_tide">>
+
+:: B4A3_Boss_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Sealed</h1>
+<p class="has-dropcap">Her blade's at your throat, but she doesn't take the seal. Not yet. "Again," she says, stepping back. "I want it to be fair when I win."</p>
+<div class="choices">
+  [[Go again|B4A3_Boss_Battle]]
+</div>
+
+:: B4A3_Boss_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.commodoreUnmaskedDefeated = true>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act III &middot; The Undercloud Chain</p>
+<h1>On Her Line</h1>
+<p class="has-dropcap">She's beaten, and she knows it. She's cut her own salvage line and caught the end of it, and now she hangs below the chain by one hand over a mile of cloud, laughing up at you.</p>
+<p>"Well?" she says. "Go on, then. Do something with it."</p>
+<div class="choices">
+  <<link "Spare her: offer to carry the account honestly" "B4A3_Spare">><<set $flags.commodoreFate = "spared">><</link>>
+  <<link "Expose her: take her seal in wax" "B4A3_Expose">><<set $flags.commodoreFate = "exposed">><</link>>
+</div>
+
+:: B4A3_Spare [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Spare</p>
+<h1>An Honest Account</h1>
+<p class="has-dropcap">"Come up," you tell her. "Stand before the Isles and give an honest account, and I'll stand beside you while you do it."</p>
+<p>She stares at you. Then she laughs, really laughs, the first true sound you've heard her make. "Oh, Warden," she says. "I'll remember that." And she lets go of the line.</p>
+<p>She falls a long way into the grey. Then a black-and-brass shape sweeps under her, and she's gone.</p>
+<div class="choices">
+  [[The chain moves|B4A3_Bottleneck]]
+</div>
+
+:: B4A3_Expose [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Expose</p>
+<h1>The Seal in Wax</h1>
+<p class="has-dropcap">You catch her wrist before she can pull away, press her ring into a cake of the Lamplighter's wax, and let go.</p>
+<<if $flags.recruitedBrassGull>>
+  <p>The brass gull takes the wax in its beak and climbs straight up the chain into the cloud, drumming as it goes. By the time you reach the top, the Admiralty will already have it.</p>
+<<else>>
+  <p>You put the wax in your coat. You'll carry it up yourself.</p>
+<</if>>
+<p>"Clever," she says. She isn't smiling. She lets go of the line and drops into the grey, and a black-and-brass shape sweeps in under her and carries her away.</p>
+<div class="choices">
+  [[The chain moves|B4A3_Bottleneck]]
+</div>
+
+:: B4A3_Bottleneck [nobr]
+<<set $inScene = true>>
+<<run setup.domain.applyB4Act3Bottleneck(State.variables)>>
+<p class="passage-kicker">Act III &middot; Bottleneck</p>
+<h1>The Route Closes</h1>
+<p class="has-dropcap">The chain gives one long groan from top to bottom, and the heirs' rungs start to fold. All the way up, a hundred hands are hauling the old route shut behind you, link by link, so that nobody can come down this way again.</p>
+<p>The Lamplighter presses a lantern into your hand. "Go up," she says. "This is my end of it. Yours is up there."</p>
+<<if $flags.recruitedCloudRay>>
+  <p>The cloud-ray comes up under you like a raft. It carries you out and away from the chain, and up through the cloud ceiling into sunlight, off the edge of Gannet Reach. You'll remember the way: the cloud-sea dive, the back road down.</p>
+<<else>>
+  <p>You climb the last of the rungs as they fold. At the top Pell stops, looks down over the edge of Gannet Reach, and frowns. "There," he says. "A current under the cloud-sea. You could dive it, if you had the nerve." He's found the back way down.</p>
+<</if>>
+<<if $flags.commodoreFate === "exposed" && !$flags.recruitedBrassGull>>
+  <<if $flags.deckDuelOutcome === "lost">>
+    <p>At the top you hand the wax to Stell, because there's nobody else at the Yards who'll take it. He turns it over and goes white.</p>
+  <<else>>
+    <p>At the top you hand the wax to the Admiralty. The officer who takes it goes white.</p>
+  <</if>>
+<<elseif $flags.commodoreFate === "spared">>
+  <p>Somewhere below, you hope, a woman with no name is thinking about what you said.</p>
+<</if>>
+<div class="callout-box is-fail">Every topside district has dropped a tier. <strong>Gannet Reach</strong> is <strong>Becalmed</strong>. The <strong>Undercloud</strong> route is closed.</div>
+<div class="choices">
+  [[Close Act III|B4A3_Act3_End]]
+</div>
+
+:: B4A3_Act3_End [nobr]
+<<set $inScene = true>>
+<<set $flags.b4Act3Complete = true>>
+<p class="passage-kicker">Book IV &middot; End of Act III</p>
+<h1>Seal, Never a Name &mdash; Complete</h1>
+<p class="has-dropcap">You know whose seal it is now. You know what it signed. The chain is still falling.</p>
+<div class="callout-box is-success"><strong>Book IV, Act III Complete.</strong> Pell Halyard is <<= setup.domain.pellTrustTier(State.variables)>>.<<if $flags.recruitedCloudRay>> The Cloud-Ray is with you.<</if>></div>
+<<backupNudge>>
+<div class="choices">
+  [[Act IV|B4A4_TitleCard]]
+</div>

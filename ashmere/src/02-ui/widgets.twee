@@ -32,7 +32,15 @@
   <<set _d = setup.DISTRICTS[_did]>>
   <<set _fallback = "">>
   <<set _extraCls = "">>
-  <<if _d && _d.book === "book3">>
+  <<if _d && _d.book === "book4">>
+    <<set _chain = $chainStatus[_did] || _d.defaultChain || "singing">>
+    <<set _ward = _d.noField ? "lit" : setup.domain.chainStatusMood(_chain)>>
+    <<set _artInfo = setup.domain.districtArt(State.variables, _did)>>
+    <<set _src = _artInfo.src>>
+    <<set _fallback = _artInfo.fallback>>
+    <<set _extraCls = " is-hero-bleed" + (_artInfo.hasStateArt ? " is-state-art" : "")>>
+    <<set _cap = _d.name + (_d.noField ? "" : " (" + setup.domain.chainStatusLabel(_chain) + ")")>>
+  <<elseif _d && _d.book === "book3">>
     <<set _hush = $hushStatus[_did] || _d.defaultHush || "chimed">>
     <<set _ward = _d.noField ? "lit" : setup.domain.hushStatusMood(_hush)>>
     <<set _artInfo = setup.domain.districtArt(State.variables, _did)>>

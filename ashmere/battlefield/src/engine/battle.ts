@@ -115,6 +115,7 @@ export function createBattle(
       usedMechanicalRevive: false,
       usedUndeadPassive: false,
       usedHarvestBornReseeding: false,
+      gustShellRound: -1,
       dealtDamageThisRound: false,
       actedThisRound: false,
       dragonkinBuffPending: false,
@@ -200,6 +201,9 @@ export function createBattle(
       bossDamageReduction: bossDR,
       invulnerable: Boolean(enemySpec.invulnerable ?? def.invulnerable),
       isObjectiveTarget: Boolean(enemySpec.isObjectiveTarget ?? def.isObjectiveTarget),
+      holdsStill: Boolean(enemySpec.holdsStill),
+      restTurns: enemySpec.restTurns ?? 0,
+      enteredRound: 0,
       aiProfile: enemySpec.aiProfile,
       script: enemySpec.script,
       phases: enemySpec.phases,
@@ -212,6 +216,7 @@ export function createBattle(
       usedMechanicalRevive: false,
       usedUndeadPassive: false,
       usedHarvestBornReseeding: false,
+      gustShellRound: -1,
       dealtDamageThisRound: false,
       actedThisRound: false,
       dragonkinBuffPending: false,
@@ -241,7 +246,7 @@ export function createBattle(
       ? Math.max(0, Math.min(objectiveCount - 1, Math.floor(options.startObjectivesBroken)))
       : 0;
 
-  return {
+  const state: BattleState = {
     encounterId: encounter.id,
     encounterTitle: encounter.title,
     arenaId: encounter.arenaId,
@@ -250,6 +255,8 @@ export function createBattle(
     isBoss: isBossEncounter,
     bossDamageReduction: bossDR,
     bearingDuel: Boolean(encounter.bearingDuel),
+    noRetry: Boolean(encounter.noRetry),
+    enemyYielded: false,
     weathered,
     objectiveCount,
     objectivesBroken: startObjectivesBroken,
@@ -273,6 +280,15 @@ export function createBattle(
     },
     lastEnemySwapRound: -99
   };
+  // Book 4: lock-triggered phases already met by a head start (Pell Sworn) are spent silently.
+  for (const u of enemyUnits) {
+    for (const ph of u.phases ?? []) {
+      if (ph.objectivesBrokenAtLeast !== undefined && ph.objectivesBrokenAtLeast <= startObjectivesBroken) {
+        u.triggeredPhaseIds.push(ph.id);
+      }
+    }
+  }
+  return state;
 }
 
 /**
@@ -406,6 +422,20 @@ export function resolveRound(
     const actor = getActiveUnit(state, side);
     if (!isUnitAlive(actor)) continue;
     actor.actedThisRound = true;
+
+    // Book 4: a resting unit (lantern pin, rearing back after a lock) loses this action.
+    if ((actor.restTurns ?? 0) > 0) {
+      actor.restTurns = (actor.restTurns ?? 0) - 1;
+      events.push({
+        type: "PASSIVE_TRIGGERED",
+        side,
+        unitId: actor.unitId,
+        unitName: actor.name,
+        passive: "rears_back",
+        detail: "Rears back — loses its turn"
+      });
+      continue;
+    }
 
     const act = actionBySide[side];
 
@@ -678,6 +708,7 @@ function executeSwap(
 
   team.activeIndex = targetIndex;
   const incoming = team.units[targetIndex]!;
+  incoming.enteredRound = state.round;
   incoming.tallyPinBoostRound = state.round + 1;
   if (!forced) {
     incoming.actedThisRound = true;
@@ -949,6 +980,20 @@ function executeAbilityByDef(
           ? team.units[allyTargetIndex]
           : undefined;
       const hotTarget = chosen && isUnitAlive(chosen) ? chosen : actor;
+      if (eff.hitsAllAllies) {
+        for (const unit of team.units) {
+          if (!isUnitAlive(unit)) continue;
+          applyOrRefreshStatus(unit, pack, events, {
+            id: eff.statusId,
+            duration: eff.duration,
+            base: eff.base,
+            healPct: eff.healPct,
+            sourcePower: actor.power,
+            sourceUnitId: actor.unitId
+          });
+        }
+        continue;
+      }
       applyOrRefreshStatus(hotTarget, pack, events, {
         id: eff.statusId,
         duration: eff.duration,
@@ -1269,6 +1314,21 @@ function applyAttackDamage(
   if (dealt > 0) {
     attacker.dealtDamageThisRound = true;
 
+    // Book 4 Drag-Wrought Undertow: a landed hit roots the target for a round.
+    if (attacker.family === "drag_wrought" && isUnitAlive(defender)) {
+      const rootRounds = state.weather?.id === "drag_tide" ? 2 : 1;
+      if (tryApplyStatus(state, defender, "rooted", rootRounds, pack, events)) {
+        events.push({
+          type: "PASSIVE_TRIGGERED",
+          side: attacker.side,
+          unitId: attacker.unitId,
+          unitName: attacker.name,
+          passive: "drag_wrought_undertow",
+          detail: "Undertow: target rooted"
+        });
+      }
+    }
+
     // Dragonkin Execution trigger: bringing a target from >=50% HP to <50% HP
     if (
       attacker.family === "dragonkin" &&
@@ -1310,10 +1370,25 @@ function dealFinalDamage(state: BattleState, params: DealDamageParams): number {
     return 0;
   }
 
+  // Book 4 Gust-Shell: the first attack each round against a shelled unit is halved.
+  let rawAmount = params.rawAmount;
+  if (params.sourceKind === "ability" && hasActiveGustShell(state, target, pack) && target.gustShellRound !== state.round) {
+    target.gustShellRound = state.round;
+    rawAmount *= 0.5;
+    events.push({
+      type: "PASSIVE_TRIGGERED",
+      side: target.side,
+      unitId: target.unitId,
+      unitName: target.name,
+      passive: "wind_born_gust_shell",
+      detail: "Gust-Shell: first hit this round halved"
+    });
+  }
+
   const mitigated = evaluateMitigatedDamage({
     state,
     defender: target,
-    rawAmount: params.rawAmount,
+    rawAmount,
     effectiveness: params.effectiveness,
     sourceKind: params.sourceKind
   });
@@ -1395,6 +1470,20 @@ function dealFinalDamage(state: BattleState, params: DealDamageParams): number {
   return amount;
 }
 
+/**
+ * Book 4 Gust-Shell: Wind-Born units (and anyone granted a Gust-Shell status) halve the first
+ * hit each round, unless the shell is stripped (Grounding Shot) or the Becalm has killed the wind
+ * (Chain-Song keeps it alive).
+ */
+function hasActiveGustShell(state: BattleState, unit: CombatantState, pack: ContentPack): boolean {
+  const defs = unit.statuses.map((s) => pack.core.statuses[s.id]);
+  const shelled = unit.family === "wind_born" || defs.some((d) => d?.gustShell);
+  if (!shelled) return false;
+  if (defs.some((d) => d?.stripsGustShell)) return false;
+  if (state.weather?.id === "becalm" && !defs.some((d) => d?.ignoresWeatherHealing)) return false;
+  return true;
+}
+
 /** True while the unit holds any status that avoids all attacks (Deflecting, Out of Time). */
 function avoidsAllAttacks(unit: CombatantState, pack: ContentPack): boolean {
   return unit.statuses.some((s) => pack.core.statuses[s.id]?.avoidsAllAttacks);
@@ -1454,7 +1543,10 @@ function checkBossPhaseTransitions(
 
   for (const phase of unit.phases) {
     if (unit.triggeredPhaseIds.includes(phase.id)) continue;
-    if (hpPct > phase.hpBelowPct) continue;
+    if (phase.objectivesBrokenAtLeast !== undefined) {
+      // Book 4 tension-locks: lock-triggered phases ignore HP (the guardian is invulnerable).
+      if (state.objectivesBroken < phase.objectivesBrokenAtLeast) continue;
+    } else if (hpPct > phase.hpBelowPct) continue;
 
     unit.triggeredPhaseIds.push(phase.id);
     events.push({
@@ -1494,6 +1586,11 @@ function checkBossPhaseTransitions(
     if (phase.script) {
       unit.script = phase.script;
       unit.firedScriptRules = [];
+    }
+
+    // Book 4 Deck Duel: the boss lowers their blade — the fight ends as a player win.
+    if (phase.yieldsBattle && unit.side === "enemy") {
+      state.enemyYielded = true;
     }
   }
 }
@@ -1595,6 +1692,8 @@ function handleLethalDamage(
       unitName: unit.name,
       label: state.objectiveLabel
     });
+    // Book 4: lock-triggered phases on any enemy (banners, Cloud-Surge).
+    for (const u of state.enemy.units) checkBossPhaseTransitions(state, u, pack, events);
     if (state.objectivesBroken < state.objectiveCount) {
       unit.hp = unit.maxHp;
       unit.statuses = [];
@@ -1610,6 +1709,13 @@ function handleLethalDamage(
       if (reserveIdx !== -1 && state.enemy.activeIndex === unit.teamIndex) {
         const nextUnit = state.enemy.units[reserveIdx]!;
         state.enemy.activeIndex = reserveIdx;
+        nextUnit.enteredRound = state.round;
+        // Book 4 Anchor-Wrought: dragged back in by the lock, it rears back before it strikes.
+        if (unit.holdsStill) {
+          // If the lock hadn't acted yet this round, its queued pass is spent by the guardian too.
+          nextUnit.restTurns = unit.actedThisRound ? 1 : 2;
+          nextUnit.pendingTelegraph = null;
+        }
         events.push({
           type: "UNIT_SWAPPED",
           side: "enemy",
@@ -1646,6 +1752,8 @@ function applyHeal(
   meta?: { abilityId?: string; statusId?: string; healer?: CombatantState }
 ): void {
   if (!isUnitAlive(unit)) return;
+  // Book 4 Foreclosed: a sealed unit can't be healed.
+  if (unit.statuses.some((s) => pack.core.statuses[s.id]?.blocksHealing)) return;
 
   let heal = rawHeal;
 
@@ -1659,7 +1767,11 @@ function applyHeal(
   }
 
   // Darkness reduces healing by 50% unless Elemental (Weatherproof)
-  if (state.weather && unit.family !== "elemental") {
+  const shieldedFromWeatherHealing = unit.statuses.some((s) => {
+    const def = pack.core.statuses[s.id];
+    return def?.ignoresWeather || def?.ignoresWeatherHealing;
+  });
+  if (state.weather && unit.family !== "elemental" && !shieldedFromWeatherHealing) {
     const wDef = pack.core.weathers[state.weather.id];
     if (wDef?.healingMod) {
       heal *= 1 + wDef.healingMod;
@@ -1738,6 +1850,19 @@ function tryApplyStatus(
         return false;
       }
     }
+    // Book 4 Field Trinket: Rail-Knot Charm — the first Stun each battle doesn't land.
+    if (target.trinketId === "rail-knot-charm" && !target.usedTrinketEndure) {
+      target.usedTrinketEndure = true;
+      events.push({
+        type: "STATUS_IMMUNE",
+        side: target.side,
+        unitId: target.unitId,
+        unitName: target.name,
+        statusId,
+        reason: "stun_immune"
+      });
+      return false;
+    }
     if (hasStatus(target, "stun_immune")) {
       events.push({
         type: "STATUS_IMMUNE",
@@ -1757,7 +1882,56 @@ function tryApplyStatus(
     return true;
   }
 
+  const incomingDef = pack.core.statuses[statusId];
+  // Book 4 Foreclosed: the Surveyor carries the same seal; Seal-Ward covers the squad.
+  if (
+    incomingDef?.blocksHealing &&
+    (target.unitId === "ashmere:surveyor" || target.statuses.some((s) => pack.core.statuses[s.id]?.wardsSeal))
+  ) {
+    events.push({ type: "STATUS_IMMUNE", side: target.side, unitId: target.unitId, unitName: target.name, statusId, reason: "seal_bearer" });
+    return false;
+  }
+  if (incomingDef?.roots) {
+    const rootImmune =
+      target.family === "critter" ||
+      target.trinketId === "wrights-chalk" ||
+      Boolean(state.weather && pack.core.weathers[state.weather.id]?.preventStunAndRoot) ||
+      target.statuses.some((s) => pack.core.statuses[s.id]?.immuneToRoot);
+    if (rootImmune) {
+      events.push({
+        type: "STATUS_IMMUNE",
+        side: target.side,
+        unitId: target.unitId,
+        unitName: target.name,
+        statusId,
+        reason: "root_immune"
+      });
+      return false;
+    }
+  }
+
   applyOrRefreshStatus(target, pack, events, { id: statusId, duration });
+
+  // Book 4 Message from Below: gaining root immunity throws off any current root.
+  if (incomingDef?.immuneToRoot) {
+    const kept = [];
+    for (const s of target.statuses) {
+      const def = pack.core.statuses[s.id];
+      if (def?.roots) {
+        events.push({
+          type: "STATUS_EXPIRED",
+          side: target.side,
+          unitId: target.unitId,
+          unitName: target.name,
+          statusId: s.id,
+          statusName: def.name ?? s.id
+        });
+      } else {
+        kept.push(s);
+      }
+    }
+    target.statuses = kept;
+  }
   return true;
 }
 
@@ -2097,7 +2271,7 @@ function resolveEndOfRoundCleanup(
 function checkBattleEnd(state: BattleState, pack: ContentPack, events: TurnEvent[]): boolean {
   const playerAlive = state.player.units.some(isUnitAlive);
   const objectiveWon = state.objectiveCount > 0 && state.objectivesBroken >= state.objectiveCount;
-  const enemyAlive = !objectiveWon && state.enemy.units.some(isUnitAlive);
+  const enemyAlive = !objectiveWon && !state.enemyYielded && state.enemy.units.some(isUnitAlive);
 
   if (playerAlive && enemyAlive) return false;
 

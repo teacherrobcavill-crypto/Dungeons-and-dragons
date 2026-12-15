@@ -1408,7 +1408,9 @@ export class BattleHud implements BattleHudController {
         "",
         state.bearingDuel
           ? "Your squad can stand no longer. The Trial is decided; the tale goes on."
-          : "Your squad has fallen. Retry this encounter from Turn 1 or continue on."
+          : state.noRetry
+            ? "Your squad can stand no longer. This fight can't be retried; the story goes on."
+            : "Your squad has fallen. Retry this encounter from Turn 1 or continue on."
       )
     );
 
@@ -1425,7 +1427,7 @@ export class BattleHud implements BattleHudController {
       this.callbacks.onDefeatContinue?.();
     });
 
-    if (state.bearingDuel) {
+    if (state.bearingDuel || state.noRetry) {
       footer.append(continueBtn);
     } else {
       footer.append(retryBtn, continueBtn);

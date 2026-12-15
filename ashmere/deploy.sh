@@ -20,12 +20,13 @@ if [[ ! -d "$PUB/.git" ]]; then
   }
 fi
 
-mkdir -p "$PUB/assets/audio/web" "$PUB/assets/audio/wyrmtithe/web" "$PUB/assets/audio/thornwinter/web" "$PUB/assets/data" "$PUB/assets/js"
+mkdir -p "$PUB/assets/audio/web" "$PUB/assets/audio/wyrmtithe/web" "$PUB/assets/audio/thornwinter/web" "$PUB/assets/audio/book4/web" "$PUB/assets/data" "$PUB/assets/js"
 cp "$DIR/dist/index.html" "$PUB/index.html"
 rsync -a --delete "$DIR/assets/art/" "$PUB/assets/art/"
 rsync -a --delete "$DIR/assets/audio/web/" "$PUB/assets/audio/web/"
 rsync -a --delete "$DIR/assets/audio/wyrmtithe/web/" "$PUB/assets/audio/wyrmtithe/web/"
 rsync -a --delete "$DIR/assets/audio/thornwinter/web/" "$PUB/assets/audio/thornwinter/web/"
+rsync -a --delete "$DIR/assets/audio/book4/web/" "$PUB/assets/audio/book4/web/"
 rsync -a --delete "$DIR/assets/data/" "$PUB/assets/data/"
 rsync -a --delete "$DIR/assets/js/" "$PUB/assets/js/"
 touch "$PUB/.nojekyll"

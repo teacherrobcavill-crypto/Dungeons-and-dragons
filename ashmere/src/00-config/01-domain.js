@@ -351,6 +351,151 @@
       y: 148,
       connections: [],
       rumor: "Seren's frost-chimed belfry beneath the solstice causeway."
+    },
+
+    // ---- Book 4: The Tethered Isles ----
+    // Uses Chain Status (singing / listing / becalmed) instead of Hush Status.
+    "chainhead": {
+      id: "chainhead",
+      book: "book4",
+      name: "The Chainhead",
+      passage: "Hub_Chainhead",
+      art: "assets/art/book4/districts/chainhead.webp",
+      stateArt: {
+        listing: "assets/art/book4/districts/chainhead-listing.webp",
+        becalmed: "assets/art/book4/districts/chainhead-becalmed.webp"
+      },
+      bed: "bed-chainhead",
+      defaultChain: "singing",
+      x: 170,
+      y: 126,
+      connections: ["gannet-reach", "admiralty-yards", "ballast-exchange", "chain-wright-gantries", "salvage-fleet", "undercloud", "signal-loft"],
+      rumor: "A ring of docks and markets around the top of the master chain."
+    },
+    "gannet-reach": {
+      id: "gannet-reach",
+      book: "book4",
+      name: "Gannet Reach",
+      passage: "Hub_GannetReach",
+      art: "assets/art/book4/districts/gannet-reach.webp",
+      stateArt: {
+        becalmed: "assets/art/book4/districts/gannet-reach-becalmed.webp"
+      },
+      bed: "bed-gannet-reach",
+      defaultChain: "listing",
+      x: 52,
+      y: 70,
+      connections: [],
+      rumor: "The outer isle, listing hard; its houses are sliding toward the rail."
+    },
+    "admiralty-yards": {
+      id: "admiralty-yards",
+      book: "book4",
+      name: "The Admiralty Yards",
+      passage: "Hub_AdmiraltyYards",
+      art: "assets/art/book4/districts/admiralty-yards.webp",
+      stateArt: {
+        becalmed: "assets/art/book4/districts/admiralty-yards-becalmed.webp"
+      },
+      bed: "bed-admiralty-yards",
+      defaultChain: "singing",
+      barred: "The Admiralty receives Wardens by summons. You haven't been summoned — yet.",
+      openFromAct: 2,
+      x: 170,
+      y: 36,
+      connections: [],
+      rumor: "Sky-navy drydocks, brass cranes and moored cutters."
+    },
+    "ballast-exchange": {
+      id: "ballast-exchange",
+      book: "book4",
+      name: "The Ballast Exchange",
+      passage: "Hub_BallastExchange",
+      art: "assets/art/book4/districts/ballast-exchange.webp",
+      stateArt: {
+        becalmed: "assets/art/book4/districts/ballast-exchange-becalmed.webp"
+      },
+      bed: "bed-ballast-exchange",
+      defaultChain: "singing",
+      x: 288,
+      y: 70,
+      connections: [],
+      rumor: "Sky-Guild vaults, racks of glowing Skylight and locked lift-holds."
+    },
+    "chain-wright-gantries": {
+      id: "chain-wright-gantries",
+      book: "book4",
+      name: "The Chain-Wright Gantries",
+      passage: "Hub_Gantries",
+      art: "assets/art/book4/districts/chain-wright-gantries.webp",
+      stateArt: {
+        becalmed: "assets/art/book4/districts/chain-wright-gantries-becalmed.webp"
+      },
+      bed: "bed-chain-wright-gantries",
+      defaultChain: "singing",
+      x: 288,
+      y: 186,
+      connections: [],
+      rumor: "Iron scaffolding and tension-winches gripping the master chain."
+    },
+    "salvage-fleet": {
+      id: "salvage-fleet",
+      book: "book4",
+      name: "The Salvage Fleet",
+      passage: "Hub_SalvageFleet",
+      art: "assets/art/book4/districts/salvage-fleet.webp",
+      bed: "bed-salvage-fleet",
+      noField: true,
+      barred: "Way barred.",
+      openFromAct: 2,
+      x: 52,
+      y: 186,
+      connections: [],
+      rumor: "Black-and-brass chain-cutters moored around the flagship Long Reckoning."
+    },
+    "undercloud": {
+      id: "undercloud",
+      book: "book4",
+      name: "The Undercloud",
+      passage: "Hub_Undercloud",
+      art: "assets/art/book4/districts/undercloud.webp",
+      bed: "bed-becalm",
+      noField: true,
+      barred: "Way barred.",
+      openFromAct: 3,
+      x: 170,
+      y: 240,
+      connections: [],
+      rumor: "The master chain weeping down through the cloud ceiling."
+    },
+    "signal-loft": {
+      id: "signal-loft",
+      book: "book4",
+      name: "The Signal-Loft",
+      passage: "Hub_SignalLoft",
+      art: "assets/art/book4/districts/signal-loft.webp",
+      bed: "bed-signal-loft",
+      noField: true,
+      hiddenUntilFlag: "signalLoftOpen",
+      x: 96,
+      y: 150,
+      connections: [],
+      rumor: "The Halyards' old lamp-room, overlooking the cloud-sea."
+    },
+    // Book 4 Act IV endgame node: banner art only; never on the chart.
+    "master-anchor": {
+      id: "master-anchor",
+      book: "book4",
+      name: "The Master-Anchor",
+      passage: "B4A4_Convergence",
+      art: "assets/art/book4/districts/master-anchor.webp",
+      bed: "bed-becalm",
+      noField: true,
+      hiddenUntilFlag: "b4DiveCommitted",
+      x: 170,
+      y: 280,
+      connections: [],
+      rumor: "The root of the master chain, in Caldra."
     }
   };
 
@@ -386,10 +531,22 @@
     "bell-vault"
   ];
 
+  var DISTRICT_ORDER_BOOK4 = [
+    "chainhead",
+    "gannet-reach",
+    "admiralty-yards",
+    "ballast-exchange",
+    "chain-wright-gantries",
+    "salvage-fleet",
+    "undercloud",
+    "signal-loft"
+  ];
+
   var BOOKS = {
     ashmere: { chartTitle: "Ashmere Chart", dialogTitle: "Ashmere — District Chart", order: DISTRICT_ORDER, home: "lantern-square" },
     book2: { chartTitle: "Chart of the Marches", dialogTitle: "The Wyrmtithe Marches — Chart", order: DISTRICT_ORDER_BOOK2, home: "wyrmsfoot" },
-    book3: { chartTitle: "Chart of Thornwinter", dialogTitle: "The Thornwinter Court — Chart", order: DISTRICT_ORDER_BOOK3, home: "solstice-concourse" }
+    book3: { chartTitle: "Chart of Thornwinter", dialogTitle: "The Thornwinter Court — Chart", order: DISTRICT_ORDER_BOOK3, home: "solstice-concourse" },
+    book4: { chartTitle: "Chart of the Tethered Isles", dialogTitle: "The Tethered Isles — Chart", order: DISTRICT_ORDER_BOOK4, home: "chainhead" }
   };
 
   function getBook(v) {
@@ -397,6 +554,66 @@
   }
 
   var NPCS = {
+    "pell-halyard": {
+      name: "Pell Halyard",
+      faction: "The Chain-Wrights",
+      portrait: "assets/art/book4/portraits/pell-halyard.webp",
+      defaultNote: "A wind-kin chain-climber who has never touched solid ground."
+    },
+    "maren-crane": {
+      name: "Commodore Maren Crane",
+      faction: "The Admiralty",
+      portrait: "assets/art/book4/portraits/maren-crane.webp",
+      defaultNote: "Commodore of Salvage. Charming, patient, and after your seal."
+    },
+    "the-lamplighter": {
+      name: "The Lamplighter",
+      faction: "The Undercloud",
+      portrait: "assets/art/book4/portraits/the-lamplighter.webp",
+      defaultNote: "The Grey Knight's last apprentice, keeping a lamp lit under the cloud."
+    },
+    "ione": {
+      name: "Ione",
+      faction: "The Heirs of Caldra",
+      portrait: "assets/art/book4/portraits/ione.webp",
+      defaultNote: "The heirs' speaker, holding the drag-lines at the Master-Anchor."
+    },
+    "hesketh-rowe": {
+      name: "Admiral Hesketh Rowe",
+      faction: "The Admiralty",
+      portrait: "assets/art/book4/portraits/hesketh-rowe.webp",
+      defaultNote: "Weathered pragmatist: evacuate the outer isles before any cut."
+    },
+    "brannoc-stell": {
+      name: "Captain-Commandant Brannoc Stell",
+      faction: "The Admiralty",
+      portrait: "assets/art/book4/portraits/brannoc-stell.webp",
+      defaultNote: "Hardliner who backs the Commodore's cut."
+    },
+    "odile-fairweather": {
+      name: "Guild-Mistress Odile Fairweather",
+      faction: "The Sky-Guilds",
+      portrait: "assets/art/book4/portraits/odile-fairweather.webp",
+      defaultNote: "Rations the lift honestly, and expects you to."
+    },
+    "silas-quell": {
+      name: "Factor Silas Quell",
+      faction: "The Sky-Guilds",
+      portrait: "assets/art/book4/portraits/silas-quell.webp",
+      defaultNote: "Gilded hoarder of lift for the core isles."
+    },
+    "agathe-linn": {
+      name: "Elder Wright Agathe Linn",
+      faction: "The Chain-Wrights",
+      portrait: "assets/art/book4/portraits/agathe-linn.webp",
+      defaultNote: "Grease-stained matriarch who keeps the tension-log."
+    },
+    "tobin-rake": {
+      name: "Bosun Tobin Rake",
+      faction: "The Chain-Wrights",
+      portrait: "assets/art/book4/portraits/tobin-rake.webp",
+      defaultNote: "Scarred hardliner with a chain-axe and a grudge against the deep."
+    },
     "maren-voss": {
       name: "Maren Voss",
       faction: "Lamplighters' Guild",
@@ -650,9 +867,37 @@
       name: "Foreclosure Writ — The Blank Gallery",
       note: "Nailed to the unfrozen hearth under an unreadable grey-lead Custodians' seal. Margin note: 'Target account not yet arrived. Continuing down the roll.'"
     },
+    "open-account-fragment-4": {
+      name: "Open Account — Fragment IV",
+      note: "The Tallyman's fourth slip, handed over openly: \"Closed honestly. Countersigned — under protest.\""
+    },
     "open-account-fragment-3": {
       name: "Open Account — Fragment III",
       note: "A third slip from the Tallyman: you signed your forgotten debt willingly, standing surety in place of an erased name."
+    },
+    "anchorage-writ": {
+      name: "The Anchorage Writ",
+      note: "The founding writ the Lamplighter kept: the master chain may be cut only under two seals, the Admiralty's and the Warden's."
+    },
+    "surety-clause-copy": {
+      name: "The Surety Clause (Copy)",
+      note: "Your copy of the clause beside the first stamp: a countersignature by the Custodians, and a lantern-and-salt mark Nessa half-knows."
+    },
+    "still-lit-lantern": {
+      name: "The Still-Lit Lantern",
+      note: "Hauled up from beneath the cloud-sea by Pell Halyard. Its wick is burning. Nothing should be burning down there."
+    },
+    "tension-log-extract": {
+      name: "Tension-Log Extract",
+      note: "Elder Linn's figures: the load on the master chain has risen every year for decades. The isles haven't grown."
+    },
+    "merrow-lark-manifest": {
+      name: "The Merrow Lark's Manifest",
+      note: "A guild cargo manifest listing more Skylight than any ballast-hold should be allowed to draw."
+    },
+    "signal-loft-lamp-logs": {
+      name: "The Signal-Loft Lamp-Logs",
+      note: "Generations of Halyard entries: lanterns seen below, lanterns answered. Someone down there has been signalling up."
     }
   };
 
@@ -680,11 +925,20 @@
     "fixer": { grit: 5, insight: 5, guile: 8, resolve: 6 }
   };
 
+  var CALLING_STAT_PRESETS_BOOK4 = {
+    "ex-warden": { grit: 11, insight: 8, guile: 8, resolve: 9 },
+    "archivist": { grit: 8, insight: 11, guile: 8, resolve: 9 },
+    "fixer": { grit: 8, insight: 8, guile: 11, resolve: 9 }
+  };
+
+  var SEREN_TIER_SCORES_BOOK4 = { trusting: 1, sworn: 2 };
+
   var NESSA_TIER_SCORES_BOOK2 = { warm: 1, guarded: 0, strained: -1 };
   var WREN_TIER_SCORES_BOOK3 = { trusting: 1, sworn: 2 };
 
   // Core Stat cap rises +3 per Book (saga bible §5: Ashmere 5, Book 2 8, Book 3 11).
   function getStatCap(v) {
+    if (v && v.book === "book4") return 14;
     if (v && v.book === "book3") return 11;
     return v && v.book === "book2" ? 8 : 5;
   }
@@ -745,6 +999,13 @@
       hushStatus[hid] = DISTRICTS[hid].defaultHush || "chimed";
     }
 
+    var chainStatus = {};
+    for (var cs = 0; cs < DISTRICT_ORDER_BOOK4.length; cs++) {
+      var csid = DISTRICT_ORDER_BOOK4[cs];
+      if (DISTRICTS[csid].noField) continue;
+      chainStatus[csid] = DISTRICTS[csid].defaultChain || "singing";
+    }
+
     var npcs = {};
     var npcIds = Object.keys(NPCS);
     for (var j = 0; j < npcIds.length; j++) {
@@ -766,6 +1027,8 @@
       giltGrain: 0,
       // Book 3: Hearth-Amber carried. Holding none in a Hushed district starts fights weathered.
       hearthAmber: 0,
+      // Book 4: Skylight phials carried. Holding none in a Becalmed district starts fights weathered.
+      skylight: 0,
       stillness: 0,
       combat: null,
       campaign: null,
@@ -780,6 +1043,8 @@
       fieldStatus: fieldStatus,
       // Book 3: per-district Hush Status ("chimed" | "glazed" | "hushed").
       hushStatus: hushStatus,
+      // Book 4: per-district Chain Status ("singing" | "listing" | "becalmed").
+      chainStatus: chainStatus,
       vaultsUnlocked: false,
       factions: { guild: 0, siltBreakers: 0, congregation: 0 },
       commitment: "",
@@ -880,7 +1145,44 @@
         book3DaisSkirmish1: "", // "won" | "lost"
         book3DaisSkirmish2: "", // "won" | "lost"
         book3FinaleWon: false,
-        book3Ending: "" // "renew" | "break" | "seat" | "merge"
+        book3Ending: "", // "renew" | "break" | "seat" | "merge"
+        // Book 4 Act I
+        book4Newcomer: false,
+        b4LeadChainDone: false,
+        b4LeadTensionLogDone: false,
+        brassGullOutcome: "", // "taken" | "returned"
+        recruitedBrassGull: false,
+        b4LastOneOffDone: false,
+        b4ShortWeightDone: false,
+        b4A1FlashpointFired: false,
+        b4A1Pillar1: "", // "force_holds" | "evacuate" | "retension"
+        b4DocksideDone: false,
+        b4MerrowLarkDefeated: false,
+        b4A1Pillar2: "", // "return_quell" | "keep_manifest" | "crack_skylight"
+        b4Act1Complete: false,
+        // Book 4 Act II
+        b4A2OpeningDone: false,
+        b4YardsSummonsDone: false,
+        stormKiteOutcome: "", // "sheltered" | "let_go"
+        recruitedStormKite: false,
+        b4ExtraPlaceDone: false,
+        signalLoftOpen: false,
+        b4AuditDone: false,
+        b4WardenRollsDone: false,
+        b4HeirsSpoke: false,
+        b4A2Pillar1: "", // "announce" | "tell_rowe" | "keep_wrights"
+        b4RhymeDone: false,
+        b4A2FlashpointFired: false,
+        b4A2Pillar2: "", // "stop_rake" | "arrest" | "warn_lantern"
+        b4CommodoreChat1: false,
+        b4CommodoreChat2: false,
+        b4CommodoreChat3: false,
+        b4PressedHandsDone: false,
+        b4FathersShiftDone: false,
+        b4SignedLogDone: false,
+        deckDuelOutcome: "", // "won" | "lost"
+        b4Act2Complete: false,
+        descentWarned: false
       },
       // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
       // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
@@ -893,7 +1195,10 @@
       ledgerNessa: "warm",
       // Book 3: Book 2's carried ending & Wren's Trust tier ("trusting" | "sworn").
       ledgerBook2Ending: "renew",
-      ledgerWren: "trusting"
+      ledgerWren: "trusting",
+      // Book 4: Book 3's carried ending & Seren's Trust tier ("trusting" | "sworn").
+      ledgerBook3Ending: "renew",
+      ledgerSeren: "trusting"
     };
   }
 
@@ -1070,6 +1375,12 @@
     var d = DISTRICTS[districtId];
     if (!d) return { src: "", fallback: "", hasStateArt: false };
     var base = d.art || ("assets/art/districts/" + districtId + ".webp");
+    if (d.book === "book4" && d.stateArt) {
+      var chain = (v && v.chainStatus && v.chainStatus[districtId]) || d.defaultChain || "singing";
+      if (d.stateArt[chain]) {
+        return { src: d.stateArt[chain], fallback: base, hasStateArt: true };
+      }
+    }
     if (d.book === "book3" && d.stateArt) {
       var hush = (v && v.hushStatus && v.hushStatus[districtId]) || d.defaultHush || "chimed";
       if (d.stateArt[hush]) {
@@ -1086,6 +1397,10 @@
     if (v.book === "book2") {
       var field = v.fieldStatus && v.fieldStatus[v.location];
       return field === "ashen" && !((v.giltGrain || 0) > 0);
+    }
+    if (v.book === "book4") {
+      var chainSt = v.chainStatus && v.chainStatus[v.location];
+      return chainSt === "becalmed" && !((v.skylight || 0) > 0);
     }
     if (v.book === "book3") {
       var hush = v.hushStatus && v.hushStatus[v.location];
@@ -1219,6 +1534,256 @@
     return BOOK3_MARK_NAMES[ending] || "Crown-Restorer";
   }
 
+  // ---- Book 4: The Tethered Isles ----
+  // Book 3 writes no completion record yet, so its ledger block always starts at the default.
+  function applyBook4Start(v) {
+    v.book = "book4";
+    if (!CALLINGS[v.calling]) v.calling = "archivist";
+    v.stats = Object.assign({}, CALLING_STAT_PRESETS_BOOK4[v.calling]);
+    v.cinderSalt = 0;
+    v.giltGrain = 0;
+    v.hearthAmber = 0;
+    v.skylight = 1;
+    v.stillness = 0;
+    v.act = 1;
+    v.location = "chainhead";
+    v.visited = {};
+    v.items = ["open-account-fragment-1", "open-account-fragment-2", "open-account-fragment-3"];
+    v.factions = {
+      guild: 0, siltBreakers: 0, congregation: 0,
+      council: 0, brethren: 0, chapter: 0,
+      thornwinter: 0, sunHost: 0, nameKeepers: 0,
+      admiralty: 0, skyGuilds: 0, chainWrights: 0
+    };
+    v.chainStatus = {};
+    for (var c = 0; c < DISTRICT_ORDER_BOOK4.length; c++) {
+      var cid = DISTRICT_ORDER_BOOK4[c];
+      if (DISTRICTS[cid].noField) continue;
+      v.chainStatus[cid] = DISTRICTS[cid].defaultChain || "singing";
+    }
+    var endings = ["renew", "break", "seat", "merge"];
+    if (endings.indexOf(v.ending) === -1) v.ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, v.ledgerNessa)) v.ledgerNessa = "warm";
+    if (endings.indexOf(v.ledgerBook2Ending) === -1) v.ledgerBook2Ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(WREN_TIER_SCORES_BOOK3, v.ledgerWren)) v.ledgerWren = "trusting";
+    if (endings.indexOf(v.ledgerBook3Ending) === -1) v.ledgerBook3Ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(SEREN_TIER_SCORES_BOOK4, v.ledgerSeren)) v.ledgerSeren = "trusting";
+    v.reconciliationMark = true;
+    v.fragment1 = true;
+    if (v.flags) {
+      v.flags.book2Ending = v.ledgerBook2Ending;
+      v.flags.book3Ending = v.ledgerBook3Ending;
+    }
+    var people = [
+      ["nessa-kestrel", NESSA_TIER_SCORES_BOOK2[v.ledgerNessa], "Keeps the galley stove going at the Warden's Lodge."],
+      ["wren-ashby", WREN_TIER_SCORES_BOOK3[v.ledgerWren], "Waiting in the Margin — three miles up and pretending not to look down."],
+      ["seren-frostbell", SEREN_TIER_SCORES_BOOK4[v.ledgerSeren], "Waiting in the Margin. Finds the wind deafening and the chain-song beautiful."]
+    ];
+    for (var i = 0; i < people.length; i++) {
+      var rec = v.npcs && v.npcs[people[i][0]];
+      if (!rec) continue;
+      rec.trust = people[i][1];
+      rec.met = true;
+      rec.note = people[i][2];
+    }
+    return v;
+  }
+
+  function chainStatusLabel(status) {
+    if (status === "becalmed") return "Becalmed";
+    if (status === "listing") return "Listing";
+    return "Singing";
+  }
+
+  function chainStatusMood(status) {
+    if (status === "becalmed") return "dark";
+    if (status === "listing") return "rationed";
+    return "lit";
+  }
+
+  // Skylight never moves Chain Status; clamped 0..9.
+  function adjustSkylight(v, delta) {
+    v.skylight = clamp((v.skylight || 0) + delta, 0, 9);
+    return v.skylight;
+  }
+
+  // Pell's Trust tier (Wary 0 → Trusting 1 via The Extra Place → Sworn 2 in Act III).
+  function pellTrustTier(v) {
+    var t = (v && v.npcs && v.npcs["pell-halyard"] && v.npcs["pell-halyard"].trust) || 0;
+    if (t >= 2) return "Sworn";
+    if (t >= 1) return "Trusting";
+    return "Wary";
+  }
+
+  var B4_ACT1_CORE_LEADS = ["b4LeadChainDone", "brassGullOutcome", "b4LeadTensionLogDone"];
+
+  function getB4Act1CoreCount(v) {
+    var fl = (v && v.flags) || {};
+    var n = 0;
+    for (var i = 0; i < B4_ACT1_CORE_LEADS.length; i++) if (fl[B4_ACT1_CORE_LEADS[i]]) n++;
+    return n;
+  }
+
+  function isB4Act1FlashpointReady(v) {
+    return getB4Act1CoreCount(v) === B4_ACT1_CORE_LEADS.length;
+  }
+
+  var B4_ACT2_CORE_LEADS = ["b4ExtraPlaceDone", "b4AuditDone", "b4WardenRollsDone"];
+
+  function getB4Act2CoreCount(v) {
+    var fl = (v && v.flags) || {};
+    var n = 0;
+    for (var i = 0; i < B4_ACT2_CORE_LEADS.length; i++) if (fl[B4_ACT2_CORE_LEADS[i]]) n++;
+    return n;
+  }
+
+  // The audit needs the kept Merrow Lark manifest, or the Signal-Loft's lamp-logs.
+  function isB4AuditOpen(v) {
+    var fl = (v && v.flags) || {};
+    return fl.b4A1Pillar2 === "keep_manifest" || Boolean(fl.b4ExtraPlaceDone);
+  }
+
+  function isB4Act2FlashpointReady(v) {
+    var fl = (v && v.flags) || {};
+    return getB4Act2CoreCount(v) === B4_ACT2_CORE_LEADS.length && Boolean(fl.b4A2Pillar1);
+  }
+
+  // Act I Bottleneck: the Chainhead starts to list (unless the Skylight was cracked).
+  function applyB4Act1Bottleneck(v) {
+    var cs = v.chainStatus || (v.chainStatus = {});
+    if (!(v.flags && v.flags.b4A1Pillar2 === "crack_skylight") && cs.chainhead !== "becalmed") {
+      cs.chainhead = "listing";
+    }
+    return v;
+  }
+
+  // Act II opening: the salvage fleet arrives; the Exchange and Gantries start to list.
+  function applyB4Act2Opening(v) {
+    v.act = 2;
+    var cs = v.chainStatus || (v.chainStatus = {});
+    if (cs["ballast-exchange"] !== "becalmed") cs["ballast-exchange"] = "listing";
+    if (cs["chain-wright-gantries"] !== "becalmed") cs["chain-wright-gantries"] = "listing";
+    return v;
+  }
+
+  // A lost Deck Duel: the Admiralty turns Hostile and Quell's seizures drop the Exchange to Becalmed.
+  function applyB4DeckDuelLoss(v) {
+    if (v.flags) v.flags.deckDuelOutcome = "lost";
+    if (!v.factions) v.factions = {};
+    v.factions.admiralty = -2;
+    var cs = v.chainStatus || (v.chainStatus = {});
+    cs["ballast-exchange"] = "becalmed";
+    return v;
+  }
+
+  // ---- Book 4 Act III: Seal, Never a Name ----
+  var CHAIN_TIERS = ["singing", "listing", "becalmed"];
+
+  // One tier down (Singing → Listing → Becalmed), never below Becalmed.
+  function dropChainTier(v, districtId) {
+    var cs = v.chainStatus || (v.chainStatus = {});
+    var d = DISTRICTS[districtId];
+    var cur = cs[districtId] || (d && d.defaultChain) || "singing";
+    var i = CHAIN_TIERS.indexOf(cur);
+    cs[districtId] = CHAIN_TIERS[Math.min(CHAIN_TIERS.length - 1, (i < 0 ? 0 : i) + 1)];
+    return cs[districtId];
+  }
+
+  var B4_TOPSIDE = ["chainhead", "gannet-reach", "admiralty-yards", "ballast-exchange", "chain-wright-gantries"];
+
+  // Act III Bottleneck: every topside district drops a tier, Gannet Reach is Becalmed, the Undercloud closes.
+  function applyB4Act3Bottleneck(v) {
+    for (var i = 0; i < B4_TOPSIDE.length; i++) dropChainTier(v, B4_TOPSIDE[i]);
+    v.chainStatus["gannet-reach"] = "becalmed";
+    if (v.flags) v.flags.b4UndercloudClosed = true;
+    return v;
+  }
+
+  // Pillar Choice 2: does Act II's groundwork make this option clean?
+  function isB4Pillar2Clean(v, pick) {
+    var f = (v && v.flags) || {};
+    var adm = (v && v.factions && v.factions.admiralty) || 0;
+    if (pick === "signal_rowe") return f.b4A2Pillar1 === "tell_rowe" || adm >= 1;
+    if (pick === "lantern_heirs") return f.b4A2Pillar2 === "warn_lantern";
+    return false;
+  }
+
+  // Unfinished side quests still open topside in Act III (named in the descent warning).
+  function b4UnfinishedSideQuests(v) {
+    var out = [];
+    for (var i = 0; i < STORYLETS.length; i++) {
+      var s = STORYLETS[i];
+      if (s.act === 3 && s.tag === "Side Quest" && s.id.indexOf("b4a3_") === 0 && s.isAvailable(v)) out.push(s.choiceText);
+    }
+    return out;
+  }
+
+  // Act III opening: the squad reaches Lv 22 and the Chainhead's third stage begins.
+  function applyB4Act3Opening(v) {
+    v.act = 3;
+    if (v.flags) v.flags.b4A3Opened = true;
+    return v;
+  }
+
+  // ---- Book 4 Act IV: The Warden's Sounding ----
+  function applyB4Act4Opening(v) {
+    v.act = 4;
+    if (v.flags) v.flags.b4A4Opened = true;
+    return v;
+  }
+
+  var BOOK4_ENDINGS = {
+    renew: { title: "The Honest Anchorage", mark: "Chain-Renewer" },
+    "break": { title: "The Settling", mark: "Sky-Settler" },
+    seat: { title: "The Warden's Watch", mark: "Anchor-Keeper" },
+    merge: { title: "The Shared Lift", mark: "Lift-Sharer" }
+  };
+
+  function book4MarkName(ending) {
+    return (BOOK4_ENDINGS[ending] || BOOK4_ENDINGS.renew).mark;
+  }
+
+  function book4EndingTitle(ending) {
+    return (BOOK4_ENDINGS[ending] || BOOK4_ENDINGS.renew).title;
+  }
+
+  // Rowe stands at Convergence unless the Admiralty is still Hostile on arrival (then Stell).
+  function b4AdmiraltyVoice(v) {
+    var adm = (v && v.factions && v.factions.admiralty) || 0;
+    return adm <= -2 ? "brannoc-stell" : "hesketh-rowe";
+  }
+
+  var BOOK4_COMPLETION_KEY = "ashmere.book4.completion";
+
+  // Saved in this browser for Book 5: ending, Pell's tier, Spare / Expose.
+  function recordBook4Completion(v, storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store || !v || !v.flags || !v.flags.book4Ending) return false;
+    try {
+      store.setItem(BOOK4_COMPLETION_KEY, JSON.stringify({
+        ending: v.flags.book4Ending,
+        pell: pellTrustTier(v).toLowerCase(),
+        commodore: v.flags.commodoreFate || "spared"
+      }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readBook4Completion(storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    var fallback = { found: false, ending: "renew", pell: "trusting", commodore: "spared" };
+    if (!store) return fallback;
+    try {
+      var rec = JSON.parse(store.getItem(BOOK4_COMPLETION_KEY) || "null");
+      if (!rec || !BOOK4_ENDINGS[rec.ending]) return fallback;
+      return { found: true, ending: rec.ending, pell: rec.pell === "sworn" ? "sworn" : "trusting", commodore: rec.commodore === "exposed" ? "exposed" : "spared" };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
   // Book 3 Act III opening: eve of the Solstice Conclave.
   // Concourse, Alderwick, and Season-Gates drop to Glazed/Hushed; Crystal Palace finally glazes.
   // A lost Act II Trial drops Thaw-Border Camp to Hushed and pushes Alderwick one tier lower.
@@ -1341,6 +1906,441 @@
   }
 
   var STORYLETS = [
+    // ---- Book 4 Acts I–II: The Tethered Isles ----
+    {
+      id: "b4a1_sound_chain",
+      act: 1,
+      district: "gannet-reach",
+      passage: "B4A1_SoundChain_Start",
+      choiceText: "Sound the screaming chain with Pell",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Pell wants a Warden's ear on the chain at Gannet Reach.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4LeadChainDone;
+      }
+    },
+    {
+      id: "b4a1_brass_gull",
+      act: 1,
+      district: "ballast-exchange",
+      passage: "B4A1_BrassGull_Start",
+      choiceText: "Look into the brass gull in the Exchange's lost-cargo cage",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "A guild clerk has caged a salvaged brass gull that keeps drumming at the bars.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.brassGullOutcome;
+      }
+    },
+    {
+      id: "b4a1_tension_log",
+      act: 1,
+      district: "chain-wright-gantries",
+      passage: "B4A1_TensionLog_Start",
+      choiceText: "Ask Elder Linn to show you the tension-log",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Elder Linn keeps a ledger of the master chain's load. She has been waiting for a Warden to read it.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4LeadTensionLogDone;
+      }
+    },
+    {
+      id: "b4a1_flashpoint",
+      act: 1,
+      district: "gannet-reach",
+      passage: "B4A1_Flashpoint_Start",
+      choiceText: "Go back to Gannet Reach: the drag-tide is rising",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "The drag-tide is rising under Gannet Reach. It's time.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && isB4Act1FlashpointReady(v) && !f.b4A1FlashpointFired;
+      }
+    },
+    {
+      id: "b4a1_dockside",
+      act: 1,
+      district: "chainhead",
+      passage: "B4A1_Dockside_Start",
+      choiceText: "Face the sky-captain's crew waiting on the pier",
+      tag: "Encounter",
+      isBottleneck: true,
+      rumor: "A sky-captain's crew is waiting on the pier, and they've been drinking to the Warden's health.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4A1FlashpointFired && !f.b4DocksideDone;
+      }
+    },
+    {
+      id: "b4a1_board_merrow",
+      act: 1,
+      district: "chainhead",
+      passage: "B4A1_Merrow_Board",
+      choiceText: "Board the Merrow Lark",
+      tag: "Boss",
+      isBottleneck: true,
+      rumor: "The Merrow Lark rides low and silent at the end of the pier, half in the Becalm.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4DocksideDone && !f.b4MerrowLarkDefeated;
+      }
+    },
+    {
+      id: "b4a1_last_one_off",
+      act: 1,
+      district: "gannet-reach",
+      passage: "B4_LastOneOff_Start",
+      choiceText: "Talk to the widow tied to her porch rail",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "An old widow on Gannet Reach has tied herself to her porch rail and won't leave her sliding house.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4LastOneOffDone;
+      }
+    },
+    {
+      id: "b4a1_short_weight",
+      act: 1,
+      district: "ballast-exchange",
+      passage: "B4_ShortWeight_Start",
+      choiceText: "Witness Fairweather's ration count",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "Guild-Mistress Fairweather wants a Warden to witness an honest ration count.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4ShortWeightDone;
+      }
+    },
+    {
+      id: "b4a2_yards_summons",
+      act: 2,
+      district: "admiralty-yards",
+      passage: "B4A2_Yards_Summons",
+      choiceText: "Answer the Admiralty's summons",
+      tag: "Summons",
+      isBottleneck: true,
+      rumor: "Admiral Rowe has finally sent for the Warden.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4YardsSummonsDone;
+      }
+    },
+    {
+      id: "b4a2_extra_place",
+      act: 2,
+      district: "gannet-reach",
+      passage: "B4A2_ExtraPlace_Start",
+      choiceText: "Climb to the Halyards' old perch with Pell",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Pell has gone up to the Halyards' old perch and set an extra place.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4ExtraPlaceDone;
+      }
+    },
+    {
+      id: "b4a2_audit",
+      act: 2,
+      district: "ballast-exchange",
+      passage: "B4A2_Audit_Start",
+      choiceText: "Audit the Ballast Exchange's ledgers",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "With the right evidence, the Exchange's ledgers could be made to tell the truth.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && isB4AuditOpen(v) && !f.b4AuditDone;
+      }
+    },
+    {
+      id: "b4a2_warden_rolls",
+      act: 2,
+      district: "chainhead",
+      passage: "B4A2_WardenRolls_Start",
+      choiceText: "Read the Warden-rolls at the Lodge",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "The Warden-rolls are kept in the Lodge strongroom. Nobody has read them in a long time.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4WardenRollsDone;
+      }
+    },
+    {
+      id: "b4a2_rhyme",
+      act: 2,
+      district: "chainhead",
+      passage: "B4A2_Rhyme",
+      choiceText: "Rest at the Lodge with Nessa",
+      tag: "Rest",
+      isBottleneck: false,
+      rumor: "Nessa has the galley stove going at the Lodge, and something on her mind.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4AuditDone && !f.b4RhymeDone;
+      }
+    },
+    {
+      id: "b4a2_heirs",
+      act: 2,
+      district: "signal-loft",
+      passage: "B4A2_Heirs_Start",
+      choiceText: "Light the Signal-Loft lamp and wait for an answer",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "The lamp-logs say someone below has been signalling up for generations. Tonight, signal back.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.signalLoftOpen && f.b4AuditDone && !f.b4A2Pillar1;
+      }
+    },
+    {
+      id: "b4a2_flashpoint",
+      act: 2,
+      district: "chain-wright-gantries",
+      passage: "B4A2_Flashpoint_Start",
+      choiceText: "Stop Rake's cutters at the drag-lines",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "Bosun Rake and his hardliners are going for the drag-lines with chain-axes.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && isB4Act2FlashpointReady(v) && !f.b4A2FlashpointFired;
+      }
+    },
+    {
+      id: "b4a2_board_reckoning",
+      act: 2,
+      district: "salvage-fleet",
+      passage: "B4A2_Board_Confirm",
+      choiceText: "Board the Long Reckoning",
+      tag: "Boss",
+      isBottleneck: true,
+      rumor: "The Commodore has invited the Warden aboard the Long Reckoning.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4A2Pillar2 && !f.deckDuelOutcome;
+      }
+    },
+    {
+      id: "b4a2_commodore1",
+      act: 2,
+      district: "chainhead",
+      passage: "B4A2_Commodore_Chat1",
+      choiceText: "The Commodore is at the rail",
+      tag: "Optional",
+      isBottleneck: false,
+      rumor: "Commodore Crane is at the rail, watching the cloud-sea.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4CommodoreChat1;
+      }
+    },
+    {
+      id: "b4a2_commodore2",
+      act: 2,
+      district: "chainhead",
+      passage: "B4A2_Commodore_Chat2",
+      choiceText: "The Commodore is at the rail",
+      tag: "Optional",
+      isBottleneck: false,
+      rumor: "Commodore Crane is at the rail again. She has heard about the audit.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4AuditDone && !f.b4CommodoreChat2;
+      }
+    },
+    {
+      id: "b4a2_commodore3",
+      act: 2,
+      district: "chainhead",
+      passage: "B4A2_Commodore_Chat3",
+      choiceText: "The Commodore is at the rail",
+      tag: "Optional",
+      isBottleneck: false,
+      rumor: "Commodore Crane is at the rail. She has stopped pretending to watch the clouds.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4A2Pillar2 && !f.b4CommodoreChat3;
+      }
+    },
+    {
+      id: "b4a2_pressed_hands",
+      act: 2,
+      district: "admiralty-yards",
+      passage: "B4_PressedHands_Start",
+      choiceText: "Ask about the boy on Stell's press-roll",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "Captain-Commandant Stell is pressing Gannet Reach refugees into the navy, a boy among them.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4YardsSummonsDone && !f.b4PressedHandsDone;
+      }
+    },
+    {
+      id: "b4a2_fathers_shift",
+      act: 2,
+      district: "chain-wright-gantries",
+      passage: "B4_FathersShift_Start",
+      choiceText: "Find the apprentice frozen on the chain",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "An apprentice wright has frozen on his first solo climb, on the worst stretch of chain.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4FathersShiftDone;
+      }
+    },
+    {
+      id: "b4a2_signed_log",
+      act: 2,
+      district: "chain-wright-gantries",
+      passage: "B4_SignedLog_Start",
+      choiceText: "Sign the re-tension crews' work into the log",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "The crews who re-tensioned the chain by hand want a Warden's name in the tension-log.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && f.b4A1Pillar1 === "retension" && !f.b4SignedLogDone;
+      }
+    },
+    {
+      id: "b4a2_last_one_off",
+      act: 2,
+      district: "gannet-reach",
+      passage: "B4_LastOneOff_Start",
+      choiceText: "Talk to the widow tied to her porch rail",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "The old widow on Gannet Reach is still tied to her porch rail.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4LastOneOffDone;
+      }
+    },
+    {
+      id: "b4a2_short_weight",
+      act: 2,
+      district: "ballast-exchange",
+      passage: "B4_ShortWeight_Start",
+      choiceText: "Witness Fairweather's ration count",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "Guild-Mistress Fairweather still wants a Warden to witness an honest ration count.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4ShortWeightDone;
+      }
+    },
+    {
+      id: "b4a3_go_down",
+      act: 3,
+      district: "undercloud",
+      passage: "B4A3_Descent_Warning",
+      choiceText: "Go down into the Undercloud",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "The lantern below is still burning. The way down the master chain is open.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.descentWarned;
+      }
+    },
+    {
+      id: "b4a3_pressed_hands",
+      act: 3,
+      district: "admiralty-yards",
+      passage: "B4_PressedHands_Start",
+      choiceText: "Ask about the boy on Stell's press-roll",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "Captain-Commandant Stell is pressing Gannet Reach refugees into the navy, a boy among them.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.descentWarned && f.deckDuelOutcome !== "lost" && f.b4YardsSummonsDone && !f.b4PressedHandsDone;
+      }
+    },
+    {
+      id: "b4a3_fathers_shift",
+      act: 3,
+      district: "chain-wright-gantries",
+      passage: "B4_FathersShift_Start",
+      choiceText: "Find the apprentice frozen on the chain",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "An apprentice wright has frozen on his first solo climb, on the worst stretch of chain.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.descentWarned && !f.b4FathersShiftDone;
+      }
+    },
+    {
+      id: "b4a3_signed_log",
+      act: 3,
+      district: "chain-wright-gantries",
+      passage: "B4_SignedLog_Start",
+      choiceText: "Sign the re-tension crews' work into the log",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "The crews who re-tensioned the chain by hand want a Warden's name in the tension-log.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.descentWarned && f.b4A1Pillar1 === "retension" && !f.b4SignedLogDone;
+      }
+    },
+    {
+      id: "b4a3_last_one_off",
+      act: 3,
+      district: "gannet-reach",
+      passage: "B4_LastOneOff_Start",
+      choiceText: "Talk to the widow tied to her porch rail",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "The old widow on Gannet Reach is still tied to her porch rail.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.descentWarned && !f.b4LastOneOffDone;
+      }
+    },
+    {
+      id: "b4a3_short_weight",
+      act: 3,
+      district: "ballast-exchange",
+      passage: "B4_ShortWeight_Start",
+      choiceText: "Witness Fairweather's ration count",
+      tag: "Side Quest",
+      isBottleneck: false,
+      rumor: "Guild-Mistress Fairweather still wants a Warden to witness an honest ration count.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.descentWarned && !f.b4ShortWeightDone;
+      }
+    },
+    {
+      id: "b4a4_dive",
+      act: 4,
+      district: "gannet-reach",
+      passage: "B4A4_Dive_Warning",
+      choiceText: "Dive from Gannet Reach",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Off the edge of Gannet Reach, the back way down into Caldra.",
+      isAvailable: function (v) {
+        var f = v.flags || {};
+        return v.book === "book4" && !f.b4DiveCommitted;
+      }
+    },
     // ---- Book 3 Act I: Nine Winters Late ----
     {
       id: "b3a1_masque",
@@ -2568,6 +3568,7 @@
     DISTRICT_ORDER: DISTRICT_ORDER,
     DISTRICT_ORDER_BOOK2: DISTRICT_ORDER_BOOK2,
     DISTRICT_ORDER_BOOK3: DISTRICT_ORDER_BOOK3,
+    DISTRICT_ORDER_BOOK4: DISTRICT_ORDER_BOOK4,
     BOOKS: BOOKS,
     getBook: getBook,
     B2_ACT1_CORE_LEADS: B2_ACT1_CORE_LEADS,
@@ -2579,6 +3580,32 @@
     recordBook2Completion: recordBook2Completion,
     readBook2Completion: readBook2Completion,
     applyBook3Start: applyBook3Start,
+    applyBook4Start: applyBook4Start,
+    chainStatusLabel: chainStatusLabel,
+    chainStatusMood: chainStatusMood,
+    adjustSkylight: adjustSkylight,
+    pellTrustTier: pellTrustTier,
+    B4_ACT1_CORE_LEADS: B4_ACT1_CORE_LEADS,
+    getB4Act1CoreCount: getB4Act1CoreCount,
+    isB4Act1FlashpointReady: isB4Act1FlashpointReady,
+    B4_ACT2_CORE_LEADS: B4_ACT2_CORE_LEADS,
+    getB4Act2CoreCount: getB4Act2CoreCount,
+    isB4AuditOpen: isB4AuditOpen,
+    isB4Act2FlashpointReady: isB4Act2FlashpointReady,
+    applyB4Act1Bottleneck: applyB4Act1Bottleneck,
+    applyB4Act2Opening: applyB4Act2Opening,
+    applyB4DeckDuelLoss: applyB4DeckDuelLoss,
+    dropChainTier: dropChainTier,
+    applyB4Act3Bottleneck: applyB4Act3Bottleneck,
+    applyB4Act3Opening: applyB4Act3Opening,
+    applyB4Act4Opening: applyB4Act4Opening,
+    book4MarkName: book4MarkName,
+    book4EndingTitle: book4EndingTitle,
+    b4AdmiraltyVoice: b4AdmiraltyVoice,
+    recordBook4Completion: recordBook4Completion,
+    readBook4Completion: readBook4Completion,
+    isB4Pillar2Clean: isB4Pillar2Clean,
+    b4UnfinishedSideQuests: b4UnfinishedSideQuests,
     adjustHearthAmber: adjustHearthAmber,
     hushStatusLabel: hushStatusLabel,
     hushStatusMood: hushStatusMood,

@@ -230,12 +230,22 @@ export async function startBattleSession(
       hud.appendLogEntry?.({ round: 1, text: WEATHERED_NOTICE, tone: "weather" });
     }
     if (state.objectiveCount > 0 && state.objectivesBroken > 0) {
-      const leadIn = options.encounterId.startsWith("book3:")
-        ? "Seren rings the Frost-Bell under their chosen name"
-        : "Pip steps away from the rite";
+      const leadIn = options.encounterId.startsWith("book4:")
+        ? "Pell drives the first lock home before you've drawn breath"
+        : options.encounterId.startsWith("book3:")
+          ? "Seren rings the Frost-Bell under their chosen name"
+          : "Pip steps away from the rite";
       hud.appendLogEntry?.({
         round: 1,
         text: `${leadIn} — ${state.objectiveLabel}: ${state.objectivesBroken} / ${state.objectiveCount}.`,
+        tone: "system"
+      });
+    }
+    // Book 4 lantern pin: the Lamplighter's lanterns are ready.
+    if (options.encounterId === "book4:tension-locks-lanterns") {
+      hud.appendLogEntry?.({
+        round: 1,
+        text: "The Lamplighter's lanterns are lit along the chain — they'll pin the Anchor-Wrought once.",
         tone: "system"
       });
     }

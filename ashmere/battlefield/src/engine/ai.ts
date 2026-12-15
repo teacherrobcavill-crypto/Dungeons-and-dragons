@@ -33,6 +33,9 @@ export function chooseAiAction(
   }
   const profile: AiProfile = active.aiProfile ?? state.aiProfile;
 
+  // Book 4: a Tension-Lock never acts; a resting unit loses its turn.
+  if (active.holdsStill || (active.restTurns ?? 0) > 0) return { type: "PASS" };
+
   if (profile === "scripted") {
     const scripted = evaluateScript(state, side, active, pack);
     if (scripted) return scripted;
@@ -289,6 +292,9 @@ function matchesRule(
     return false;
   }
   if (when.weatherNot !== undefined && state.weather?.id === when.weatherNot) {
+    return false;
+  }
+  if (when.roundsActiveAtLeast !== undefined && state.round - (unit.enteredRound ?? 0) < when.roundsActiveAtLeast) {
     return false;
   }
 

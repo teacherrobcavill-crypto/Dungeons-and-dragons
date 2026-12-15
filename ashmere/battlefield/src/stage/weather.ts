@@ -208,7 +208,69 @@ const EXTRA_WEATHER_VISUALS: Readonly<Record<string, WeatherPreset>> = {
   hearth_ash: WEATHER_PRESETS.scorched_earth,
   harvest_wind: WEATHER_PRESETS.sandstorm,
   sun_glare: WEATHER_PRESETS.clear,
-  still_dawn: WEATHER_PRESETS.clear
+  still_dawn: WEATHER_PRESETS.clear,
+  // Book 4: The Tethered Isles
+  sky_clear: {
+    ...WEATHER_PRESETS.clear,
+    fogColor: 0x1a2733,
+    fogDensity: 0.016,
+    keyColor: 0xfff4dc,
+    rimColor: 0xbfe3f0,
+    particleColor: 0xf4fbff,
+    particleOpacity: 0.28,
+    particleSize: 0.14,
+    velocity: { x: -1.2, y: 0.1, z: 0.1 },
+    swirl: 0.2
+  },
+  becalm: {
+    ...WEATHER_PRESETS.darkness,
+    fogColor: 0x8c8a84,
+    fogDensity: 0.05,
+    keyColor: 0xe8e4da,
+    rimColor: 0xbab6ac,
+    particleColor: 0xf2efe8,
+    particleOpacity: 0.4,
+    particleSize: 0.3,
+    velocity: { x: 0, y: -0.04, z: 0 },
+    swirl: 0.05
+  },
+  squall_line: {
+    ...WEATHER_PRESETS.cleansing_rain,
+    fogColor: 0x141c24,
+    fogDensity: 0.038,
+    keyColor: 0xb8cad8,
+    rimColor: 0x7fa6c2,
+    particleColor: 0xcfdde8,
+    particleOpacity: 0.78,
+    particleSize: 0.15,
+    velocity: { x: -5.2, y: -3.4, z: 0.3 },
+    swirl: 0.55
+  },
+  drag_tide: {
+    ...WEATHER_PRESETS.darkness,
+    fogColor: 0x1c2a30,
+    fogDensity: 0.04,
+    keyColor: 0xa9c4c8,
+    rimColor: 0x3f5f6e,
+    particleColor: 0xd6e4e6,
+    particleOpacity: 0.55,
+    particleSize: 0.22,
+    velocity: { x: 0.2, y: -1.8, z: 0.05 },
+    swirl: 0.35
+  },
+  // Book 4 Cloud-Surge: the cloud-sea floods up over the deck — pale, dense, rising mist.
+  cloud_surge: {
+    ...WEATHER_PRESETS.darkness,
+    fogColor: 0xb8c8d4,
+    fogDensity: 0.055,
+    keyColor: 0xe4eef4,
+    rimColor: 0x8fb0c4,
+    particleColor: 0xf2f6f8,
+    particleOpacity: 0.5,
+    particleSize: 0.32,
+    velocity: { x: 0.35, y: 0.9, z: 0.1 },
+    swirl: 0.6
+  }
 };
 
 export function resolveWeatherPreset(weatherId: string | null | undefined): WeatherPreset {

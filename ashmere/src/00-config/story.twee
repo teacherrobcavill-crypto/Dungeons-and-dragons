@@ -26,6 +26,7 @@ Ashmere
 <<set $cinderSalt = _init.cinderSalt>>
 <<set $giltGrain = _init.giltGrain>>
 <<set $hearthAmber = _init.hearthAmber>>
+<<set $skylight = _init.skylight>>
 <<set $stillness = _init.stillness>>
 <<set $combat = _init.combat>>
 <<set $campaign = _init.campaign>>
@@ -40,6 +41,7 @@ Ashmere
 <<set $wards = _init.wards>>
 <<set $fieldStatus = _init.fieldStatus>>
 <<set $hushStatus = _init.hushStatus>>
+<<set $chainStatus = _init.chainStatus>>
 <<set $vaultsUnlocked = _init.vaultsUnlocked>>
 
 /* Factions (-2=Hostile, -1=Wary, 0=Neutral, 1=Trusted, 2=Devoted) */
@@ -62,6 +64,8 @@ Ashmere
 /* Book 3: Book 2's closed account & Wren's tier carried onto the 2-book Tallyman ledger */
 <<set $ledgerBook2Ending = _init.ledgerBook2Ending>>
 <<set $ledgerWren = _init.ledgerWren>>
+<<set $ledgerBook3Ending = _init.ledgerBook3Ending>>
+<<set $ledgerSeren = _init.ledgerSeren>>
 
 :: StoryScript [script]
 // SugarCube v2.37.3+ Saves & History Configuration

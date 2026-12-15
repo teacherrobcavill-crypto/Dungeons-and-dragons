@@ -8,6 +8,10 @@
 <<set _displayName = $name ? ($pronouns.honorific + " " + $name) : "The Surveyor">>
 <<set _isBook2 = $book === "book2">>
 <<set _isBook3 = $book === "book3">>
+<<set _isBook4 = $book === "book4">>
+<<set _admiraltyTier = setup.factionTierLabel($factions.admiralty || 0)>>
+<<set _skyGuildsTier = setup.factionTierLabel($factions.skyGuilds || 0)>>
+<<set _chainWrightsTier = setup.factionTierLabel($factions.chainWrights || 0)>>
 <<set _statCap = setup.domain.getStatCap(State.variables)>>
 <<set _gritPips = setup.statPips($stats.grit, _statCap)>>
 <<set _insightPips = setup.statPips($stats.insight, _statCap)>>
@@ -34,7 +38,9 @@
     </button>
     <button type="button" class="sheet-toggle" data-toggle-sheet="true" @aria-expanded="_sheetOpen">
       <span>Sheet</span>
-      <<if _isBook3>>
+      <<if _isBook4>>
+        <span class="sheet-summary">Skylight $skylight &middot; _stillLabel</span>
+      <<elseif _isBook3>>
         <span class="sheet-summary">Amber $hearthAmber &middot; _stillLabel</span>
       <<elseif _isBook2>>
         <span class="sheet-summary">Gilt-grain $giltGrain &middot; _stillLabel</span>
@@ -57,7 +63,7 @@
 
   <!-- Block 2: Stats & Cinder-Salt -->
   <div class="sheet-block">
-    <<if _isBook2 || _isBook3>>
+    <<if _isBook2 || _isBook3 || _isBook4>>
       <p class="sheet-block-title">Capabilities</p>
     <<else>>
       <p class="sheet-block-title">Capabilities &amp; Cinder-Salt</p>
@@ -68,7 +74,24 @@
       <div class="sheet-stat-row"><span>Guile</span><span class="sheet-stat-pips">_guilePips</span></div>
       <div class="sheet-stat-row"><span>Resolve</span><span class="sheet-stat-pips">_resolvePips</span></div>
     </div>
-    <<if _isBook3>>
+    <<if _isBook4>>
+      <div class="sheet-salt-row">
+        <span>Skylight</span>
+        <span class="sheet-salt-val">$skylight</span>
+      </div>
+      <div class="sheet-salt-row">
+        <span><<= setup.domain.reconciliationMarkName($ending)>></span>
+        <span class="sheet-salt-val">Book I Mark</span>
+      </div>
+      <div class="sheet-salt-row">
+        <span><<= setup.domain.book2MarkName($ledgerBook2Ending)>></span>
+        <span class="sheet-salt-val">Book II Mark</span>
+      </div>
+      <div class="sheet-salt-row">
+        <span><<= setup.domain.book3MarkName($ledgerBook3Ending)>></span>
+        <span class="sheet-salt-val">Book III Mark</span>
+      </div>
+    <<elseif _isBook3>>
       <div class="sheet-salt-row">
         <span>Hearth-Amber</span>
         <span class="sheet-salt-val">$hearthAmber</span>
@@ -102,7 +125,11 @@
   <div class="sheet-block">
     <p class="sheet-block-title">Faction Standing</p>
     <div class="sheet-factions">
-      <<if _isBook3>>
+      <<if _isBook4>>
+        <div class="sheet-faction-row"><span>The Admiralty</span><span class="faction-tier">_admiraltyTier</span></div>
+        <div class="sheet-faction-row"><span>The Sky-Guilds</span><span class="faction-tier">_skyGuildsTier</span></div>
+        <div class="sheet-faction-row"><span>The Chain-Wrights</span><span class="faction-tier">_chainWrightsTier</span></div>
+      <<elseif _isBook3>>
         <div class="sheet-faction-row"><span>The Thornwinter Court</span><span class="faction-tier">_thornwinterTier</span></div>
         <div class="sheet-faction-row"><span>The Sun-Host</span><span class="faction-tier">_sunHostTier</span></div>
         <div class="sheet-faction-row"><span>The Name-Keepers</span><span class="faction-tier">_nameKeepersTier</span></div>

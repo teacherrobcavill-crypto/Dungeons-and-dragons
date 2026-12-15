@@ -1,0 +1,163 @@
+:: B4A4_Convergence [nobr]
+<<set $inScene = true>>
+<<set _admiral = setup.domain.b4AdmiraltyVoice(State.variables)>>
+<<set _becalmed = Object.keys($chainStatus).filter(function (k) { return $chainStatus[k] === "becalmed" && setup.DISTRICTS[k]; }).map(function (k) { return setup.DISTRICTS[k].name; })>>
+<<districtBanner "master-anchor">>
+<<npcChip "ione">>
+<p class="passage-kicker">Act IV &middot; Convergence &middot; The Master-Anchor</p>
+<h1>The Master-Anchor</h1>
+<p class="has-dropcap">Every chain in the Isles comes down to this: a ring of black iron the size of a harbour, sunk in Caldra's bedrock, with the whole sky's weight hanging off it. The chains are groaning. Up in the cloud, the Commodore's cutters are still biting, and down here the heirs are hauling back, and the anchor is caught between them.</p>
+<p>Then the chain around the anchor starts to move on its own. Centuries of it, coiled and rusted and dragged down by every tide since the Compact was signed, heave up off the bedrock and rise into a shape. The Anchor-Wrought.</p>
+<p>They've all come. <strong>Ione</strong>, the heirs' speaker, with her people at the drag-lines. <strong>Elder Linn</strong> with her crews. <<if _admiral === "brannoc-stell">><strong>Captain-Commandant Stell</strong>, the Admiralty's man now<<else>><strong>Admiral Rowe</strong><</if>>. And <strong>Factor Quell</strong>, white-faced, a ledger under his arm.</p>
+<<if $flags.b4A3Pillar1 === "topside_rowe" && _admiral === "hesketh-rowe">>
+  <p>Rowe holds up the Anchorage Writ for everyone to see. "Two seals," he says. "One's hers, and it's false. The other's the Warden's. Whatever's decided here, it's decided honestly."</p>
+<</if>>
+<<if _becalmed.length > 0>>
+  <p>Linn reads out the isles that have gone dark above: <<= _becalmed.join(", ")>>. Nobody says anything.</p>
+<</if>>
+<<if $flags.b4A2Pillar2 === "stop_rake">>
+  <p>At the back of Linn's crews, Rake is hauling with the rest of them. He doesn't look at you.</p>
+<</if>>
+<p>"Three tension-locks," Ione says, pointing to the great iron clamps around the anchor. "Drive them home and the chain holds while we haul. We can't hold that thing off and set them too. Can you?"</p>
+<div class="choices">
+  [[Set the locks|B4A4_Finale]]
+</div>
+
+:: B4A4_Finale [nobr]
+<<set $inScene = true>>
+<<set _broken = setup.domain.pellTrustTier(State.variables) === "Sworn" ? 1 : 0>>
+<<set _encId = $flags.b4A3Pillar1 === "lamplighter" ? "book4:tension-locks-lanterns" : "book4:tension-locks">>
+<<heroPlate "book4/plates/act4-wardens-sounding.webp" "The Tension-Locks" "Act IV Finale · The Master-Anchor" "The Tension-Locks">>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<if _broken === 1>>
+  <p>Pell doesn't wait. He's up the chain and driving the first lock home before anyone else has moved.</p>
+<</if>>
+<<if _encId === "book4:tension-locks-lanterns">>
+  <p>High on the chain above you, lanterns are lit, one after another, all the way up into the cloud. The Lamplighter kept their word.</p>
+<</if>>
+<<if _encId === "book4:tension-locks-lanterns">>
+  <<battleEncounter "book4:tension-locks-lanterns" "B4A4_HandOff" "B4A4_Finale_Retry" 100 "drag_tide" _broken>>
+<<else>>
+  <<battleEncounter "book4:tension-locks" "B4A4_HandOff" "B4A4_Finale_Retry" 100 "drag_tide" _broken>>
+<</if>>
+
+:: B4A4_Finale_Retry [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act IV &middot; Defeat</p>
+<h1>The Chain Holds You Down</h1>
+<p class="has-dropcap">The Anchor-Wrought throws you clear across the bedrock and the locks spring loose again. Ione's people are still hauling. They're still waiting for you.</p>
+<div class="choices">
+  [[Go again|B4A4_Finale]]
+</div>
+
+:: B4A4_HandOff [nobr]
+<<set $inScene = true>>
+<<set $flags.b4LocksSet = true>>
+<p class="passage-kicker">Act IV &middot; The Master-Anchor</p>
+<h1>Level and Silent</h1>
+<p class="has-dropcap">The third lock goes home with a sound like a bell. The Anchor-Wrought shudders through every link, and then, coil by coil, it settles: back down on to the bedrock, into still chain, into nothing but iron.</p>
+<p>Above you, for the first time in anyone's memory, the master chain hangs level and makes no sound at all.</p>
+<p>Ione, Linn and the Admiralty turn to you, and so does everyone hauling on the lines behind them. The anchor is yours to sound.</p>
+<div class="choices">
+  [[Hear them out|B4A4_Voices]]
+</div>
+
+:: B4A4_Voices [nobr]
+<<set $inScene = true>>
+<<set _admiral = setup.domain.b4AdmiraltyVoice(State.variables)>>
+<p class="passage-kicker">Act IV &middot; The Warden's Sounding</p>
+<h1>Every Side, Once</h1>
+<p class="has-dropcap"><strong>Ione</strong>: "My people chose to hold you up once. Let them choose again. Each of them, for themselves. And if they won't, let them rise."</p>
+<p><strong>Linn</strong>: "Lower us honestly. Slowly. Let the chain take the weight a little at a time, and somebody we trust hold it while we do."</p>
+<<if _admiral === "brannoc-stell">>
+  <p><strong>Stell</strong>: "Renew it, under the Admiralty's roll. Somebody has to keep order up there, and it won't be the guilds."</p>
+<<else>>
+  <p><strong>Rowe</strong>: "Everyone carries a share. Every isle, every guild, the navy too. Nobody gets to hang above it."</p>
+<</if>>
+<p><strong>Quell</strong>: "Every one of these ruins the Exchange. Every one." He's right. Nobody answers him.</p>
+<p><strong>Nessa</strong>, quietly, at your shoulder: "Whatever you choose, I'll stand by it. Choose the one you can live with."</p>
+<p><strong>Pell</strong>: "Whatever you sound, I'll carry the lantern for it."</p>
+<div class="choices">
+  [[Sound the anchor|B4A4_Sounding]]
+</div>
+
+:: B4A4_Sounding [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Reconciliation &middot; The Warden's Sounding</p>
+<h1>The Warden's Sounding</h1>
+<p class="has-dropcap">You lay your hand on the Master-Anchor. It's cold, and it's listening. Whatever you sound now is how the Isles will hang from here on. <em>This choice is final.</em></p>
+<div class="choices">
+  <a data-passage="B4A4_End_Renew"><span>Renew the Anchorage: re-sign it every generation; consenting Caldrans stay below as counterweight, the rest rise, and the outer isles are lowered <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B4A4_End_Break"><span>End the bargain: let the isles settle onto their roots and Caldra rise into one kingdom at sea level, lean and skyless <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B4A4_End_Seat"><span>Hold the anchor yourself: carry its load for one season while the isles lower by degrees and the heirs rise in turns <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+  <a data-passage="B4A4_End_Merge"><span>Share the lift: everyone above gives a little daylight, you and Nessa too; shorter days, lower isles, and dawn for Caldra <span class="choice-tag is-bottleneck">[Reconciliation]</span></span></a>
+</div>
+
+:: B4A4_End_Renew [nobr]
+<<set $inScene = true>>
+<<set $flags.book4Ending = "renew">>
+<p class="passage-kicker">Reconciliation &middot; The Honest Anchorage</p>
+<h1>The Honest Anchorage</h1>
+<p class="has-dropcap">You sound the anchor for a new Compact, signed honestly and signed again by every generation. Ione opens a consent roll on the Raising Stone. Those who choose to stay below as counterweight sign it; those who don't begin the long climb up. The outer isles sink a little lower to make up the difference.</p>
+<p>Rowe takes charge of the new roll. Quell is stripped of the Exchange before nightfall.</p>
+<<if $flags.commodoreFate === "spared">>
+  <p>At the bottom of the roll, Ione leaves one line blank: <em>should the Commodore choose to sign honestly</em>.</p>
+<<else>>
+  <p>Rowe strikes the Commodore's Admiralty letters from the roll with his own pen.</p>
+<</if>>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Chain-Renewer</strong>.</div>
+<div class="choices">
+  [[A season passes|B4A4_Season]]
+</div>
+
+:: B4A4_End_Break [nobr]
+<<set $inScene = true>>
+<<set $flags.book4Ending = "break">>
+<p class="passage-kicker">Reconciliation &middot; The Settling</p>
+<h1>The Settling</h1>
+<p class="has-dropcap">You sound the anchor for an ending. The bargain is over. Slowly, over days, the isles come down out of the sky and settle on to their own roots, and Caldra rises to meet them, until there's one kingdom at the level of the sea, lean and skyless and whole.</p>
+<p>The Admiralty becomes a ferry service. The guilds collapse inside a month.</p>
+<<if $flags.commodoreFate === "spared">>
+  <p>Her flagship is seen leaving the settling isles under full sail. Nobody chases it.</p>
+<<else>>
+  <p>Her fleet, stripped of her, becomes the first ferry fleet of the new sea.</p>
+<</if>>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Sky-Settler</strong>.</div>
+<div class="choices">
+  [[A season passes|B4A4_Season]]
+</div>
+
+:: B4A4_End_Seat [nobr]
+<<set $inScene = true>>
+<<set $flags.book4Ending = "seat">>
+<p class="passage-kicker">Reconciliation &middot; The Warden's Watch</p>
+<h1>The Warden's Watch</h1>
+<p class="has-dropcap">You sound the anchor and keep your hand on it. For one season you'll carry its load yourself, while Linn lowers the isles by degrees and the heirs rise in turns, a few families at a time, into a daylight they've never seen.</p>
+<p>Far up the chain, in their lamp-house, the Lamplighter puts out their last lantern. They don't need to keep the watch any more. You're keeping it.</p>
+<<if $flags.commodoreFate === "spared">>
+  <p>One night during the watch, a salvage line is lowered out of the cloud, hangs for a long time beside the anchor, and is drawn back up. She watched. She didn't strike.</p>
+<<else>>
+  <p>Her seal impression is posted at the Chainhead. She's hunted all season.</p>
+<</if>>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Anchor-Keeper</strong>.</div>
+<div class="choices">
+  [[A season passes|B4A4_Season]]
+</div>
+
+:: B4A4_End_Merge [nobr]
+<<set $inScene = true>>
+<<set $flags.book4Ending = "merge">>
+<p class="passage-kicker">Reconciliation &middot; The Shared Lift</p>
+<h1>The Shared Lift</h1>
+<p class="has-dropcap">You sound the anchor for everyone. Every soul above gives a little of their daylight, you and Nessa too. The days up there grow shorter, and the isles hang a little lower, and down in Caldra, for the first time in centuries, there's a dawn.</p>
+<p>The Admiralty, the guilds and the crews share the cost between them. The guilds lose their hoard.</p>
+<<if $flags.commodoreFate === "spared">>
+  <p>One share of daylight goes unclaimed, in her name.</p>
+<<else>>
+  <p>Her nameless seal is read out among those who did not pay.</p>
+<</if>>
+<div class="callout-box is-success">Reconciliation Mark earned: <strong>Lift-Sharer</strong>.</div>
+<div class="choices">
+  [[A season passes|B4A4_Season]]
+</div>

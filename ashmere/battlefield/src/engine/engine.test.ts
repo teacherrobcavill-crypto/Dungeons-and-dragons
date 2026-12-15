@@ -211,8 +211,12 @@ describe("10-Family Type Effectiveness Matrix", () => {
       expect(getTypeMultiplier(fam, fam)).toBe(NEUTRAL_MULTIPLIER);
     }
 
-    expect(strongTargets.size).toBe(10);
-    expect(weakTargets.size).toBe(10);
+    // The 10 original families, plus one each from Book 4's Sky-Beast, the first family whose
+    // matchups name book families (strong vs Wind-Born, weak vs Brass Rigging).
+    expect(strongTargets.size).toBe(11);
+    expect(strongTargets.has("wind_born")).toBe(true);
+    expect(weakTargets.size).toBe(11);
+    expect(weakTargets.has("brass_automaton")).toBe(true);
   });
 });
 

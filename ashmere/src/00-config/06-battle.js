@@ -55,6 +55,8 @@
       var createFn =
         mode === "arena"
           ? function () { return bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell(); }
+          : vars && vars.book === "book4"
+            ? function () { return bf && bf.createBook4FreshStartCampaign ? bf.createBook4FreshStartCampaign() : createEmptyShell(); }
           : vars && vars.book === "book3"
             ? function () { return bf && bf.createBook3FreshStartCampaign ? bf.createBook3FreshStartCampaign() : createEmptyShell(); }
             : vars && vars.book === "book2"
@@ -101,6 +103,16 @@
       var bf = getBattlefield();
       var fresh = bf && bf.createBook3FreshStartCampaign
         ? bf.createBook3FreshStartCampaign()
+        : createEmptyShell();
+      if (vars) vars.campaign = fresh;
+      return fresh;
+    }
+
+    function resetBook4Campaign(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      var fresh = bf && bf.createBook4FreshStartCampaign
+        ? bf.createBook4FreshStartCampaign()
         : createEmptyShell();
       if (vars) vars.campaign = fresh;
       return fresh;
@@ -297,6 +309,34 @@
       return bf && vars && vars.campaign ? bf.getDownedCount(vars.campaign) : 0;
     }
 
+    // Book 4 Act III descent: remember the squad's HP going into a fight, and put it back for a retry
+    // (only matters in Hard Mode; otherwise HP is refilled after every battle anyway).
+    function snapshotHp(v) {
+      var vars = getVars(v);
+      var c = ensureCampaignWith("story", v);
+      if (!vars || !vars.flags) return;
+      var snap = {};
+      (c.compendium || []).forEach(function (u) { snap[u.unitId] = u.hp; });
+      vars.flags.b4HpSnapshot = snap;
+    }
+
+    function restoreHp(v) {
+      var vars = getVars(v);
+      var c = ensureCampaignWith("story", v);
+      var snap = vars && vars.flags && vars.flags.b4HpSnapshot;
+      if (!snap) return;
+      (c.compendium || []).forEach(function (u) { if (snap[u.unitId] !== undefined) u.hp = snap[u.unitId]; });
+    }
+
+    // Book 4 Act III: lift every companion below `level` up to it (xp reset), then rest the squad.
+    function raiseLevelFloor(level, v) {
+      var c = ensureCampaignWith("story", v);
+      (c.compendium || []).forEach(function (u) {
+        if (u.level < level) { u.level = level; u.xp = 0; }
+      });
+      restAll(v, "story");
+    }
+
     function restAll(v, mode) {
       var c = ensureCampaignWith(mode || "story", v);
       var bf = getBattlefield();
@@ -372,6 +412,7 @@
       resetStoryCampaign: resetStoryCampaign,
       resetBook2Campaign: resetBook2Campaign,
       resetBook3Campaign: resetBook3Campaign,
+      resetBook4Campaign: resetBook4Campaign,
       prepareBook3CarryOver: prepareBook3CarryOver,
       recruit: recruit,
       unlockTrinket: unlockTrinket,
@@ -382,6 +423,9 @@
       renderSheetRosterHtml: renderSheetRosterHtml,
       downedCount: downedCount,
       restAll: function (v) { restAll(v, "story"); },
+      raiseLevelFloor: raiseLevelFloor,
+      snapshotHp: snapshotHp,
+      restoreHp: restoreHp,
       startEncounter: startEncounter,
       clearCombatLock: clearCombatLock
     };
@@ -514,6 +558,7 @@
     window.AshmereBattlefield.preload("ashmere").catch(function () {});
     window.AshmereBattlefield.preload("book2").catch(function () {});
     window.AshmereBattlefield.preload("book3").catch(function () {});
+    window.AshmereBattlefield.preload("book4").catch(function () {});
   }
 
   if (typeof setup !== "undefined") {

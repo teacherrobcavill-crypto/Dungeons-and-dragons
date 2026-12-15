@@ -14,6 +14,7 @@ import {
 import {
   createBook2FreshStartCampaign,
   createBook3FreshStartCampaign,
+  createBook4FreshStartCampaign,
   createDefaultCampaign,
   createStoryCampaign,
   ensureCampaign,
@@ -55,6 +56,7 @@ export interface AshmereBattlefieldAPI {
   createStoryCampaign(bookId?: string): CampaignState;
   createBook2FreshStartCampaign(): CampaignState;
   createBook3FreshStartCampaign(): CampaignState;
+  createBook4FreshStartCampaign(): CampaignState;
   prepareBook3CarryOverCampaign(campaign: unknown): CampaignState;
   recruitCompanion(campaign: unknown, unitId: string, options?: RecruitCompanionOptions): boolean;
   setUnitLoadout(campaign: unknown, unitId: string, loadout: [string, string, string]): boolean;
@@ -145,6 +147,9 @@ export function createBattlefieldAPI(loaderOptions?: ContentLoaderOptions): Ashm
     },
     createBook3FreshStartCampaign(): CampaignState {
       return createBook3FreshStartCampaign(cachedPacks.get("book3"));
+    },
+    createBook4FreshStartCampaign(): CampaignState {
+      return createBook4FreshStartCampaign(cachedPacks.get("book4"));
     },
     prepareBook3CarryOverCampaign(campaign: unknown): CampaignState {
       const ctx = resolveCampaignContext(campaign);

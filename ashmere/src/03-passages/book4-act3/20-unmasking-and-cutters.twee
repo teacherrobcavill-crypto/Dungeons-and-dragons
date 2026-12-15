@@ -1,0 +1,163 @@
+:: B4A3_Writ [nobr]
+<<set $inScene = true>>
+<<heroPlate "book4/plates/act3-anchorage-writ.webp" "The Anchorage Writ" "Act III · The Lamp-House" "The Anchorage Writ">>
+<<npcChip "the-lamplighter">>
+<p class="has-dropcap">She keeps it in an oilcloth roll under the floorboards: the Anchorage Writ, the founding charter of the Isles. <em>The master chain may be cut only under two seals.</em> One is the Admiralty's. The other is the first stamp, the Warden's seal, grey lead pressed into old wax.</p>
+<p>Beside it, in faded ink, is a countersignature in the Custodians' hand, and a surety clause. And beside that, small, a mark like a lantern above a grain of salt.</p>
+<<if $flags.b4A1Pillar2 === "keep_manifest">>
+  <p>You know the clause's figures. You've seen them before, on the <em>Merrow Lark</em>'s manifest. The over-draw on the chain matches to the ounce.</p>
+<</if>>
+<p>Nessa leans close to the lantern-and-salt mark and goes very still. "I've seen that," she says. "I don't know where."</p>
+<p>Then the chain rings above you, sharp and close, like a carabiner snapping onto a link.</p>
+<div class="choices">
+  [[Go out onto the chain|B4A3_Unmasking]]
+</div>
+
+:: B4A3_Unmasking [nobr]
+<<set $inScene = true>>
+<<set _nessaTier = setup.nessaTrustLabelBook2($npcs["nessa-kestrel"].trust)>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act III &middot; The Lamp-House</p>
+<h1>Seal, Never a Name</h1>
+<p class="has-dropcap">The Commodore comes down her salvage line as if she owns it. She lands on the lamp-house roof light as a cat, unclips, and sits on the eaves with her boots dangling over a mile of nothing.</p>
+<p>"Hello, Warden," she says. "Hello, old woman." Then, conversationally, she takes off her signet ring and holds it up to the lantern.</p>
+<p>It's the seal. The first stamp. The same grey lead, the same broken line through the wax. Hers matches the writ exactly.</p>
+<p>"There's no name left to me," says Maren Crane, and the charm goes out of her voice like a lamp turned down. "I gave it up a long time ago. You'd know me better as the Grey Knight's shadow. The Uninvited Auditor, they called me in Greaves. The seal passed down the line to me, and I've been using it ever since."</p>
+<<if $flags.book4Newcomer>>
+  <p>Nessa says, low, for you alone: "The Grey Knight kept the old seal-line, the hand that signs for the chain. The Uninvited Auditor walked into towns and called in debts nobody knew they owed. Same seal. Same line."</p>
+<</if>>
+<<if _nessaTier === "Warm">>
+  <p>Nessa's hand finds your arm and grips. "Greaves," she says. "She was in Greaves. I'm all right. Stay with me."</p>
+<<elseif _nessaTier === "Guarded">>
+  <p>Nessa says nothing at all. Her jaw is tight. When you look at her, she looks at the Commodore instead.</p>
+<<else>>
+  <p>"You knew," Nessa says to you, flat. "Or you should have." She doesn't wait for an answer.</p>
+<</if>>
+<p>Pell's eyes have narrowed. He's reading her the way he read you that first day on the chain. "There's a seam in her," he says quietly. "Same as the one in you. She's wearing something that isn't her."</p>
+<p>"The writ, please," says the Commodore pleasantly. "Or I'll take it."</p>
+<div class="choices">
+  [[Decide what happens to the writ|B4A3_Pillar1]]
+</div>
+
+:: B4A3_Pillar1 [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Pillar Choice</p>
+<h1>The Anchorage Writ</h1>
+<p class="has-dropcap">She wants it because it's proof. Whoever holds it can show the Isles who's been signing for the chain.</p>
+<div class="choices">
+  <<link "Take it topside for Admiral Rowe" "B4A3_Pillar1_Rowe">><<set $flags.b4A3Pillar1 = "topside_rowe">><</link>>
+  <<link "Leave it with the Lamplighter" "B4A3_Pillar1_Lamplighter">><<set $flags.b4A3Pillar1 = "lamplighter">><</link>>
+  <<link "Copy the surety clause and leave her the writ" "B4A3_Pillar1_Copy">><<set $flags.b4A3Pillar1 = "copy_clause">><</link>>
+</div>
+
+:: B4A3_Pillar1_Rowe [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "anchorage-writ")>>
+<<run setup.domain.adjustFaction(State.variables, "admiralty", 1)>>
+<p class="passage-kicker">Act III &middot; Pillar Choice</p>
+<h1>For the Admiralty</h1>
+<p class="has-dropcap">You roll it into your coat. The Lamplighter watches it go and says nothing, but her hands shake as she turns back to the lamp. Forty years she kept it. "Rowe's an honest man," she says at last. "Make sure he stays one."</p>
+<div class="callout-box is-success">Key Item: <strong>The Anchorage Writ</strong>. The Admiralty is now <strong><<= setup.domain.factionTierLabel($factions.admiralty)>></strong>.</div>
+<div class="choices">
+  [[Face the Commodore|B4A3_Cutters_Start]]
+</div>
+
+:: B4A3_Pillar1_Lamplighter [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Pillar Choice</p>
+<h1>Kept Below</h1>
+<p class="has-dropcap">You put the roll back into her hands. She holds it against her chest. "Then it stays where it's always been," she says. "And when you need a light down here, Warden, you'll have one. Every lamp I've got."</p>
+<div class="callout-box">The Lamplighter keeps the writ. Her lanterns will remember.</div>
+<div class="choices">
+  [[Face the Commodore|B4A3_Cutters_Start]]
+</div>
+
+:: B4A3_Pillar1_Copy [nobr]
+<<set $inScene = true>>
+<<run setup.domain.gainItem(State.variables, "surety-clause-copy")>>
+<p class="passage-kicker">Act III &middot; Pillar Choice</p>
+<h1>The Surety Clause</h1>
+<p class="has-dropcap">You copy the clause line by line onto the back of a lamp-log while the Commodore watches and laughs. Nessa copies the lantern-and-salt mark onto her own wrist in ink, and looks at it for a long time.</p>
+<div class="callout-box is-success">Key Item: <strong>The Surety Clause (Copy)</strong>.</div>
+<div class="choices">
+  [[Face the Commodore|B4A3_Cutters_Start]]
+</div>
+
+:: B4A3_Cutters_Start [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A3FlashpointFired = true>>
+<<npcChip "maren-crane">>
+<p class="passage-kicker">Act III &middot; Flashpoint &middot; The Cutters</p>
+<h1>Cut It Topside</h1>
+<p class="has-dropcap">The Commodore stands, draws a signal-lamp from her coat, and flashes three long beams straight up the chain. "Your seal or none," she says. "Cut it."</p>
+<p>Far above, through the cloud, the salvage fleet's cutters start their engines. Without the second seal it's illegal. She doesn't care. Down the chain, her own salvage crews are already swinging in on lines toward you with chain-saws and boarding-automata.</p>
+<<if $flags.b4A2Pillar2 === "arrest">>
+  <p>You know some of these faces. Rake's men, turned loose from the Admiralty cells by the Commodore's own order.</p>
+<<elseif $flags.b4A2Pillar2 === "stop_rake">>
+  <p>Rake is among them, cutter in hand. When he sees you, he hesitates.</p>
+<</if>>
+<div class="choices">
+  [[Hold the chain|B4A3_Cutters_Battle]]
+</div>
+
+:: B4A3_Cutters_Battle [nobr]
+<<set $inScene = true>>
+<<run setup.battle.snapshotHp(State.variables)>>
+<<battleEncounter "book4:the-cutters" "B4A3_Cutters_Choice" "B4A3_Cutters_Defeat" 100 "squall_line">>
+
+:: B4A3_Cutters_Defeat [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restoreHp(State.variables)>>
+<p class="passage-kicker">Act III &middot; Defeat</p>
+<h1>Swung Off</h1>
+<p class="has-dropcap">A cut cable whips across the chain and you're hanging by one hand. Pell hauls you back on. The crews are still coming.</p>
+<div class="choices">
+  [[Go again|B4A3_Cutters_Battle]]
+</div>
+
+:: B4A3_Cutters_Choice [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act III &middot; Pillar Choice</p>
+<h1>Stop the Cut</h1>
+<p class="has-dropcap">The crews below are broken, but above you the cutters are already at the chain. You can hear their blades start to bite through the cloud. You have one move before the Commodore's on you.</p>
+<div class="choices">
+  <<link "Signal Admiral Rowe to stop his cutters" "B4A3_Cutters_Outcome">><<set $flags.b4A3Pillar2 = "signal_rowe">><</link>>
+  <<link "Send a lantern up to the heirs to haul back" "B4A3_Cutters_Outcome">><<set $flags.b4A3Pillar2 = "lantern_heirs">><</link>>
+  <<link "Ride it out and go for the Commodore" "B4A3_Cutters_Outcome">><<set $flags.b4A3Pillar2 = "ride_out">><</link>>
+</div>
+
+:: B4A3_Cutters_Outcome [nobr]
+<<set $inScene = true>>
+<<set _pick = $flags.b4A3Pillar2>>
+<<set _clean = setup.domain.isB4Pillar2Clean(State.variables, _pick)>>
+<<set $flags.b4A3Pillar2Clean = _clean>>
+<p class="passage-kicker">Act III &middot; Pillar Choice</p>
+<<if _pick === "signal_rowe">>
+  <h1>Rowe's Answer</h1>
+  <<if _clean>>
+    <p class="has-dropcap">You flash the Warden's signal up the chain. A minute later the Admiralty's guns answer, and one by one the cutters' engines stop.</p>
+    <div class="callout-box is-success">Rowe trusted you: the cutters stopped clean.</div>
+  <<else>>
+    <<run setup.domain.dropChainTier(State.variables, "chainhead")>>
+    <p class="has-dropcap">You flash the Warden's signal up the chain. Nobody answers for a long time. When the guns finally fire, the cutters have already bitten deep, and the Chainhead lurches.</p>
+    <div class="callout-box is-fail">Rowe didn't trust you yet: the cutters stopped late. The Chainhead is now <strong><<= setup.domain.chainStatusLabel($chainStatus.chainhead)>></strong>.</div>
+  <</if>>
+<<elseif _pick === "lantern_heirs">>
+  <h1>The Heirs Haul</h1>
+  <<if _clean>>
+    <p class="has-dropcap">The Lamplighter's lantern goes up the chain on a line. Above you, a hundred hands that were waiting for exactly this take hold of the drag-lines and haul. The chain comes back taut, singing.</p>
+    <div class="callout-box is-success">The heirs had your warning lantern from before: they hauled back clean.</div>
+  <<else>>
+    <<run setup.domain.dropChainTier(State.variables, "chain-wright-gantries")>>
+    <p class="has-dropcap">The lantern goes up the chain. The heirs see it, and don't know what it means. By the time they take the lines, the Gantries' winches have slipped.</p>
+    <div class="callout-box is-fail">The heirs hesitated: they'd never had your signal before. The Gantries are now <strong><<= setup.domain.chainStatusLabel($chainStatus["chain-wright-gantries"])>></strong>.</div>
+  <</if>>
+<<else>>
+  <<run setup.domain.dropChainTier(State.variables, "ballast-exchange")>>
+  <h1>Ride It Out</h1>
+  <p class="has-dropcap">You let them cut. The chain shudders from end to end, and somewhere far above, the Ballast Exchange's lift-holds tear loose. You don't look up. You look at her.</p>
+  <div class="callout-box is-fail">You rode it out. The Ballast Exchange is now <strong><<= setup.domain.chainStatusLabel($chainStatus["ballast-exchange"])>></strong>.</div>
+<</if>>
+<div class="choices">
+  [[Turn to the Commodore|B4A3_Boss_Start]]
+</div>

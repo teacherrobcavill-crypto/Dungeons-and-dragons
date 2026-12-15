@@ -172,7 +172,14 @@ export function evaluateAttackRawDamage(params: {
     dmg *= 1.2;
   }
 
-  if (state.weather) {
+  // Book 4 Sky-Beast Thermal-Pack: +20% damage in any weather but the Becalm.
+  if (attacker.family === "sky_beast" && state.weather && state.weather.id !== "becalm") {
+    dmg *= 1.2;
+  }
+
+  // Book 4 Hush the Squall: a defender holding ignoresWeather denies the attacker its weather bonus.
+  const defenderIgnoresWeather = defender.statuses.some((s) => pack.core.statuses[s.id]?.ignoresWeather);
+  if (state.weather && !defenderIgnoresWeather) {
     const wDef = pack.core.weathers[state.weather.id];
     const bonus = wDef?.familyDamageBonus?.[family];
     if (bonus) {
@@ -248,6 +255,17 @@ export function evaluateAttackRawDamage(params: {
       defender.family === "court_clockwork" ||
       defender.family === "unnamed_echo");
   if (solsticeBellCharmTriggered) {
+    dmg *= 1.15;
+  }
+
+  // Book 4 Field Trinkets
+  if (attacker.trinketId === "wardens-sounding-line" && (unitHasStatus(defender, "rooted") || unitHasStatus(defender, "stunned"))) {
+    dmg *= 1.15;
+  }
+  if (attacker.trinketId === "assayers-plumb" && defender.statuses.some((s) => pack.core.statuses[s.id]?.kind === "buff")) {
+    dmg *= 1.2;
+  }
+  if (attacker.trinketId === "admiralty-pass-token" && defender.isBoss) {
     dmg *= 1.15;
   }
 

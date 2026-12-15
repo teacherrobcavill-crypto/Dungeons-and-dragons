@@ -1,0 +1,1898 @@
+{
+  "schemaVersion": 1,
+  "bookId": "book4",
+  "title": "The Tethered Isles",
+  "levelCap": 24,
+  "weatherDisplayNames": {
+    "drag_tide": "Drag-Tide",
+    "cloud_surge": "Cloud-Surge"
+  },
+  "familyDisplayNames": {
+    "humanoid": "Mortal / Wind-Kin",
+    "brass_automaton": "Brass Rigging",
+    "beast": "Beast",
+    "drag_wrought": "Drag-Wrought",
+    "wind_born": "Wind-Born",
+    "sky_beast": "Sky-Beast"
+  },
+  "trinkets": {
+    "tallymans-chalk-mark": {
+      "id": "tallymans-chalk-mark",
+      "name": "Tallyman's Chalk-Mark",
+      "shortEffect": "+10% dmg vs debuffed/DoT",
+      "description": "Deals +10% damage against targets suffering any active debuff or DoT."
+    },
+    "solstice-bell-charm": {
+      "id": "solstice-bell-charm",
+      "name": "Solstice Bell-Charm",
+      "shortEffect": "+15% dmg vs Thornwinter foes",
+      "description": "Deals +15% damage against Glass-Frozen, Court-Clockwork, or Unnamed Echo targets."
+    },
+    "wardens-sounding-line": {
+      "id": "wardens-sounding-line",
+      "name": "Warden's Sounding-Line",
+      "shortEffect": "+15% dmg vs Rooted/Stunned",
+      "description": "Deals +15% damage against a Rooted or Stunned target: you feel where the footing gives."
+    },
+    "rail-knot-charm": {
+      "id": "rail-knot-charm",
+      "name": "Rail-Knot Charm",
+      "shortEffect": "Immune to the first Stun",
+      "description": "The first time the holder would be Stunned each battle, the knot holds and it isn't."
+    },
+    "assayers-plumb": {
+      "id": "assayers-plumb",
+      "name": "Assayer's Plumb",
+      "shortEffect": "+20% dmg vs buffed targets",
+      "description": "Deals +20% damage against a target holding any buff: false weight shows."
+    },
+    "admiralty-pass-token": {
+      "id": "admiralty-pass-token",
+      "name": "Admiralty Pass-Token",
+      "shortEffect": "+15% dmg vs Humanoid bosses",
+      "description": "Deals +15% damage against bosses: officials hate being called on their bluff."
+    },
+    "wrights-chalk": {
+      "id": "wrights-chalk",
+      "name": "Wright's Chalk",
+      "shortEffect": "Immune to Rooted",
+      "description": "Holds its footing: the holder can't be Rooted."
+    }
+  },
+  "arenas": {
+    "gannet-reach": {
+      "id": "gannet-reach",
+      "name": "Gannet Reach",
+      "backdrop": "assets/art/book4/arenas/gannet-reach-battle.webp"
+    },
+    "chainhead-pier": {
+      "id": "chainhead-pier",
+      "name": "The Chainhead Pier",
+      "backdrop": "assets/art/book4/arenas/chainhead-pier-battle.webp"
+    },
+    "merrow-lark": {
+      "id": "merrow-lark",
+      "name": "The Merrow Lark",
+      "backdrop": "assets/art/book4/arenas/merrow-lark-battle.webp"
+    },
+    "admiralty-yards": {
+      "id": "admiralty-yards",
+      "name": "The Admiralty Yards",
+      "backdrop": "assets/art/book4/arenas/admiralty-yards-battle.webp"
+    },
+    "ballast-exchange": {
+      "id": "ballast-exchange",
+      "name": "The Ballast Exchange Vaults",
+      "backdrop": "assets/art/book4/arenas/ballast-exchange-vaults-battle.webp"
+    },
+    "chain-wright-gantries": {
+      "id": "chain-wright-gantries",
+      "name": "The Chain-Wright Gantries",
+      "backdrop": "assets/art/book4/arenas/chain-wright-gantries-battle.webp"
+    },
+    "long-reckoning": {
+      "id": "long-reckoning",
+      "name": "The Long Reckoning",
+      "backdrop": "assets/art/book4/arenas/long-reckoning-battle.webp"
+    },
+    "undercloud-chain": {
+      "id": "undercloud-chain",
+      "name": "The Undercloud Chain",
+      "backdrop": "assets/art/book4/arenas/undercloud-chain-battle.webp"
+    },
+    "salvage-nets": {
+      "id": "salvage-nets",
+      "name": "The Salvage Nets",
+      "backdrop": "assets/art/book4/arenas/salvage-nets-battle.webp"
+    },
+    "master-anchor": {
+      "id": "master-anchor",
+      "name": "The Master-Anchor",
+      "backdrop": "assets/art/book4/arenas/master-anchor-battle.webp"
+    }
+  },
+  "units": {
+    "ashmere:surveyor": {
+      "id": "ashmere:surveyor",
+      "name": "The Surveyor",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 8,
+        "speed": 8
+      },
+      "hpMultiplier": 2,
+      "abilities": [
+        "strike",
+        "deflection",
+        "concuss"
+      ],
+      "abilityPool": [
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 1
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mend",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "ledger_strike",
+          "unlockLevel": 7
+        },
+        {
+          "id": "knights_ward",
+          "unlockLevel": 9
+        },
+        {
+          "id": "tithe_breakers_vow",
+          "unlockLevel": 11
+        },
+        {
+          "id": "wardens_call",
+          "unlockLevel": 19
+        },
+        {
+          "id": "seal_ward",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/surveyor.webp",
+      "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
+    },
+    "ashmere:nessa-kestrel": {
+      "id": "ashmere:nessa-kestrel",
+      "name": "Nessa Kestrel",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 7,
+        "power": 8,
+        "speed": 9
+      },
+      "abilities": [
+        "strike",
+        "apotheca_poultice",
+        "salt_vial"
+      ],
+      "abilityPool": [
+        {
+          "id": "strike",
+          "unlockLevel": 1
+        },
+        {
+          "id": "apotheca_poultice",
+          "unlockLevel": 1
+        },
+        {
+          "id": "salt_vial",
+          "unlockLevel": 1
+        },
+        {
+          "id": "deflection",
+          "unlockLevel": 3
+        },
+        {
+          "id": "concuss",
+          "unlockLevel": 5
+        },
+        {
+          "id": "measured_dose",
+          "unlockLevel": 7
+        },
+        {
+          "id": "salt_ledger_critique",
+          "unlockLevel": 9
+        },
+        {
+          "id": "clean_ledger",
+          "unlockLevel": 11
+        },
+        {
+          "id": "galley_tonic",
+          "unlockLevel": 19
+        },
+        {
+          "id": "ballast_broth",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/nessa-kestrel.webp",
+      "attackSprite": "assets/art/ashmere/units/nessa-kestrel-attack.webp",
+      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp"
+    },
+    "ashmere:wyrmling": {
+      "id": "ashmere:wyrmling",
+      "name": "Silt-Wyrmling",
+      "family": "dragonkin",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 8
+      },
+      "abilities": [
+        "breath",
+        "cleansing_rain",
+        "rend"
+      ],
+      "abilityPool": [
+        {
+          "id": "breath",
+          "unlockLevel": 1
+        },
+        {
+          "id": "cleansing_rain",
+          "unlockLevel": 1
+        },
+        {
+          "id": "rend",
+          "unlockLevel": 1
+        },
+        {
+          "id": "scorched_earth",
+          "unlockLevel": 3
+        },
+        {
+          "id": "howl",
+          "unlockLevel": 5
+        },
+        {
+          "id": "dragons_sign",
+          "unlockLevel": 7
+        },
+        {
+          "id": "ember_crest",
+          "unlockLevel": 9
+        },
+        {
+          "id": "true_bone_roar",
+          "unlockLevel": 11
+        },
+        {
+          "id": "updraught",
+          "unlockLevel": 19
+        },
+        {
+          "id": "thermal_dive",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/ashmere/units/wyrmling.webp",
+      "attackSprite": "assets/art/ashmere/units/wyrmling-attack.webp",
+      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp"
+    },
+    "book2:wren-ashby": {
+      "id": "book2:wren-ashby",
+      "name": "Wren Ashby",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "sling_shot",
+        "snare_line",
+        "back_path_slip"
+      ],
+      "abilityPool": [
+        {
+          "id": "sling_shot",
+          "unlockLevel": 1
+        },
+        {
+          "id": "snare_line",
+          "unlockLevel": 2
+        },
+        {
+          "id": "back_path_slip",
+          "unlockLevel": 3
+        },
+        {
+          "id": "culling_shot",
+          "unlockLevel": 5
+        },
+        {
+          "id": "brush_the_trail",
+          "unlockLevel": 7
+        },
+        {
+          "id": "dead_fall_snare",
+          "unlockLevel": 9
+        },
+        {
+          "id": "hill_path_volley",
+          "unlockLevel": 11
+        },
+        {
+          "id": "grounding_shot",
+          "unlockLevel": 19
+        },
+        {
+          "id": "line_and_pulley",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/wren-ashby-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/wren-ashby-cast.webp"
+    },
+    "book2:brass-falcon": {
+      "id": "book2:brass-falcon",
+      "name": "Brass Falcon",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "harrying_dive",
+        "mark_the_prey",
+        "wind_rider"
+      ],
+      "abilityPool": [
+        {
+          "id": "harrying_dive",
+          "unlockLevel": 1
+        },
+        {
+          "id": "mark_the_prey",
+          "unlockLevel": 2
+        },
+        {
+          "id": "wind_rider",
+          "unlockLevel": 3
+        },
+        {
+          "id": "clockwork_shriek",
+          "unlockLevel": 5
+        },
+        {
+          "id": "talon_strike",
+          "unlockLevel": 7
+        },
+        {
+          "id": "mainspring_dive",
+          "unlockLevel": 9
+        },
+        {
+          "id": "gilded_pinion",
+          "unlockLevel": 11
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/brass-falcon.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/brass-falcon-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/brass-falcon-cast.webp"
+    },
+    "book2:chaff-devil": {
+      "id": "book2:chaff-devil",
+      "name": "Chaff-devil",
+      "family": "harvest_born",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "husk_whip",
+        "blinding_thresh",
+        "winnowing_gust"
+      ],
+      "abilityPool": [
+        {
+          "id": "husk_whip",
+          "unlockLevel": 1
+        },
+        {
+          "id": "blinding_thresh",
+          "unlockLevel": 2
+        },
+        {
+          "id": "winnowing_gust",
+          "unlockLevel": 3
+        },
+        {
+          "id": "reap_the_blind",
+          "unlockLevel": 5
+        },
+        {
+          "id": "scatter_husk",
+          "unlockLevel": 7
+        },
+        {
+          "id": "golden_squall",
+          "unlockLevel": 9
+        },
+        {
+          "id": "harvest_hollow",
+          "unlockLevel": 11
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/chaff-devil.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/chaff-devil-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/chaff-devil-cast.webp"
+    },
+    "book2:gilt-hare": {
+      "id": "book2:gilt-hare",
+      "name": "Gilt-hare",
+      "family": "beast",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 12
+      },
+      "abilities": [
+        "quick_foot_kick",
+        "gilded_feint",
+        "flank_leap"
+      ],
+      "abilityPool": [
+        {
+          "id": "quick_foot_kick",
+          "unlockLevel": 1
+        },
+        {
+          "id": "gilded_feint",
+          "unlockLevel": 2
+        },
+        {
+          "id": "flank_leap",
+          "unlockLevel": 3
+        },
+        {
+          "id": "hares_turn",
+          "unlockLevel": 5
+        },
+        {
+          "id": "briar_sprint",
+          "unlockLevel": 7
+        },
+        {
+          "id": "sun_bolt_rush",
+          "unlockLevel": 9
+        },
+        {
+          "id": "golden_blur",
+          "unlockLevel": 11
+        },
+        {
+          "id": "sure_foot",
+          "unlockLevel": 19
+        },
+        {
+          "id": "deck_skip",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp",
+      "attackSprite": "assets/art/wyrmtithe/units/gilt-hare-attack.webp",
+      "castSprite": "assets/art/wyrmtithe/units/gilt-hare-cast.webp"
+    },
+    "book3:seren-frostbell": {
+      "id": "book3:seren-frostbell",
+      "name": "Seren of the Frost-Bell",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "frost_bell_chime",
+        "stagger_toll",
+        "frost_veil"
+      ],
+      "abilityPool": [
+        {
+          "id": "frost_bell_chime",
+          "unlockLevel": 1
+        },
+        {
+          "id": "stagger_toll",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_veil",
+          "unlockLevel": 1
+        },
+        {
+          "id": "shatter_chime",
+          "unlockLevel": 13
+        },
+        {
+          "id": "hush_the_squall",
+          "unlockLevel": 19
+        },
+        {
+          "id": "toll_of_names",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/thornwinter/units/seren-frostbell.webp",
+      "attackSprite": "assets/art/thornwinter/units/seren-frostbell-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/seren-frostbell-cast.webp"
+    },
+    "book3:clockwork-songbird": {
+      "id": "book3:clockwork-songbird",
+      "name": "Clockwork Songbird",
+      "family": "court_clockwork",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "brass_trill",
+        "lullaby_note",
+        "wind_spring"
+      ],
+      "abilityPool": [
+        {
+          "id": "brass_trill",
+          "unlockLevel": 1
+        },
+        {
+          "id": "lullaby_note",
+          "unlockLevel": 1
+        },
+        {
+          "id": "wind_spring",
+          "unlockLevel": 1
+        },
+        {
+          "id": "chain_song",
+          "unlockLevel": 19
+        },
+        {
+          "id": "true_note",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/thornwinter/units/clockwork-songbird.webp",
+      "attackSprite": "assets/art/thornwinter/units/clockwork-songbird-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/clockwork-songbird-cast.webp"
+    },
+    "book3:thornfox": {
+      "id": "book3:thornfox",
+      "name": "Thornfox",
+      "family": "beast",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "briar_snap",
+        "frost_briar_snare",
+        "burrow_slip"
+      ],
+      "abilityPool": [
+        {
+          "id": "briar_snap",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_briar_snare",
+          "unlockLevel": 1
+        },
+        {
+          "id": "burrow_slip",
+          "unlockLevel": 1
+        }
+      ],
+      "sprite": "assets/art/thornwinter/units/thornfox.webp",
+      "attackSprite": "assets/art/thornwinter/units/thornfox-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/thornfox-cast.webp"
+    },
+    "book3:rime-hare": {
+      "id": "book3:rime-hare",
+      "name": "Rime-Hare",
+      "family": "glass_frozen",
+      "baseStats": {
+        "hp": 7,
+        "power": 10,
+        "speed": 12
+      },
+      "abilities": [
+        "rime_kick",
+        "frost_flake_echo",
+        "hush_hop"
+      ],
+      "abilityPool": [
+        {
+          "id": "rime_kick",
+          "unlockLevel": 1
+        },
+        {
+          "id": "frost_flake_echo",
+          "unlockLevel": 1
+        },
+        {
+          "id": "hush_hop",
+          "unlockLevel": 1
+        }
+      ],
+      "sprite": "assets/art/thornwinter/units/rime-hare.webp",
+      "attackSprite": "assets/art/thornwinter/units/rime-hare-attack.webp",
+      "castSprite": "assets/art/thornwinter/units/rime-hare-cast.webp"
+    },
+    "book4:pell-halyard": {
+      "id": "book4:pell-halyard",
+      "name": "Pell Halyard",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 10
+      },
+      "abilities": [
+        "chain_hammer",
+        "grapple_line",
+        "swing_around"
+      ],
+      "abilityPool": [
+        {
+          "id": "chain_hammer",
+          "unlockLevel": 1
+        },
+        {
+          "id": "grapple_line",
+          "unlockLevel": 2
+        },
+        {
+          "id": "swing_around",
+          "unlockLevel": 3
+        },
+        {
+          "id": "cut_the_rigging",
+          "unlockLevel": 5
+        },
+        {
+          "id": "glide_dodge",
+          "unlockLevel": 19
+        },
+        {
+          "id": "drop_strike",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/book4/units/pell-halyard.webp",
+      "attackSprite": "assets/art/book4/units/pell-halyard-attack.webp",
+      "castSprite": "assets/art/book4/units/pell-halyard-cast.webp"
+    },
+    "book4:brass-gull": {
+      "id": "book4:brass-gull",
+      "name": "Brass Gull",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 7,
+        "power": 9,
+        "speed": 11
+      },
+      "abilities": [
+        "brass_beak",
+        "relay",
+        "logbook_drum"
+      ],
+      "abilityPool": [
+        {
+          "id": "brass_beak",
+          "unlockLevel": 1
+        },
+        {
+          "id": "relay",
+          "unlockLevel": 2
+        },
+        {
+          "id": "logbook_drum",
+          "unlockLevel": 3
+        },
+        {
+          "id": "ballast_drop",
+          "unlockLevel": 5
+        },
+        {
+          "id": "message_from_below",
+          "unlockLevel": 19
+        },
+        {
+          "id": "signal_flare",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/book4/units/brass-gull.webp",
+      "attackSprite": "assets/art/book4/units/brass-gull-attack.webp",
+      "castSprite": "assets/art/book4/units/brass-gull-cast.webp"
+    },
+    "book4:storm-kite": {
+      "id": "book4:storm-kite",
+      "name": "Storm-Kite",
+      "family": "wind_born",
+      "baseStats": {
+        "hp": 7,
+        "power": 10,
+        "speed": 12
+      },
+      "abilities": [
+        "gust_cut",
+        "tailwind",
+        "crosswind"
+      ],
+      "abilityPool": [
+        {
+          "id": "gust_cut",
+          "unlockLevel": 1
+        },
+        {
+          "id": "tailwind",
+          "unlockLevel": 2
+        },
+        {
+          "id": "crosswind",
+          "unlockLevel": 3
+        },
+        {
+          "id": "call_the_squall",
+          "unlockLevel": 5
+        },
+        {
+          "id": "ride_the_chain_song",
+          "unlockLevel": 19
+        },
+        {
+          "id": "downdraught",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/book4/units/storm-kite.webp",
+      "attackSprite": "assets/art/book4/units/storm-kite-attack.webp",
+      "castSprite": "assets/art/book4/units/storm-kite-cast.webp"
+    },
+    "book4:chain-crawler": {
+      "id": "book4:chain-crawler",
+      "name": "Chain-Crawler",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 8,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "rivet_bite",
+        "clamp_grip",
+        "piston_ram"
+      ],
+      "sprite": "assets/art/book4/units/chain-crawler.webp",
+      "attackSheet": {
+        "url": "assets/art/book4/units/chain-crawler-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      }
+    },
+    "book4:ballast-guard": {
+      "id": "book4:ballast-guard",
+      "name": "Ballast-Guard",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 9,
+        "power": 9,
+        "speed": 8
+      },
+      "abilities": [
+        "ballast_cudgel",
+        "deflection",
+        "concuss"
+      ],
+      "sprite": "assets/art/book4/units/ballast-guard.webp"
+    },
+    "book4:cargo-loader": {
+      "id": "book4:cargo-loader",
+      "name": "Cargo-Loader",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 7
+      },
+      "abilities": [
+        "piston_ram",
+        "cargo_crush",
+        "clamp_grip"
+      ],
+      "sprite": "assets/art/book4/units/cargo-automaton.webp"
+    },
+    "book4:dock-brawler": {
+      "id": "book4:dock-brawler",
+      "name": "Dock Brawler",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 9,
+        "power": 10,
+        "speed": 9
+      },
+      "abilities": [
+        "strike",
+        "brawlers_shove",
+        "mend"
+      ],
+      "sprite": "assets/art/book4/units/dock-brawler.webp"
+    },
+    "book4:deck-gunner": {
+      "id": "book4:deck-gunner",
+      "name": "Deck-Gunner",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 8
+      },
+      "abilities": [
+        "sling_shot",
+        "deck_gun",
+        "deflection"
+      ],
+      "sprite": "assets/art/book4/units/deck-gunner.webp"
+    },
+    "book4:seized-cargo-automaton": {
+      "id": "book4:seized-cargo-automaton",
+      "name": "Seized Cargo-Automaton",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 10,
+        "power": 10,
+        "speed": 7
+      },
+      "abilities": [
+        "piston_ram",
+        "cargo_crush",
+        "clamp_grip"
+      ],
+      "sprite": "assets/art/book4/units/cargo-automaton.webp"
+    },
+    "book4:drag-wrought-hauler": {
+      "id": "book4:drag-wrought-hauler",
+      "name": "Drag-Wrought Hauler",
+      "family": "drag_wrought",
+      "baseStats": {
+        "hp": 10,
+        "power": 10,
+        "speed": 7
+      },
+      "abilities": [
+        "drag_haul",
+        "chain_lash",
+        "drowned_weight"
+      ],
+      "sprite": "assets/art/book4/units/drag-wrought-hauler.webp"
+    },
+    "book4:merrow-lark-hulk": {
+      "id": "book4:merrow-lark-hulk",
+      "name": "The Hulk of the Merrow Lark",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 16,
+        "power": 11,
+        "speed": 7
+      },
+      "abilities": [
+        "hulk_crush",
+        "anchor_line_snap",
+        "undertow_heave"
+      ],
+      "sprite": "assets/art/book4/units/merrow-lark-hulk.webp",
+      "isBoss": true,
+      "scale": 1.45
+    },
+    "book4:squall-spirit": {
+      "id": "book4:squall-spirit",
+      "name": "Squall-Spirit",
+      "family": "wind_born",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 11
+      },
+      "abilities": [
+        "gale_slap",
+        "squall_burst",
+        "call_the_squall"
+      ],
+      "sprite": "assets/art/book4/units/squall-spirit.webp"
+    },
+    "book4:vault-automaton": {
+      "id": "book4:vault-automaton",
+      "name": "Vault-Automaton",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 10,
+        "power": 10,
+        "speed": 7
+      },
+      "abilities": [
+        "piston_ram",
+        "vault_lock",
+        "cargo_crush"
+      ],
+      "sprite": "assets/art/book4/units/vault-automaton.webp"
+    },
+    "book4:chain-wright-hardliner": {
+      "id": "book4:chain-wright-hardliner",
+      "name": "Chain-Wright Hardliner",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 9,
+        "power": 10,
+        "speed": 9
+      },
+      "abilities": [
+        "strike",
+        "chain_axe",
+        "brawlers_shove"
+      ],
+      "sprite": "assets/art/book4/units/chain-wright-hardliner.webp"
+    },
+    "book4:boarding-automaton": {
+      "id": "book4:boarding-automaton",
+      "name": "Boarding-Automaton",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 9,
+        "power": 10,
+        "speed": 9
+      },
+      "abilities": [
+        "piston_ram",
+        "boarding_hook",
+        "clamp_grip"
+      ],
+      "sprite": "assets/art/book4/units/boarding-automaton.webp"
+    },
+    "book4:commodore-maren-crane": {
+      "id": "book4:commodore-maren-crane",
+      "name": "Commodore Maren Crane",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 16,
+        "power": 11,
+        "speed": 11
+      },
+      "abilities": [
+        "rapier_riposte",
+        "duelling_pistol",
+        "boarding_line"
+      ],
+      "sprite": "assets/art/book4/units/commodore-maren-crane.webp",
+      "isBoss": true,
+      "scale": 1.3
+    },
+    "book4:cloud-ray": {
+      "id": "book4:cloud-ray",
+      "name": "Cloud-Ray",
+      "family": "sky_beast",
+      "baseStats": {
+        "hp": 10,
+        "power": 9,
+        "speed": 9
+      },
+      "abilities": [
+        "fin_slap",
+        "under_wing",
+        "cloud_wake"
+      ],
+      "abilityPool": [
+        {
+          "id": "fin_slap",
+          "unlockLevel": 1
+        },
+        {
+          "id": "under_wing",
+          "unlockLevel": 2
+        },
+        {
+          "id": "cloud_wake",
+          "unlockLevel": 3
+        },
+        {
+          "id": "sounding_dive",
+          "unlockLevel": 5
+        },
+        {
+          "id": "carry_them_home",
+          "unlockLevel": 22
+        }
+      ],
+      "sprite": "assets/art/book4/units/cloud-ray.webp",
+      "attackSprite": "assets/art/book4/units/cloud-ray-attack.webp",
+      "castSprite": "assets/art/book4/units/cloud-ray-cast.webp"
+    },
+    "book4:net-automaton": {
+      "id": "book4:net-automaton",
+      "name": "Admiralty Net-Automaton",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 9,
+        "power": 9,
+        "speed": 8
+      },
+      "abilities": [
+        "net_cast",
+        "piston_ram",
+        "clamp_grip"
+      ],
+      "sprite": "assets/art/book4/units/net-automaton.webp"
+    },
+    "book4:cutter-crew": {
+      "id": "book4:cutter-crew",
+      "name": "Salvage Cutter-Crew",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 8,
+        "power": 10,
+        "speed": 10
+      },
+      "abilities": [
+        "cutter_saw",
+        "cable_snap",
+        "chain_hammer"
+      ],
+      "sprite": "assets/art/book4/units/cutter-crew.webp"
+    },
+    "book4:commodore-unmasked": {
+      "id": "book4:commodore-unmasked",
+      "name": "Maren Crane, Unmasked",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 17,
+        "power": 12,
+        "speed": 11
+      },
+      "abilities": [
+        "rapier_riposte",
+        "boarding_line",
+        "grey_lead_seal_strike"
+      ],
+      "sprite": "assets/art/book4/units/commodore-maren-crane-unmasked.webp",
+      "isBoss": true,
+      "scale": 1.3
+    },
+    "book4:tension-lock": {
+      "id": "book4:tension-lock",
+      "name": "Tension-Lock",
+      "family": "humanoid",
+      "baseStats": {
+        "hp": 12,
+        "power": 1,
+        "speed": 1
+      },
+      "abilities": [
+        "hold_fast",
+        "hold_fast",
+        "hold_fast"
+      ],
+      "sprite": "assets/art/book4/units/anchor-wrought.webp",
+      "scale": 0.7
+    },
+    "book4:anchor-wrought": {
+      "id": "book4:anchor-wrought",
+      "name": "The Anchor-Wrought",
+      "family": "drag_wrought",
+      "baseStats": {
+        "hp": 20,
+        "power": 12,
+        "speed": 9
+      },
+      "abilities": [
+        "chain_slam",
+        "haul_under",
+        "centuries_weight"
+      ],
+      "sprite": "assets/art/book4/units/anchor-wrought.webp",
+      "isBoss": true,
+      "scale": 1.6
+    },
+    "book4:cutter-automaton": {
+      "id": "book4:cutter-automaton",
+      "name": "Cutter-Automaton",
+      "family": "brass_automaton",
+      "baseStats": {
+        "hp": 9,
+        "power": 10,
+        "speed": 9
+      },
+      "abilities": [
+        "cutter_saw_mark",
+        "piston_ram",
+        "clamp_grip"
+      ],
+      "sprite": "assets/art/book4/units/boarding-automaton.webp"
+    }
+  },
+  "encounters": {
+    "book4:sounding-the-chain": {
+      "id": "book4:sounding-the-chain",
+      "title": "Sounding the Chain",
+      "arenaId": "gannet-reach",
+      "aiProfile": "tactical",
+      "xpReward": 560,
+      "enemies": [
+        {
+          "unitId": "book4:chain-crawler",
+          "level": 19,
+          "rank": 1.7
+        },
+        {
+          "unitId": "book4:chain-crawler",
+          "level": 19,
+          "rank": 1.65
+        }
+      ]
+    },
+    "book4:drag-tide-holds": {
+      "id": "book4:drag-tide-holds",
+      "title": "The Drag-Tide Holds",
+      "arenaId": "gannet-reach",
+      "aiProfile": "tactical",
+      "xpReward": 600,
+      "enemies": [
+        {
+          "unitId": "book4:ballast-guard",
+          "level": 19,
+          "rank": 1.75
+        },
+        {
+          "unitId": "book4:cargo-loader",
+          "level": 19,
+          "rank": 1.75
+        }
+      ]
+    },
+    "book4:dockside-reckoning": {
+      "id": "book4:dockside-reckoning",
+      "title": "The Dockside Reckoning",
+      "arenaId": "chainhead-pier",
+      "aiProfile": "tactical",
+      "xpReward": 620,
+      "enemies": [
+        {
+          "unitId": "book4:dock-brawler",
+          "level": 20,
+          "rank": 1.75
+        },
+        {
+          "unitId": "book4:deck-gunner",
+          "level": 20,
+          "rank": 1.75
+        },
+        {
+          "unitId": "book4:dock-brawler",
+          "level": 19,
+          "rank": 1.7
+        }
+      ]
+    },
+    "book4:merrow-lark": {
+      "id": "book4:merrow-lark",
+      "title": "The Hulk of the Merrow Lark",
+      "arenaId": "merrow-lark",
+      "aiProfile": "scripted",
+      "xpReward": 900,
+      "enemies": [
+        {
+          "unitId": "book4:seized-cargo-automaton",
+          "level": 20,
+          "rank": 1.8,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:merrow-lark-hulk",
+          "level": 20,
+          "rank": 1.9,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "anchor_line_snap",
+                "label": "The anchor-line groans taut across the deck!"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "hulk_crush"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "drag_wrought_reveal",
+              "hpBelowPct": 50,
+              "banner": "The anchor-line goes taut, the deck lurches — chain-wrapped Drag-Wrought haul themselves over the rail!",
+              "purgeDebuffs": true,
+              "ensureWeather": "becalm",
+              "sprite": "assets/art/book4/units/merrow-lark-hulk-phase2.webp",
+              "script": [
+                {
+                  "when": {
+                    "weatherNot": "becalm",
+                    "once": false
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "becalm_shroud"
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 3,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "undertow_heave",
+                    "label": "The whole hulk heaves toward the cloud-sea!"
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 1,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "hulk_crush"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "book4:drag-wrought-hauler",
+          "level": 20,
+          "rank": 1.8,
+          "aiProfile": "tactical"
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.35
+    },
+    "book4:squall-at-the-yards": {
+      "id": "book4:squall-at-the-yards",
+      "title": "Squall at the Yards",
+      "arenaId": "admiralty-yards",
+      "aiProfile": "tactical",
+      "xpReward": 640,
+      "enemies": [
+        {
+          "unitId": "book4:squall-spirit",
+          "level": 20,
+          "rank": 1.8
+        },
+        {
+          "unitId": "book4:squall-spirit",
+          "level": 20,
+          "rank": 1.75
+        }
+      ]
+    },
+    "book4:lower-vaults": {
+      "id": "book4:lower-vaults",
+      "title": "The Lower Vaults",
+      "arenaId": "ballast-exchange",
+      "aiProfile": "tactical",
+      "xpReward": 660,
+      "enemies": [
+        {
+          "unitId": "book4:vault-automaton",
+          "level": 20,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book4:ballast-guard",
+          "level": 20,
+          "rank": 1.8
+        }
+      ]
+    },
+    "book4:rakes-cutters": {
+      "id": "book4:rakes-cutters",
+      "title": "Rake's Cutters",
+      "arenaId": "chain-wright-gantries",
+      "aiProfile": "tactical",
+      "xpReward": 700,
+      "enemies": [
+        {
+          "unitId": "book4:chain-wright-hardliner",
+          "level": 21,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book4:squall-spirit",
+          "level": 20,
+          "rank": 1.85
+        },
+        {
+          "unitId": "book4:chain-wright-hardliner",
+          "level": 20,
+          "rank": 1.8
+        }
+      ]
+    },
+    "book4:deck-duel": {
+      "id": "book4:deck-duel",
+      "title": "The Deck Duel",
+      "arenaId": "long-reckoning",
+      "aiProfile": "scripted",
+      "xpReward": 1000,
+      "enemies": [
+        {
+          "unitId": "book4:commodore-maren-crane",
+          "level": 21,
+          "rank": 2.0,
+          "script": [
+            {
+              "when": {
+                "weatherNot": "squall_line",
+                "once": true
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "rapier_riposte"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "duelling_pistol",
+                "label": "The Commodore levels her duelling pistol, smiling."
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "rapier_riposte"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "admiralty_letters",
+              "hpBelowPct": 50,
+              "banner": "The Commodore draws her Admiralty letters — her boarding crew surges in behind her!",
+              "purgeDebuffs": true,
+              "ensureWeather": "squall_line",
+              "script": [
+                {
+                  "when": {
+                    "once": true
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "admiralty_letters"
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 3,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "duelling_pistol",
+                    "label": "The Commodore levels her duelling pistol, smiling."
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 2,
+                    "remainder": 1
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "boarding_line"
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 1,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "rapier_riposte"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "commodore_yields",
+              "hpBelowPct": 25,
+              "banner": "The Commodore lowers her blade and smiles. \"Well fought, Warden. I yield.\"",
+              "yieldsBattle": true
+            }
+          ]
+        },
+        {
+          "unitId": "book4:boarding-automaton",
+          "level": 20,
+          "rank": 1.85,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:deck-gunner",
+          "level": 20,
+          "rank": 1.85,
+          "aiProfile": "tactical"
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.3,
+      "noRetry": true
+    },
+    "book4:upper-chain": {
+      "id": "book4:upper-chain",
+      "title": "The Upper Chain",
+      "arenaId": "undercloud-chain",
+      "aiProfile": "tactical",
+      "xpReward": 900,
+      "enemies": [
+        {
+          "unitId": "book4:drag-wrought-hauler",
+          "level": 22,
+          "rank": 2.0,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:drag-wrought-hauler",
+          "level": 22,
+          "rank": 2.0,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:chain-crawler",
+          "level": 22,
+          "rank": 2.0,
+          "aiProfile": "tactical"
+        }
+      ]
+    },
+    "book4:salvage-nets": {
+      "id": "book4:salvage-nets",
+      "title": "The Salvage Nets",
+      "arenaId": "salvage-nets",
+      "aiProfile": "tactical",
+      "xpReward": 900,
+      "enemies": [
+        {
+          "unitId": "book4:net-automaton",
+          "level": 22,
+          "rank": 2.05,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:net-automaton",
+          "level": 22,
+          "rank": 2.05,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:drag-wrought-hauler",
+          "level": 22,
+          "rank": 2.05,
+          "aiProfile": "tactical"
+        }
+      ]
+    },
+    "book4:the-cutters": {
+      "id": "book4:the-cutters",
+      "title": "The Cutters",
+      "arenaId": "undercloud-chain",
+      "aiProfile": "tactical",
+      "xpReward": 900,
+      "enemies": [
+        {
+          "unitId": "book4:cutter-crew",
+          "level": 23,
+          "rank": 2.1,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:cutter-crew",
+          "level": 23,
+          "rank": 2.1,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:boarding-automaton",
+          "level": 23,
+          "rank": 2.1,
+          "aiProfile": "tactical"
+        }
+      ]
+    },
+    "book4:commodore-unmasked": {
+      "id": "book4:commodore-unmasked",
+      "title": "The Commodore, Unmasked",
+      "arenaId": "undercloud-chain",
+      "aiProfile": "scripted",
+      "xpReward": 1200,
+      "enemies": [
+        {
+          "unitId": "book4:commodore-unmasked",
+          "level": 24,
+          "rank": 2.2,
+          "script": [
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "grey_lead_seal_strike",
+                "label": "Grey lead runs down the Commodore's blade. She means to seal you."
+              }
+            },
+            {
+              "when": {
+                "turnMod": 2,
+                "remainder": 1
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "boarding_line"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 1,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "rapier_riposte"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "drops_the_act",
+              "hpBelowPct": 50,
+              "banner": "She drops the act. No name left to her — only the Grey Knight's seal, and grey lead running down her blade.",
+              "purgeDebuffs": true,
+              "ensureWeather": "drag_tide",
+              "script": [
+                {
+                  "when": {
+                    "turnMod": 2,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "TELEGRAPH",
+                    "abilityId": "grey_lead_seal_strike",
+                    "label": "Grey lead runs down the Commodore's blade. She means to seal you."
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 3,
+                    "remainder": 1
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "boarding_line"
+                  }
+                },
+                {
+                  "when": {
+                    "turnMod": 1,
+                    "remainder": 0
+                  },
+                  "action": {
+                    "type": "ABILITY",
+                    "abilityId": "rapier_riposte"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cuts_her_line",
+              "hpBelowPct": 25,
+              "banner": "She laughs, cuts her own salvage line, and drops into the cloud.",
+              "yieldsBattle": true
+            }
+          ]
+        },
+        {
+          "unitId": "book4:boarding-automaton",
+          "level": 23,
+          "rank": 2.2,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:boarding-automaton",
+          "level": 23,
+          "rank": 2.2,
+          "aiProfile": "tactical"
+        }
+      ],
+      "isBoss": true,
+      "bossDamageReduction": 0.3
+    },
+    "book4:caldra-approach": {
+      "id": "book4:caldra-approach",
+      "title": "The Approach",
+      "arenaId": "master-anchor",
+      "aiProfile": "tactical",
+      "xpReward": 1000,
+      "enemies": [
+        {
+          "unitId": "book4:drag-wrought-hauler",
+          "level": 24,
+          "rank": 2.25,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:drag-wrought-hauler",
+          "level": 24,
+          "rank": 2.25,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:chain-crawler",
+          "level": 24,
+          "rank": 2.25,
+          "aiProfile": "tactical"
+        }
+      ]
+    },
+    "book4:abandoned-cutters": {
+      "id": "book4:abandoned-cutters",
+      "title": "The Abandoned Cutters",
+      "arenaId": "master-anchor",
+      "aiProfile": "tactical",
+      "xpReward": 1000,
+      "enemies": [
+        {
+          "unitId": "book4:cutter-automaton",
+          "level": 24,
+          "rank": 2.3,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:cutter-automaton",
+          "level": 24,
+          "rank": 2.3,
+          "aiProfile": "tactical"
+        },
+        {
+          "unitId": "book4:boarding-automaton",
+          "level": 24,
+          "rank": 2.3,
+          "aiProfile": "tactical"
+        }
+      ]
+    },
+    "book4:tension-locks": {
+      "id": "book4:tension-locks",
+      "title": "The Tension-Locks",
+      "arenaId": "master-anchor",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.25,
+      "objectiveCount": 3,
+      "objectiveLabel": "Locks set",
+      "xpReward": 1500,
+      "enemies": [
+        {
+          "unitId": "book4:anchor-wrought",
+          "level": 24,
+          "rank": 2.5,
+          "invulnerable": true,
+          "aiProfile": "scripted",
+          "script": [
+            {
+              "when": {
+                "roundsActiveAtLeast": 4
+              },
+              "action": {
+                "type": "SWAP",
+                "targetIndex": 1
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "haul_under"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 1
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "centuries_weight",
+                "label": "The whole chain draws back like a tide—"
+              }
+            },
+            {
+              "when": {},
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "chain_slam"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "first_lock",
+              "hpBelowPct": 0,
+              "objectivesBrokenAtLeast": 1,
+              "banner": "Ione's heirs haul — the first lock holds! A coil of the Anchor-Wrought falls still and silent.",
+              "ensureWeather": "drag_tide"
+            },
+            {
+              "id": "second_lock",
+              "hpBelowPct": 0,
+              "objectivesBrokenAtLeast": 2,
+              "banner": "Linn's crews haul — the second lock holds! The cloud-sea floods up over the anchor!",
+              "ensureWeather": "cloud_surge",
+              "backdrop": "assets/art/book4/arenas/master-anchor-surge-battle.webp"
+            }
+          ]
+        },
+        {
+          "unitId": "book4:tension-lock",
+          "level": 24,
+          "rank": 2.4,
+          "isObjectiveTarget": true,
+          "holdsStill": true,
+          "aiProfile": "scripted"
+        }
+      ]
+    },
+    "book4:tension-locks-lanterns": {
+      "id": "book4:tension-locks-lanterns",
+      "title": "The Tension-Locks",
+      "arenaId": "master-anchor",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.25,
+      "objectiveCount": 3,
+      "objectiveLabel": "Locks set",
+      "xpReward": 1500,
+      "enemies": [
+        {
+          "unitId": "book4:anchor-wrought",
+          "level": 24,
+          "rank": 2.5,
+          "invulnerable": true,
+          "aiProfile": "scripted",
+          "script": [
+            {
+              "when": {
+                "roundsActiveAtLeast": 4
+              },
+              "action": {
+                "type": "SWAP",
+                "targetIndex": 1
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 0
+              },
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "haul_under"
+              }
+            },
+            {
+              "when": {
+                "turnMod": 3,
+                "remainder": 1
+              },
+              "action": {
+                "type": "TELEGRAPH",
+                "abilityId": "centuries_weight",
+                "label": "The whole chain draws back like a tide—"
+              }
+            },
+            {
+              "when": {},
+              "action": {
+                "type": "ABILITY",
+                "abilityId": "chain_slam"
+              }
+            }
+          ],
+          "phases": [
+            {
+              "id": "first_lock",
+              "hpBelowPct": 0,
+              "objectivesBrokenAtLeast": 1,
+              "banner": "Ione's heirs haul — the first lock holds! A coil of the Anchor-Wrought falls still and silent.",
+              "ensureWeather": "drag_tide"
+            },
+            {
+              "id": "second_lock",
+              "hpBelowPct": 0,
+              "objectivesBrokenAtLeast": 2,
+              "banner": "Linn's crews haul — the second lock holds! The cloud-sea floods up over the anchor!",
+              "ensureWeather": "cloud_surge",
+              "backdrop": "assets/art/book4/arenas/master-anchor-surge-battle.webp"
+            }
+          ],
+          "restTurns": 1
+        },
+        {
+          "unitId": "book4:tension-lock",
+          "level": 24,
+          "rank": 2.4,
+          "isObjectiveTarget": true,
+          "holdsStill": true,
+          "aiProfile": "scripted"
+        }
+      ]
+    }
+  }
+}

@@ -74,7 +74,25 @@
     "bed-rime-hush": { url: "assets/audio/thornwinter/web/beds/bed-rime-hush.m4a", loop: true },
     "stinger-spoken-name": { url: "assets/audio/thornwinter/web/stingers/stinger-spoken-name.m4a", loop: false },
     "cue-amber-weir-sentinel": { url: "assets/audio/thornwinter/web/cues/cue-amber-weir-sentinel.m4a", loop: true },
-    "stinger-glass-freeze": { url: "assets/audio/thornwinter/web/stingers/stinger-glass-freeze.m4a", loop: false }
+    "stinger-glass-freeze": { url: "assets/audio/thornwinter/web/stingers/stinger-glass-freeze.m4a", loop: false },
+    "setpiece-book4-title": { url: "assets/audio/book4/web/setpieces/setpiece-book4-title.m4a", loop: false },
+    "bed-becalm": { url: "assets/audio/book4/web/beds/bed-becalm.m4a", loop: true },
+    "bed-chainhead": { url: "assets/audio/book4/web/beds/bed-chainhead.m4a", loop: true },
+    "bed-gannet-reach": { url: "assets/audio/book4/web/beds/bed-gannet-reach.m4a", loop: true },
+    "bed-ballast-exchange": { url: "assets/audio/book4/web/beds/bed-ballast-exchange.m4a", loop: true },
+    "bed-chain-wright-gantries": { url: "assets/audio/book4/web/beds/bed-chain-wright-gantries.m4a", loop: true },
+    "cue-pell-halyard": { url: "assets/audio/book4/web/cues/cue-pell-halyard.m4a", loop: true },
+    "cue-commodore-crane": { url: "assets/audio/book4/web/cues/cue-commodore-crane.m4a", loop: true },
+    "cue-merrow-lark": { url: "assets/audio/book4/web/cues/cue-merrow-lark.m4a", loop: true },
+    "stinger-drag-tide": { url: "assets/audio/book4/web/stingers/stinger-drag-tide.m4a", loop: false },
+    "stinger-drag-wrought-reveal": { url: "assets/audio/book4/web/stingers/stinger-drag-wrought-reveal.m4a", loop: false },
+    "bed-admiralty-yards": { url: "assets/audio/book4/web/beds/bed-admiralty-yards.m4a", loop: true },
+    "bed-salvage-fleet": { url: "assets/audio/book4/web/beds/bed-salvage-fleet.m4a", loop: true },
+    "bed-signal-loft": { url: "assets/audio/book4/web/beds/bed-signal-loft.m4a", loop: true },
+    "cue-the-heirs": { url: "assets/audio/book4/web/cues/cue-the-heirs.m4a", loop: true },
+    "cue-deck-duel": { url: "assets/audio/book4/web/cues/cue-deck-duel.m4a", loop: true },
+    "stinger-rakes-war": { url: "assets/audio/book4/web/stingers/stinger-rakes-war.m4a", loop: false },
+    "stinger-lantern-answers": { url: "assets/audio/book4/web/stingers/stinger-lantern-answers.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {

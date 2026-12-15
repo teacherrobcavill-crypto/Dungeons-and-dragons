@@ -87,6 +87,12 @@ export interface CombatantState {
   invulnerable: boolean;
   /** Objective target (e.g. Collection-Line); breaking `objectiveCount` wins immediately. */
   isObjectiveTarget: boolean;
+  /** Book 4 Tension-Lock: never acts. */
+  holdsStill?: boolean;
+  /** Book 4: actions still to lose (lantern pin, rearing back after a lock is set). */
+  restTurns?: number;
+  /** Round this unit last came onto the field (0 at battle start). */
+  enteredRound?: number;
   aiProfile?: AiProfile;
   script?: ScriptRule[];
   phases?: BossPhaseDef[];
@@ -102,6 +108,8 @@ export interface CombatantState {
   usedUndeadPassive: boolean;
   /** Harvest-Born Reseeding: once per battle, survive a lethal hit at 1 HP */
   usedHarvestBornReseeding: boolean;
+  /** Book 4 Gust-Shell: the round in which this unit last had a hit halved. */
+  gustShellRound: number;
   /** Hollowed Year Borrowed Time: once per battle, slips out of the present below 50% HP */
   usedBorrowedTime?: boolean;
   dealtDamageThisRound: boolean;
@@ -135,6 +143,10 @@ export interface BattleState {
   bossDamageReduction: number;
   /** Bearing / Stance duel: enemy HP reads as Bearing, it yields at 0, and defeat has no Retry. */
   bearingDuel: boolean;
+  /** Book 4 Deck Duel: defeat offers no Retry. */
+  noRetry: boolean;
+  /** Book 4 Deck Duel: the boss yielded, so the player has won. */
+  enemyYielded: boolean;
   /** Ashen-district exposure: the player squad started at -10% HP (no Gilt-grain carried). */
   weathered: boolean;
   /** Objective-based win condition (0 = standard KO victory). */
@@ -207,6 +219,10 @@ export type PassiveName =
   | "court_clockwork_chime_wound"
   | "glass_frozen_brittle_shell"
   | "unnamed_echo_borrowed_name"
+  | "drag_wrought_undertow"
+  | "wind_born_gust_shell"
+  | "rears_back"
+  | "sky_beast_thermal_pack"
   | "marked_prey"
   | "dragons_sign"
   | "invulnerable";
@@ -315,7 +331,7 @@ export type TurnEvent =
       unitId: string;
       unitName: string;
       statusId: string;
-      reason: "boss" | "critter" | "weather" | "stun_immune";
+      reason: "boss" | "critter" | "weather" | "stun_immune" | "root_immune" | "seal_bearer";
     }
   | {
       type: "WEATHER_CHANGED";

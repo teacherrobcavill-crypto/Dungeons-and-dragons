@@ -27,6 +27,15 @@
         return true;
       });
     }
+    if (v && v.book === "book4" && domain.DISTRICT_ORDER_BOOK4) {
+      return domain.DISTRICT_ORDER_BOOK4.filter(function (id) {
+        var d = domain.DISTRICTS[id];
+        if (!d) return true;
+        var fl = v.flags || {};
+        if (d.hiddenUntilFlag && !fl[d.hiddenUntilFlag]) return false;
+        return true;
+      });
+    }
     if (v && v.book === "book3" && domain.DISTRICT_ORDER_BOOK3) {
       return domain.DISTRICT_ORDER_BOOK3.filter(function (id) {
         var d = domain.DISTRICTS[id];
@@ -46,6 +55,11 @@
 
   // Book 2 districts use Field Status; Book 3 districts use Hush Status.
   function getNodeMood(v, d, domain) {
+    if (d.book === "book4") {
+      if (d.noField) return "lit";
+      var chain = (v.chainStatus && v.chainStatus[d.id]) || d.defaultChain || "singing";
+      return domain.chainStatusMood ? domain.chainStatusMood(chain) : "lit";
+    }
     if (d.book === "book3") {
       if (d.noField) return "lit";
       var hush = (v.hushStatus && v.hushStatus[d.id]) || d.defaultHush || "chimed";
@@ -62,7 +76,10 @@
     var did = d.id;
     var isCurrent = v.location === did;
     var isBook3 = d.book === "book3";
-    var statusVal = isBook3
+    var isBook4 = d.book === "book4";
+    var statusVal = isBook4
+      ? ((v.chainStatus && v.chainStatus[did]) || d.defaultChain || "singing")
+      : isBook3
       ? ((v.hushStatus && v.hushStatus[did]) || d.defaultHush || "chimed")
       : ((v.fieldStatus && v.fieldStatus[did]) || d.defaultField || "gilded");
     var lead = domain.getActiveLead(v, did);
@@ -77,14 +94,18 @@
     }
 
     var metaText = d.noField
-      ? (isBook3 ? "Outside the Rime-Hush" : "Outside the greying")
-      : (isBook3
+      ? (isBook4 ? "Off the chain" : (isBook3 ? "Outside the Rime-Hush" : "Outside the greying"))
+      : isBook4
+        ? "Chain Status: " + domain.chainStatusLabel(statusVal)
+        : (isBook3
           ? "Hush Status: " + domain.hushStatusLabel(statusVal)
           : "Field Status: " + domain.fieldStatusLabel(statusVal));
 
     var noteText = isCurrent
       ? (lead || "You are here.")
-      : (isBook3 && statusVal === "hushed" && !d.noField
+      : isBook4 && statusVal === "becalmed" && !d.noField
+        ? "Becalmed — fights here start weathered (-10% HP) unless you carry Skylight." + (lead ? " " + lead : "")
+        : (isBook3 && statusVal === "hushed" && !d.noField
           ? "Rime-Hush settled in — entering risks Stillness Exposure without Hearth-Amber." + (lead ? " " + lead : "")
           : (lead ? "Next step: " + lead : d.rumor));
 
@@ -161,13 +182,16 @@
     var selId = selectedDistrictId || (v && v.location) || "lantern-square";
     var isBook2 = Boolean(v && v.book === "book2");
     var isBook3 = Boolean(v && v.book === "book3");
+    var isBook4 = Boolean(v && v.book === "book4");
     var ids = getVisibleDistrictIds(v, domain);
     var visibleSet = {};
     for (var k = 0; k < ids.length; k++) {
       visibleSet[ids[k]] = true;
     }
 
-    var mapLabel = isBook3
+    var mapLabel = isBook4
+      ? "Clickable map of the Tethered Isles"
+      : isBook3
       ? "Clickable map of the Thornwinter Court"
       : (isBook2 ? "Clickable map of the Wyrmtithe Marches" : "Clickable map of Ashmere districts");
     var parts = [

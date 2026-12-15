@@ -1,0 +1,218 @@
+:: B4A2_ExtraPlace_Start [nobr]
+<<set $inScene = true>>
+<<heroPlate "book4/plates/act2-extra-place.webp" "The Extra Place" "Act II · Core Lead · Gannet Reach" "The Extra Place">>
+<<npcChip "pell-halyard">>
+<p class="has-dropcap">The Halyards' old perch is a little iron platform bolted under the lip of Gannet Reach, over the cloud. Pell is there with a table and two chairs. There are three plates on the table.</p>
+<p>He sees you looking. "My great-gran always set one more," he says. "For below. I thought it was a superstition." He puts the lantern from the chain in the middle of the table. It's still burning. "Then I hauled this up."</p>
+<p>He's quiet for a while. Then, without looking at you: "I'm scared of the drop. Have been my whole life. Born on a chain and scared of the drop. We say we were <em>raised</em>, the Halyards. Up out of somewhere. Nobody ever says who stayed behind."</p>
+<p>He gets up and pulls back a tarpaulin at the end of the platform. Behind it, a ladder goes down under the isle to a glass room you've never seen on any chart.</p>
+<p>"The Signal-Loft," Pell says. "Family's. I haven't been down there since I was a boy. I think you should see the logs."</p>
+<div class="choices">
+  [[Go down with him|B4A2_ExtraPlace_Done]]
+</div>
+
+:: B4A2_ExtraPlace_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b4ExtraPlaceDone = true>>
+<<set $flags.signalLoftOpen = true>>
+<<run setup.domain.adjustNpcTrust(State.variables, "pell-halyard", 1)>>
+<<run setup.domain.gainItem(State.variables, "signal-loft-lamp-logs")>>
+<p class="passage-kicker">Act II &middot; Core Lead Complete</p>
+<h1>The Signal-Loft</h1>
+<p class="has-dropcap">The lamp-logs go back two hundred years. Every entry is the same shape: <em>Lantern seen below, bearing so-and-so. Answered.</em> Generations of Halyards have been signalling down into the cloud, and something down there has been signalling back.</p>
+<p>Pell runs his finger down the last entry, in his great-grandmother's hand: <em>Answered. Still there. Set the place.</em></p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Extra Place</strong>. Pell is now <strong>Trusting</strong>. The <strong>Signal-Loft</strong> appears on the map. Key Item: <strong>The Signal-Loft Lamp-Logs</strong>.</div>
+<div class="choices">
+  [[Climb back up to Gannet Reach|Hub_GannetReach]]
+</div>
+
+:: B4A2_Audit_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "silas-quell")>>
+<<npcChip "silas-quell">>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Ballast Exchange</p>
+<h1>The Audit</h1>
+<<if $flags.b4A1Pillar2 === "keep_manifest">>
+  <p class="has-dropcap">You lay the <em>Merrow Lark</em>'s manifest on Quell's counter, in Quell's own hand. He reads it twice. Then he unlocks the ledger-room.</p>
+<<else>>
+  <p class="has-dropcap">You lay the Halyards' lamp-logs on Quell's counter, two hundred years of lanterns answered from below, and ask to see the draw-ledgers for the same years. Quell laughs. Then he sees which years you've marked, and stops laughing.</p>
+<</if>>
+<<if $flags.b4A1Pillar1 === "force_holds">>
+  <p>"You broke my holds at the Reach," Quell says coldly. "And now you want my books." He's not going to open the ledger-room for you without a push.</p>
+  <div class="choices">
+    <<if $flags.b4ShortWeightDone>>
+      [[Send for Guild-Mistress Fairweather to vouch for you|B4A2_Audit_Vouch]]
+    <</if>>
+    <<link "Lean on him: the manifest, the hollow weights, the Warden's seal" "B4A2_Audit_Ledgers">><<run setup.domain.adjustFaction(State.variables, "skyGuilds", -1)>><</link>> <<checkTag "guile" 11 "fixer">>
+  </div>
+<<else>>
+  <div class="choices">
+    [[Open the ledgers|B4A2_Audit_Ledgers]]
+  </div>
+<</if>>
+
+:: B4A2_Audit_Vouch [nobr]
+<<set $inScene = true>>
+<<npcChip "odile-fairweather">>
+<p class="passage-kicker">Act II &middot; The Audit</p>
+<h1>Honest Weight</h1>
+<p class="has-dropcap">Fairweather arrives with ink on her cuffs and the hollow counterweight from her own scales in her hand. She sets it on Quell's counter without a word. Quell looks at it, and at her, and unlocks the ledger-room.</p>
+<div class="choices">
+  [[Open the ledgers|B4A2_Audit_Ledgers]]
+</div>
+
+:: B4A2_Audit_Ledgers [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Audit</p>
+<h1>The Draw-Ledgers</h1>
+<p class="has-dropcap">The guilds have been drawing more lift up the chains than the Compact allows, a little more every year, for sixty years. And the draw-ledgers have a column the public books don't: <em>Daylight, below. Owed.</em></p>
+<p>The column total is enormous. Before you can read the last page, the vault-stair hatch slams open and something heavy and brass comes up it, with Ballast-Guards behind it. Somebody doesn't want this page read.</p>
+<div class="choices">
+  [[Hold the ledger-room|B4A2_Vaults_Battle]]
+</div>
+
+:: B4A2_Vaults_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; The Ballast Exchange</p>
+<h1>The Lower Vaults</h1>
+<<battleEncounter "book4:lower-vaults" "B4A2_Audit_Linn" "B4A2_Vaults_Defeat" 100 "sky_clear">>
+
+:: B4A2_Vaults_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act II &middot; Defeat</p>
+<h1>Pushed Back</h1>
+<p class="has-dropcap">A vault-bar slams across your path and you're shoved back into the ledger-room. The ledgers are still on the table. So far.</p>
+<div class="choices">
+  [[Go again before they burn the books|B4A2_Vaults_Battle]]
+</div>
+
+:: B4A2_Audit_Linn [nobr]
+<<set $inScene = true>>
+<<set $flags.b4AuditDone = true>>
+<<run setup.domain.meetNpc(State.variables, "agathe-linn")>>
+<<npcChip "agathe-linn">>
+<p class="passage-kicker">Act II &middot; Core Lead Complete &middot; The Gantries</p>
+<h1>Linn's Admission</h1>
+<p class="has-dropcap">You take the ledgers up to the Gantries and put them in front of Elder Linn. She reads the column headed <em>Daylight, below</em> and closes her eyes.</p>
+<p>"There. Now I can say it." She opens them again. "My grandmother's word for what's below the cloud was <em>Caldra</em>. The old country. These isles are its mountaintops. Caldra cut them loose so some of its people could rise, and the rest stayed below to hold the weight. They're not dead, Warden. They never were. And Skylight," she taps the ledger, "is their daylight. Bottled. Drawn up the chains. We've been living on it."</p>
+<p>"And the guilds have been taking more than their share for sixty years."</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The audit</strong>. Caldra is alive. Skylight is its daylight, and the guilds have been over-drawing.</div>
+<div class="choices">
+  [[Climb back down the Gantries|Hub_Gantries]]
+</div>
+
+:: B4A2_WardenRolls_Start [nobr]
+<<set $inScene = true>>
+<<set $flags.b4WardenRollsDone = true>>
+<<run setup.domain.meetNpc(State.variables, "seren-frostbell")>>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Warden's Lodge</p>
+<h1>The Warden-Rolls</h1>
+<p class="has-dropcap">The Warden-rolls live in an iron strongroom under the Lodge, a long shelf of leather-bound books. Every Warden of the Isles is in there, back to the first chain.</p>
+<p>Except they aren't. You open the first roll, and the second, and the tenth. Every entry is a seal impression: a date, a chain, a stamp. There isn't a single name in any of them.</p>
+<p>The strongroom goes cold. A bell-note sounds, clear and small, and Seren of the Frost-Bell is standing beside you, looking at the rolls.</p>
+<<npcChip "seren-frostbell">>
+<<if $flags.book4Newcomer>>
+  <p>"Seren of the Frost-Bell," they say, for Nessa's benefit. "Herald of the Thornwinter Court, lately. I deal in names."</p>
+<</if>>
+<<if $ledgerSeren === "sworn">>
+  <p>"Seals, never names," Seren says. "I know this kind of book. In Thornwinter, a name was a thing you could lose." They touch the blank line with one gloved finger. "Here someone decided Wardens shouldn't have one to lose. I don't like who that serves. I'm with you, Surveyor. Whatever you choose."</p>
+<<else>>
+  <p>"Seals, never names," Seren says quietly. "I've seen this kind of book before. In Thornwinter, people forgot names by accident. Here, someone did it on purpose." They look at you. "Be careful whose seal you're carrying."</p>
+<</if>>
+<p>At the very back of the last roll, someone has pressed one more seal impression. The wax is grey, like pencil lead.</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The Warden-rolls</strong>. Seals, never names.</div>
+<div class="choices">
+  [[Go back up into the Lodge|Hub_Chainhead]]
+</div>
+
+:: B4A2_Rhyme [nobr]
+<<set $inScene = true>>
+<<set $flags.b4RhymeDone = true>>
+<<run setup.battle.restAll(State.variables)>>
+<<npcChip "nessa-kestrel">>
+<p class="passage-kicker">Act II &middot; The Warden's Lodge</p>
+<h1>The Galley Stove</h1>
+<p class="has-dropcap">Nessa's been quiet since the audit. She stirs the pot for a long time, then puts the spoon down.</p>
+<<if $ending === "merge">>
+  <p>"You went into the Stillness for Ashmere's dead," she says softly. "You know what it is to go down and stay down."</p>
+<<elseif $ending === "break">>
+  <p>"You broke Ashmere's seal so the dead could stop paying," she says. "I wonder if there's a seal to break here too."</p>
+<<else>>
+  <p>"Ashmere," she says. "You remember."</p>
+<</if>>
+<p>"Ashmere drowned its dead and forgot them. These people drowned their own family and kept the view."</p>
+<p>She puts a bowl in front of you. "Eat. And then go and do something about it."</p>
+<div class="callout-box is-success">Companions rested and restored to full HP.</div>
+<div class="choices">
+  [[Step back out onto the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A2_Heirs_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "wren-ashby")>>
+<p class="passage-kicker">Act II &middot; Core Lead &middot; The Signal-Loft</p>
+<h1>The Heirs Speak</h1>
+<p class="has-dropcap">Pell lights the great lamp in the Signal-Loft and works the shutter: seven beats. The cloud below is black. Then, a long way down, something flashes back.</p>
+<p>Pell reads it aloud, slowly, from the old code in the lamp-logs. <em>WE. NEVER. SIGNED.</em></p>
+<<if $flags.brassGullOutcome === "taken">>
+  <p>The brass gull jerks its head up and starts drumming: seven beats, then more. It's playing back an old message, one from years ago, that it caught on its way up the drag-line. Pell reads that too. <em>OUR PARENTS SIGNED. WE WERE BORN UNDER IT. WE NEVER SIGNED.</em></p>
+<</if>>
+<p>The heirs. Caldra's children, born below, never asked. They're the ones hauling on the chains.</p>
+<p>Someone drops down off the loft's roof-beam, light as a cat, bow in hand. It's Wren Ashby, out of the Margin, a little green from the height.</p>
+<<npcChip "wren-ashby">>
+<<if $flags.book4Newcomer>>
+  <p>"Wren Ashby," she says to Pell, who has jumped out of his skin. "Woodswoman. Hate heights."</p>
+<</if>>
+<<if $ledgerWren === "sworn">>
+  <p>"I know what it's like," Wren says, "to inherit a bill you never ran up. It was the Marches, for me." She looks at you. "Whatever you do with this, do it straight. They deserve that."</p>
+<<else>>
+  <p>"They never signed," Wren says. "Nor did I, back home. Nobody asks the ones who come after." She looks at you, waiting.</p>
+<</if>>
+<p>You know Caldra is alive. You know what the isles owe it. Now you have to decide who else knows.</p>
+<div class="choices">
+  [[Announce it on the Chainhead, to everyone|B4A2_Pillar1_Announce]]
+  [[Tell Admiral Rowe privately (Admiralty +1)|B4A2_Pillar1_Rowe]]
+  [[Keep it with the Chain-Wrights (Chain-Wrights +1)|B4A2_Pillar1_Wrights]]
+</div>
+
+:: B4A2_Pillar1_Announce [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2Pillar1 = "announce">>
+<<set $flags.b4HeirsSpoke = true>>
+<<set $chainStatus["chainhead"] = "becalmed">>
+<p class="passage-kicker">Act II &middot; Pillar Choice I</p>
+<h1>Out Loud</h1>
+<p class="has-dropcap">You stand on the harbourmaster's steps and tell the Chainhead the truth: Caldra is alive below them, Skylight is its daylight, and the guilds have been taking more than they're owed for sixty years.</p>
+<p>The panic is immediate. The market empties. By evening the Chainhead is silent and white, the Becalm sitting on it like a held breath. But nobody on the Chainhead will call Caldra dead rock any more, not even the Commodore.</p>
+<div class="callout-box">Pillar recorded: Caldra's truth announced. The Chainhead is now <strong>Becalmed</strong>. The Commodore's case is weaker.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A2_Pillar1_Rowe [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2Pillar1 = "tell_rowe">>
+<<set $flags.b4HeirsSpoke = true>>
+<<run setup.domain.adjustFaction(State.variables, "admiralty", 1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice I</p>
+<h1>In Confidence</h1>
+<p class="has-dropcap">You take the logs to Admiral Rowe's drafting-room after dark. He reads them standing up and doesn't sit down for an hour.</p>
+<p>"Then nobody's cutting anything," he says at last, "while I hold this office." He doesn't say it to you. He says it to the empty room, the way people make promises they mean to keep.</p>
+<div class="callout-box">Pillar recorded: Rowe told in private. Admiralty +1. Rowe will stand with you in Act III.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+
+:: B4A2_Pillar1_Wrights [nobr]
+<<set $inScene = true>>
+<<set $flags.b4A2Pillar1 = "keep_wrights">>
+<<set $flags.b4HeirsSpoke = true>>
+<<run setup.domain.adjustFaction(State.variables, "chainWrights", 1)>>
+<p class="passage-kicker">Act II &middot; Pillar Choice I</p>
+<h1>Kept on the Chain</h1>
+<p class="has-dropcap">You give the logs back to Elder Linn. "It's your family's secret," you tell her. "You've kept it longer than anyone." She holds the book against her chest and nods once.</p>
+<p>Up on the Chainhead, the Commodore is still telling everyone the chain is holding up dead rock, and everyone still believes her.</p>
+<div class="callout-box">Pillar recorded: kept with the Chain-Wrights. Chain-Wrights +1. The Commodore's story keeps working.</div>
+<div class="choices">
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>

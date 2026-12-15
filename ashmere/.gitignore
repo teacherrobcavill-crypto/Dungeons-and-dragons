@@ -19,3 +19,8 @@ assets/audio/thornwinter/stingers/
 battlefield/node_modules/
 __pycache__/
 *.pyc
+assets/audio/book4/_raw/
+assets/audio/book4/beds/
+assets/audio/book4/cues/
+assets/audio/book4/setpieces/
+assets/audio/book4/stingers/

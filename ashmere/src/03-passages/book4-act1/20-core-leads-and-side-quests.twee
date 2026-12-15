@@ -1,0 +1,168 @@
+:: B4A1_SoundChain_Start [nobr]
+<<set $inScene = true>>
+<<npcChip "pell-halyard">>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; Gannet Reach</p>
+<h1>Sounding the Chain</h1>
+<p class="has-dropcap">Pell clips you onto a spare harness without asking whether you're good with heights. "A Warden's supposed to be able to hear it," he says. "Where it's hurting. Put your hand on it."</p>
+<p>The chain is warm. Under your palm the scream breaks into a dozen smaller notes, and one of them is wrong: a grinding, chewing rattle twenty links down. Something is crawling on the chain.</p>
+<p>Pell leans out on his line and swears. "Chain-crawlers. Salvage automata gone feral. They eat rivets." He grins without any humour in it. "Let's knock them off."</p>
+<div class="choices">
+  [[Fight the chain-crawlers on the links|B4A1_SoundChain_Battle]]
+  [[Climb back up and prepare first|Hub_GannetReach]]
+</div>
+
+:: B4A1_SoundChain_Battle [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Gannet Reach</p>
+<h1>Sounding the Chain</h1>
+<<battleEncounter "book4:sounding-the-chain" "B4A1_SoundChain_Victory" "B4A1_SoundChain_Defeat" 100 "sky_clear">>
+
+:: B4A1_SoundChain_Defeat [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Act I &middot; Defeat</p>
+<h1>Hanging by a Line</h1>
+<p class="has-dropcap">A crawler bites through your foothold and you drop the length of your harness line. Pell hauls you back up by the collar, swearing steadily. "Again," he says. "Slower this time."</p>
+<div class="choices">
+  [[Go back down the chain|B4A1_SoundChain_Battle]]
+  [[Climb up and rest first|Hub_GannetReach]]
+</div>
+
+:: B4A1_SoundChain_Victory [nobr]
+<<set $inScene = true>>
+<<set $flags.b4LeadChainDone = true>>
+<p class="passage-kicker">Act I &middot; Core Lead Complete</p>
+<h1>What the Chain Says</h1>
+<p class="has-dropcap">The last crawler drops away into the cloud. Your hand goes back to the chain, and this time you listen properly.</p>
+<p>The crawlers didn't do this. They're a nuisance. The real load comes from below the cloud line. It's steady and patient and heavy, as if something down there has taken hold of the chain and is leaning its weight on it.</p>
+<p>Pell watches your face. "You felt it," he says. "Good. I thought I was going mad."</p>
+<div class="callout-box is-success">Core Lead complete: <strong>Sound the chain</strong>. The load is coming from <em>below</em>.</div>
+<div class="choices">
+  [[Climb back up to Gannet Reach|Hub_GannetReach]]
+</div>
+
+:: B4A1_BrassGull_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "silas-quell")>>
+<<npcChip "silas-quell">>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; The Ballast Exchange</p>
+<h1>The Brass Gull</h1>
+<p class="has-dropcap">In a corner of the Exchange there's a cage for lost and salvaged cargo, and in the cage there's a brass gull. It's beautiful work, every feather a separate plate. It's drumming its beak on the bars in a steady, careful rhythm, the same seven beats again and again.</p>
+<p>Factor Silas Quell stands beside it, gilded collar, gilded rings, gilded smile. "Salvage," he says. "Came up tangled in a drag-line. Guild property now, of course. It keeps doing <em>that</em>." The drumming goes on. "We'll have it melted down for the ballast-weight."</p>
+<p>The rhythm isn't random. It's a logbook-drum: a brass gull built to record and play back signals. It's repeating the last message it heard. You can't read it yet, but you know a message when you hear one.</p>
+<div class="choices">
+  <<link "Take the gull. Warden's right of salvage. (Sky-Guilds &minus;1)" "B4A1_BrassGull_Take">><</link>>
+  <<link "Hand it back and tell Quell to keep it safe. (Sky-Guilds +1)" "B4A1_BrassGull_Return">><</link>>
+</div>
+
+:: B4A1_BrassGull_Take [nobr]
+<<set $inScene = true>>
+<<set $flags.brassGullOutcome = "taken">>
+<<set $flags.recruitedBrassGull = true>>
+<<run setup.domain.adjustFaction(State.variables, "skyGuilds", -1)>>
+<<run setup.battle.recruit("book4:brass-gull", { minLevel: 19, scaleToMedian: true })>>
+<p class="passage-kicker">Act I &middot; Core Lead Complete</p>
+<h1>Right of Salvage</h1>
+<p class="has-dropcap">You open the cage. Quell's smile stays exactly where it is. "Warden's right," he says. "Of course." He'll remember this.</p>
+<p>The gull hops onto your wrist, looks at you with one bright brass eye, and drums its seven beats once more, softly, just for you.</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The brass gull</strong>. The <strong>Brass Gull</strong> joins your squad. Sky-Guilds &minus;1.</div>
+<div class="choices">
+  [[Return to the Exchange floor|Hub_BallastExchange]]
+</div>
+
+:: B4A1_BrassGull_Return [nobr]
+<<set $inScene = true>>
+<<set $flags.brassGullOutcome = "returned">>
+<<run setup.domain.adjustFaction(State.variables, "skyGuilds", 1)>>
+<p class="passage-kicker">Act I &middot; Core Lead Complete</p>
+<h1>Guild Property</h1>
+<p class="has-dropcap">"Keep it safe," you tell Quell, "not melted. It's evidence." He bows, delighted to be asked. The gull drums its seven beats after you all the way across the floor.</p>
+<p>You've memorised the rhythm. Seven beats. Someone sent that.</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The brass gull</strong>. Sky-Guilds +1.</div>
+<div class="choices">
+  [[Return to the Exchange floor|Hub_BallastExchange]]
+</div>
+
+:: B4A1_TensionLog_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "agathe-linn")>>
+<<run setup.domain.gainItem(State.variables, "tension-log-extract")>>
+<<set $flags.b4LeadTensionLogDone = true>>
+<<npcChip "agathe-linn">>
+<p class="passage-kicker">Act I &middot; Core Lead &middot; The Chain-Wright Gantries</p>
+<h1>The Tension-Log</h1>
+<p class="has-dropcap">Elder Wright Agathe Linn is seventy if she's a day, and she climbs like a cat. She doesn't shake your hand. She puts a ledger in it, the tension-log: every reading of the master chain's load, taken every dawn for a hundred and forty years.</p>
+<p>"Read it," she says. "You're the Warden. Read it and tell me I'm wrong."</p>
+<p>You read it. The load climbs. It isn't a jump or a crisis. It's a slow, steady rise, every single year, for decades. The isles haven't got any heavier. Something has.</p>
+<p>"The guilds say it's weather," Linn says. "The Admiralty says it's rust. My grandmother said something else, and I'm not going to say it to a Warden I've known for five minutes." She takes the log back. "Come back when I've known you longer."</p>
+<div class="callout-box is-success">Core Lead complete: <strong>The tension-log</strong>. Key Item: <strong>Tension-Log Extract</strong>.</div>
+<div class="choices">
+  [[Climb back down the Gantries|Hub_Gantries]]
+</div>
+
+:: B4_LastOneOff_Start [nobr]
+<<set $inScene = true>>
+<p class="passage-kicker">Side Quest &middot; Gannet Reach</p>
+<h1>Last One Off</h1>
+<<if $chainStatus["gannet-reach"] === "becalmed">>
+  <p class="has-dropcap">The evacuation took everyone but her. Old Widow Marrow is still on her porch in the dead white Becalm, still tied to the rail, sitting very upright in a kitchen chair. "They came with boats," she says. "I told them no."</p>
+<<else>>
+  <p class="has-dropcap">At the downhill end of the high street, where the houses lean furthest, an old woman is sitting on her porch in a kitchen chair. She has tied herself to the porch rail with a length of good rope. The house is sliding, an inch an hour, toward the edge.</p>
+<</if>>
+<p>"Widow Marrow," she says. "Forty years in this house. My husband built that rail. If it goes, I go with it."</p>
+<div class="choices">
+  <<link "Talk about her husband, and what he built the rail for" "B4_LastOneOff_Done">><<set _lastOneOffWay = "resolve">><</link>>
+  <<link "Promise her the house will be here to come back to" "B4_LastOneOff_Done">><<set _lastOneOffWay = "promise">><</link>>
+</div>
+
+:: B4_LastOneOff_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b4LastOneOffDone = true>>
+<<run setup.domain.adjustStat(State.variables, "resolve", 1)>>
+<<run setup.battle.unlockTrinket("rail-knot-charm", State.variables)>>
+<p class="passage-kicker">Side Quest Complete</p>
+<h1>Last One Off</h1>
+<<if _lastOneOffWay === "promise">>
+  <p class="has-dropcap">"I'm the Warden," you tell her. "Holding things up is the job." She looks at you for a long moment.</p>
+<<else>>
+  <p class="has-dropcap">You ask her what her husband built the rail for. "So I'd have something to hold on to," she says. Then she hears herself say it.</p>
+<</if>>
+<<if $ending === "merge">>
+  <p>"You've the look of someone who's let go of a thing before," she says, "and come out the other side." She doesn't know what she's seeing. She isn't wrong.</p>
+<<elseif $ending === "break">>
+  <p>"You've broken things," she says. "I can see it. Don't break this." You don't intend to.</p>
+<<else>>
+  <p>"You keep promises," she says. "I can see that much." You hope she's right.</p>
+<</if>>
+<p>She unties the knot herself. It's a rail-knot, the kind that never slips, and she presses the end of the rope into your hand. "Keep that. It'll hold you when the deck goes."</p>
+<div class="callout-box is-success">Side Quest complete. <strong>Resolve +1</strong>. Trinket unlocked: <strong>Rail-Knot Charm</strong> (shrugs off the first Stun each battle).</div>
+<div class="choices">
+  [[Return to Gannet Reach|Hub_GannetReach]]
+</div>
+
+:: B4_ShortWeight_Start [nobr]
+<<set $inScene = true>>
+<<run setup.domain.meetNpc(State.variables, "odile-fairweather")>>
+<<npcChip "odile-fairweather">>
+<p class="passage-kicker">Side Quest &middot; The Ballast Exchange</p>
+<h1>Short Weight</h1>
+<p class="has-dropcap">Guild-Mistress Odile Fairweather is a small, exact woman with ink on her cuffs. "I ration lift," she says. "Honestly. Somebody here doesn't, and I'd like a Warden to watch me prove it."</p>
+<<set _b2Mark = setup.domain.book2MarkName($ledgerBook2Ending)>>
+<p>She glances at your cuff. "<em>_b2Mark</em>. They tell stories about that mark, even up here. They say you made someone pay a tithe honestly once. Let's see if you can do it twice."</p>
+<p>She weighs out the day's ration of Skylight on the great guild scales, phial by phial. The figures look right. The scales look right. <<checkTag "insight" 10 "archivist">></p>
+<div class="choices">
+  [[Watch the scales, not the phials|B4_ShortWeight_Done]]
+</div>
+
+:: B4_ShortWeight_Done [nobr]
+<<set $inScene = true>>
+<<set $flags.b4ShortWeightDone = true>>
+<<run setup.domain.adjustStat(State.variables, "insight", 1)>>
+<<run setup.battle.unlockTrinket("assayers-plumb", State.variables)>>
+<p class="passage-kicker">Side Quest Complete</p>
+<h1>Short Weight</h1>
+<p class="has-dropcap">The counterweight is hollow. You find the seam with your thumbnail. Somebody has been drawing a tenth more lift than the scales admit, every day, for years.</p>
+<p>Fairweather goes white, then very calm. "A tenth," she says. "Every day. That's not theft. That's policy." She presses a brass plumb-bob into your palm, an assayer's plumb, true to the grain. "Keep it. You'll need to know what's honest weight up here."</p>
+<div class="callout-box is-success">Side Quest complete. <strong>Insight +1</strong>. Trinket unlocked: <strong>Assayer's Plumb</strong> (+20% damage against buffed targets).</div>
+<div class="choices">
+  [[Return to the Exchange floor|Hub_BallastExchange]]
+</div>

@@ -1,0 +1,229 @@
+:: B4A1_Arrival [nobr]
+<<set $inScene = true>>
+<<set $location = "chainhead">>
+<<set _nessaTier = setup.nessaTrustLabelBook2($npcs["nessa-kestrel"].trust)>>
+<<heroPlate "book4/plates/act1-becalm-arrival.webp" "Out of the Becalm" "Book IV · Act I · Your Chain, Your Fall" "The Anchor-Pier">>
+<p class="has-dropcap">The white doesn't end. It thins. You walk out of a sound-dead, chalk-coloured cloud onto iron decking, and the noise arrives all at once: wind in rigging, gulls, a hundred voices, and under all of it a deep, steady hum, like a cello string the size of a mountain.</p>
+<p>The pier runs out over nothing. Below the rail there's no ground, just cloud, a mile of it, white as milk. Overhead, a chain as thick as a church tower climbs out of the cloud and into the island above you. It's singing.</p>
+<p>A sky-captain in a salt-stiff greatcoat sees the seal at your cuff and stops dead. "Warden," he says. It doesn't sound like a greeting. "About time. Outer isles are listing, and that's <em>your</em> chain doing it." He spits over the rail and is gone before you can answer.</p>
+<<if _nessaTier === "Warm">>
+  <p>Nessa has hold of your sleeve, and she isn't letting go. "Three miles up," she says, a little too brightly. "Wonderful. Lovely. Stay away from the edge, $name. I mean it."</p>
+<<elseif _nessaTier === "Guarded">>
+  <p>Nessa watches the captain go. "That's the first one to blame you," she says, "and we've been here ten seconds. Keep count."</p>
+<<else>>
+  <p>Nessa looks at the chain, then at you. "So you're a Warden now. Did anyone ask you first, or did you just wake up with the title?"</p>
+<</if>>
+<<if $flags.book4Newcomer>>
+  <p>She drops her voice. "Same as Ashmere, same as everywhere: there's a bill under the pretty view, and somebody's paying it. Wren and Seren are back in the Margin till we need them. Let's find out who's paying."</p>
+<</if>>
+<p>On your shoulder, the wyrmling stretches its wings into the wind and strains toward the open sky, as if it's finally somewhere big enough.</p>
+<div class="callout-box">Cover active: <strong>Anchor-Warden</strong>. The Isles' oath-bound keeper of the master chains. Everyone knows the title. Nobody here knows your face.</div>
+<div class="choices">
+  [[Follow the screaming chain toward Gannet Reach|B4A1_ToGannet]]
+</div>
+
+:: B4A1_ToGannet [nobr]
+<<set $inScene = true>>
+<<set $location = "gannet-reach">>
+<<run setup.domain.meetNpc(State.variables, "pell-halyard")>>
+<<run setup.domain.gainItem(State.variables, "still-lit-lantern")>>
+<<heroPlate "book4/plates/act1-lit-lantern.webp" "The Lit Lantern" "Act I · Gannet Reach" "The Screaming Chain">>
+<p class="has-dropcap">Gannet Reach is the outermost isle, and it's tipping. The whole town leans, slowly, toward its own rail. Tables slide. A rain-barrel rolls down the high street and over the edge without a sound. The chain that holds it isn't singing. It's screaming, one long high note of iron under too much load.</p>
+<p>The gilt-hare scrabbles on the sloping planks and you catch it by the scruff. The clockwork songbird has gone very still on Nessa's wrist. Then, carefully, it starts to sing along with the chain, a little under it, as if it's trying to calm it.</p>
+<p>Someone is coming up the chain hand over hand from below the cloud line. He's lean and windburned, clipped to the links with a rigger's harness, and he has a lantern hooked to his belt.</p>
+<<npcChip "pell-halyard">>
+<p>He swings onto the rail, sees your seal, and hesitates. Then he holds the lantern out. "Hauled this up off the chain, ninety fathoms down. Inside the cloud." The wick is burning. "Nothing should be burning down there, Warden. Nothing should <em>be</em> down there."</p>
+<p>He looks at you for a long moment, and his eyes are a strange pale grey. "You're not what they say you are," he says quietly. "Something's stitched over you. Under it you've got <<= setup.domain.book3MarkName($ledgerBook3Ending)>> written on you like a brand." He shrugs. "Wind-kin see seams. Doesn't matter. You've got the seal, and this chain needs a Warden. Pell Halyard. I climb."</p>
+<<run setup.battle.recruit("book4:pell-halyard", { minLevel: 19, scaleToMedian: true })>>
+<div class="callout-box is-success"><strong>Pell Halyard</strong> joins you (Wary). Key Item: <strong>The Still-Lit Lantern</strong>.</div>
+<div class="choices">
+  [[Look around Gannet Reach|Hub_GannetReach]]
+</div>
+
+:: Hub_Chainhead [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "chainhead")>>
+<<set _chain = $chainStatus["chainhead"] || "singing">>
+<<districtBanner "chainhead">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Chainhead &middot; <<= setup.domain.chainStatusLabel(_chain)>></p>
+<h1>The Chainhead</h1>
+<<if _chain === "becalmed">>
+  <p class="has-dropcap">The Becalm sits on the Chainhead like a held breath. The master chain has stopped singing. Market awnings hang dead in air that doesn't move, and people talk in whispers because nothing carries. Somebody has chalked <em>THEY'RE ALIVE DOWN THERE</em> on the harbourmaster's door, and nobody has scrubbed it off.</p>
+<<elseif $act >= 4>>
+  <p class="has-dropcap">Nobody is selling anything on the Chainhead any more. The market has become a queue: trunks, coils of line, families waiting for a word. The chain hangs quiet over all of it. Everyone knows the Warden is going down, and everyone is waiting to hear what comes back up.</p>
+<<elseif $act >= 3 && $flags.b4Act3Complete>>
+  <p class="has-dropcap">The heirs' route is shut. Everyone on the Chainhead felt the chain groan when it closed, and now they watch you cross the ring as if you might know what comes next. You might. The market is half empty; the half that's left is packing.</p>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">The Chainhead lists. The Becalm has crept in to the rails and sits there, dead and still, and the outer berths have gone quiet under it. A child's marble rolls past your boot toward the edge. Everyone is waiting for someone to go down after the lantern.</p>
+<<elseif $act >= 2 && $flags.b4A2FlashpointFired>>
+  <p class="has-dropcap">Quell's ships are stripping ballast from the outer berths in broad daylight. The Chain-Wright crews have split into two camps that won't drink in the same tavern. Everyone has heard that someone cut a drag-line, and everyone has a different name for who did it.</p>
+<<elseif $act >= 2>>
+  <p class="has-dropcap">The salvage fleet rides at anchor all round the ring, black-and-brass cutters with their chain-shears shipped and gleaming. Admiralty marines stand at every gangway. The dockhands still talk, but quietly. The Commodore's people are listening.</p>
+<<elseif $flags.b4A1FlashpointFired>>
+  <p class="has-dropcap">The panic has turned into blame. You hear it as you cross the ring: <em>"your chain, your fall."</em> A dockhand spits at your boots and doesn't look away. A woman with a child on her hip asks you, very politely, whether her island will still be there in the morning.</p>
+<<else>>
+  <p class="has-dropcap">The Chainhead is a ring of docks and markets around the top of the master chain, and it's noon, and it's panicking. Captains shout prices for berths. Families haul trunks toward the ships. Overhead, the chain sings, and every few minutes it misses a note, and the whole market goes quiet to listen.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "chainhead">>
+  [[Rest at the Warden's Lodge|B4_Lodge]]
+  [[Cross to Gannet Reach|Hub_GannetReach]]
+  [[Walk to the Ballast Exchange|Hub_BallastExchange]]
+  [[Climb to the Chain-Wright Gantries|Hub_Gantries]]
+  <<if $act >= 2>>[[Go to the Admiralty Yards|Hub_AdmiraltyYards]]<</if>>
+  <<if $act >= 2>>[[Go down to the Salvage Fleet's moorings|Hub_SalvageFleet]]<</if>>
+  <<if $flags.signalLoftOpen>>[[Climb to the Signal-Loft|Hub_SignalLoft]]<</if>>
+  <<if $act >= 3 && !$flags.b4UndercloudClosed>>[[Go to the head of the chain|Hub_Undercloud]]<</if>>
+</div>
+<<mapTrigger>>
+
+:: B4_Lodge [nobr]
+<<set $inScene = true>>
+<<run setup.battle.restAll(State.variables)>>
+<p class="passage-kicker">The Chainhead &middot; Safe Quarters</p>
+<h1>The Warden's Lodge</h1>
+<<npcChip "nessa-kestrel">>
+<p class="has-dropcap">The Warden's Lodge is a narrow iron house bolted to the chain's crown, so the whole building hums. Nessa has found the galley stove, cleaned it, and filled it. There's a pot of something with barley in it, and nobody here is blaming you.</p>
+<<if !$flags.b4FirstRestDone>>
+  <<set $flags.b4FirstRestDone = true>>
+  <<if $ledgerWren === "sworn">>
+    <p>On the bunk, where nobody put it, there's a snare-knot tied in green twine. Wren's knot. You'd know it anywhere.</p>
+  <<else>>
+    <p>In the Companion Log, Wren's name glows faintly for a moment, then settles.</p>
+  <</if>>
+  <<if $ledgerSeren === "sworn">>
+    <p>The stove-pipe gives one clear, cold bell-note, the kind that only comes from a Frost-Bell. Nessa looks up at it, then at you, and doesn't say anything.</p>
+  <<else>>
+    <p>Below Wren's, Seren's name glows the same way. Back in the Margin, they're both listening.</p>
+  <</if>>
+<<else>>
+  <p>"Eat," Nessa says. "Then go and be blamed for things. You're better at it on a full stomach."</p>
+<</if>>
+<div class="callout-box is-success">Companions rested and restored to full HP.</div>
+<div class="choices">
+  [[Step back out onto the Chainhead|Hub_Chainhead]]
+</div>
+
+:: Hub_GannetReach [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "gannet-reach")>>
+<<set _chain = $chainStatus["gannet-reach"] || "listing">>
+<<districtBanner "gannet-reach">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; Gannet Reach &middot; <<= setup.domain.chainStatusLabel(_chain)>></p>
+<h1>Gannet Reach</h1>
+<<if _chain === "becalmed">>
+  <p class="has-dropcap">Gannet Reach is empty and white. The Becalm has settled over the outer isle, and the houses sit tilted and silent in it like furniture under dust-sheets. There's no wind and no sound. The chain doesn't scream any more. That's worse.</p>
+  <<if $skylight <= 0>>
+    <div class="callout-box is-fail">This isle is <strong>Becalmed</strong> and you carry no Skylight. Any fight here starts weathered (&minus;10% HP).</div>
+  <<else>>
+    <div class="callout-box">The Skylight phial in your coat is warm. It pushes a little breath of moving air around you.</div>
+  <</if>>
+<<else>>
+  <p class="has-dropcap">The whole town leans toward its rail. People here have learned to walk uphill to the front door and downhill to the back. Ropes run from house to house so nobody slides. The chain overhead keeps up its high, thin scream.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "gannet-reach">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>
+
+:: Hub_BallastExchange [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "ballast-exchange")>>
+<<set _chain = $chainStatus["ballast-exchange"] || "singing">>
+<<districtBanner "ballast-exchange">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Ballast Exchange &middot; <<= setup.domain.chainStatusLabel(_chain)>></p>
+<h1>The Ballast Exchange</h1>
+<<if _chain === "becalmed">>
+  <p class="has-dropcap">Quell's seizures have emptied the racks. The Becalm has crept into the Exchange hall and lies along the floor like milk. Clerks work by lamplight at noon, and they've stopped pretending the numbers add up.</p>
+  <<if $skylight <= 0>>
+    <div class="callout-box is-fail">This district is <strong>Becalmed</strong> and you carry no Skylight. Any fight here starts weathered (&minus;10% HP).</div>
+  <</if>>
+<<elseif _chain === "listing">>
+  <p class="has-dropcap">The Exchange floor tilts a hand's width toward the vault stairs, and every loose coin on every counter has rolled the same way. Guild clerks chalk new ration figures on the boards, rub them out, and chalk lower ones.</p>
+<<else>>
+  <p class="has-dropcap">The Ballast Exchange is a marble hall built round racks of Skylight: glowing glass phials of bottled lift, each one bright as a small noon. Guild clerks in gilt collars weigh them out by the ounce. The light makes everyone look healthy. Nobody here looks happy.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "ballast-exchange">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>
+
+:: Hub_Gantries [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "chain-wright-gantries")>>
+<<set _chain = $chainStatus["chain-wright-gantries"] || "singing">>
+<<districtBanner "chain-wright-gantries">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Chain-Wright Gantries &middot; <<= setup.domain.chainStatusLabel(_chain)>></p>
+<h1>The Chain-Wright Gantries</h1>
+<<if _chain === "becalmed">>
+  <p class="has-dropcap">The lantern you sent down is long gone. The Becalm came up behind it. The Gantries hang silent and white, the winches idle, and the wrights sit on the scaffold with their legs over nothing, waiting for an answer.</p>
+  <<if $skylight <= 0>>
+    <div class="callout-box is-fail">This district is <strong>Becalmed</strong> and you carry no Skylight. Any fight here starts weathered (&minus;10% HP).</div>
+  <</if>>
+<<elseif _chain === "listing">>
+  <p class="has-dropcap">Half the winch-crews are at their posts and the other half are arguing at the tool-racks. The scaffolding creaks every time the chain shifts. Somebody has chalked a crossed-out anchor on the beam over Rake's bunk.</p>
+<<else>>
+  <p class="has-dropcap">Iron scaffolding grips the master chain like a hand around a rope. Tension-winches the size of houses turn slowly, all day, all night, and the Chain-Wrights move among them in harnesses, grease to the elbows, singing work-songs in time with the chain.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "chain-wright-gantries">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>
+
+:: Hub_AdmiraltyYards [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "admiralty-yards")>>
+<<set _chain = $chainStatus["admiralty-yards"] || "singing">>
+<<districtBanner "admiralty-yards">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Admiralty Yards &middot; <<= setup.domain.chainStatusLabel(_chain)>></p>
+<h1>The Admiralty Yards</h1>
+<<if $act >= 3 && $flags.deckDuelOutcome === "lost">>
+  <p class="has-dropcap">The marines at the gate have their orders. The Warden isn't welcome in the Yards.</p>
+<<else>>
+  <p class="has-dropcap">Sky-navy drydocks stretch along the Yards: brass cranes, ribbed hulls on cradles, and cutters moored nose-in like hounds at a trough. Marines drill on the parade-deck. Everything here is painted, polished and counted.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "admiralty-yards">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>
+
+:: Hub_SalvageFleet [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "salvage-fleet")>>
+<<districtBanner "salvage-fleet">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Salvage Fleet</p>
+<h1>The Salvage Fleet</h1>
+<p class="has-dropcap">The fleet's moorings ring the Chainhead's lower berths. Black-and-brass chain-cutters ride low with their shears shipped, and in the middle of them, three decks tall, sits the Commodore's flagship, the <em>Long Reckoning</em>. Her crews are courteous, well fed and armed.</p>
+<div class="choices">
+  <<hubStorylets "salvage-fleet">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>
+
+:: Hub_SignalLoft [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "signal-loft")>>
+<<districtBanner "signal-loft">>
+<p class="passage-kicker">Act <<= setup.actRoman($act)>> &middot; The Signal-Loft</p>
+<h1>The Signal-Loft</h1>
+<p class="has-dropcap">The Halyards' old lamp-room hangs off the underside of Gannet Reach, a glass box over a mile of cloud. A great brass signal-lamp fills half of it. The logbooks fill the rest: generations of them, in a dozen hands.</p>
+<div class="choices">
+  <<hubStorylets "signal-loft">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>
+
+:: Hub_Undercloud [nobr]
+<<set _first = setup.domain.enterHub(State.variables, "undercloud")>>
+<<districtBanner "undercloud">>
+<p class="passage-kicker">The Undercloud</p>
+<h1>The Undercloud</h1>
+<<if $flags.b4UndercloudClosed>>
+  <p class="has-dropcap">The heirs' rungs are folded shut along the master chain. The route down is closed. If there's another way under the cloud, it isn't here.</p>
+<<elseif $act >= 3>>
+  <p class="has-dropcap">The master chain weeps down into the cloud and out of sight. The heirs' old rungs run beside it into the grey. Far below, the lantern is still burning.</p>
+<<else>>
+  <p class="has-dropcap">The master chain weeps down into the cloud and out of sight. Somewhere below, a lantern is burning. The descent is for another day.</p>
+<</if>>
+<div class="choices">
+  <<hubStorylets "undercloud">>
+  [[Return to the Chainhead|Hub_Chainhead]]
+</div>
+<<mapTrigger>>

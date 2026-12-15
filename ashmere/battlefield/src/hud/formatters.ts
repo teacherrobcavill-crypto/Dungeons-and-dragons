@@ -536,7 +536,10 @@ const FAMILY_PASSIVE_BRIEF: Readonly<Record<FamilyId, string>> = {
   hollowed_year: "Borrowed Time: slips time once below 50% HP",
   court_clockwork: "Chime-Wound: resists burst while wound",
   glass_frozen: "Brittle-Shell: fractures for bonus impact once cracked",
-  unnamed_echo: "Borrowed Name: hits Mortal / Fae-Court foes hard"
+  unnamed_echo: "Borrowed Name: hits Mortal / Fae-Court foes hard",
+  drag_wrought: "Undertow: its hits root the target for a round",
+  wind_born: "Gust-Shell: halves the first hit it takes each round",
+  sky_beast: "Thermal-Pack: +20% damage in any weather but the Becalm"
 };
 
 export function summarizeAbilityTags(ab: AbilityDef, pack: ContentPack): string[] {

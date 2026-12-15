@@ -31,6 +31,8 @@ class GenerateAudioPipelineTests(unittest.TestCase):
                 self.assertEqual(rel, f"assets/audio/wyrmtithe/web/{t.category}/{t.asset_id}.m4a")
             elif "/thornwinter/" in t.target_rel:
                 self.assertEqual(rel, f"assets/audio/thornwinter/web/{t.category}/{t.asset_id}.m4a")
+            elif "/book4/" in t.target_rel:
+                self.assertEqual(rel, f"assets/audio/book4/web/{t.category}/{t.asset_id}.m4a")
             else:
                 self.assertEqual(rel, f"assets/audio/web/{t.category}/{t.asset_id}.m4a")
 

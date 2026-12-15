@@ -149,6 +149,53 @@
         "unnamed_echo": 0.1
       },
       "description": "Resonant silver-bell mist. Lowers Accuracy by 10% and boosts Court-Clockwork (+15%) and Unnamed Echo (+10%) damage."
+    },
+    "sky_clear": {
+      "id": "sky_clear",
+      "name": "Sky-Clear",
+      "duration": 5,
+      "description": "Blazing noon over Singing districts. Purely a Chain Status signal — no combat effect."
+    },
+    "becalm": {
+      "id": "becalm",
+      "name": "Becalm",
+      "duration": 5,
+      "healingMod": -0.25,
+      "familyDamageBonus": {
+        "drag_wrought": 0.2
+      },
+      "description": "Sound-dead, windless chalk-white cloud. Cuts all healing by 25% and boosts Drag-Wrought damage by 20%. Wind-Born lose their Gust-Shell."
+    },
+    "squall_line": {
+      "id": "squall_line",
+      "name": "Squall-Line",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "familyDamageBonus": {
+        "brass_automaton": 0.15,
+        "wind_born": 0.15
+      },
+      "description": "A roaring wall of wind and rain. Lowers Accuracy by 10% and boosts Brass Rigging and Wind-Born damage by 15%."
+    },
+    "drag_tide": {
+      "id": "drag_tide",
+      "name": "Drag-Tide",
+      "duration": 5,
+      "familyDamageBonus": {
+        "drag_wrought": 0.2
+      },
+      "description": "The chain heaves and the deck drags. Everyone moves 10% slower, Drag-Wrought deal 20% more damage, and Undertow roots last 2 rounds."
+    },
+    "cloud_surge": {
+      "id": "cloud_surge",
+      "name": "Cloud-Surge",
+      "duration": 99,
+      "accuracyMod": -0.1,
+      "familyDamageBonus": {
+        "sky_beast": 0.15,
+        "wind_born": 0.15
+      },
+      "description": "The cloud-sea floods over the deck. Everyone's accuracy drops 10%, and Sky-Beasts and Wind-Born deal 15% more damage."
     }
   },
   "statuses": {
@@ -304,6 +351,129 @@
       "name": "Withering",
       "kind": "dot",
       "description": "Years drain away: takes Hollowed Year damage each round."
+    },
+    "rooted": {
+      "id": "rooted",
+      "name": "Rooted",
+      "kind": "debuff",
+      "description": "Undertow's grip: can't swap out, and evasion buffs don't count.",
+      "roots": true
+    },
+    "unmoored": {
+      "id": "unmoored",
+      "name": "Unmoored",
+      "kind": "buff",
+      "description": "A message from below: immune to roots, and throws off any current root.",
+      "immuneToRoot": true
+    },
+    "gust_ward": {
+      "id": "gust_ward",
+      "name": "Gust-Ward",
+      "kind": "buff",
+      "description": "Wrapped in the chain-song's wind: the first hit each round is halved.",
+      "gustShell": true
+    },
+    "grounded": {
+      "id": "grounded",
+      "name": "Grounded",
+      "kind": "debuff",
+      "description": "Pinned by a line: Gust-Shell doesn't work.",
+      "stripsGustShell": true
+    },
+    "squall_hushed": {
+      "id": "squall_hushed",
+      "name": "Squall Hushed",
+      "kind": "buff",
+      "description": "One still bell-note: ignores weather penalties, and foes get no weather bonus against it.",
+      "ignoresWeather": true
+    },
+    "chain_sung": {
+      "id": "chain_sung",
+      "name": "Chain-Sung",
+      "kind": "buff",
+      "description": "Kept by the chains' song: ignores weather healing penalties, and keeps a Gust-Shell alive in the Becalm.",
+      "ignoresWeatherHealing": true
+    },
+    "rallied": {
+      "id": "rallied",
+      "name": "Rallied",
+      "kind": "buff",
+      "description": "The Warden's call: +20% damage dealt.",
+      "damageDealtMult": 1.2
+    },
+    "wind_glide": {
+      "id": "wind_glide",
+      "name": "Wind-Glide",
+      "kind": "buff",
+      "description": "A wind-kin glide: attacks are 40% less likely to hit. Doesn't work while Rooted.",
+      "evasionMod": 0.4
+    },
+    "updraught": {
+      "id": "updraught",
+      "name": "Updraught",
+      "kind": "buff",
+      "description": "Riding a rising gust: attacks are 35% less likely to hit. Doesn't work while Rooted.",
+      "evasionMod": 0.35
+    },
+    "logged": {
+      "id": "logged",
+      "name": "Logged",
+      "kind": "buff",
+      "description": "The logbook drum knows this move: attacks are 20% less likely to hit.",
+      "evasionMod": 0.2
+    },
+    "rigging_fall": {
+      "id": "rigging_fall",
+      "name": "Falling Rigging",
+      "kind": "dot",
+      "description": "A cut spar crashing down at the end of each round."
+    },
+    "galley_tonic": {
+      "id": "galley_tonic",
+      "name": "Galley Tonic",
+      "kind": "hot",
+      "description": "Nessa's galley tonic: restores health at the end of each round."
+    },
+    "foreclosed": {
+      "id": "foreclosed",
+      "name": "Foreclosed",
+      "kind": "debuff",
+      "description": "Stamped with the grey-lead seal: can't be healed.",
+      "blocksHealing": true
+    },
+    "seal_warded": {
+      "id": "seal_warded",
+      "name": "Seal-Warded",
+      "kind": "buff",
+      "description": "Under the Warden's seal: can't be Foreclosed.",
+      "wardsSeal": true
+    },
+    "flare_sighted": {
+      "id": "flare_sighted",
+      "name": "Flare-Sighted",
+      "kind": "buff",
+      "accuracyMod": 0.15,
+      "description": "Lit by a signal flare: +15% accuracy."
+    },
+    "cloud_waked": {
+      "id": "cloud_waked",
+      "name": "Cloud-Waked",
+      "kind": "debuff",
+      "accuracyMod": -0.15,
+      "description": "Lost in the cloud-ray's wake: −15% accuracy."
+    },
+    "carried_home": {
+      "id": "carried_home",
+      "name": "Carried Home",
+      "kind": "hot",
+      "description": "Borne up on the cloud-ray: heals 25% at the end of the round."
+    },
+    "under_wing": {
+      "id": "under_wing",
+      "name": "Under-Wing",
+      "kind": "buff",
+      "damageTakenMult": 0.5,
+      "description": "Sheltered under the cloud-ray: takes 50% less damage."
     }
   },
   "abilities": {
@@ -2582,6 +2752,1338 @@
         }
       ],
       "description": "Turns the stalled Wheel: Unnamed Echo damage and shrouds the Dais in Bell-Fog for 5 rounds."
+    },
+    "wardens_call": {
+      "id": "wardens_call",
+      "name": "Warden's Call",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "rallied",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Rallies the whole squad: +20% damage dealt for 2 rounds."
+    },
+    "galley_tonic": {
+      "id": "galley_tonic",
+      "name": "Galley Tonic",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        {
+          "kind": "hot",
+          "base": 10,
+          "healPct": 0.1,
+          "duration": 3,
+          "statusId": "galley_tonic",
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Every living companion (active or benched) heals 10% max HP per round for 3 rounds."
+    },
+    "updraught": {
+      "id": "updraught",
+      "name": "Updraught",
+      "family": "dragonkin",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "updraught",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority. Rides a rising gust: attacks are 35% less likely to hit for 2 rounds. Blocked by Rooted."
+    },
+    "sure_foot": {
+      "id": "sure_foot",
+      "name": "Sure-Foot",
+      "family": "beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "stun_immune",
+          "target": "self",
+          "duration": 3
+        }
+      ],
+      "description": "Plants its feet on the sliding deck: immune to Stun for 3 rounds."
+    },
+    "chain_song": {
+      "id": "chain_song",
+      "name": "Chain-Song",
+      "family": "court_clockwork",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "chain_sung",
+          "target": "self",
+          "duration": 3,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Harmonises with the chain-song: the squad ignores weather healing penalties for 3 rounds, and Wind-Born keep their Gust-Shell in the Becalm."
+    },
+    "grounding_shot": {
+      "id": "grounding_shot",
+      "name": "Grounding Shot",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "grounded",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "An arrow trailing a line: Humanoid damage, Roots the target for a round and strips its Gust-Shell for 2 rounds."
+    },
+    "hush_the_squall": {
+      "id": "hush_the_squall",
+      "name": "Hush the Squall",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "squall_hushed",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Once per battle. One still bell-note: for 2 rounds the squad ignores weather penalties and foes get no weather bonus against it."
+    },
+    "chain_hammer": {
+      "id": "chain_hammer",
+      "name": "Chain-Hammer",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A rigger's chain-hammer blow dealing Humanoid damage."
+    },
+    "grapple_line": {
+      "id": "grapple_line",
+      "name": "Grapple-Line",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Hooks the target and yanks it off its footing: Humanoid damage and a 1-round Stun."
+    },
+    "swing_around": {
+      "id": "swing_around",
+      "name": "Swing Around",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Swings behind the target on a line: light damage and Marked (+15% damage taken) for 2 rounds."
+    },
+    "cut_the_rigging": {
+      "id": "cut_the_rigging",
+      "name": "Cut the Rigging",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "dot",
+          "base": 12,
+          "duration": 2,
+          "statusId": "rigging_fall"
+        }
+      ],
+      "description": "Cuts a loaded spar loose over the target: Humanoid damage at the end of each round for 2 rounds."
+    },
+    "glide_dodge": {
+      "id": "glide_dodge",
+      "name": "Glide-Dodge",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "wind_glide",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority. A short wind-kin glide: attacks are 40% less likely to hit for 2 rounds. Blocked by Rooted."
+    },
+    "brass_beak": {
+      "id": "brass_beak",
+      "name": "Brass Beak",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A hard brass peck dealing Brass Rigging damage."
+    },
+    "relay": {
+      "id": "relay",
+      "name": "Relay",
+      "family": "brass_automaton",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Relays a signal down the line: the whole squad is Quickened (+25% Speed) for 2 rounds."
+    },
+    "logbook_drum": {
+      "id": "logbook_drum",
+      "name": "Logbook Drum",
+      "family": "brass_automaton",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "logged",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Plays back the enemy's last moves: the squad is 20% harder to hit for 2 rounds."
+    },
+    "ballast_drop": {
+      "id": "ballast_drop",
+      "name": "Ballast Drop",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Drops scavenged ballast on the target: Brass Rigging damage and a 1-round Stun."
+    },
+    "message_from_below": {
+      "id": "message_from_below",
+      "name": "Message from Below",
+      "family": "brass_automaton",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "unmoored",
+          "target": "self",
+          "duration": 3,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Priority. Once per battle. Frees the whole squad from Rooted and makes it immune to roots for 3 rounds."
+    },
+    "gust_cut": {
+      "id": "gust_cut",
+      "name": "Gust Cut",
+      "family": "wind_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 11,
+          "minHits": 2,
+          "maxHits": 2
+        }
+      ],
+      "description": "Two quick Wind-Born cuts — enough to break a Gust-Shell on their own."
+    },
+    "tailwind": {
+      "id": "tailwind",
+      "name": "Tailwind",
+      "family": "wind_born",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "A following wind: the squad is Quickened (+25% Speed) for 2 rounds."
+    },
+    "crosswind": {
+      "id": "crosswind",
+      "name": "Crosswind",
+      "family": "wind_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "dispel",
+          "count": 1
+        }
+      ],
+      "description": "A shoving gust: Wind-Born damage that blows away one of the target's buffs."
+    },
+    "call_the_squall": {
+      "id": "call_the_squall",
+      "name": "Call the Squall",
+      "family": "wind_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "squall_line",
+          "duration": 5
+        }
+      ],
+      "description": "Light damage and calls a Squall-Line for 5 rounds. Cuts both ways: Brass Rigging foes get stronger too."
+    },
+    "ride_the_chain_song": {
+      "id": "ride_the_chain_song",
+      "name": "Ride the Chain-Song",
+      "family": "wind_born",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "gust_ward",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Priority. Once per battle. Wraps the whole squad in wind: the first hit on each ally is halved this round and next."
+    },
+    "rivet_bite": {
+      "id": "rivet_bite",
+      "name": "Rivet Bite",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        }
+      ],
+      "description": "A crawler's riveting jaw dealing Brass Rigging damage."
+    },
+    "clamp_grip": {
+      "id": "clamp_grip",
+      "name": "Clamp Grip",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Clamps on hard: light damage and Snared for 2 rounds."
+    },
+    "cargo_crush": {
+      "id": "cargo_crush",
+      "name": "Cargo Crush",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        }
+      ],
+      "description": "Swings a loaded cargo-arm for heavy Brass Rigging damage."
+    },
+    "ballast_cudgel": {
+      "id": "ballast_cudgel",
+      "name": "Ballast Cudgel",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        }
+      ],
+      "description": "A weighted guild cudgel dealing Humanoid damage."
+    },
+    "deck_gun": {
+      "id": "deck_gun",
+      "name": "Deck Gun",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 90,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        }
+      ],
+      "description": "A swivel deck-gun blast dealing heavy Humanoid damage."
+    },
+    "brawlers_shove": {
+      "id": "brawlers_shove",
+      "name": "Brawler's Shove",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "A dockside shove off-balance: light damage and a 1-round Stun."
+    },
+    "drag_haul": {
+      "id": "drag_haul",
+      "name": "Drag Haul",
+      "family": "drag_wrought",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "Chain-wrapped hands haul at the target: Drag-Wrought damage. Undertow roots on a hit."
+    },
+    "chain_lash": {
+      "id": "chain_lash",
+      "name": "Chain Lash",
+      "family": "drag_wrought",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 9,
+          "minHits": 2,
+          "maxHits": 3
+        }
+      ],
+      "description": "A weeping anchor-chain lashes 2–3 times."
+    },
+    "drowned_weight": {
+      "id": "drowned_weight",
+      "name": "Drowned Weight",
+      "family": "drag_wrought",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "The weight of the deep: damage and Cowed (-20% damage dealt) for 2 rounds."
+    },
+    "gale_slap": {
+      "id": "gale_slap",
+      "name": "Gale Slap",
+      "family": "wind_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 19
+        }
+      ],
+      "description": "A slap of living wind dealing Wind-Born damage."
+    },
+    "squall_burst": {
+      "id": "squall_burst",
+      "name": "Squall Burst",
+      "family": "wind_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 9,
+          "minHits": 2,
+          "maxHits": 3
+        }
+      ],
+      "description": "A burst of squall-wind striking 2–3 times."
+    },
+    "chain_axe": {
+      "id": "chain_axe",
+      "name": "Chain-Axe",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        }
+      ],
+      "description": "A hardliner's chain-axe chop for heavy Humanoid damage."
+    },
+    "vault_lock": {
+      "id": "vault_lock",
+      "name": "Vault Lock",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Slams a vault-bar across the target: light damage and Rooted for a round."
+    },
+    "boarding_hook": {
+      "id": "boarding_hook",
+      "name": "Boarding Hook",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Hooks the target for boarding: light damage and Marked for 2 rounds."
+    },
+    "hulk_crush": {
+      "id": "hulk_crush",
+      "name": "Hulk Crush",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "The seized hulk's cargo-arm crashes down."
+    },
+    "anchor_line_snap": {
+      "id": "anchor_line_snap",
+      "name": "Anchor-Line Snap",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 30
+        }
+      ],
+      "description": "The anchor-line snaps taut across the deck for massive damage.",
+      "isBossOnly": true
+    },
+    "becalm_shroud": {
+      "id": "becalm_shroud",
+      "name": "Becalm Shroud",
+      "family": "drag_wrought",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "becalm",
+          "duration": 5
+        }
+      ],
+      "description": "Drags the Becalm back over the deck.",
+      "isBossOnly": true
+    },
+    "undertow_heave": {
+      "id": "undertow_heave",
+      "name": "Undertow Heave",
+      "family": "drag_wrought",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "The whole hulk heaves toward the cloud-sea: heavy damage and Rooted for 2 rounds.",
+      "isBossOnly": true
+    },
+    "rapier_riposte": {
+      "id": "rapier_riposte",
+      "name": "Rapier Riposte",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A naval duellist's riposte dealing Humanoid damage."
+    },
+    "duelling_pistol": {
+      "id": "duelling_pistol",
+      "name": "Duelling Pistol",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 90,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 30
+        }
+      ],
+      "description": "A single, perfectly timed pistol shot.",
+      "isBossOnly": true
+    },
+    "boarding_line": {
+      "id": "boarding_line",
+      "name": "Boarding-Line",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Swings in on a boarding-line: damage and a 1-round Stun."
+    },
+    "admiralty_letters": {
+      "id": "admiralty_letters",
+      "name": "Admiralty Letters",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "rallied",
+          "target": "self",
+          "duration": 3,
+          "hitsAllAllies": true
+        },
+        {
+          "kind": "heal",
+          "base": 24
+        }
+      ],
+      "description": "Draws her Admiralty letters: her side is Rallied (+20% damage) for 3 rounds and she recovers some HP.",
+      "isBossOnly": true
+    },
+    "seal_ward": {
+      "id": "seal_ward",
+      "name": "Seal-Ward",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "seal_warded",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Priority. Once per battle. The Warden's seal covers the squad: no one can be Foreclosed for 2 rounds."
+    },
+    "ballast_broth": {
+      "id": "ballast_broth",
+      "name": "Ballast Broth",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "count": 1
+        },
+        {
+          "kind": "heal",
+          "base": 15,
+          "healPct": 0.15
+        }
+      ],
+      "description": "Clears 1 debuff (Rooted counts) and restores 15% max HP to a companion.",
+      "targetAlly": true
+    },
+    "thermal_dive": {
+      "id": "thermal_dive",
+      "name": "Thermal Dive",
+      "family": "dragonkin",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "grounded",
+          "target": "enemy",
+          "duration": 1
+        },
+        {
+          "kind": "damage",
+          "base": 30
+        }
+      ],
+      "description": "Rides a thermal down: heavy Dragonkin damage that ignores Gust-Shell."
+    },
+    "deck_skip": {
+      "id": "deck_skip",
+      "name": "Deck-Skip",
+      "family": "critter",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "count": 1
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority. Skips clear of the deck: shakes off a debuff (Rooted counts) and gains +25% Speed for 2 rounds."
+    },
+    "true_note": {
+      "id": "true_note",
+      "name": "True Note",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "dispel",
+          "count": 1
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A note that rings true: strips 1 buff and Marks the target for 2 rounds."
+    },
+    "line_and_pulley": {
+      "id": "line_and_pulley",
+      "name": "Line and Pulley",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 16,
+          "bonusBase": 16,
+          "requires": {
+            "targetStatus": "rooted"
+          }
+        }
+      ],
+      "description": "Hauls on a pinned line: double damage against a Rooted target."
+    },
+    "toll_of_names": {
+      "id": "toll_of_names",
+      "name": "Toll of Names",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Tolls the names of the taken: damage, and the target is Cowed (−20% damage) for 2 rounds."
+    },
+    "drop_strike": {
+      "id": "drop_strike",
+      "name": "Drop-Strike",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 40
+        }
+      ],
+      "description": "Drops from the rigging for one enormous blow."
+    },
+    "signal_flare": {
+      "id": "signal_flare",
+      "name": "Signal Flare",
+      "family": "brass_automaton",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "flare_sighted",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Lights the deck: the squad gains +15% accuracy for 2 rounds."
+    },
+    "downdraught": {
+      "id": "downdraught",
+      "name": "Downdraught",
+      "family": "wind_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Slams the target with a downdraught: damage, and Roots it."
+    },
+    "fin_slap": {
+      "id": "fin_slap",
+      "name": "Fin Slap",
+      "family": "sky_beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A broad slap of a cloud-grey fin."
+    },
+    "under_wing": {
+      "id": "under_wing",
+      "name": "Under-Wing",
+      "family": "sky_beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "under_wing",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Shelters under its own wing: takes 50% less damage for 2 rounds."
+    },
+    "cloud_wake": {
+      "id": "cloud_wake",
+      "name": "Cloud-Wake",
+      "family": "sky_beast",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cloud_waked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Damage, and the target is lost in its wake: −15% accuracy for 2 rounds."
+    },
+    "sounding_dive": {
+      "id": "sounding_dive",
+      "name": "Sounding Dive",
+      "family": "sky_beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "delayedHit",
+          "base": 40,
+          "delayRounds": 1
+        }
+      ],
+      "description": "Sounds into the cloud and comes up underneath next round for heavy Sky-Beast damage."
+    },
+    "carry_them_home": {
+      "id": "carry_them_home",
+      "name": "Carry Them Home",
+      "family": "sky_beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "count": 1
+        },
+        {
+          "kind": "hot",
+          "base": 25,
+          "healPct": 0.25,
+          "duration": 1,
+          "statusId": "carried_home",
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Once per battle. Lifts the squad: clears a debuff (Foreclosed counts) and every companion heals 25% at the round's end."
+    },
+    "net_cast": {
+      "id": "net_cast",
+      "name": "Net Cast",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Fires a weighted salvage net: damage, and Roots the target."
+    },
+    "cutter_saw": {
+      "id": "cutter_saw",
+      "name": "Cutter Saw",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A chain-cutter's saw-blade swing."
+    },
+    "cable_snap": {
+      "id": "cable_snap",
+      "name": "Cable Snap",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Snaps a cut cable across the deck: damage, and Marks the target."
+    },
+    "grey_lead_seal_strike": {
+      "id": "grey_lead_seal_strike",
+      "name": "Grey-Lead Seal-Strike",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "foreclosed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Stamps the grey-lead seal: damage, and the target is Foreclosed (can't be healed) for 2 rounds.",
+      "isBossOnly": true
+    },
+    "centuries_weight": {
+      "id": "centuries_weight",
+      "name": "Centuries' Weight",
+      "family": "drag_wrought",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 46
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "rooted",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "The whole chain draws back like a tide, then falls: massive Drag-Wrought damage, and the target is Rooted. Always telegraphed.",
+      "isBossOnly": true
+    },
+    "haul_under": {
+      "id": "haul_under",
+      "name": "Haul Under",
+      "family": "drag_wrought",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "A coil of chain drags the target under: damage, and it's Stunned for a round.",
+      "isBossOnly": true
+    },
+    "chain_slam": {
+      "id": "chain_slam",
+      "name": "Chain-Slam",
+      "family": "drag_wrought",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        }
+      ],
+      "description": "A heavy slam of centuries-old chain."
+    },
+    "hold_fast": {
+      "id": "hold_fast",
+      "name": "Hold Fast",
+      "family": "mechanical",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 99,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "deflecting",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "The lock holds its place. (It never acts.)"
+    },
+    "cutter_saw_mark": {
+      "id": "cutter_saw_mark",
+      "name": "Rigging Saw",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A cutter's saw still turning with no one aboard: damage, and the target is Marked."
     }
   }
 }

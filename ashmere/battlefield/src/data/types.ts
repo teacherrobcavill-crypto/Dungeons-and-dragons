@@ -21,7 +21,10 @@ export const CANONICAL_FAMILY_IDS = [
   "hollowed_year",
   "court_clockwork",
   "glass_frozen",
-  "unnamed_echo"
+  "unnamed_echo",
+  "drag_wrought",
+  "wind_born",
+  "sky_beast"
 ] as const;
 
 export type FamilyId = (typeof CANONICAL_FAMILY_IDS)[number];
@@ -42,7 +45,10 @@ export const CANONICAL_FAMILY_NAMES: Readonly<Record<FamilyId, string>> = {
   hollowed_year: "Hollowed Year",
   court_clockwork: "Court-Clockwork",
   glass_frozen: "Glass-Frozen",
-  unnamed_echo: "Unnamed Echo"
+  unnamed_echo: "Unnamed Echo",
+  drag_wrought: "Drag-Wrought",
+  wind_born: "Wind-Born",
+  sky_beast: "Sky-Beast"
 };
 
 export type AbilityStyle = "melee" | "spell" | "buff";
@@ -88,6 +94,22 @@ export interface StatusDef {
   speedMult?: number;
   /** Multiplies the damage the holder deals, e.g. 0.8 for Cowed. */
   damageDealtMult?: number;
+  /** Book 4 Undertow root: the holder can't swap out, and its evasion buffs don't count. */
+  roots?: boolean;
+  /** Book 4: the holder can't be rooted, and gaining this status clears any root. */
+  immuneToRoot?: boolean;
+  /** Book 4 Gust-Shell granted as a status (Ride the Chain-Song): halves the first hit each round. */
+  gustShell?: boolean;
+  /** Book 4 Grounding Shot: suppresses the holder's Gust-Shell. */
+  stripsGustShell?: boolean;
+  /** Book 4 Hush the Squall: the holder ignores weather penalties, and foes' weather bonuses don't apply to it. */
+  ignoresWeather?: boolean;
+  /** Book 4 Chain-Song: the holder ignores weather healing penalties, and keeps its Gust-Shell in the Becalm. */
+  ignoresWeatherHealing?: boolean;
+  /** Book 4 Foreclosed: the holder can't be healed. */
+  blocksHealing?: boolean;
+  /** Book 4 Seal-Ward: the holder can't be Foreclosed. */
+  wardsSeal?: boolean;
 }
 
 export type AbilityEffect =
@@ -95,7 +117,7 @@ export type AbilityEffect =
   | { kind: "heal"; base: number; healPct?: number }
   | { kind: "multiHit"; base: number; minHits: number; maxHits: number }
   | { kind: "dot"; base: number; duration: number; statusId: string }
-  | { kind: "hot"; base: number; duration: number; statusId: string; healPct?: number }
+  | { kind: "hot"; base: number; duration: number; statusId: string; healPct?: number; hitsAllAllies?: boolean }
   | { kind: "deflect" }
   | { kind: "setWeather"; weatherId: string; duration: number }
   | {
@@ -223,6 +245,8 @@ export interface ScriptCondition {
   once?: boolean;
   weather?: string;
   weatherNot?: string;
+  /** Book 4: at least this many rounds since the unit came onto the field (0 at battle start). */
+  roundsActiveAtLeast?: number;
 }
 
 export type ScriptAction =
@@ -247,6 +271,10 @@ export interface BossPhaseDef {
   /** Optional boss Phase-2 standee sprite URL to swap into on phase change. */
   sprite?: string;
   script?: ScriptRule[];
+  /** Book 4 Deck Duel: crossing this phase ends the battle as a player win (the boss yields). */
+  yieldsBattle?: boolean;
+  /** Book 4 tension-locks: fire when this many objectives are broken (instead of the HP threshold). */
+  objectivesBrokenAtLeast?: number;
 }
 
 export interface EncounterEnemyDef {
@@ -255,6 +283,10 @@ export interface EncounterEnemyDef {
   rank: number;
   invulnerable?: boolean;
   isObjectiveTarget?: boolean;
+  /** Book 4 Tension-Lock: never acts (always passes). */
+  holdsStill?: boolean;
+  /** Book 4 lantern pin: the unit loses this many of its first actions. */
+  restTurns?: number;
   aiProfile?: AiProfile;
   script?: ScriptRule[];
   phases?: BossPhaseDef[];
@@ -273,6 +305,8 @@ export interface EncounterDef {
    * "Bearing", it yields instead of falling, and defeat offers no Retry (fails forward).
    */
   bearingDuel?: boolean;
+  /** Book 4 Deck Duel: a normal fight whose defeat offers no Retry (fails forward). */
+  noRetry?: boolean;
   /** Objective-based win count (e.g. 3 Collection-Lines in Book 2 Act IV finale). */
   objectiveCount?: number;
   /** Optional HUD label for the objective counter (default: "Lines broken"). */
