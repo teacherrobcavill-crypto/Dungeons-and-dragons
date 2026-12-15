@@ -32,42 +32,42 @@
     "greenwood": {
       "id": "greenwood",
       "name": "The Greenwood",
-      "backdrop": "assets/art/wyrmtithe/districts/greenwood.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/greenwood-battle.webp"
     },
     "old-harrow-manor": {
       "id": "old-harrow-manor",
       "name": "Old Harrow Manor",
-      "backdrop": "assets/art/wyrmtithe/districts/old-harrow-manor.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/old-harrow-manor-battle.webp"
     },
     "granary-mill": {
       "id": "granary-mill",
       "name": "The Granary-Mill",
-      "backdrop": "assets/art/wyrmtithe/districts/granary-mill.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/granary-mill-battle.webp"
     },
     "tourney-ground": {
       "id": "tourney-ground",
       "name": "The Tourney Ground",
-      "backdrop": "assets/art/wyrmtithe/districts/tourney-ground.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/tourney-ground-battle.webp"
     },
     "gaunts-keep": {
       "id": "gaunts-keep",
       "name": "Gaunt's Keep Courtyard",
-      "backdrop": "assets/art/wyrmtithe/districts/gaunts-keep.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/gaunts-keep-battle.webp"
     },
     "scorched-ring": {
       "id": "scorched-ring",
       "name": "The Scorched Ring",
-      "backdrop": "assets/art/wyrmtithe/districts/scorched-ring.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/scorched-ring-battle.webp"
     },
     "inside-the-hill": {
       "id": "inside-the-hill",
       "name": "Inside the Hill",
-      "backdrop": "assets/art/wyrmtithe/districts/inside-the-hill.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/inside-the-hill-battle.webp"
     },
     "living-hoard": {
       "id": "living-hoard",
       "name": "The Living Hoard",
-      "backdrop": "assets/art/wyrmtithe/districts/living-hoard.webp"
+      "backdrop": "assets/art/wyrmtithe/arenas/living-hoard-battle.webp"
     }
   },
   "units": {
@@ -338,7 +338,15 @@
         "concuss",
         "deflection"
       ],
-      "sprite": "assets/art/wyrmtithe/units/hedge-brethren-scout.webp"
+      "sprite": "assets/art/wyrmtithe/units/hedge-brethren-scout.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/hedge-brethren-scout-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.92
+      }
     },
     "book2:woodland-cur": {
       "id": "book2:woodland-cur",
@@ -354,7 +362,15 @@
         "rend",
         "howl"
       ],
-      "sprite": "assets/art/ashmere/units/pier-mastiff.webp"
+      "sprite": "assets/art/ashmere/units/pier-mastiff.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/woodland-cur-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.12
+      }
     },
     "book2:harrow-grounds-keeper": {
       "id": "book2:harrow-grounds-keeper",
@@ -370,7 +386,15 @@
         "chaff_scatter",
         "gleaning_hook"
       ],
-      "sprite": "assets/art/wyrmtithe/units/harrow-grounds-keeper.webp"
+      "sprite": "assets/art/wyrmtithe/units/harrow-grounds-keeper.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/harrow-grounds-keeper-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.24
+      }
     },
     "book2:greyman": {
       "id": "book2:greyman",
@@ -389,7 +413,15 @@
         "gleaning_hook"
       ],
       "sprite": "assets/art/wyrmtithe/units/greyman.webp",
-      "scale": 1.4
+      "scale": 1.4,
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/greyman-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.43
+      }
     },
     "book2:chaff-devil": {
       "id": "book2:chaff-devil",
@@ -453,7 +485,15 @@
         "concuss",
         "knights_ward"
       ],
-      "sprite": "assets/art/wyrmtithe/units/baronial-man-at-arms.webp"
+      "sprite": "assets/art/wyrmtithe/units/baronial-man-at-arms.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/baronial-man-at-arms-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.14
+      }
     },
     "book2:lists-automaton": {
       "id": "book2:lists-automaton",
@@ -469,7 +509,15 @@
         "clockwork_shriek",
         "mainspring_dive"
       ],
-      "sprite": "assets/art/wyrmtithe/units/lists-automaton.webp"
+      "sprite": "assets/art/wyrmtithe/units/lists-automaton.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/lists-automaton-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.82
+      }
     },
     "book2:grey-knight": {
       "id": "book2:grey-knight",
@@ -488,7 +536,15 @@
         "concuss"
       ],
       "sprite": "assets/art/wyrmtithe/units/grey-knight.webp",
-      "scale": 1.3
+      "scale": 1.3,
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/grey-knight-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.91
+      }
     },
     "book2:gilt-hare": {
       "id": "book2:gilt-hare",
@@ -552,7 +608,15 @@
         "stolen_hour",
         "dust_of_years"
       ],
-      "sprite": "assets/art/wyrmtithe/units/hollowed-year-wisp.webp"
+      "sprite": "assets/art/wyrmtithe/units/hollowed-year-wisp.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/hollowed-year-wisp-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.74
+      }
     },
     "book2:furnace-tender": {
       "id": "book2:furnace-tender",
@@ -568,7 +632,15 @@
         "stoke_the_furnace",
         "smoke_pot"
       ],
-      "sprite": "assets/art/wyrmtithe/units/furnace-tender.webp"
+      "sprite": "assets/art/wyrmtithe/units/furnace-tender.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/furnace-tender-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.12
+      }
     },
     "book2:smoke-engine": {
       "id": "book2:smoke-engine",
@@ -587,7 +659,15 @@
         "dragon_roar"
       ],
       "sprite": "assets/art/wyrmtithe/units/smoke-engine.webp",
-      "scale": 1.6
+      "scale": 1.6,
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/smoke-engine-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.32
+      }
     },
     "book2:harvest-root": {
       "id": "book2:harvest-root",
@@ -603,7 +683,15 @@
         "chaff_scatter",
         "scythe_tithe"
       ],
-      "sprite": "assets/art/wyrmtithe/units/harvest-root.webp"
+      "sprite": "assets/art/wyrmtithe/units/harvest-root.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/harvest-root-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.05
+      }
     },
     "book2:collection-line": {
       "id": "book2:collection-line",
@@ -620,7 +708,15 @@
         "stolen_hour",
         "dust_of_years"
       ],
-      "sprite": "assets/art/wyrmtithe/units/collection-line.webp"
+      "sprite": "assets/art/wyrmtithe/units/collection-line.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/collection-line-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 1.77
+      }
     }
   },
   "encounters": {

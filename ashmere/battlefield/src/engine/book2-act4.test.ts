@@ -32,10 +32,10 @@ describe("Book 2 Act IV: The Living Hoard combat additions", () => {
 
   it("loads Act IV arenas, units, and encounters cleanly", () => {
     expect(pack.getArena("inside-the-hill").backdrop).toBe(
-      "assets/art/wyrmtithe/districts/inside-the-hill.webp"
+      "assets/art/wyrmtithe/arenas/inside-the-hill-battle.webp"
     );
     expect(pack.getArena("living-hoard").backdrop).toBe(
-      "assets/art/wyrmtithe/districts/living-hoard.webp"
+      "assets/art/wyrmtithe/arenas/living-hoard-battle.webp"
     );
     expect(pack.getUnit("book2:harvest-root").family).toBe("harvest_born");
     expect(pack.getUnit("book2:collection-line").isObjectiveTarget).toBe(true);
