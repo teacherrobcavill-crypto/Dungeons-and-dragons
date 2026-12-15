@@ -88,6 +88,8 @@ export interface BattleHudController {
   renderBattle(state: BattleState, inputLocked?: boolean): void;
   /** Appends formatted tactical feed entries from TurnEvents. */
   appendLogEvents(events: readonly TurnEvent[], currentRound: number): void;
+  /** Updates the live hanging Action Ribbons beneath the nameplates as each turn beat plays. */
+  handleLiveEvent?(event: TurnEvent): void;
   /** Clears the tactical combat log (e.g. on Retry). */
   clearLog(): void;
   /** Appends one pre-formatted line to the tactical log (e.g. the Ashen-exposure notice). */

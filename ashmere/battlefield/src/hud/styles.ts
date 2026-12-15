@@ -93,73 +93,93 @@ export const AB_HUD_CSS = /* css */ `
   box-sizing: border-box;
 }
 
-/* ── Top HUD Bar (floating translucent cards over full-bleed scene) ─────── */
+/* ── Unified Top HUD Bar (Nameplates + Wedged Center Crest + Action Ribbons) ── */
 .ab-top-bar {
   position: relative;
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 6px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 4px;
   background: transparent;
   border-bottom: none;
 }
 
-.ab-top-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.ab-header-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
   gap: 8px;
-  min-height: 28px;
+}
+
+.ab-unit-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ab-center-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 1px;
+  min-width: 72px;
+  max-width: 152px;
 }
 
 .ab-round-badge {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #a99d8b;
-  background: rgba(39, 34, 28, 0.85);
-  border: 1px solid rgba(122, 92, 50, 0.35);
+  color: #c9bca7;
+  background: rgba(16, 18, 24, 0.72);
+  border: 1px solid rgba(182, 150, 98, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 999px;
-  padding: 3px 9px;
+  padding: 2px 9px;
   white-space: nowrap;
 }
 
 .ab-weather-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 11px;
+  justify-content: center;
+  gap: 5px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(34, 42, 48, 0.9);
-  border: 1px solid rgba(136, 194, 216, 0.45);
+  background: rgba(24, 34, 42, 0.84);
+  border: 1px solid rgba(136, 194, 216, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #dcebf2;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  max-width: 52%;
+  letter-spacing: 0.01em;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .ab-weather-pill.ab-hidden {
-  visibility: hidden;
-  pointer-events: none;
+  display: none;
 }
 
 .ab-objective-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  justify-content: center;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(54, 42, 20, 0.92);
+  background: rgba(54, 42, 20, 0.9);
   border: 1px solid rgba(212, 168, 72, 0.65);
   color: #f3d88b;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -169,15 +189,49 @@ export const AB_HUD_CSS = /* css */ `
 }
 
 .ab-weather-turns {
-  font-size: 11px;
+  font-size: 10.5px;
   color: #9ec4d4;
   font-variant-numeric: tabular-nums;
 }
 
-.ab-top-tools {
-  display: flex;
+.ab-crest-tools {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 1px;
+}
+
+.ab-crest-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 150, 98, 0.34);
+  background: rgba(16, 18, 24, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #d7ccb9;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ab-crest-btn:hover {
+  background: rgba(42, 36, 28, 0.92);
+  border-color: #d8a24c;
+  color: #fff2d6;
+}
+
+.ab-crest-btn.ab-active {
+  background: rgba(216, 162, 76, 0.26);
+  border-color: #d8a24c;
+  color: #f6d598;
 }
 
 .ab-icon-btn {
@@ -209,30 +263,163 @@ export const AB_HUD_CSS = /* css */ `
   color: #f6d598;
 }
 
-/* ── Symmetrical Unit Frames ─────────────────────────────────────────────── */
-.ab-frames-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 8px;
-}
-
+/* ── Symmetrical Unit Frames & Hanging Live Action Ribbons ───────────────── */
 .ab-unit-frame {
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 7px 9px;
   border-radius: 9px;
-  background: rgba(14, 16, 22, 0.62);
+  background: rgba(14, 16, 22, 0.66);
   border: 1px solid rgba(182, 150, 98, 0.36);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
   min-width: 0;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.ab-unit-frame:hover,
+.ab-unit-frame.ab-log-open {
+  border-color: rgba(216, 162, 76, 0.72);
+  background: rgba(18, 21, 29, 0.78);
 }
 
 .ab-unit-frame.ab-enemy {
   text-align: right;
+}
+
+.ab-action-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(12, 15, 22, 0.74);
+  border: 1px solid rgba(182, 150, 98, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  min-width: 0;
+  transition: opacity 420ms ease, background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.ab-action-ribbon.ab-ribbon-player {
+  border-left: 3px solid var(--ab-ribbon-accent, #d8a24c);
+  text-align: left;
+}
+
+.ab-action-ribbon.ab-ribbon-enemy {
+  border-right: 3px solid var(--ab-ribbon-accent, #d96b5c);
+  text-align: right;
+}
+
+.ab-action-ribbon.is-empty {
+  display: none;
+}
+
+.ab-action-ribbon.is-fresh {
+  opacity: 1;
+  background: rgba(20, 24, 34, 0.88);
+  border-color: rgba(232, 192, 114, 0.62);
+  box-shadow: 0 0 0 1px rgba(232, 192, 114, 0.28), 0 6px 18px rgba(0, 0, 0, 0.5);
+  animation: ab-ribbon-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ab-action-ribbon.is-settled {
+  opacity: 0.84;
+}
+
+.ab-action-ribbon:hover {
+  opacity: 1;
+  border-color: rgba(216, 162, 76, 0.72);
+}
+
+.ab-ribbon-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 6px;
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.ab-action-ribbon.ab-ribbon-enemy .ab-ribbon-main {
+  justify-content: flex-end;
+}
+
+.ab-ribbon-title {
+  font-weight: 700;
+  color: #f4ead9;
+  letter-spacing: 0.01em;
+}
+
+.ab-ribbon-outcome {
+  font-weight: 600;
+  color: #d9cbb6;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-ribbon-outcome.ab-tone-strong { color: #86e6a6; }
+.ab-ribbon-outcome.ab-tone-weak { color: #e8a092; }
+.ab-ribbon-outcome.ab-tone-damage { color: #f6dcb8; }
+.ab-ribbon-outcome.ab-tone-heal { color: #7ee29f; }
+.ab-ribbon-outcome.ab-tone-status { color: #e8c374; }
+.ab-ribbon-outcome.ab-tone-weather { color: #9fd8ef; }
+.ab-ribbon-outcome.ab-tone-ko { color: #ff8e7e; }
+.ab-ribbon-outcome.ab-tone-telegraph { color: #ffb4a6; }
+
+.ab-ribbon-detail {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: #b7ab98;
+}
+
+@keyframes ab-ribbon-pop {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-4px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 540px) {
+  .ab-top-bar {
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 6px 4px;
+  }
+  .ab-header-grid {
+    gap: 5px;
+  }
+  .ab-center-crest {
+    min-width: 58px;
+    max-width: 96px;
+    gap: 3px;
+  }
+  .ab-unit-frame {
+    padding: 5px 7px;
+  }
+  .ab-unit-name {
+    font-size: 12px;
+    min-width: 54px;
+  }
+  .ab-weather-pill {
+    font-size: 9.5px;
+    padding: 2px 6px;
+  }
+  .ab-action-ribbon {
+    padding: 4px 6px;
+  }
+  .ab-ribbon-main {
+    font-size: 10.5px;
+  }
+  .ab-ribbon-detail {
+    font-size: 9.5px;
+  }
 }
 
 .ab-unit-header {
@@ -515,16 +702,17 @@ export const AB_HUD_CSS = /* css */ `
 /* ── Collapsible Tactical Combat Log & Settings Popover ──────────────────── */
 .ab-popover {
   position: absolute;
-  top: 8px;
-  right: 10px;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 35;
-  width: min(320px, calc(100% - 20px));
+  width: min(360px, calc(100% - 20px));
   border-radius: 10px;
-  background: rgba(24, 21, 18, 0.96);
+  background: rgba(20, 18, 16, 0.95);
   border: 1px solid rgba(166, 128, 72, 0.55);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
 }
 

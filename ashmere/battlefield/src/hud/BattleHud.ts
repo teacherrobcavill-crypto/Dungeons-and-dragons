@@ -10,6 +10,7 @@ import type {
   AbilitySlot,
   BattleState,
   CombatantState,
+  Side,
   TeamState,
   TurnEvent
 } from "../engine/types.js";
@@ -36,7 +37,19 @@ import type {
 
 const TOUCH_HOLD_MS = 350;
 const CALLOUT_DURATION_MS = 980;
+const RIBBON_SETTLE_MS = 1900;
 const MAX_LOG_ENTRIES = 120;
+
+interface LiveRibbonState {
+  title: string;
+  outcome: string;
+  details: string[];
+  accent: string;
+  tone: "neutral" | "damage" | "strong" | "weak" | "heal" | "status" | "weather" | "ko" | "telegraph";
+  abilityId?: string;
+  totalDamage?: number;
+  hitCount?: number;
+}
 
 export class BattleHud implements BattleHudController {
   private readonly container: HTMLElement;
@@ -51,12 +64,19 @@ export class BattleHud implements BattleHudController {
   private readonly roundBadge: HTMLSpanElement;
   private readonly weatherPill: HTMLDivElement;
   private readonly objectivePill: HTMLDivElement;
-  private readonly logToggleBtn: HTMLButtonElement;
   private readonly inspectToggleBtn: HTMLButtonElement;
   private readonly settingsToggleBtn: HTMLButtonElement;
 
   private readonly playerFrame: HTMLDivElement;
   private readonly enemyFrame: HTMLDivElement;
+  private readonly playerRibbon: HTMLDivElement;
+  private readonly enemyRibbon: HTMLDivElement;
+  private ribbonState: Record<Side, LiveRibbonState | null> = { player: null, enemy: null };
+  private ribbonTimers: Record<Side, ReturnType<typeof setTimeout> | null> = {
+    player: null,
+    enemy: null
+  };
+  private lastActingSide: Side | null = null;
 
   private readonly stageSlot: HTMLDivElement;
   private readonly calloutsLayer: HTMLDivElement;
@@ -125,32 +145,50 @@ export class BattleHud implements BattleHudController {
     const arenaVignette = el("div", "ab-arena-bg-vignette");
     arenaBg.append(this.arenaBgImg, this.arenaBgFade, arenaVignette);
 
-    // ── Top Bar ──────────────────────────────────────────────────────────
+    // ── Unified Top Bar (Nameplates + Wedged Center Crest + Hanging Ribbons) ──
     const topBar = el("header", "ab-top-bar");
-    const topMeta = el("div", "ab-top-meta");
+    const headerGrid = el("div", "ab-header-grid");
 
+    const playerCol = el("div", "ab-unit-col ab-col-player");
+    this.playerFrame = el("div", "ab-unit-frame ab-player");
+    this.playerFrame.setAttribute("role", "button");
+    this.playerFrame.title = "Tap to view full combat log";
+    this.playerFrame.addEventListener("click", () => this.toggleLog());
+
+    this.playerRibbon = el("div", "ab-action-ribbon ab-ribbon-player is-empty");
+    this.playerRibbon.setAttribute("role", "button");
+    this.playerRibbon.title = "Tap to view full combat log";
+    this.playerRibbon.addEventListener("click", () => this.toggleLog());
+    playerCol.append(this.playerFrame, this.playerRibbon);
+
+    const centerCrest = el("div", "ab-center-crest");
     this.roundBadge = el("span", "ab-round-badge", "Rd 1");
     this.weatherPill = el("div", "ab-weather-pill ab-hidden");
     this.objectivePill = el("div", "ab-objective-pill ab-hidden");
 
-    const topTools = el("div", "ab-top-tools");
-    this.logToggleBtn = btn("ab-icon-btn", "Log", "Toggle combat log");
-    this.inspectToggleBtn = btn("ab-icon-btn", "?", "Toggle ability tooltip inspect mode");
-    this.settingsToggleBtn = btn("ab-icon-btn", "⚙", "Battle settings");
-
-    this.logToggleBtn.addEventListener("click", () => this.toggleLog());
+    const crestTools = el("div", "ab-crest-tools");
+    this.inspectToggleBtn = btn("ab-crest-btn", "?", "Toggle ability tooltip inspect mode");
+    this.settingsToggleBtn = btn("ab-crest-btn", "⚙", "Battle settings");
     this.inspectToggleBtn.addEventListener("click", () => this.toggleInspectMode());
     this.settingsToggleBtn.addEventListener("click", () => this.toggleSettings());
+    crestTools.append(this.inspectToggleBtn, this.settingsToggleBtn);
 
-    topTools.append(this.logToggleBtn, this.inspectToggleBtn, this.settingsToggleBtn);
-    topMeta.append(this.roundBadge, this.weatherPill, this.objectivePill, topTools);
+    centerCrest.append(this.roundBadge, this.weatherPill, this.objectivePill, crestTools);
 
-    const framesRow = el("div", "ab-frames-row");
-    this.playerFrame = el("div", "ab-unit-frame ab-player");
+    const enemyCol = el("div", "ab-unit-col ab-col-enemy");
     this.enemyFrame = el("div", "ab-unit-frame ab-enemy");
-    framesRow.append(this.playerFrame, this.enemyFrame);
+    this.enemyFrame.setAttribute("role", "button");
+    this.enemyFrame.title = "Tap to view full combat log";
+    this.enemyFrame.addEventListener("click", () => this.toggleLog());
 
-    topBar.append(topMeta, framesRow);
+    this.enemyRibbon = el("div", "ab-action-ribbon ab-ribbon-enemy is-empty");
+    this.enemyRibbon.setAttribute("role", "button");
+    this.enemyRibbon.title = "Tap to view full combat log";
+    this.enemyRibbon.addEventListener("click", () => this.toggleLog());
+    enemyCol.append(this.enemyFrame, this.enemyRibbon);
+
+    headerGrid.append(playerCol, centerCrest, enemyCol);
+    topBar.append(headerGrid);
 
     // ── Stage Wrap ───────────────────────────────────────────────────────
     const stageWrap = el("div", "ab-stage-wrap");
@@ -369,6 +407,350 @@ export class BattleHud implements BattleHudController {
   public clearLog(): void {
     this.logEntries = [];
     this.logBody.textContent = "";
+    this.clearActionRibbons();
+  }
+
+  public handleLiveEvent(event: TurnEvent): void {
+    if (this.disposed) return;
+
+    const bearingDuel = Boolean(this.currentState?.bearingDuel);
+
+    switch (event.type) {
+      case "ROUND_START":
+        this.lastActingSide = null;
+        this.settleRibbon("player");
+        this.settleRibbon("enemy");
+        return;
+
+      case "ABILITY_USED": {
+        this.lastActingSide = event.side;
+        const isSupport = event.style === "spell" || event.style === "buff";
+        const glyph = isSupport ? "✦" : "⚔";
+        this.updateRibbon(event.side, {
+          title: `${glyph} ${event.abilityName}`,
+          outcome: "",
+          details: [],
+          accent: HUD_FAMILY_COLORS[event.family] ?? "#d8a24c",
+          tone: "neutral",
+          abilityId: event.abilityId,
+          totalDamage: 0,
+          hitCount: 0
+        });
+        return;
+      }
+
+      case "DAMAGE": {
+        const effTag =
+          event.effectiveness === "strong"
+            ? "Strong ▲"
+            : event.effectiveness === "weak"
+              ? "Weak ▼"
+              : "";
+        const extras: string[] = [];
+        if (event.amplifiedByHowl) extras.push("2× Amp");
+        if (event.cappedByMagic) extras.push("Magic Cap");
+        if (event.reducedByBoss) extras.push("Boss DR");
+        if (event.reducedBySandstorm) extras.push("Squall DR");
+        const tone: LiveRibbonState["tone"] =
+          event.effectiveness === "strong"
+            ? "strong"
+            : event.effectiveness === "weak"
+              ? "weak"
+              : "damage";
+        const unitLabel = bearingDuel && event.targetSide === "enemy" ? "Bearing" : "dmg";
+
+        if (
+          event.sourceKind === "ability" &&
+          this.ribbonState[event.sourceSide]?.abilityId === event.abilityId
+        ) {
+          const cur = this.ribbonState[event.sourceSide]!;
+          const total = (cur.totalDamage ?? 0) + event.amount;
+          const hits = (cur.hitCount ?? 0) + 1;
+          const hitStr =
+            event.totalHits && event.totalHits > 1 ? ` (${hits} hits)` : "";
+          const outcomeBits = [`→ ${total} ${unitLabel}${hitStr}`];
+          if (effTag) outcomeBits.push(effTag);
+          const mergedDetails = [...cur.details];
+          for (const ex of extras) {
+            if (!mergedDetails.includes(ex)) mergedDetails.push(ex);
+          }
+          this.updateRibbon(event.sourceSide, {
+            ...cur,
+            outcome: outcomeBits.join(" · "),
+            details: mergedDetails,
+            tone,
+            totalDamage: total,
+            hitCount: hits
+          });
+          return;
+        }
+
+        // DoT, Weather, or Delayed strike tick
+        const side = event.sourceKind === "delayed" ? event.sourceSide : event.targetSide;
+        const tickLabel =
+          event.sourceKind === "dot"
+            ? `🔥 DoT -${event.amount} ${unitLabel}`
+            : event.sourceKind === "weather"
+              ? `❄ Weather -${event.amount} ${unitLabel}`
+              : `⚔ Delayed -${event.amount} ${unitLabel}`;
+        const existing = this.ribbonState[side];
+        if (existing && existing.abilityId && event.sourceKind !== "delayed") {
+          const details = existing.details.includes(tickLabel)
+            ? existing.details
+            : [...existing.details, tickLabel];
+          this.updateRibbon(side, { ...existing, details });
+          return;
+        }
+        const title =
+          event.sourceKind === "dot"
+            ? "🔥 DoT"
+            : event.sourceKind === "weather"
+              ? "❄ Weather"
+              : "⚔ Delayed Strike";
+        const outcomeBits = [`→ ${event.amount} ${unitLabel}`];
+        if (effTag) outcomeBits.push(effTag);
+        this.updateRibbon(side, {
+          title,
+          outcome: outcomeBits.join(" · "),
+          details: extras,
+          accent: event.sourceKind === "weather" ? "#88c2d8" : "#d96b5c",
+          tone
+        });
+        return;
+      }
+
+      case "ATTACK_MISSED": {
+        const cur = this.ribbonState[event.attackerSide];
+        const outcome = event.reason === "deflected" ? "→ Deflected!" : "→ Missed!";
+        if (cur && cur.abilityId === event.abilityId) {
+          this.updateRibbon(event.attackerSide, { ...cur, outcome, tone: "status" });
+        } else {
+          this.updateRibbon(event.attackerSide, {
+            title: "⚔ Strike",
+            outcome,
+            details: [],
+            accent: "#a99d8b",
+            tone: "status"
+          });
+        }
+        return;
+      }
+
+      case "HEAL": {
+        const cur = this.ribbonState[event.side];
+        if (event.sourceKind === "ability" && cur && cur.abilityId === event.abilityId) {
+          this.updateRibbon(event.side, {
+            ...cur,
+            outcome: cur.outcome ? `${cur.outcome} · +${event.amount} HP` : `→ +${event.amount} HP`,
+            tone: "heal"
+          });
+          return;
+        }
+        if ((event.sourceKind === "passive" || event.sourceKind === "hot") && cur && cur.abilityId) {
+          const tag =
+            event.sourceKind === "passive"
+              ? `★ Recovery +${event.amount} HP`
+              : `✦ Regen +${event.amount} HP`;
+          const details = cur.details.includes(tag) ? cur.details : [...cur.details, tag];
+          this.updateRibbon(event.side, { ...cur, details });
+          return;
+        }
+        const title =
+          event.sourceKind === "passive"
+            ? "★ Recovery"
+            : event.sourceKind === "hot"
+              ? "✦ Regen"
+              : "✦ Field Draught";
+        this.updateRibbon(event.side, {
+          title,
+          outcome: `→ +${event.amount} HP`,
+          details: [],
+          accent: "#6da882",
+          tone: "heal"
+        });
+        return;
+      }
+
+      case "STATUS_APPLIED": {
+        const pill = `${event.statusName} ${event.duration}r`;
+        const actor = this.lastActingSide;
+        if (actor && this.ribbonState[actor]) {
+          const cur = this.ribbonState[actor]!;
+          if (!cur.outcome) {
+            this.updateRibbon(actor, { ...cur, outcome: `→ ${pill}`, tone: "status" });
+          } else {
+            const details = cur.details.includes(pill) ? cur.details : [...cur.details, pill];
+            this.updateRibbon(actor, { ...cur, details });
+          }
+          return;
+        }
+        this.updateRibbon(event.side, {
+          title: "✦ Status",
+          outcome: `→ ${pill}`,
+          details: [],
+          accent: "#d8a24c",
+          tone: "status"
+        });
+        return;
+      }
+
+      case "STATUS_IMMUNE": {
+        const actor = this.lastActingSide;
+        if (actor && this.ribbonState[actor]) {
+          const cur = this.ribbonState[actor]!;
+          const tag = `Immune (${event.reason.replace(/_/g, " ")})`;
+          const details = cur.details.includes(tag) ? cur.details : [...cur.details, tag];
+          this.updateRibbon(actor, { ...cur, details });
+        }
+        return;
+      }
+
+      case "WEATHER_CHANGED": {
+        const displayName = this.pack.getWeatherDisplayName(event.weatherId) || event.weatherName;
+        const weatherText = `${displayName} (${event.duration}r)`;
+        const cur = this.ribbonState[event.sourceSide];
+        if (cur && cur.abilityId && this.lastActingSide === event.sourceSide) {
+          if (!cur.outcome) {
+            this.updateRibbon(event.sourceSide, {
+              ...cur,
+              outcome: `→ ${weatherText}`,
+              tone: "weather"
+            });
+          } else {
+            const tag = `❄ ${weatherText}`;
+            const details = cur.details.includes(tag) ? cur.details : [...cur.details, tag];
+            this.updateRibbon(event.sourceSide, { ...cur, details });
+          }
+          return;
+        }
+        this.updateRibbon(event.sourceSide, {
+          title: `❄ ${displayName}`,
+          outcome: `→ ${event.duration} rounds`,
+          details: [],
+          accent: "#88c2d8",
+          tone: "weather"
+        });
+        return;
+      }
+
+      case "TELEGRAPH_STARTED":
+        this.updateRibbon(event.side, {
+          title: "⚠ Charging",
+          outcome: event.label,
+          details: [],
+          accent: "#e86c5c",
+          tone: "telegraph"
+        });
+        return;
+
+      case "TELEGRAPH_CANCELLED":
+        this.updateRibbon(event.side, {
+          title: "✕ Interrupted",
+          outcome: "Stun broke charge!",
+          details: [],
+          accent: "#d8a24c",
+          tone: "status"
+        });
+        return;
+
+      case "PHASE_CHANGED":
+        this.updateRibbon(event.side, {
+          title: "✦ Phase Shift",
+          outcome: event.banner,
+          details: [],
+          accent: "#e5b762",
+          tone: "telegraph"
+        });
+        return;
+
+      case "UNIT_SWAPPED":
+        this.lastActingSide = event.side;
+        this.updateRibbon(event.side, {
+          title: "⇄ Swap",
+          outcome: `Sent out ${event.unitName}`,
+          details: [],
+          accent: "#c8b07a",
+          tone: "neutral"
+        });
+        return;
+
+      case "PASSIVE_TRIGGERED": {
+        if (event.passive === "humanoid_recovery") {
+          // Followed immediately by the numeric HEAL (passive) event — avoid duplicate tag
+          return;
+        }
+        const label = `★ ${event.detail || event.passive.replace(/_/g, " ")}`;
+        const cur = this.ribbonState[event.side];
+        if (cur && cur.abilityId) {
+          const details = cur.details.includes(label) ? cur.details : [...cur.details, label];
+          this.updateRibbon(event.side, { ...cur, details });
+        } else {
+          this.updateRibbon(event.side, {
+            title: label,
+            outcome: "",
+            details: [],
+            accent: "#c49cf0",
+            tone: "status"
+          });
+        }
+        return;
+      }
+
+      case "TRINKET_TRIGGERED": {
+        const tag = `◆ ${event.trinketName}`;
+        const cur = this.ribbonState[event.side];
+        if (cur) {
+          const details = cur.details.includes(tag) ? cur.details : [...cur.details, tag];
+          this.updateRibbon(event.side, { ...cur, details });
+        }
+        return;
+      }
+
+      case "TURN_PASSED":
+        this.lastActingSide = event.side;
+        this.updateRibbon(event.side, {
+          title: "⏳ Pass",
+          outcome: "Held stance",
+          details: [],
+          accent: "#9a8f80",
+          tone: "neutral"
+        });
+        return;
+
+      case "TURN_SKIPPED":
+        this.lastActingSide = event.side;
+        this.updateRibbon(event.side, {
+          title: "⚡ Stunned",
+          outcome: "Turn skipped",
+          details: [],
+          accent: "#d8a24c",
+          tone: "status"
+        });
+        return;
+
+      case "UNIT_KO":
+        this.updateRibbon(event.side, {
+          title: "✕ Fallen",
+          outcome: `${event.unitName} knocked out`,
+          details: [],
+          accent: "#d96b5c",
+          tone: "ko"
+        });
+        return;
+
+      case "OBJECTIVE_PROGRESS":
+        this.updateRibbon("enemy", {
+          title: "✦ Objective",
+          outcome: `${event.label}: ${event.broken} / ${event.total}`,
+          details: [],
+          accent: "#f3d88b",
+          tone: "status"
+        });
+        return;
+
+      default:
+        return;
+    }
   }
 
   public showCallout(callout: FloatingCallout): void {
@@ -834,6 +1216,12 @@ export class BattleHud implements BattleHudController {
       clearTimeout(timer);
     }
     this.calloutTimers.clear();
+    for (const side of ["player", "enemy"] as const) {
+      if (this.ribbonTimers[side]) {
+        clearTimeout(this.ribbonTimers[side]!);
+        this.ribbonTimers[side] = null;
+      }
+    }
 
     if (typeof window !== "undefined") {
       window.removeEventListener("keydown", this.onKeyDownBound);
@@ -1267,11 +1655,65 @@ export class BattleHud implements BattleHudController {
     this.setLogOpen(!this.logOpen);
   }
 
+  private clearActionRibbons(): void {
+    this.lastActingSide = null;
+    for (const side of ["player", "enemy"] as const) {
+      this.ribbonState[side] = null;
+      if (this.ribbonTimers[side]) {
+        clearTimeout(this.ribbonTimers[side]!);
+        this.ribbonTimers[side] = null;
+      }
+      const node = side === "player" ? this.playerRibbon : this.enemyRibbon;
+      node.textContent = "";
+      node.classList.add("is-empty");
+      node.classList.remove("is-fresh", "is-settled");
+    }
+  }
+
+  private settleRibbon(side: Side): void {
+    const node = side === "player" ? this.playerRibbon : this.enemyRibbon;
+    if (node.classList.contains("is-empty")) return;
+    node.classList.remove("is-fresh");
+    node.classList.add("is-settled");
+  }
+
+  private updateRibbon(side: Side, next: LiveRibbonState): void {
+    this.ribbonState[side] = next;
+    const node = side === "player" ? this.playerRibbon : this.enemyRibbon;
+    node.style.setProperty("--ab-ribbon-accent", next.accent);
+    node.textContent = "";
+
+    const main = el("div", "ab-ribbon-main");
+    main.append(el("span", "ab-ribbon-title", next.title));
+    if (next.outcome) {
+      main.append(el("span", `ab-ribbon-outcome ab-tone-${next.tone}`, next.outcome));
+    }
+    node.append(main);
+
+    if (next.details.length > 0) {
+      node.append(el("div", "ab-ribbon-detail", next.details.join(" · ")));
+    }
+
+    node.classList.remove("is-empty", "is-settled", "is-fresh");
+    // Restart subtle pop-in animation cleanly on updates
+    void node.offsetWidth;
+    node.classList.add("is-fresh");
+
+    if (this.ribbonTimers[side]) {
+      clearTimeout(this.ribbonTimers[side]!);
+    }
+    this.ribbonTimers[side] = setTimeout(() => {
+      this.ribbonTimers[side] = null;
+      this.settleRibbon(side);
+    }, RIBBON_SETTLE_MS);
+  }
+
   private setLogOpen(open: boolean): void {
     this.logOpen = open;
     if (open) this.setSettingsOpen(false);
     this.logPopover.classList.toggle("ab-hidden", !open);
-    this.logToggleBtn.classList.toggle("ab-active", open);
+    this.playerFrame.classList.toggle("ab-log-open", open);
+    this.enemyFrame.classList.toggle("ab-log-open", open);
     if (open) {
       this.logBody.scrollTop = this.logBody.scrollHeight;
     }

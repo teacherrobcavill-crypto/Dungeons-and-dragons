@@ -398,6 +398,11 @@ export async function startBattleSession(
         hud?.showCallout(callout);
       }
     },
+    onEvent: (event) => {
+      if (!disposed) {
+        hud?.handleLiveEvent?.(event);
+      }
+    },
     onBackdropChange: (url) => {
       if (!disposed) {
         hud?.setArenaBackdrop?.(url);
