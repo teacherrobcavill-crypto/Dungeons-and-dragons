@@ -211,7 +211,6 @@ export class BattleHud implements BattleHudController {
     this.swapBackdrop.append(drawer);
 
     stageWrap.append(
-      this.stageSlot,
       this.calloutsLayer,
       this.logPopover,
       this.settingsPopover,
@@ -258,7 +257,7 @@ export class BattleHud implements BattleHudController {
     this.teamOverlay = el("div", "ab-overlay ab-hidden");
     this.resultOverlay = el("div", "ab-overlay ab-hidden");
 
-    this.root.append(arenaBg, topBar, stageWrap, dock, this.teamOverlay, this.resultOverlay);
+    this.root.append(arenaBg, this.stageSlot, topBar, stageWrap, dock, this.teamOverlay, this.resultOverlay);
     this.container.appendChild(this.root);
 
     this.onKeyDownBound = (e: KeyboardEvent) => this.handleKeyDown(e);

@@ -14,7 +14,7 @@ export const AB_HUD_CSS = /* css */ `
   flex-direction: column;
   width: 100%;
   height: 100%;
-  min-height: 540px;
+  min-height: 600px;
   background: #0d1016;
   color: #eae0d0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -25,7 +25,9 @@ export const AB_HUD_CSS = /* css */ `
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(154, 124, 78, 0.28);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
 }
 
 /* ── Full-Bleed Enveloping Arena Backdrop ─────────────────────────────────── */
@@ -40,11 +42,14 @@ export const AB_HUD_CSS = /* css */ `
 .ab-arena-bg-img,
 .ab-arena-bg-fade {
   position: absolute;
-  inset: -4% -6%;
-  width: 112%;
-  height: 108%;
+  top: -11%;
+  left: -10%;
+  width: 120%;
+  height: 122%;
+  max-width: none;
+  max-height: none;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 48%;
   display: block;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
@@ -74,12 +79,12 @@ export const AB_HUD_CSS = /* css */ `
   background:
     linear-gradient(
       180deg,
-      rgba(10, 12, 16, 0.72) 0%,
-      rgba(10, 12, 16, 0.16) 24%,
-      rgba(10, 12, 16, 0.08) 56%,
-      rgba(10, 12, 16, 0.78) 100%
+      rgba(10, 12, 16, 0.34) 0%,
+      rgba(10, 12, 16, 0.04) 22%,
+      rgba(10, 12, 16, 0.02) 74%,
+      rgba(10, 12, 16, 0.44) 100%
     ),
-    radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 45%, rgba(8, 10, 14, 0.55) 100%);
+    radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(8, 10, 14, 0.36) 100%);
 }
 
 .ab-root *,
@@ -88,18 +93,16 @@ export const AB_HUD_CSS = /* css */ `
   box-sizing: border-box;
 }
 
-/* ── Top HUD Bar ─────────────────────────────────────────────────────────── */
+/* ── Top HUD Bar (floating translucent cards over full-bleed scene) ─────── */
 .ab-top-bar {
   position: relative;
   z-index: 20;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
-  background: linear-gradient(180deg, rgba(12, 14, 18, 0.76) 0%, rgba(14, 16, 20, 0.42) 100%);
-  border-bottom: 1px solid rgba(154, 124, 78, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 6px;
+  background: transparent;
+  border-bottom: none;
 }
 
 .ab-top-meta {
@@ -209,7 +212,7 @@ export const AB_HUD_CSS = /* css */ `
 /* ── Symmetrical Unit Frames ─────────────────────────────────────────────── */
 .ab-frames-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -218,9 +221,12 @@ export const AB_HUD_CSS = /* css */ `
   flex-direction: column;
   gap: 4px;
   padding: 7px 9px;
-  border-radius: 8px;
-  background: rgba(18, 19, 24, 0.68);
-  border: 1px solid rgba(154, 124, 78, 0.34);
+  border-radius: 9px;
+  background: rgba(14, 16, 22, 0.62);
+  border: 1px solid rgba(182, 150, 98, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
   min-width: 0;
 }
 
@@ -421,21 +427,31 @@ export const AB_HUD_CSS = /* css */ `
   color: #f3b8ae;
 }
 
-/* ── Stage Viewport ──────────────────────────────────────────────────────── */
+/* ── Stage Viewport (full-card WebGL canvas behind floating HUD) ─────────── */
 .ab-stage-wrap {
   position: relative;
-  z-index: 5;
+  z-index: 10;
   flex: 1 1 auto;
-  min-height: 240px;
+  min-height: 290px;
   overflow: hidden;
   background: transparent;
+  pointer-events: none;
+}
+
+.ab-stage-wrap > .ab-popover,
+.ab-stage-wrap > .ab-drawer-backdrop {
+  pointer-events: auto;
 }
 
 .ab-stage-slot {
   position: absolute;
-  inset: 0;
+  top: 28px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
   width: 100%;
-  height: 100%;
+  pointer-events: none;
 }
 
 /* ── Floating Combat Callouts ────────────────────────────────────────────── */
@@ -644,18 +660,16 @@ export const AB_HUD_CSS = /* css */ `
   line-height: 1.4;
 }
 
-/* ── Bottom Action Dock (Portrait-First 44px+ Touch Targets) ─────────────── */
+/* ── Bottom Action Dock (floating translucent cards over full-bleed scene) ─ */
 .ab-dock {
   position: relative;
   z-index: 20;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(0deg, rgba(12, 14, 18, 0.82) 0%, rgba(16, 18, 22, 0.48) 100%);
-  border-top: 1px solid rgba(154, 124, 78, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: transparent;
+  border-top: none;
 }
 
 .ab-dock-banner {
@@ -715,9 +729,12 @@ export const AB_HUD_CSS = /* css */ `
   min-height: 56px;
   padding: 8px 10px;
   border-radius: 9px;
-  border: 1px solid rgba(154, 124, 78, 0.45);
+  border: 1px solid rgba(182, 150, 98, 0.44);
   border-left-width: 4px;
-  background: linear-gradient(180deg, rgba(24, 24, 28, 0.78) 0%, rgba(16, 16, 20, 0.84) 100%);
+  background: linear-gradient(180deg, rgba(16, 18, 24, 0.72) 0%, rgba(12, 14, 20, 0.82) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
   color: #f2e8d8;
   text-align: left;
   cursor: pointer;
@@ -727,7 +744,7 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-action-btn:hover:not(:disabled) {
   border-color: #d8a24c;
-  background: linear-gradient(180deg, rgba(38, 35, 32, 0.88) 0%, rgba(24, 22, 20, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(32, 30, 32, 0.84) 0%, rgba(20, 19, 22, 0.9) 100%);
 }
 
 .ab-action-btn:active:not(:disabled) {

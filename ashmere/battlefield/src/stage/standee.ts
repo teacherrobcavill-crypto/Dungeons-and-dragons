@@ -29,9 +29,32 @@ export const BACKLINE_POSITIONS: Readonly<
   ]
 };
 
-const PLINTH_HEIGHT = 0.24;
-const PLINTH_RADIUS = 1.15;
+const PLINTH_HEIGHT = 0.02;
+const PLINTH_RADIUS = 1.05;
 const BASE_STANDEE_HEIGHT = 3.1;
+
+function createUnitShadowTexture(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined") return null;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, 128, 128);
+  const rad = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+  rad.addColorStop(0, "rgba(4, 6, 10, 0.72)");
+  rad.addColorStop(0.6, "rgba(4, 6, 10, 0.36)");
+  rad.addColorStop(1, "rgba(4, 6, 10, 0)");
+  ctx.fillStyle = rad;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
 
 /**
  * Generates a procedural 512x512 standee fallback texture (unit name + family badge)
@@ -116,6 +139,7 @@ export class StandeeRig {
   public readonly group: THREE.Group;
 
   private readonly plinthMesh: THREE.Mesh;
+  private readonly shadowTexture: THREE.CanvasTexture | null;
   private readonly ringMesh: THREE.Mesh;
   private readonly spritePivot: THREE.Group;
   private readonly spriteMesh: THREE.Mesh;
@@ -165,35 +189,33 @@ export class StandeeRig {
       this.group.scale.setScalar(this.rigScaleMult);
     }
 
-    // Stone plinth
-    const plinthGeo = new THREE.CylinderGeometry(
-      PLINTH_RADIUS * 0.92,
-      PLINTH_RADIUS,
-      PLINTH_HEIGHT,
-      24
-    );
-    const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0x262930,
-      roughness: 0.88,
-      metalness: 0.14
+    // Soft feathered ground contact shadow (no opaque floating hockey puck)
+    this.shadowTexture = createUnitShadowTexture();
+    const plinthGeo = new THREE.CircleGeometry(PLINTH_RADIUS * 1.15, 32);
+    plinthGeo.rotateX(-Math.PI / 2);
+    const plinthMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      map: this.shadowTexture ?? undefined,
+      transparent: true,
+      opacity: this.isReserve ? 0.65 : 0.9,
+      depthWrite: false
     });
     this.plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
-    this.plinthMesh.position.y = PLINTH_HEIGHT / 2;
-    this.plinthMesh.receiveShadow = true;
-    this.plinthMesh.castShadow = true;
+    this.plinthMesh.position.y = 0.01;
     this.group.add(this.plinthMesh);
 
-    // Family accent ring inset on top of plinth
-    const ringGeo = new THREE.RingGeometry(PLINTH_RADIUS * 0.72, PLINTH_RADIUS * 0.86, 32);
+    // Subtle glowing family ground ring flush with the terrain
+    const ringGeo = new THREE.RingGeometry(PLINTH_RADIUS * 0.76, PLINTH_RADIUS * 0.86, 32);
     ringGeo.rotateX(-Math.PI / 2);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xd4a65a,
       transparent: true,
-      opacity: 0.75,
-      side: THREE.DoubleSide
+      opacity: this.isReserve ? 0.38 : 0.62,
+      side: THREE.DoubleSide,
+      depthWrite: false
     });
     this.ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    this.ringMesh.position.y = PLINTH_HEIGHT + 0.008;
+    this.ringMesh.position.y = 0.016;
     this.group.add(this.ringMesh);
 
     // Bottom-center pivot for the standee cutout
@@ -450,6 +472,7 @@ export class StandeeRig {
       this.currentTexture.dispose();
       this.currentTexture = null;
     }
+    this.shadowTexture?.dispose();
     this.plinthMesh.geometry.dispose();
     (this.plinthMesh.material as THREE.Material).dispose();
     this.ringMesh.geometry.dispose();
