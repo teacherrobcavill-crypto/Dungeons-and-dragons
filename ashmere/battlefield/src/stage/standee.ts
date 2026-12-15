@@ -12,20 +12,20 @@ import type { StageUnitSpec } from "./types.js";
 export { FAMILY_COLORS };
 
 export const STANDEE_POSITIONS: Readonly<Record<Side, { x: number; z: number }>> = {
-  player: { x: -1.35, z: 0.35 },
-  enemy: { x: 1.35, z: -0.15 }
+  player: { x: -1.95, z: 0.35 },
+  enemy: { x: 1.95, z: -0.15 }
 };
 
 export const BACKLINE_POSITIONS: Readonly<
   Record<Side, readonly [{ x: number; z: number }, { x: number; z: number }]>
 > = {
   player: [
-    { x: -3.25, z: -0.75 },
-    { x: -4.15, z: -1.65 }
+    { x: -3.55, z: -0.75 },
+    { x: -4.25, z: -1.55 }
   ],
   enemy: [
-    { x: 3.25, z: -1.15 },
-    { x: 4.15, z: -1.95 }
+    { x: 3.55, z: -1.05 },
+    { x: 4.25, z: -1.75 }
   ]
 };
 

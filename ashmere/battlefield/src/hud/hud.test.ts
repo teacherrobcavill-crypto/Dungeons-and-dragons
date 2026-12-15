@@ -9,6 +9,8 @@ import type { TurnEvent } from "../engine/types.js";
 import {
   AB_HUD_CSS,
   buildAbilityButtonViewModels,
+  buildEnemyTacticalIntel,
+  evaluateCompanionMatchup,
   formatMasteryRankBadge,
   formatMasteryRankSheetLine,
   formatTurnEventsBatch,
@@ -297,5 +299,28 @@ describe("Battle HUD — Tactical Combat Log Formatter", () => {
     expect(formatMasteryRankBadge(11, false)).toBe("V");
     expect(formatMasteryRankBadge(12, false)).toBe("VI");
     expect(formatMasteryRankSheetLine(6)).toBe("Mastery Rank VI — a seasoned boost to Power and Speed");
+  });
+
+  it("builds tactical encounter intel and companion matchup counters for Team Select", () => {
+    const core = JSON.parse(fs.readFileSync(path.join(dataDir, "core.json"), "utf8")) as CoreData;
+    const book3 = JSON.parse(fs.readFileSync(path.join(dataDir, "book3.json"), "utf8")) as BookData;
+    const pack = createContentPack(core, book3);
+    const enc = pack.getEncounter("book3:amber-weir-sentinel");
+
+    const intel = buildEnemyTacticalIntel(enc, pack);
+    expect(intel).toHaveLength(1);
+    expect(intel[0]!.isBoss).toBe(true);
+    expect(intel[0]!.traits.some((t) => /Resistant to Stun/i.test(t))).toBe(true);
+    expect(intel[0]!.traits.some((t) => /Telegraphs/i.test(t))).toBe(true);
+    expect(intel[0]!.abilities.some((a) => a.id === "amber_glaze_slam" && a.tags.includes("Telegraphed"))).toBe(true);
+
+    // Silt-Wyrmling (Dragonkin) resists Glass-Frozen attacks and brings Cleansing Rain
+    const wyrmMatch = evaluateCompanionMatchup("dragonkin", ["breath", "cleansing_rain", "rend"], enc, pack);
+    expect(wyrmMatch.badges.some((b) => /Resists Foe/i.test(b.label))).toBe(true);
+    expect(wyrmMatch.badges.some((b) => /Weather Counter/i.test(b.label))).toBe(true);
+
+    // The Surveyor brings Deflection -> counters telegraphed charge
+    const survMatch = evaluateCompanionMatchup("humanoid", ["strike", "deflection", "concuss"], enc, pack);
+    expect(survMatch.badges.some((b) => /Counters Charge/i.test(b.label))).toBe(true);
   });
 });

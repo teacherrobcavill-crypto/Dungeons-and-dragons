@@ -253,24 +253,24 @@ export class BattleStage implements BattleStageController {
       player: [
         new StandeeRig("player", {
           position: BACKLINE_POSITIONS.player[0],
-          scaleMult: 0.72,
+          scaleMult: 0.58,
           isReserve: true
         }),
         new StandeeRig("player", {
           position: BACKLINE_POSITIONS.player[1],
-          scaleMult: 0.68,
+          scaleMult: 0.52,
           isReserve: true
         })
       ],
       enemy: [
         new StandeeRig("enemy", {
           position: BACKLINE_POSITIONS.enemy[0],
-          scaleMult: 0.72,
+          scaleMult: 0.58,
           isReserve: true
         }),
         new StandeeRig("enemy", {
           position: BACKLINE_POSITIONS.enemy[1],
-          scaleMult: 0.68,
+          scaleMult: 0.52,
           isReserve: true
         })
       ]

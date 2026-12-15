@@ -17,7 +17,8 @@ import type {
 import type { CameraMode, FloatingCallout } from "../stage/types.js";
 import {
   buildAbilityButtonViewModels,
-  buildFieldDraughtViewModel,
+  buildEnemyTacticalIntel,
+  evaluateCompanionMatchup,
   formatMasteryRankBadge,
   formatMasteryRankSheetLine,
   formatTurnEventsBatch,
@@ -92,7 +93,6 @@ export class BattleHud implements BattleHudController {
   private readonly passBtn: HTMLButtonElement;
   private readonly abilityBtns: [HTMLButtonElement, HTMLButtonElement, HTMLButtonElement];
   private readonly swapBtn: HTMLButtonElement;
-  private readonly healBtn: HTMLButtonElement;
 
   private readonly swapBackdrop: HTMLDivElement;
   private readonly swapTitle: HTMLDivElement;
@@ -281,14 +281,7 @@ export class BattleHud implements BattleHudController {
       this.openSwapDrawer(this.currentState, false);
     });
 
-    this.healBtn = btn("ab-action-btn ab-heal-btn", "");
-    this.healBtn.addEventListener("click", () => {
-      if (!this.currentState || this.inputLocked || this.healBtn.disabled) return;
-      this.hideTooltip();
-      this.callbacks.onAction?.({ type: "HEAL" });
-    });
-
-    dockGrid.append(ab0, ab1, ab2, this.swapBtn, this.healBtn);
+    dockGrid.append(ab0, ab1, ab2, this.swapBtn);
     dock.append(this.dockBanner, dockGrid);
 
     // ── Full In-Stage Overlays ───────────────────────────────────────────
@@ -804,25 +797,85 @@ export class BattleHud implements BattleHudController {
 
       const body = el("div", "ab-modal-body");
 
-      // Enemy preview strip
-      const enemyStrip = el("div", "ab-enemy-preview");
-      for (const enemySpec of config.encounter.enemies) {
-        const uDef = config.pack.getUnit(enemySpec.unitId);
-        const chip = el("span", "ab-enemy-chip");
+      // ── Tactical Encounter Intel Dossier ─────────────────────────────────
+      const intelSection = el("div", "ab-intel-section");
+      intelSection.append(el("div", "ab-section-label", "Encounter Intel · Resistances & Enemy Moves"));
+      const enemyIntelList = buildEnemyTacticalIntel(config.encounter, config.pack);
+
+      for (const foe of enemyIntelList) {
+        const intelCard = el("div", "ab-intel-card");
+        intelCard.style.setProperty("--ab-intel-accent", HUD_FAMILY_COLORS[foe.family] ?? "#d96b5c");
+
+        const head = el("div", "ab-intel-head");
+        const nameWrap = el("div", "ab-intel-name");
         const dot = el("span", "ab-family-dot");
-        dot.style.backgroundColor = HUD_FAMILY_COLORS[uDef.family] ?? "#d8a24c";
-        chip.append(
-          dot,
-          document.createTextNode(
-            `${uDef.name} · Lv ${enemySpec.level} ${config.pack.getFamilyDisplayName(uDef.family)}`
+        dot.style.backgroundColor = HUD_FAMILY_COLORS[foe.family] ?? "#d8a24c";
+        nameWrap.append(dot, document.createTextNode(foe.name));
+        if (foe.isBoss) {
+          nameWrap.append(el("span", "ab-boss-tag", "Boss"));
+        }
+        head.append(nameWrap, el("span", "ab-unit-level", `Lv ${foe.level} · ${foe.familyName}`));
+        intelCard.append(head);
+
+        // Weaknesses, resistances, attack affinity, and key traits
+        const pills = el("div", "ab-intel-pills");
+        if (foe.weakToAttackFamilies.length > 0) {
+          pills.append(
+            el(
+              "span",
+              "ab-intel-pill ab-intel-pill-good",
+              `Weak vs: ${foe.weakToAttackFamilies.join(", ")} (+50%)`
+            )
+          );
+        }
+        if (foe.resistsAttackFamilies.length > 0) {
+          pills.append(
+            el(
+              "span",
+              "ab-intel-pill ab-intel-pill-warn",
+              `Resists: ${foe.resistsAttackFamilies.join(", ")} (-33%)`
+            )
+          );
+        }
+        pills.append(
+          el(
+            "span",
+            "ab-intel-pill ab-intel-pill-info",
+            `Attacks: Strong vs ${foe.dealsStrongTo} · Weak vs ${foe.dealsWeakTo}`
           )
         );
-        if (config.encounter.isBoss) {
-          chip.append(el("span", "ab-boss-tag", "Boss"));
+        for (const trait of foe.traits) {
+          pills.append(el("span", "ab-intel-pill ab-intel-pill-trait", trait));
         }
-        enemyStrip.append(chip);
+        intelCard.append(pills);
+
+        // Enemy abilities breakdown
+        if (foe.abilities.length > 0) {
+          const movesGrid = el("div", "ab-intel-moves");
+          for (const ab of foe.abilities) {
+            const mCard = el("div", "ab-intel-move");
+            const mHead = el("div", "ab-intel-move-head");
+            const mDot = el("span", "ab-family-dot");
+            mDot.style.backgroundColor = HUD_FAMILY_COLORS[ab.family] ?? "#d8a24c";
+            mHead.append(mDot, el("span", "", ab.name));
+            for (const tag of ab.tags) {
+              mHead.append(
+                el(
+                  "span",
+                  tag === "Telegraphed" ? "ab-badge ab-badge-stunned" : "ab-badge ab-badge-acc",
+                  tag
+                )
+              );
+            }
+            mCard.append(mHead, el("div", "ab-intel-move-desc", ab.description));
+            movesGrid.append(mCard);
+          }
+          intelCard.append(movesGrid);
+        }
+
+        intelSection.append(intelCard);
       }
-      body.append(enemyStrip);
+      body.append(intelSection);
 
       if (config.autoRallied) {
         body.append(
@@ -836,6 +889,8 @@ export class BattleHud implements BattleHudController {
       if (noticeText) {
         body.append(el("div", "ab-notice-banner", noticeText));
       }
+
+      body.append(el("div", "ab-section-label", `Your Squad & Loadout (Pick up to ${maxSize})`));
 
       const rosterGrid = el("div", "ab-roster-grid");
       for (const entry of config.roster) {
@@ -851,6 +906,12 @@ export class BattleHud implements BattleHudController {
         const curLoadout = loadoutByUnit.get(entry.unitId) ?? [...uDef.abilities];
         const curTrinketId = trinketByUnit.get(entry.unitId) ?? null;
         const canCustomize = unlockedSet.size > 3 || unlockedTrinkets.length > 0;
+        const matchup = evaluateCompanionMatchup(
+          entry.family,
+          curLoadout,
+          config.encounter,
+          config.pack
+        );
 
         const itemWrap = el("div", "ab-roster-item");
         const card = btn(
@@ -859,13 +920,16 @@ export class BattleHud implements BattleHudController {
         );
         card.disabled = isDowned;
 
+        const cardTop = el("div", "ab-roster-card-top");
         const left = el("div", "");
         left.style.display = "flex";
         left.style.alignItems = "center";
         left.style.gap = "9px";
+        left.style.minWidth = "0";
 
         const slotNum = el("span", "ab-roster-slot-num", isSelected ? String(selIdx + 1) : "");
         const info = el("div", "");
+        info.style.minWidth = "0";
         const nameRow = el("div", "ab-unit-name", entry.name);
         const subRow = el("div", "ab-unit-subrow");
         const famTag = el("span", "ab-family-tag");
@@ -881,10 +945,20 @@ export class BattleHud implements BattleHudController {
           subRow.append(el("span", "ab-status-pill ab-status-trinket", tDef?.name ?? curTrinketId));
         }
         info.append(nameRow, subRow);
+
+        if (matchup.badges.length > 0) {
+          const mRow = el("div", "ab-roster-matchups");
+          for (const b of matchup.badges) {
+            mRow.append(el("span", `ab-intel-pill ab-intel-pill-${b.tone}`, b.label));
+          }
+          info.append(mRow);
+        }
+
         left.append(slotNum, info);
 
         const right = el("div", "");
         right.style.textAlign = "right";
+        right.style.flexShrink = "0";
         if (isDowned) {
           right.append(el("span", "ab-badge ab-badge-stunned", "Downed · 0 HP"));
         } else {
@@ -894,7 +968,25 @@ export class BattleHud implements BattleHudController {
           );
         }
 
-        card.append(left, right);
+        cardTop.append(left, right);
+
+        // Equipped 3-move tactical summary strip right on the card
+        const movesStrip = el("div", "ab-roster-moves-strip");
+        for (const mv of matchup.moveSummaries) {
+          const mini = el("div", "ab-roster-move-mini");
+          mini.style.setProperty("--ab-move-accent", HUD_FAMILY_COLORS[mv.family] ?? "#d8a24c");
+          const mTitle = el("div", "ab-roster-move-title");
+          mTitle.append(el("span", "", mv.name));
+          if (mv.effectiveness === "strong") {
+            mTitle.append(el("span", "ab-badge ab-badge-strong", "▲"));
+          } else if (mv.effectiveness === "weak") {
+            mTitle.append(el("span", "ab-badge ab-badge-weak", "▼"));
+          }
+          mini.append(mTitle, el("div", "ab-roster-move-desc", mv.description));
+          movesStrip.append(mini);
+        }
+
+        card.append(cardTop, movesStrip);
         card.addEventListener("click", () => {
           if (isDowned) return;
           if (isSelected) {
@@ -910,7 +1002,7 @@ export class BattleHud implements BattleHudController {
           const isExpanded = expandedUnitId === entry.unitId;
           const toggleBtn = btn(
             "ab-loadout-toggle",
-            isExpanded ? "Hide Moves & Trinket ▲" : "Moves & Trinket ▼"
+            isExpanded ? "Hide Moves & Trinket ▲" : "Customize Moves & Trinket ▼"
           );
           toggleBtn.addEventListener("click", () => {
             expandedUnitId = isExpanded ? null : entry.unitId;
@@ -921,19 +1013,42 @@ export class BattleHud implements BattleHudController {
           if (isExpanded) {
             const panel = el("div", "ab-loadout-panel");
 
-            // Ability pool picker (pick any 3 unlocked moves)
-            panel.append(el("div", "ab-loadout-section-title", "Active Moves (Pick 3)"));
-            const moveRow = el("div", "ab-pill-row");
-            for (const poolEntry of pool) {
+            // Ability pool picker with full tactical descriptions & live matchups
+            panel.append(el("div", "ab-loadout-section-title", "Active Moves (Tap to equip 3)"));
+            const moveList = el("div", "ab-pick-move-list");
+            const poolSummaries = evaluateCompanionMatchup(
+              entry.family,
+              pool.map((p) => p.id),
+              config.encounter,
+              config.pack
+            ).moveSummaries;
+
+            pool.forEach((poolEntry, pIdx) => {
               const ab = config.pack.getAbility(poolEntry.id);
+              const summary = poolSummaries[pIdx]!;
               const isUnlocked = unlockedSet.has(poolEntry.id);
               const isEquipped = curLoadout.includes(poolEntry.id);
               const pill = btn(
-                `ab-pick-pill${isEquipped ? " ab-active" : ""}`,
-                isUnlocked ? ab.name : `${ab.name} (Lv ${poolEntry.unlockLevel})`
+                `ab-pick-move-card${isEquipped ? " ab-active" : ""}`,
+                ""
               );
-              pill.title = ab.description;
+              pill.style.setProperty("--ab-move-accent", HUD_FAMILY_COLORS[ab.family] ?? "#d8a24c");
               pill.disabled = !isUnlocked;
+
+              const pHead = el("div", "ab-intel-move-head");
+              pHead.append(
+                el("span", "", isUnlocked ? ab.name : `${ab.name} (Lv ${poolEntry.unlockLevel})`)
+              );
+              if (summary.effectiveness === "strong") {
+                pHead.append(el("span", "ab-badge ab-badge-strong", "Strong ▲"));
+              } else if (summary.effectiveness === "weak") {
+                pHead.append(el("span", "ab-badge ab-badge-weak", "Weak ▼"));
+              }
+              for (const tag of summary.tags) {
+                pHead.append(el("span", "ab-badge ab-badge-acc", tag));
+              }
+              pill.append(pHead, el("div", "ab-intel-move-desc", ab.description));
+
               pill.addEventListener("click", () => {
                 if (!isUnlocked) return;
                 const tuple = rotateLoadoutTuple(curLoadout, poolEntry.id);
@@ -943,9 +1058,9 @@ export class BattleHud implements BattleHudController {
                 noticeText = `${entry.name} equipped ${ab.name}.`;
                 renderModal();
               });
-              moveRow.append(pill);
-            }
-            panel.append(moveRow);
+              moveList.append(pill);
+            });
+            panel.append(moveList);
 
             // Field Trinket picker (1-tap reassignment across squad)
             if (unlockedTrinkets.length > 0) {
@@ -1289,6 +1404,30 @@ export class BattleHud implements BattleHudController {
     dot.style.backgroundColor = HUD_FAMILY_COLORS[unit.family] ?? "#d8a24c";
     famTag.append(dot, document.createTextNode(this.pack.getFamilyDisplayName(unit.family)));
 
+    // Inline status / debuff pills tucked right inside the sub-row (zero extra line below HP!)
+    const inlineStatuses = el("span", "ab-inline-statuses");
+    if (unit.pendingTelegraph) {
+      const warn = el("span", "ab-status-pill ab-status-telegraph", "⚠ Charging");
+      warn.title = `${unit.pendingTelegraph.label} — Deflect, Swap-Brace, or Stun to counter!`;
+      inlineStatuses.append(warn);
+    }
+    if (this.inspectMode && unit.trinketId) {
+      const tDef = this.pack.getTrinket(unit.trinketId);
+      const tPill = el("span", "ab-status-pill ab-status-trinket", tDef?.name ?? unit.trinketId);
+      tPill.title = tDef?.description ?? unit.trinketId;
+      inlineStatuses.append(tPill);
+    }
+    for (const status of unit.statuses) {
+      const sDef = this.pack.core.statuses[status.id];
+      const pill = el(
+        "span",
+        `ab-status-pill ab-status-${sDef?.kind ?? "buff"}`,
+        `${sDef?.name ?? status.id} ${status.duration}r`
+      );
+      pill.title = sDef?.description ?? status.id;
+      inlineStatuses.append(pill);
+    }
+
     const pips = el("span", "ab-reserve-pips");
     team.units.forEach((member, idx) => {
       const pip = el(
@@ -1298,7 +1437,7 @@ export class BattleHud implements BattleHudController {
       pip.title = `${member.name} (${member.hp}/${member.maxHp} HP)`;
       pips.append(pip);
     });
-    subrow.append(famTag, pips);
+    subrow.append(famTag, inlineStatuses, pips);
 
     const hpPct = unit.maxHp > 0 ? Math.max(0, Math.min(100, (unit.hp / unit.maxHp) * 100)) : 0;
     // Bearing duel: the enemy's HP pool is skinned as a pewter-and-gold "BEARING" bar.
@@ -1321,38 +1460,7 @@ export class BattleHud implements BattleHudController {
     );
     hpTrack.append(hpFill, hpText);
 
-    const statusRow = el("div", "ab-status-row");
-    if (unit.pendingTelegraph) {
-      const warn = el(
-        "span",
-        "ab-status-pill ab-status-telegraph",
-        `⚠ Charging: ${unit.pendingTelegraph.label}`
-      );
-      warn.title = "Incoming next turn — Deflect, Swap-Brace, or Stun to counter!";
-      statusRow.append(warn);
-    }
-    if (this.inspectMode && unit.trinketId) {
-      const tDef = this.pack.getTrinket(unit.trinketId);
-      const tPill = el(
-        "span",
-        "ab-status-pill ab-status-trinket",
-        `${tDef?.name ?? unit.trinketId}: ${tDef?.shortEffect ?? ""}`
-      );
-      tPill.title = tDef?.description ?? unit.trinketId;
-      statusRow.append(tPill);
-    }
-    for (const status of unit.statuses) {
-      const sDef = this.pack.core.statuses[status.id];
-      const pill = el(
-        "span",
-        `ab-status-pill ab-status-${sDef?.kind ?? "buff"}`,
-        `${sDef?.name ?? status.id} ${status.duration}r`
-      );
-      pill.title = sDef?.description ?? status.id;
-      statusRow.append(pill);
-    }
-
-    frame.append(header, subrow, hpTrack, statusRow);
+    frame.append(header, subrow, hpTrack);
   }
 
   private renderDock(state: BattleState, inputLocked: boolean): void {
@@ -1419,24 +1527,6 @@ export class BattleHud implements BattleHudController {
       )
     );
     this.swapBtn.append(swapTop, swapSub);
-
-    // Universal Self-Heal button [H] (Field Draught — per-companion CD)
-    const healVm = buildFieldDraughtViewModel(state, this.pack, inputLocked);
-    this.healBtn.disabled = healVm.disabled;
-    this.healBtn.textContent = "";
-    const healTop = el("div", "ab-action-top");
-    healTop.append(el("span", "ab-action-name", "Field Draught"), el("span", "ab-hotkey", "[H]"));
-    const healBadges = el("div", "ab-action-badges");
-    if (healVm.stunned) {
-      healBadges.append(el("span", "ab-badge ab-badge-stunned", "Stunned"));
-    } else if (healVm.cooldown > 0) {
-      healBadges.append(el("span", "ab-badge ab-badge-cd", `CD ${healVm.cooldown}`));
-    } else {
-      healBadges.append(
-        el("span", "ab-badge ab-badge-strong", `+${healVm.healAmount} HP (${healVm.healPctLabel}%)`)
-      );
-    }
-    this.healBtn.append(healTop, healBadges);
 
     // Stunned / Pass Turn banner
     const showPass =
@@ -1798,14 +1888,6 @@ export class BattleHud implements BattleHudController {
       if (!this.swapBtn.disabled) {
         this.hideTooltip();
         this.openSwapDrawer(this.currentState, false);
-      }
-      return;
-    }
-
-    if (e.key === "h" || e.key === "H") {
-      if (!this.healBtn.disabled) {
-        this.hideTooltip();
-        this.callbacks.onAction?.({ type: "HEAL" });
       }
       return;
     }

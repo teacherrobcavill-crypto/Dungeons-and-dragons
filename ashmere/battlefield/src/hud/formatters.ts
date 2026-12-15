@@ -4,16 +4,27 @@
  * Tested directly in Node via Vitest without requiring a browser DOM.
  */
 
-import type { AbilityDef, ContentPack, FamilyId } from "../data/types.js";
+import {
+  CANONICAL_FAMILY_IDS,
+  type AbilityDef,
+  type ContentPack,
+  type EncounterDef,
+  type FamilyId
+} from "../data/types.js";
 import { getFieldDraughtHealAmount, isDirectDamageAbility } from "../engine/damage.js";
-import type { Effectiveness } from "../engine/families.js";
+import {
+  FAMILY_COLORS,
+  FAMILY_MATRIX,
+  formatPassiveLabel,
+  getEffectiveness,
+  type Effectiveness
+} from "../engine/families.js";
 import {
   getActiveUnit,
   getLegalActions,
   isUnitAlive,
   previewAbilityDamage
 } from "../engine/queries.js";
-import { FAMILY_COLORS, formatPassiveLabel } from "../engine/families.js";
 import { getMasteryRankTier, type MasteryRankTier } from "../engine/stats.js";
 import type { AbilitySlot, BattleState, TurnEvent } from "../engine/types.js";
 import type {
@@ -466,4 +477,283 @@ export function formatMasteryRankSheetLine(tier: MasteryRankTier): string | null
   const size =
     tier >= 7 ? "master's" : tier >= 5 ? "seasoned" : tier >= 3 ? "steady" : "small";
   return `Mastery Rank ${roman} — a ${size} boost to Power and Speed`;
+}
+
+// ── Tactical Pre-Battle Team Select Dossier & Matchup Helpers ────────────────
+
+export interface TacticalAbilitySummary {
+  id: string;
+  name: string;
+  family: FamilyId;
+  familyName: string;
+  tags: string[];
+  description: string;
+  effectiveness?: Effectiveness;
+}
+
+export interface EnemyTacticalIntel {
+  unitId: string;
+  name: string;
+  level: number;
+  family: FamilyId;
+  familyName: string;
+  isBoss: boolean;
+  /** Attack families that deal +50% Strong damage to this enemy. */
+  weakToAttackFamilies: string[];
+  /** Attack families that deal -33% Weak damage to this enemy. */
+  resistsAttackFamilies: string[];
+  /** Defending family this enemy's attacks deal +50% Strong damage to. */
+  dealsStrongTo: string;
+  /** Defending family that takes -33% Weak damage from this enemy's attacks. */
+  dealsWeakTo: string;
+  traits: string[];
+  abilities: TacticalAbilitySummary[];
+}
+
+export interface CompanionMatchupBadge {
+  label: string;
+  tone: "good" | "warn" | "info";
+}
+
+export interface CompanionTacticalSummary {
+  badges: CompanionMatchupBadge[];
+  moveSummaries: TacticalAbilitySummary[];
+}
+
+const FAMILY_PASSIVE_BRIEF: Readonly<Record<FamilyId, string>> = {
+  humanoid: "Recovery: heals 4% HP when dealing damage",
+  dragonkin: "Execution: +50% damage next round below 50% HP",
+  flying: "Swiftness: +50% Speed above 50% HP",
+  undead: "Damned: fights 1 extra round at 0 HP",
+  critter: "Elusive: Immune to Stun & Root",
+  magic: "Spellshield: single hits capped at 35% max HP",
+  elemental: "Weatherproof: Immune to weather effects",
+  beast: "Enrage: +25% damage below 50% HP",
+  aquatic: "Purity: takes half damage from DoTs",
+  mechanical: "Fail-Safe: revives once at 20% HP",
+  brass_automaton: "Wound-Spring: revives once at 20% HP",
+  harvest_born: "Reseeding: survives one lethal blow at 1 HP",
+  hollowed_year: "Borrowed Time: slips time once below 50% HP",
+  court_clockwork: "Chime-Wound: resists burst while wound",
+  glass_frozen: "Brittle-Shell: fractures for bonus impact once cracked",
+  unnamed_echo: "Borrowed Name: hits Mortal / Fae-Court foes hard"
+};
+
+export function summarizeAbilityTags(ab: AbilityDef, pack: ContentPack): string[] {
+  const tags: string[] = [];
+  if (ab.priority > 0) tags.push("Priority");
+  if (ab.cooldown > 0) tags.push(`CD ${ab.cooldown}r`);
+  for (const eff of ab.effects) {
+    if (eff.kind === "setWeather") {
+      const wName = pack.getWeatherDisplayName(eff.weatherId) || eff.weatherId;
+      tags.push(`Weather: ${wName}`);
+    } else if (eff.kind === "heal") {
+      tags.push("Heal");
+    } else if (eff.kind === "deflect") {
+      tags.push("Deflect");
+    } else if (eff.kind === "dot") {
+      tags.push("DoT");
+    } else if (eff.kind === "hot") {
+      tags.push("Regen");
+    } else if (eff.kind === "cleanse") {
+      tags.push("Cleanse");
+    } else if (eff.kind === "dispel") {
+      tags.push("Dispel");
+    } else if (eff.kind === "multiHit") {
+      tags.push(eff.minHits === eff.maxHits ? `${eff.maxHits}× Hits` : `${eff.minHits}–${eff.maxHits}× Hits`);
+    } else if (eff.kind === "applyStatus") {
+      const sDef = pack.core.statuses[eff.statusId];
+      if (sDef?.avoidsAllAttacks) tags.push("Deflect");
+      else if (sDef?.preventsAbilities) tags.push("Stun");
+      else if (sDef?.kind === "dot") tags.push("DoT");
+      else if (sDef?.kind === "hot") tags.push("Regen");
+      else if (sDef) tags.push(sDef.name);
+    } else if (eff.kind === "delayedHit") {
+      tags.push("Delayed Strike");
+    }
+  }
+  return Array.from(new Set(tags));
+}
+
+export function buildEnemyTacticalIntel(
+  encounter: EncounterDef,
+  pack: ContentPack
+): EnemyTacticalIntel[] {
+  return encounter.enemies.map((spec) => {
+    const uDef = pack.getUnit(spec.unitId);
+    const isBoss = Boolean(uDef.isBoss || encounter.isBoss);
+
+    const weakToSet = new Set<string>();
+    const resistsSet = new Set<string>();
+    for (const fam of CANONICAL_FAMILY_IDS) {
+      const eff = getEffectiveness(fam, uDef.family);
+      const disp = pack.getFamilyDisplayName(fam);
+      if (eff === "strong") weakToSet.add(disp);
+      if (eff === "weak") resistsSet.add(disp);
+    }
+
+    const mat = FAMILY_MATRIX[uDef.family];
+    const dealsStrongTo = pack.getFamilyDisplayName(mat.strongAgainst);
+    const dealsWeakTo = pack.getFamilyDisplayName(mat.weakAgainst);
+
+    const traits: string[] = [];
+    if (isBoss) {
+      const drPct = Math.round((encounter.bossDamageReduction ?? 0) * 100);
+      traits.push(
+        drPct > 0
+          ? `Boss: -${drPct}% dmg taken · Resistant to Stun`
+          : "Boss · Resistant to Stun"
+      );
+    }
+    if (spec.invulnerable) {
+      traits.push("Unmoved: break objectives first");
+    }
+    if (spec.isObjectiveTarget) {
+      traits.push("Objective Target: focus to progress victory");
+    }
+    const passiveLine = FAMILY_PASSIVE_BRIEF[uDef.family];
+    if (passiveLine) traits.push(passiveLine);
+
+    const telegraphedAbilityIds = new Set<string>();
+    const extraAbilityIds = new Set<string>();
+    if (spec.script) {
+      for (const rule of spec.script) {
+        if (rule.action.type === "TELEGRAPH" && rule.action.abilityId) {
+          telegraphedAbilityIds.add(rule.action.abilityId);
+          extraAbilityIds.add(rule.action.abilityId);
+        } else if (rule.action.type === "ABILITY" && rule.action.abilityId) {
+          extraAbilityIds.add(rule.action.abilityId);
+        }
+      }
+    }
+    if (telegraphedAbilityIds.size > 0) {
+      traits.push("Telegraphs heavy strike (bring Deflect or Swap-Brace)");
+    }
+    if (spec.phases && spec.phases.length > 0) {
+      traits.push("Phase Shift below 50% HP (purges debuffs)");
+    }
+
+    const abilityIds = Array.from(new Set([...uDef.abilities, ...extraAbilityIds]));
+    const abilities: TacticalAbilitySummary[] = abilityIds.map((abId) => {
+      const ab = pack.getAbility(abId);
+      const tags = summarizeAbilityTags(ab, pack);
+      if (telegraphedAbilityIds.has(abId) && !tags.includes("Telegraphed")) {
+        tags.unshift("Telegraphed");
+      }
+      return {
+        id: ab.id,
+        name: ab.name,
+        family: ab.family,
+        familyName: pack.getFamilyDisplayName(ab.family),
+        tags,
+        description: ab.description
+      };
+    });
+
+    return {
+      unitId: uDef.id,
+      name: uDef.name,
+      level: spec.level,
+      family: uDef.family,
+      familyName: pack.getFamilyDisplayName(uDef.family),
+      isBoss,
+      weakToAttackFamilies: Array.from(weakToSet),
+      resistsAttackFamilies: Array.from(resistsSet),
+      dealsStrongTo,
+      dealsWeakTo,
+      traits,
+      abilities
+    };
+  });
+}
+
+export function evaluateCompanionMatchup(
+  unitFamily: FamilyId,
+  loadoutIds: readonly string[],
+  encounter: EncounterDef,
+  pack: ContentPack
+): CompanionTacticalSummary {
+  const enemyUnits = encounter.enemies.map((e) => pack.getUnit(e.unitId));
+  const enemyHasTelegraph = encounter.enemies.some((e) =>
+    Boolean(e.script?.some((r) => r.action.type === "TELEGRAPH"))
+  );
+  const enemySummonsWeather = enemyUnits.some((u) =>
+    u.abilities.some((id) =>
+      pack.getAbility(id).effects.some((eff) => eff.kind === "setWeather")
+    )
+  );
+
+  let strongMoveCount = 0;
+  let hasDeflect = false;
+  let hasHeal = false;
+  let hasWeather = false;
+
+  const moveSummaries: TacticalAbilitySummary[] = loadoutIds.map((abId) => {
+    const ab = pack.getAbility(abId);
+    const dealsDamage = isDirectDamageAbility(ab);
+    let bestEff: Effectiveness = "neutral";
+    if (dealsDamage && enemyUnits.length > 0) {
+      const effs = enemyUnits.map((eu) => getEffectiveness(ab.family, eu.family));
+      if (effs.includes("strong")) {
+        bestEff = "strong";
+        strongMoveCount++;
+      } else if (effs.every((e) => e === "weak")) {
+        bestEff = "weak";
+      }
+    }
+
+    for (const eff of ab.effects) {
+      if (eff.kind === "heal" || eff.kind === "hot") hasHeal = true;
+      if (eff.kind === "setWeather") hasWeather = true;
+      if (eff.kind === "deflect") hasDeflect = true;
+      if (eff.kind === "applyStatus") {
+        const sDef = pack.core.statuses[eff.statusId];
+        if (sDef?.avoidsAllAttacks) hasDeflect = true;
+        if (sDef?.kind === "hot") hasHeal = true;
+      }
+    }
+
+    return {
+      id: ab.id,
+      name: ab.name,
+      family: ab.family,
+      familyName: pack.getFamilyDisplayName(ab.family),
+      tags: summarizeAbilityTags(ab, pack),
+      description: ab.description,
+      effectiveness: dealsDamage ? bestEff : undefined
+    };
+  });
+
+  const badges: CompanionMatchupBadge[] = [];
+
+  // Defensive resistance / vulnerability vs enemy family attacks
+  const enemyStrongVsMe = enemyUnits.some(
+    (eu) => getEffectiveness(eu.family, unitFamily) === "strong"
+  );
+  const enemyWeakVsMe = enemyUnits.some(
+    (eu) => getEffectiveness(eu.family, unitFamily) === "weak"
+  );
+  if (enemyWeakVsMe && !enemyStrongVsMe) {
+    badges.push({ label: "🛡 Resists Foe (-33%)", tone: "good" });
+  } else if (enemyStrongVsMe) {
+    badges.push({ label: "⚠ Vulnerable (+50%)", tone: "warn" });
+  }
+
+  if (strongMoveCount > 0) {
+    badges.push({
+      label: strongMoveCount > 1 ? `▲ ${strongMoveCount} Strong Moves` : "▲ Strong Move",
+      tone: "good"
+    });
+  }
+  if (enemyHasTelegraph && hasDeflect) {
+    badges.push({ label: "✦ Counters Charge", tone: "good" });
+  }
+  if (enemySummonsWeather && hasWeather) {
+    badges.push({ label: "✦ Weather Counter", tone: "info" });
+  }
+  if (hasHeal) {
+    badges.push({ label: "✚ Team Heal", tone: "info" });
+  }
+
+  return { badges, moveSummaries };
 }

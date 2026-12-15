@@ -458,15 +458,33 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-unit-subrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 3px 6px;
   font-size: 11px;
   color: #a99d8b;
 }
 
 .ab-unit-frame.ab-enemy .ab-unit-subrow {
   flex-direction: row-reverse;
+}
+
+.ab-inline-statuses {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ab-inline-statuses:empty {
+  display: none;
+}
+
+.ab-unit-frame.ab-enemy .ab-inline-statuses {
+  justify-content: flex-end;
 }
 
 .ab-family-tag {
@@ -596,14 +614,16 @@ export const AB_HUD_CSS = /* css */ `
 .ab-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 1px 6px;
+  gap: 2px;
+  padding: 0 5px;
   border-radius: 4px;
-  font-size: 10px;
-  font-weight: 600;
-  background: rgba(45, 39, 33, 0.95);
-  border: 1px solid rgba(169, 157, 139, 0.35);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  background: rgba(45, 39, 33, 0.92);
+  border: 1px solid rgba(169, 157, 139, 0.38);
   color: #e2d8c7;
+  white-space: nowrap;
 }
 
 .ab-status-pill.ab-status-buff,
@@ -908,7 +928,7 @@ export const AB_HUD_CSS = /* css */ `
 
 @media (min-width: 680px) {
   .ab-dock-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1145,12 +1165,12 @@ export const AB_HUD_CSS = /* css */ `
 }
 
 .ab-modal {
-  width: min(520px, 100%);
+  width: min(680px, 100%);
   max-height: 100%;
   display: flex;
   flex-direction: column;
   border-radius: 12px;
-  background: #1c1814;
+  background: #181512;
   border: 1px solid rgba(186, 142, 74, 0.55);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
   overflow: hidden;
@@ -1256,6 +1276,222 @@ export const AB_HUD_CSS = /* css */ `
   color: #e4dac9;
 }
 
+.ab-intel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ab-section-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c9a76a;
+}
+
+.ab-intel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(14, 17, 24, 0.85);
+  border: 1px solid rgba(136, 166, 198, 0.3);
+  border-left: 3px solid var(--ab-intel-accent, #d96b5c);
+}
+
+.ab-intel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ab-intel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f5ecdc;
+}
+
+.ab-intel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ab-intel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ab-intel-pill-good {
+  background: rgba(109, 168, 130, 0.2);
+  border: 1px solid rgba(109, 168, 130, 0.58);
+  color: #93e8b1;
+}
+
+.ab-intel-pill-warn {
+  background: rgba(217, 107, 92, 0.2);
+  border: 1px solid rgba(217, 107, 92, 0.58);
+  color: #f8b3a8;
+}
+
+.ab-intel-pill-info {
+  background: rgba(136, 194, 216, 0.16);
+  border: 1px solid rgba(136, 194, 216, 0.45);
+  color: #b4e0f2;
+}
+
+.ab-intel-pill-trait {
+  background: rgba(216, 162, 76, 0.14);
+  border: 1px solid rgba(216, 162, 76, 0.42);
+  color: #ebd4a4;
+}
+
+.ab-intel-moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.ab-intel-move {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(160, 146, 124, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ab-intel-move-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f1e6d4;
+}
+
+.ab-intel-move-desc {
+  font-size: 10px;
+  line-height: 1.3;
+  color: #b7ab98;
+}
+
+.ab-roster-moves-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  margin-top: 5px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(154, 130, 90, 0.2);
+}
+
+@media (max-width: 520px) {
+  .ab-roster-moves-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ab-roster-move-mini {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(16, 14, 12, 0.65);
+  border: 1px solid rgba(130, 110, 82, 0.25);
+  border-left: 2px solid var(--ab-move-accent, #d8a24c);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.ab-roster-move-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #efe4d2;
+}
+
+.ab-roster-move-desc {
+  font-size: 9.5px;
+  line-height: 1.25;
+  color: #a99d8b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ab-roster-card {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ab-roster-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.ab-roster-matchups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.ab-pick-move-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 6px;
+}
+
+.ab-pick-move-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(122, 92, 50, 0.42);
+  border-left: 3px solid var(--ab-move-accent, #d8a24c);
+  background: rgba(34, 29, 23, 0.95);
+  color: #e6dccb;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ab-pick-move-card.ab-active {
+  border-color: #d8a24c;
+  background: rgba(216, 162, 76, 0.18);
+  color: #fff2d6;
+}
+
+.ab-pick-move-card:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
 .ab-roster-grid {
   display: flex;
   flex-direction: column;
@@ -1264,11 +1500,11 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-roster-card {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
   min-height: 52px;
-  padding: 8px 10px;
+  padding: 9px 11px;
   border-radius: 9px;
   border: 1px solid rgba(122, 92, 50, 0.35);
   background: rgba(31, 27, 22, 0.92);
