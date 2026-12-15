@@ -133,10 +133,8 @@
 
 :: B4A4_HalyardTable [nobr]
 <<set $inScene = true>>
-<<heroPlate "book4/plates/act4-extra-place-below.webp" "The Extra Place" "Act IV · The Caldran Halyards" "A Place for Above">>
+<<heroPlate "book4/plates/act4-extra-place-below.webp" "The Extra Place" "Act IV · The Extra Place from Below" "A Place for Above">>
 <<npcChip "pell-halyard">>
-<p class="passage-kicker">Act IV &middot; The Extra Place from Below</p>
-<h1>A Place for Above</h1>
 <p class="has-dropcap">The Caldran Halyards have always laid one more place at their table than they have people: a place <em>for above</em>, for the family they were cut off from. Tonight they lay it for Pell. He sits down in it very carefully, as if it might not hold him, and doesn't say anything for a long time.</p>
 <p>Beside their door stands a tall grey stone, cut with names: the Raising Stone. Caldra's record of its willing signature, the day their grandparents agreed to stay below and hold the isles up. "We signed it," Pell's uncle says. "Nobody made us, then. It could be signed again. Differently."</p>
 <<if $flags.b4A3Pillar1 === "copy_clause">>

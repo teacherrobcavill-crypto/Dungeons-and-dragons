@@ -92,7 +92,20 @@
     "cue-the-heirs": { url: "assets/audio/book4/web/cues/cue-the-heirs.m4a", loop: true },
     "cue-deck-duel": { url: "assets/audio/book4/web/cues/cue-deck-duel.m4a", loop: true },
     "stinger-rakes-war": { url: "assets/audio/book4/web/stingers/stinger-rakes-war.m4a", loop: false },
-    "stinger-lantern-answers": { url: "assets/audio/book4/web/stingers/stinger-lantern-answers.m4a", loop: false }
+    "stinger-lantern-answers": { url: "assets/audio/book4/web/stingers/stinger-lantern-answers.m4a", loop: false },
+    "bed-undercloud": { url: "assets/audio/book4/web/beds/bed-undercloud.m4a", loop: true },
+    "bed-lamp-house": { url: "assets/audio/book4/web/beds/bed-lamp-house.m4a", loop: true },
+    "cue-the-lamplighter": { url: "assets/audio/book4/web/cues/cue-the-lamplighter.m4a", loop: true },
+    "cue-commodore-unmasked": { url: "assets/audio/book4/web/cues/cue-commodore-unmasked.m4a", loop: true },
+    "cue-the-long-drop": { url: "assets/audio/book4/web/cues/cue-the-long-drop.m4a", loop: true },
+    "stinger-seal-strike": { url: "assets/audio/book4/web/stingers/stinger-seal-strike.m4a", loop: false },
+    "stinger-route-closes": { url: "assets/audio/book4/web/stingers/stinger-route-closes.m4a", loop: false },
+    "bed-caldra": { url: "assets/audio/book4/web/beds/bed-caldra.m4a", loop: true },
+    "cue-anchor-wrought": { url: "assets/audio/book4/web/cues/cue-anchor-wrought.m4a", loop: true },
+    "cue-wardens-sounding": { url: "assets/audio/book4/web/cues/cue-wardens-sounding.m4a", loop: true },
+    "setpiece-book4-epilogue": { url: "assets/audio/book4/web/setpieces/setpiece-book4-epilogue.m4a", loop: false },
+    "stinger-lock-set": { url: "assets/audio/book4/web/stingers/stinger-lock-set.m4a", loop: false },
+    "stinger-bearer": { url: "assets/audio/book4/web/stingers/stinger-bearer.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {

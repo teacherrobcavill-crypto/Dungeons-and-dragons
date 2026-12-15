@@ -147,9 +147,8 @@
 
 :: B4A3_LongDrop [nobr]
 <<set $inScene = true>>
+<<heroPlate "book4/plates/act3-the-long-drop.webp" "The Long Drop" "Act III · The Descent · The Ledge" "The Long Drop">>
 <<npcChip "pell-halyard">>
-<p class="passage-kicker">Act III &middot; The Descent &middot; The Ledge</p>
-<h1>The Long Drop</h1>
 <p class="has-dropcap">There's a ledge where the chain passes a broken outcrop of island-root, the first solid thing since the Chainhead. You step down onto it. Pell doesn't.</p>
 <p>He's frozen on the chain above you with both hands locked on the links. The drag-tide is swelling up from below, and the chain is swinging in long, slow arcs over nothing. His face is grey. "I've never," he says. "Not once. Not ever touched ground. My mother didn't. Hers didn't."</p>
 <p>The ledge is a yard wide. Beyond it is a mile of air.</p>
@@ -186,9 +185,8 @@
 
 :: B4A3_LampHouse [nobr]
 <<set $inScene = true>>
+<<heroPlate "book4/plates/act3-lamp-house.webp" "The Lamp-House" "Act III · The Descent · The Lamp-House" "The Lamplighter">>
 <<npcChip "the-lamplighter">>
-<p class="passage-kicker">Act III &middot; The Descent &middot; The Lamp-House</p>
-<h1>The Lamplighter</h1>
 <p class="has-dropcap">The lantern hangs from the eaves of a hut built into the chain itself, lashed between two great links. There's smoke from a stovepipe. There's a mat at the door. An old woman in a patched grey coat opens it before you knock.</p>
 <p>"Warden," she says. "I lit it for you. I've been lighting it for forty years, but this time it was for you." She steps aside to let you in.</p>
 <p>Inside, every wall is shelves, and every shelf is logs: lamp-logs, tension-logs, a seal-line traced in grey ink across a hundred years of names. She was the Grey Knight's last apprentice, she says, before he went topside and never came back. <em>He went to stand guard over a town by the water. He never said which.</em></p>

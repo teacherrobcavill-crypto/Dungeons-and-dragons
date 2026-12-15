@@ -70,8 +70,7 @@
 :: B4A3_Bottleneck [nobr]
 <<set $inScene = true>>
 <<run setup.domain.applyB4Act3Bottleneck(State.variables)>>
-<p class="passage-kicker">Act III &middot; Bottleneck</p>
-<h1>The Route Closes</h1>
+<<heroPlate "book4/plates/act3-route-closes.webp" "The Route Closes" "Act III · Bottleneck" "The Route Closes">>
 <p class="has-dropcap">The chain gives one long groan from top to bottom, and the heirs' rungs start to fold. All the way up, a hundred hands are hauling the old route shut behind you, link by link, so that nobody can come down this way again.</p>
 <p>The Lamplighter presses a lantern into your hand. "Go up," she says. "This is my end of it. Yours is up there."</p>
 <<if $flags.recruitedCloudRay>>

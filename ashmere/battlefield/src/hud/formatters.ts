@@ -632,8 +632,15 @@ export function buildEnemyTacticalIntel(
     if (telegraphedAbilityIds.size > 0) {
       traits.push("Telegraphs heavy strike (bring Deflect or Swap-Brace)");
     }
-    if (spec.phases && spec.phases.length > 0) {
-      traits.push("Phase Shift below 50% HP (purges debuffs)");
+    for (const phase of spec.phases ?? []) {
+      const purge = phase.purgeDebuffs ? " (purges debuffs)" : "";
+      const brokenAt = phase.objectivesBrokenAtLeast;
+      if (typeof brokenAt === "number" && brokenAt > 0) {
+        const label = encounter.objectiveLabel ?? "Objectives broken";
+        traits.push(`Phase Shift at ${label}: ${brokenAt}${purge}`);
+      } else {
+        traits.push(`Phase Shift below ${phase.hpBelowPct}% HP${purge}`);
+      }
     }
 
     const abilityIds = Array.from(new Set([...uDef.abilities, ...extraAbilityIds]));

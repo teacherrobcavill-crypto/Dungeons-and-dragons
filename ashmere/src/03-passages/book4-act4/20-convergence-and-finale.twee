@@ -98,8 +98,6 @@
 <<set $inScene = true>>
 <<set $flags.book4Ending = "renew">>
 <<heroPlate "book4/plates/ending-renew.webp" "The Honest Anchorage" "Reconciliation · Chain-Renewer" "The Honest Anchorage">>
-<p class="passage-kicker">Reconciliation &middot; The Honest Anchorage</p>
-<h1>The Honest Anchorage</h1>
 <p class="has-dropcap">You sound the anchor for a new Compact, signed honestly and signed again by every generation. Ione opens a consent roll on the Raising Stone. Those who choose to stay below as counterweight sign it; those who don't begin the long climb up. The outer isles sink a little lower to make up the difference.</p>
 <p>Rowe takes charge of the new roll. Quell is stripped of the Exchange before nightfall.</p>
 <<if $flags.commodoreFate === "spared">>
@@ -116,8 +114,6 @@
 <<set $inScene = true>>
 <<set $flags.book4Ending = "break">>
 <<heroPlate "book4/plates/ending-break.webp" "The Settling" "Reconciliation · Sky-Settler" "The Settling">>
-<p class="passage-kicker">Reconciliation &middot; The Settling</p>
-<h1>The Settling</h1>
 <p class="has-dropcap">You sound the anchor for an ending. The bargain is over. Slowly, over days, the isles come down out of the sky and settle on to their own roots, and Caldra rises to meet them, until there's one kingdom at the level of the sea, lean and skyless and whole.</p>
 <p>The Admiralty becomes a ferry service. The guilds collapse inside a month.</p>
 <<if $flags.commodoreFate === "spared">>
@@ -134,8 +130,6 @@
 <<set $inScene = true>>
 <<set $flags.book4Ending = "seat">>
 <<heroPlate "book4/plates/ending-seat.webp" "The Warden's Watch" "Reconciliation · Anchor-Keeper" "The Warden's Watch">>
-<p class="passage-kicker">Reconciliation &middot; The Warden's Watch</p>
-<h1>The Warden's Watch</h1>
 <p class="has-dropcap">You sound the anchor and keep your hand on it. For one season you'll carry its load yourself, while Linn lowers the isles by degrees and the heirs rise in turns, a few families at a time, into a daylight they've never seen.</p>
 <p>Far up the chain, in their lamp-house, the Lamplighter puts out their last lantern. They don't need to keep the watch any more. You're keeping it.</p>
 <<if $flags.commodoreFate === "spared">>
@@ -152,8 +146,6 @@
 <<set $inScene = true>>
 <<set $flags.book4Ending = "merge">>
 <<heroPlate "book4/plates/ending-merge.webp" "The Shared Lift" "Reconciliation · Lift-Sharer" "The Shared Lift">>
-<p class="passage-kicker">Reconciliation &middot; The Shared Lift</p>
-<h1>The Shared Lift</h1>
 <p class="has-dropcap">You sound the anchor for everyone. Every soul above gives a little of their daylight, you and Nessa too. The days up there grow shorter, and the isles hang a little lower, and down in Caldra, for the first time in centuries, there's a dawn.</p>
 <p>The Admiralty, the guilds and the crews share the cost between them. The guilds lose their hoard.</p>
 <<if $flags.commodoreFate === "spared">>

@@ -578,6 +578,7 @@
       name: "Commodore Maren Crane",
       faction: "The Admiralty",
       portrait: "assets/art/book4/portraits/maren-crane.webp",
+      unmaskedPortrait: "assets/art/book4/portraits/maren-crane-unmasked.webp",
       defaultNote: "Commodore of Salvage. Charming, patient, and after your seal."
     },
     "the-lamplighter": {
@@ -1377,6 +1378,9 @@
     }
     if (npcId === "lady-vespera" && v && v.flags && !v.flags.book3MasqueDone && meta.unfrozenPortrait) {
       return meta.unfrozenPortrait;
+    }
+    if (npcId === "maren-crane" && v && v.flags && v.flags.b4A3FlashpointFired && meta.unmaskedPortrait) {
+      return meta.unmaskedPortrait;
     }
     if (npcId === "seren-frostbell" && serenTrustTier(v) !== "Wary" && meta.unmaskedPortrait) {
       return meta.unmaskedPortrait;

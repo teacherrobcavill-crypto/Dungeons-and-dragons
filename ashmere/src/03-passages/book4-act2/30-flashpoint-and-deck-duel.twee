@@ -157,8 +157,7 @@
 
 :: B4A2_Bottleneck [nobr]
 <<set $inScene = true>>
-<p class="passage-kicker">Act II &middot; Bottleneck</p>
-<h1>A Lantern Answers</h1>
+<<heroPlate "book4/plates/act2-lantern-answers.webp" "A Lantern Answers" "Act II · Bottleneck" "A Lantern Answers">>
 <p class="has-dropcap">The drag-tide hits every isle at once. The <em>Long Reckoning</em> heels over, the whole Chainhead groans, and the master chain gives a single deep note you feel in your spine.</p>
 <p>Then, far below, through a gap in the cloud, a lantern. Not an heir's signal. Something steadier and older, burning patiently, in the place where the chain goes down into the dark. It's looking up at you. You're sure of it.</p>
 <p>The cloud opens round the master chain like a door. The way into the Undercloud is clear.</p>

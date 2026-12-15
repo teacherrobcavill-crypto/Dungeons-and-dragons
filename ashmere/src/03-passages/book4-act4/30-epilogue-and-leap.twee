@@ -21,10 +21,8 @@
 <<set _end = $flags.book4Ending>>
 <<set _sworn = setup.domain.pellTrustTier(State.variables) === "Sworn">>
 <<set _keeper = {renew: "Ione, keeper of the consent roll", "break": "the Caldran Halyards", seat: "Elder Linn", merge: "the families of Gannet Reach, to hang at the Chainhead"}[_end] || "Ione">>
-<<if _sworn>><<heroPlate "book4/plates/epilogue-pell-sky.webp" "Pell Crosses" "Epilogue · Sworn" "Pell Crosses">><<else>><<heroPlate "book4/plates/epilogue-pell-ground.webp" "Pell Crosses" "Epilogue · Trusting" "Pell Crosses">><</if>>
+<<if _sworn>><<heroPlate "book4/plates/epilogue-pell-sky.webp" "Pell Crosses" "Epilogue · The Witness" "Pell Crosses">><<else>><<heroPlate "book4/plates/epilogue-pell-ground.webp" "Pell Crosses" "Epilogue · The Witness" "Pell Crosses">><</if>>
 <<npcChip "pell-halyard">>
-<p class="passage-kicker">Epilogue &middot; The Witness</p>
-<h1>Pell Crosses</h1>
 <<if _sworn>>
   <p class="has-dropcap">He climbs the chain one last time, all the way up to where it meets the cloud. Then he lets go of the rail. Not falling: gliding, arms out, into the Becalm, because he chose to, with no fear left in him at all.</p>
 <<else>>

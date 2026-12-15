@@ -67,6 +67,8 @@ File: `assets/data/book4.json`.
 
 ## 5. Act III plates
 
+**Done (Claude, 2026-12-15): all four plates are wired. Skip this section.**
+
 Add each `<<heroPlate>>` line directly after `<<set $inScene = true>>` in the named passage, then delete that passage's `<p class="passage-kicker">…</p>` and `<h1>…</h1>` lines (the plate replaces them).
 
 | File | Passage | Line to add |
@@ -80,6 +82,8 @@ In `B4A3_LongDrop` and `B4A3_LampHouse`, keep the `<<npcChip …>>` line; put th
 
 ## 6. The Commodore's unmasked portrait
 
+**Done (Claude, 2026-12-15). Skip this section.**
+
 File: `src/00-config/01-domain.js`.
 - In `NPCS` → `"maren-crane"`, add the property `unmaskedPortrait: "assets/art/book4/portraits/maren-crane-unmasked.webp",`.
 - In `function npcPortrait`, before its final `return meta.portrait;`, add:
@@ -92,3 +96,45 @@ File: `src/00-config/01-domain.js`.
 ## 7. Check
 
 Run `./build.sh`; it must end with `Built .../dist/index.html`. In the game: the Salvage Nets fight shows the nets backdrop and the new Net-Automaton; the cutters show the Cutter-Crew; the Long Drop, lamp-house and both Bottlenecks open with their plates; the Commodore's chip shows her unmasked portrait from the cutters scene on.
+
+---
+
+# Part 3: Wiring the Act III–IV music
+
+Every Book 4 passage now has an entry in `src/00-config/04-audio-resolver.js` (the block headed `/* Book 4 — The Tethered Isles ... */`). Where an Act III–IV track didn't exist yet, the entry uses a stand-in. Once each new track is generated and registered in `03-audio-tracks.js` (by `music-prompts/generate_audio.py`, from `music-prompts/book4/03-act3-act4-batch.md`), make these changes inside that Book 4 block only. The build's lint rejects any track id that isn't registered, so only swap in tracks that exist.
+
+## Beds
+
+| New track | Replace | In these entries |
+|---|---|---|
+| `bed-undercloud` | `bed: "bed-becalm"` | every entry with `district: "undercloud"` (`Hub_Undercloud`, all `B4A3_Descent_Warning` … `B4A3_LongDrop_Move`, all `B4A3_Cutters_*`, all `B4A3_Boss_*`, `B4A3_Spare`, `B4A3_Expose`, `B4A3_Bottleneck`) |
+| `bed-lamp-house` | `bed: "bed-signal-loft"` | `B4A3_LampHouse`, `B4A3_Writ`, `B4A3_Unmasking`, `B4A3_Pillar1`, `B4A3_Pillar1_Rowe`, `B4A3_Pillar1_Lamplighter`, `B4A3_Pillar1_Copy` |
+| `bed-caldra` | `bed: "bed-becalm"` | every entry with `district: "caldra"` or `district: "master-anchor"` |
+
+Also, in `src/00-config/01-domain.js` → `DISTRICTS`, set `bed: "bed-undercloud"` on `undercloud`, and `bed: "bed-caldra"` on `caldra` and `master-anchor`.
+
+## Cues
+
+| New track | Set `cue:` to it in |
+|---|---|
+| `cue-the-lamplighter` | `B4A3_LampHouse`, `B4A3_Writ`, `B4A3_Pillar1_Lamplighter` |
+| `cue-commodore-unmasked` | `B4A3_Unmasking`, `B4A3_Cutters_Start`, `B4A3_Boss_Start`, `B4A3_Boss_Battle` (each currently `cue-commodore-crane`) |
+| `cue-the-long-drop` | `B4A3_LongDrop`, `B4A3_LongDrop_Stay`, `B4A3_LongDrop_Move` (each currently `cue-pell-halyard`) |
+| `cue-anchor-wrought` | `B4A4_Convergence`, `B4A4_Finale` |
+| `cue-wardens-sounding` | `B4A4_Voices`, `B4A4_Sounding` |
+| `setpiece-book4-epilogue` | `B4A4_Season` (currently `setpiece-book4-title`) |
+
+## Stingers
+
+Add `stinger: "<id>"` (or replace the existing one) on:
+
+| New track | Entries |
+|---|---|
+| `stinger-seal-strike` | `B4A3_Unmasking` (replaces `stinger-clue-discovery` if present), `B4A3_Expose` |
+| `stinger-route-closes` | `B4A3_Bottleneck` |
+| `stinger-lock-set` | `B4A4_HandOff` |
+| `stinger-bearer` | `B4A4_Leap` |
+
+## Check
+
+Run `./build.sh`; it must end with `Built .../dist/index.html` and twee-lint must PASS. Then tick the Act III and Act IV music boxes in `docs/book4/act3-handoff-spec.md` and `docs/book4/act4-handoff-spec.md`.
