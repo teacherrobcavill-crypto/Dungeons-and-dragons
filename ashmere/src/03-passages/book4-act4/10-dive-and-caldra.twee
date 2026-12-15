@@ -49,7 +49,7 @@
 
 :: B4A4_Arrival [nobr]
 <<set $inScene = true>>
-<<districtBanner "master-anchor">>
+<<districtBanner "caldra">>
 <p class="passage-kicker">Act IV &middot; Caldra</p>
 <h1>Caldra</h1>
 <p class="has-dropcap">There are lamps. Thousands of them: in windows, on poles, strung across streets, hung from the chains that run up into the cloud overhead. Under them is a city, a whole kingdom, in a blue twilight that never ends. People look up from their doorsteps to watch you come down. Nobody seems surprised.</p>
@@ -133,6 +133,7 @@
 
 :: B4A4_HalyardTable [nobr]
 <<set $inScene = true>>
+<<heroPlate "book4/plates/act4-extra-place-below.webp" "The Extra Place" "Act IV · The Caldran Halyards" "A Place for Above">>
 <<npcChip "pell-halyard">>
 <p class="passage-kicker">Act IV &middot; The Extra Place from Below</p>
 <h1>A Place for Above</h1>

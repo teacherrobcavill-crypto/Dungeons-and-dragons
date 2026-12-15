@@ -482,7 +482,21 @@
       connections: [],
       rumor: "The Halyards' old lamp-room, overlooking the cloud-sea."
     },
-    // Book 4 Act IV endgame node: banner art only; never on the chart.
+    // Book 4 Act IV endgame nodes: banner art only; never on the chart.
+    "caldra": {
+      id: "caldra",
+      book: "book4",
+      name: "Caldra",
+      passage: "B4A4_Arrival",
+      art: "assets/art/book4/districts/caldra.webp",
+      bed: "bed-becalm",
+      noField: true,
+      hiddenUntilFlag: "b4DiveCommitted",
+      x: 170,
+      y: 260,
+      connections: [],
+      rumor: "The lantern-lit kingdom below the cloud-sea."
+    },
     "master-anchor": {
       id: "master-anchor",
       book: "book4",

@@ -158,10 +158,10 @@ One screen per beat, each with a single continue link (no choices, no skipping):
 - Reused: `drag-wrought-hauler`, `chain-crawler`, `boarding-automaton`; portraits for Linn, Rowe, Stell, Quell and Pell.
 
 ### Still needed for Act IV
-- [ ] `units/tension-lock` (**top priority**)
-- [ ] `units/cutter-automaton`, **or** keep the Boarding-Automaton stand-in
-- [ ] `plates/act4-extra-place-below` (the Halyards' table and the Raising Stone)
-- [ ] Optional: `plates/ending-renew`, `-break`, `-seat`, `-merge`; `plates/epilogue-pell-sky`, `-ground`; `districts/caldra`
+- [x] `units/tension-lock` (**top priority**)
+- [x] `units/cutter-automaton`, **or** keep the Boarding-Automaton stand-in
+- [x] `plates/act4-extra-place-below` (the Halyards' table and the Raising Stone)
+- [x] Optional: `plates/ending-renew`, `-break`, `-seat`, `-merge`; `plates/epilogue-pell-sky`, `-ground`; `districts/caldra`
 
 **Music** (`assets/audio/book4/`):
 - [ ] `beds/bed-caldra`

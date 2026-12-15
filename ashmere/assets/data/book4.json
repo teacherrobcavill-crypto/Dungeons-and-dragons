@@ -1105,8 +1105,7 @@
         "hold_fast",
         "hold_fast"
       ],
-      "sprite": "assets/art/book4/units/anchor-wrought.webp",
-      "scale": 0.7
+      "sprite": "assets/art/book4/units/tension-lock.webp"
     },
     "book4:anchor-wrought": {
       "id": "book4:anchor-wrought",
@@ -1140,7 +1139,7 @@
         "piston_ram",
         "clamp_grip"
       ],
-      "sprite": "assets/art/book4/units/boarding-automaton.webp"
+      "sprite": "assets/art/book4/units/cutter-automaton.webp"
     }
   },
   "encounters": {
