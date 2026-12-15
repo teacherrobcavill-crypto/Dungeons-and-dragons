@@ -4,6 +4,8 @@
 
 import { rotateLoadoutTuple } from "../bridge/campaign.js";
 import type { ContentPack } from "../data/types.js";
+import { isDirectDamageAbility } from "../engine/damage.js";
+import type { Effectiveness } from "../engine/families.js";
 import { getActiveUnit, getLegalActions } from "../engine/queries.js";
 import { getMasteryRankTier, xpToNextLevel, type XpAwardResult } from "../engine/stats.js";
 import type {
@@ -40,6 +42,23 @@ const TOUCH_HOLD_MS = 350;
 const CALLOUT_DURATION_MS = 980;
 const RIBBON_SETTLE_MS = 1900;
 const MAX_LOG_ENTRIES = 120;
+
+const MATCHUP_COLORS = {
+  strong: "#62c786",
+  weak: "#d96b5c",
+  utility: "#6fb8d6",
+  neutral: "#8f8578"
+} as const;
+
+function resolveAbilityMatchupColor(
+  effectiveness: Effectiveness | undefined,
+  isDamageMove: boolean
+): string {
+  if (!isDamageMove || effectiveness === undefined) return MATCHUP_COLORS.utility;
+  if (effectiveness === "strong") return MATCHUP_COLORS.strong;
+  if (effectiveness === "weak") return MATCHUP_COLORS.weak;
+  return MATCHUP_COLORS.neutral;
+}
 
 interface LiveRibbonState {
   title: string;
@@ -786,6 +805,9 @@ export class BattleHud implements BattleHudController {
     }
 
     const renderModal = (): void => {
+      const prevBody = this.teamOverlay.querySelector(".ab-modal-body") as HTMLDivElement | null;
+      const prevScrollTop = prevBody ? prevBody.scrollTop : 0;
+
       this.teamOverlay.textContent = "";
       const modal = el("div", "ab-modal");
 
@@ -886,11 +908,25 @@ export class BattleHud implements BattleHudController {
           )
         );
       }
-      if (noticeText) {
-        body.append(el("div", "ab-notice-banner", noticeText));
-      }
 
-      body.append(el("div", "ab-section-label", `Your Squad & Loadout (Pick up to ${maxSize})`));
+      body.append(el("div", "ab-section-label", `Your Squad & Loadout (Pick up to ${maxSize} · Slot 1 Leads First)`));
+
+      // Clear Matchup Color Key legend so every move's left bar is immediately self-explanatory
+      const colorKey = el("div", "ab-color-key");
+      const keyItems: Array<[string, string]> = [
+        [MATCHUP_COLORS.strong, "Strong (+50%)"],
+        [MATCHUP_COLORS.utility, "Utility / Ward / Heal"],
+        [MATCHUP_COLORS.neutral, "Neutral"],
+        [MATCHUP_COLORS.weak, "Resisted (-33%)"]
+      ];
+      for (const [color, label] of keyItems) {
+        const item = el("span", "ab-key-item");
+        const sw = el("span", "ab-key-swatch");
+        sw.style.backgroundColor = color;
+        item.append(sw, document.createTextNode(label));
+        colorKey.append(item);
+      }
+      body.append(colorKey);
 
       const rosterGrid = el("div", "ab-roster-grid");
       for (const entry of config.roster) {
@@ -930,7 +966,13 @@ export class BattleHud implements BattleHudController {
         const slotNum = el("span", "ab-roster-slot-num", isSelected ? String(selIdx + 1) : "");
         const info = el("div", "");
         info.style.minWidth = "0";
-        const nameRow = el("div", "ab-unit-name", entry.name);
+        const nameRow = el("div", "ab-intel-move-head");
+        nameRow.append(el("span", "ab-unit-name", entry.name));
+        if (selIdx === 0) {
+          nameRow.append(el("span", "ab-lead-badge", "★ Leads First"));
+        } else if (selIdx > 0) {
+          nameRow.append(el("span", "ab-reserve-badge", `Reserve #${selIdx + 1}`));
+        }
         const subRow = el("div", "ab-unit-subrow");
         const famTag = el("span", "ab-family-tag");
         const dot = el("span", "ab-family-dot");
@@ -942,7 +984,13 @@ export class BattleHud implements BattleHudController {
         subRow.append(famTag);
         if (curTrinketId) {
           const tDef = config.pack.getTrinket(curTrinketId);
-          subRow.append(el("span", "ab-status-pill ab-status-trinket", tDef?.name ?? curTrinketId));
+          const tPill = el(
+            "span",
+            "ab-status-pill ab-status-trinket",
+            tDef ? `◆ ${tDef.name} (${tDef.shortEffect})` : curTrinketId
+          );
+          tPill.title = tDef?.description ?? curTrinketId;
+          subRow.append(tPill);
         }
         info.append(nameRow, subRow);
 
@@ -970,17 +1018,20 @@ export class BattleHud implements BattleHudController {
 
         cardTop.append(left, right);
 
-        // Equipped 3-move tactical summary strip right on the card
+        // Equipped 3-move tactical summary strip right on the card (matchup color-coded!)
         const movesStrip = el("div", "ab-roster-moves-strip");
         for (const mv of matchup.moveSummaries) {
           const mini = el("div", "ab-roster-move-mini");
-          mini.style.setProperty("--ab-move-accent", HUD_FAMILY_COLORS[mv.family] ?? "#d8a24c");
+          mini.style.setProperty(
+            "--ab-move-accent",
+            resolveAbilityMatchupColor(mv.effectiveness, mv.effectiveness !== undefined)
+          );
           const mTitle = el("div", "ab-roster-move-title");
           mTitle.append(el("span", "", mv.name));
           if (mv.effectiveness === "strong") {
-            mTitle.append(el("span", "ab-badge ab-badge-strong", "▲"));
+            mTitle.append(el("span", "ab-badge ab-badge-strong", "Strong ▲"));
           } else if (mv.effectiveness === "weak") {
-            mTitle.append(el("span", "ab-badge ab-badge-weak", "▼"));
+            mTitle.append(el("span", "ab-badge ab-badge-weak", "Weak ▼"));
           }
           mini.append(mTitle, el("div", "ab-roster-move-desc", mv.description));
           movesStrip.append(mini);
@@ -998,22 +1049,35 @@ export class BattleHud implements BattleHudController {
         });
         itemWrap.append(card);
 
-        if (canCustomize) {
-          const isExpanded = expandedUnitId === entry.unitId;
-          const toggleBtn = btn(
-            "ab-loadout-toggle",
-            isExpanded ? "Hide Moves & Trinket ▲" : "Customize Moves & Trinket ▼"
-          );
-          toggleBtn.addEventListener("click", () => {
-            expandedUnitId = isExpanded ? null : entry.unitId;
-            renderModal();
-          });
-          itemWrap.append(toggleBtn);
+        if (canCustomize || selIdx > 0) {
+          const toolbar = el("div", "ab-roster-toolbar");
+          if (selIdx > 0) {
+            const makeLeadBtn = btn("ab-make-lead-btn", "★ Make Lead");
+            makeLeadBtn.addEventListener("click", () => {
+              selected = [entry.unitId, ...selected.filter((id) => id !== entry.unitId)];
+              noticeText = `${entry.name} will lead first.`;
+              renderModal();
+            });
+            toolbar.append(makeLeadBtn);
+          }
+          if (canCustomize) {
+            const isExpanded = expandedUnitId === entry.unitId;
+            const toggleBtn = btn(
+              "ab-loadout-toggle",
+              isExpanded ? "Hide Moves & Trinket ▲" : "Customize Moves & Trinket ▼"
+            );
+            toggleBtn.addEventListener("click", () => {
+              expandedUnitId = isExpanded ? null : entry.unitId;
+              renderModal();
+            });
+            toolbar.append(toggleBtn);
+          }
+          itemWrap.append(toolbar);
 
-          if (isExpanded) {
+          if (canCustomize && expandedUnitId === entry.unitId) {
             const panel = el("div", "ab-loadout-panel");
 
-            // Ability pool picker with full tactical descriptions & live matchups
+            // Ability pool picker with full tactical descriptions & matchup color-coding
             panel.append(el("div", "ab-loadout-section-title", "Active Moves (Tap to equip 3)"));
             const moveList = el("div", "ab-pick-move-list");
             const poolSummaries = evaluateCompanionMatchup(
@@ -1032,7 +1096,10 @@ export class BattleHud implements BattleHudController {
                 `ab-pick-move-card${isEquipped ? " ab-active" : ""}`,
                 ""
               );
-              pill.style.setProperty("--ab-move-accent", HUD_FAMILY_COLORS[ab.family] ?? "#d8a24c");
+              pill.style.setProperty(
+                "--ab-move-accent",
+                resolveAbilityMatchupColor(summary.effectiveness, summary.effectiveness !== undefined)
+              );
               pill.disabled = !isUnlocked;
 
               const pHead = el("div", "ab-intel-move-head");
@@ -1062,28 +1129,63 @@ export class BattleHud implements BattleHudController {
             });
             panel.append(moveList);
 
-            // Field Trinket picker (1-tap reassignment across squad)
+            // Field Trinket picker with clear passive descriptions right on each card
             if (unlockedTrinkets.length > 0) {
-              panel.append(el("div", "ab-loadout-section-title", "Field Trinket (1 Slot)"));
-              const trinketRow = el("div", "ab-pill-row");
-              const nonePill = btn(`ab-pick-pill${curTrinketId === null ? " ab-active" : ""}`, "None");
-              nonePill.addEventListener("click", () => {
+              panel.append(
+                el(
+                  "div",
+                  "ab-loadout-section-title",
+                  "Field Trinket · Passive Bonus (Active automatically while worn — 1 per companion)"
+                )
+              );
+              const trinketList = el("div", "ab-pick-move-list");
+
+              const noneCard = btn(`ab-pick-move-card${curTrinketId === null ? " ab-active" : ""}`, "");
+              noneCard.style.setProperty("--ab-move-accent", MATCHUP_COLORS.neutral);
+              noneCard.append(
+                el("div", "ab-intel-move-head", "No Trinket"),
+                el("div", "ab-intel-move-desc", "Leave this companion's passive trinket slot empty.")
+              );
+              noneCard.addEventListener("click", () => {
                 trinketByUnit.set(entry.unitId, null);
                 this.callbacks.onTrinketEquip?.(entry.unitId, null);
-                noticeText = null;
+                noticeText = `${entry.name} unequipped trinket.`;
                 renderModal();
               });
-              trinketRow.append(nonePill);
+              trinketList.append(noneCard);
 
               for (const tId of unlockedTrinkets) {
                 const tDef = config.pack.getTrinket(tId);
                 const wornHere = curTrinketId === tId;
-                const pill = btn(
-                  `ab-pick-pill${wornHere ? " ab-active" : ""}`,
-                  tDef?.name ?? tId
+                let wornByOtherName: string | null = null;
+                for (const [otherId, otherTrinket] of trinketByUnit.entries()) {
+                  if (otherId !== entry.unitId && otherTrinket === tId) {
+                    wornByOtherName =
+                      config.pack.book.units[otherId]?.name ??
+                      config.roster.find((r) => r.unitId === otherId)?.name ??
+                      otherId;
+                    break;
+                  }
+                }
+
+                const tCard = btn(`ab-pick-move-card${wornHere ? " ab-active" : ""}`, "");
+                tCard.style.setProperty("--ab-move-accent", "#d8a24c");
+                tCard.title = tDef?.description ?? tId;
+
+                const tHead = el("div", "ab-intel-move-head");
+                tHead.append(
+                  el("span", "", tDef?.name ?? tId),
+                  el("span", "ab-badge ab-badge-bonus", "Passive")
                 );
-                pill.title = tDef?.description ?? tId;
-                pill.addEventListener("click", () => {
+                if (wornByOtherName) {
+                  tHead.append(el("span", "ab-badge ab-badge-cd", `On ${wornByOtherName}`));
+                }
+                tCard.append(
+                  tHead,
+                  el("div", "ab-intel-move-desc", tDef?.description ?? tDef?.shortEffect ?? "")
+                );
+
+                tCard.addEventListener("click", () => {
                   const res = this.callbacks.onTrinketEquip?.(entry.unitId, tId);
                   for (const [otherId, otherTrinket] of trinketByUnit.entries()) {
                     if (otherId !== entry.unitId && otherTrinket === tId) {
@@ -1099,9 +1201,9 @@ export class BattleHud implements BattleHudController {
                   }
                   renderModal();
                 });
-                trinketRow.append(pill);
+                trinketList.append(tCard);
               }
-              panel.append(trinketRow);
+              panel.append(trinketList);
             }
 
             itemWrap.append(panel);
@@ -1113,7 +1215,31 @@ export class BattleHud implements BattleHudController {
       body.append(rosterGrid);
 
       const footer = el("div", "ab-modal-footer");
-      const countLabel = el("span", "ab-round-badge", `${selected.length} / ${maxSize} Selected`);
+      const leadSummary = el("div", "ab-footer-lead");
+      const selectedNames = selected.map(
+        (id) => config.roster.find((r) => r.unitId === id)?.name ?? id
+      );
+      if (selectedNames.length > 0) {
+        leadSummary.append(
+          el("div", "ab-footer-lead-main", `★ Leads First: ${selectedNames[0]}`),
+          el(
+            "div",
+            "ab-footer-lead-sub",
+            noticeText
+              ? noticeText
+              : selectedNames.length > 1
+                ? `Reserves: ${selectedNames.slice(1).join(", ")}`
+                : "No reserves selected"
+          )
+        );
+      } else {
+        leadSummary.append(
+          el("div", "ab-footer-lead-main", "Select at least 1 companion to lead")
+        );
+      }
+
+      const footerActions = el("div", "ab-footer-actions");
+      const countLabel = el("span", "ab-round-badge", `${selected.length} / ${maxSize}`);
       const startBtn = btn("ab-btn-primary", "Start Battle");
       startBtn.disabled = selected.length === 0;
       startBtn.addEventListener("click", () => {
@@ -1122,9 +1248,13 @@ export class BattleHud implements BattleHudController {
         this.callbacks.onTeamConfirm?.([...selected]);
       });
 
-      footer.append(countLabel, startBtn);
+      footerActions.append(countLabel, startBtn);
+      footer.append(leadSummary, footerActions);
       modal.append(header, body, footer);
       this.teamOverlay.append(modal);
+      if (prevScrollTop > 0) {
+        body.scrollTop = prevScrollTop;
+      }
     };
 
     renderModal();
@@ -1472,7 +1602,10 @@ export class BattleHud implements BattleHudController {
       const vm = vms[i]!;
       const button = this.abilityBtns[i]!;
       button.disabled = vm.disabled && !this.inspectMode;
-      button.style.borderLeftColor = HUD_FAMILY_COLORS[vm.ability.family] ?? "#d8a24c";
+      button.style.borderLeftColor = resolveAbilityMatchupColor(
+        vm.effectiveness,
+        isDirectDamageAbility(vm.ability)
+      );
       button.textContent = "";
 
       const top = el("div", "ab-action-top");

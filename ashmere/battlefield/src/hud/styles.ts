@@ -1208,12 +1208,117 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-modal-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 8px;
   padding: 10px 14px;
   border-top: 1px solid rgba(122, 92, 50, 0.35);
   background: rgba(24, 20, 17, 0.95);
+}
+
+.ab-footer-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.ab-footer-lead-main {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f4dfb0;
+}
+
+.ab-footer-lead-sub {
+  font-size: 10.5px;
+  color: #a99d8b;
+}
+
+.ab-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ab-color-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(14, 16, 22, 0.72);
+  border: 1px solid rgba(154, 130, 90, 0.24);
+  font-size: 10.5px;
+  color: #cfc4b2;
+}
+
+.ab-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.ab-key-swatch {
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.ab-lead-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(216, 162, 76, 0.28);
+  border: 1px solid rgba(236, 192, 108, 0.85);
+  color: #ffebb8;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ab-reserve-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(120, 114, 106, 0.2);
+  border: 1px solid rgba(169, 157, 139, 0.35);
+  color: #beb29f;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ab-make-lead-btn {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 162, 76, 0.55);
+  background: rgba(216, 162, 76, 0.14);
+  color: #f4d69a;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ab-make-lead-btn:hover {
+  background: rgba(216, 162, 76, 0.3);
+}
+
+.ab-roster-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .ab-btn-primary {
@@ -1414,7 +1519,7 @@ export const AB_HUD_CSS = /* css */ `
   border-radius: 6px;
   background: rgba(16, 14, 12, 0.65);
   border: 1px solid rgba(130, 110, 82, 0.25);
-  border-left: 2px solid var(--ab-move-accent, #d8a24c);
+  border-left: 3px solid var(--ab-move-accent, #8f8578);
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -1483,6 +1588,7 @@ export const AB_HUD_CSS = /* css */ `
 
 .ab-pick-move-card.ab-active {
   border-color: #d8a24c;
+  border-left-color: var(--ab-move-accent, #8f8578);
   background: rgba(216, 162, 76, 0.18);
   color: #fff2d6;
 }
