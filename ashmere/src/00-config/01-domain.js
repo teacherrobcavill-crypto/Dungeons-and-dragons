@@ -536,14 +536,14 @@
     "b5-sluice": {
       id: "b5-sluice", book: "book5", name: "The Sluice",
       passage: "Hub_B5Sluice", art: "assets/art/districts/drowned-vaults.webp",
-      bed: "bed-ward-fog-surge", defaultLedger: "sealed", hiddenWhenFlag: { key: "b5BreachCrossed", value: true },
+      bed: "bed-chalk-still", defaultLedger: "sealed", hiddenWhenFlag: { key: "b5BreachCrossed", value: true },
       x: 170, y: 236, connections: ["b5-lantern-square"],
       rumor: "The Master Seal Vault, sealed shut with a grey-lead Surety-Seal."
     },
     "margin-camp": {
       id: "margin-camp", book: "book5", name: "Margin Camp",
       passage: "Hub_MarginCamp", art: "assets/art/book5/districts/margin-camp.webp",
-      bed: "bed-sunken-archive", defaultLedger: "named", hiddenUntilFlag: "b5BreachCrossed",
+      bed: "bed-keeping", defaultLedger: "named", hiddenUntilFlag: "b5BreachCrossed",
       x: 170, y: 126, connections: ["chalk-galleries", "surety-vaults", "unwritten-margin"],
       rumor: "A forward camp of lanterns and bedrolls just inside the breach."
     },
@@ -571,7 +571,7 @@
     "seat-of-the-ledger": {
       id: "seat-of-the-ledger", book: "book5", name: "The Seat of the Ledger",
       passage: "B5A4_Gate", art: "assets/art/book5/districts/seat-of-the-ledger.webp",
-      bed: "bed-solstice-dais", noField: true, hiddenUntilFlag: "b5SeatOpen",
+      bed: "bed-seat-of-the-ledger", noField: true, hiddenUntilFlag: "b5SeatOpen",
       x: 170, y: 46, connections: ["margin-camp"],
       rumor: "The Custodians' court, where the First Compact is kept."
     }

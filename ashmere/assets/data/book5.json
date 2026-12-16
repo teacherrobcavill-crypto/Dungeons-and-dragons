@@ -581,7 +581,15 @@
         "tally_mark",
         "foreclosure_stamp"
       ],
-      "sprite": "assets/art/book5/units/assessor.webp"
+      "sprite": "assets/art/book5/units/assessor.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/assessor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      }
     },
     "book5:surety-post": {
       "id": "book5:surety-post",
@@ -597,7 +605,15 @@
         "iron_tally",
         "counterweight"
       ],
-      "sprite": "assets/art/book5/units/surety-post.webp"
+      "sprite": "assets/art/book5/units/surety-post.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/surety-post-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      }
     },
     "book5:harbour-weigh-engine": {
       "id": "book5:harbour-weigh-engine",
@@ -614,6 +630,14 @@
         "weigh_down"
       ],
       "sprite": "assets/art/book5/units/harbour-weigh-engine.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/harbour-weigh-engine-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      },
       "isBoss": true,
       "scale": 1.4
     },
@@ -631,7 +655,15 @@
         "smudge_veil",
         "blank_wail"
       ],
-      "sprite": "assets/art/book5/units/chalk-echo.webp"
+      "sprite": "assets/art/book5/units/chalk-echo.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/chalk-echo-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      }
     },
     "book5:darrow-slate": {
       "id": "book5:darrow-slate",
@@ -648,6 +680,14 @@
         "accelerated_writ"
       ],
       "sprite": "assets/art/book5/units/darrow-slate.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/darrow-slate-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      },
       "isBoss": true,
       "scale": 1.25
     },
@@ -666,6 +706,14 @@
         "grey_lead_seal_strike"
       ],
       "sprite": "assets/art/book4/units/commodore-maren-crane-unmasked.webp",
+      "attackSheet": {
+        "url": "assets/art/book4/units/commodore-maren-crane-unmasked-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      },
       "isBoss": true,
       "scale": 1.2
     },
@@ -683,7 +731,15 @@
         "margin_lunge",
         "howl"
       ],
-      "sprite": "assets/art/book5/units/margin-hound.webp"
+      "sprite": "assets/art/book5/units/margin-hound.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/margin-hound-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      }
     },
     "book5:vault-construct": {
       "id": "book5:vault-construct",
@@ -699,7 +755,15 @@
         "iron_tally",
         "counterweight"
       ],
-      "sprite": "assets/art/book5/units/vault-construct.webp"
+      "sprite": "assets/art/book5/units/vault-construct.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/vault-construct-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      }
     },
     "book5:vault-censor": {
       "id": "book5:vault-censor",
@@ -716,6 +780,14 @@
         "censor_strike"
       ],
       "sprite": "assets/art/book5/units/vault-censor.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/vault-censor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      },
       "isBoss": true,
       "scale": 1.45
     },
@@ -751,6 +823,14 @@
         "weighers_toll"
       ],
       "sprite": "assets/art/book5/units/the-triad.webp",
+      "attackSheet": {
+        "url": "assets/art/book5/units/the-triad-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.35
+      },
       "isBoss": true,
       "scale": 1.3
     },

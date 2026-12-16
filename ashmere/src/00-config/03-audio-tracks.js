@@ -105,7 +105,17 @@
     "cue-wardens-sounding": { url: "assets/audio/book4/web/cues/cue-wardens-sounding.m4a", loop: true },
     "setpiece-book4-epilogue": { url: "assets/audio/book4/web/setpieces/setpiece-book4-epilogue.m4a", loop: false },
     "stinger-lock-set": { url: "assets/audio/book4/web/stingers/stinger-lock-set.m4a", loop: false },
-    "stinger-bearer": { url: "assets/audio/book4/web/stingers/stinger-bearer.m4a", loop: false }
+    "stinger-bearer": { url: "assets/audio/book4/web/stingers/stinger-bearer.m4a", loop: false },
+    "bed-chalk-still": { url: "assets/audio/book5/web/beds/bed-chalk-still.m4a", loop: true },
+    "bed-keeping": { url: "assets/audio/book5/web/beds/bed-keeping.m4a", loop: true },
+    "bed-seat-of-the-ledger": { url: "assets/audio/book5/web/beds/bed-seat-of-the-ledger.m4a", loop: true },
+    "cue-the-custodians": { url: "assets/audio/book5/web/cues/cue-the-custodians.m4a", loop: true },
+    "cue-sera-lind": { url: "assets/audio/book5/web/cues/cue-sera-lind.m4a", loop: true },
+    "cue-final-audit": { url: "assets/audio/book5/web/cues/cue-final-audit.m4a", loop: true },
+    "setpiece-book5-title": { url: "assets/audio/book5/web/setpieces/setpiece-book5-title.m4a", loop: false },
+    "setpiece-saga-epilogue": { url: "assets/audio/book5/web/setpieces/setpiece-saga-epilogue.m4a", loop: false },
+    "stinger-surety-post": { url: "assets/audio/book5/web/stingers/stinger-surety-post.m4a", loop: false },
+    "stinger-name-spoken": { url: "assets/audio/book5/web/stingers/stinger-name-spoken.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {

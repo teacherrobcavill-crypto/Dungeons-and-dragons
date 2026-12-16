@@ -73,7 +73,7 @@
 
 ## 6. Assets for Gemini (all optional; stand-ins ship now)
 
-> **Art: done (2026-12-15).** Every plate, portrait, district banner, unit sprite and arena below is in and wired. Sera Lind keeps Maren's unmasked sprite and Lantern Square keeps Book I's arena, both on purpose. The Triad sprite is scaled 1.3 so all three figures fit on a phone. **Music is still on stand-ins.**
+> **Art: done (2026-12-15).** Every plate, portrait, district banner, unit sprite and arena below is in and wired. Sera Lind keeps Maren's unmasked sprite and Lantern Square keeps Book I's arena, both on purpose. The Triad sprite is scaled 1.3 so all three figures fit on a phone. **Music: done (2026-12-16).** All ten tracks are in `assets/audio/book5/` (web encodes in `book5/web/`), registered in `03-audio-tracks.js` and spotted in the Book 5 block of `04-audio-resolver.js`; `deploy.sh` ships `book5/web/`. Book 5 still borrows earlier books' cues and stingers where no new one was asked for.
 
 **Drop-in (no code change; hidden until the file exists)** — `assets/art/book5/`:
 - `plates/`: `title-book5`, `act1-crossing`, `act1-chalk-pier`, `act1-weigh-engine`, `act2-greaves-tally`, `act2-breach`, `act3-margin-camp`, `act3-blank-gallery`, `act3-tallyman-trial`, `act4-first-page`, `act4-final-audit`, `ending-renew`, `ending-break`, `ending-seat`, `ending-merge`, `closing-card`
@@ -105,7 +105,7 @@
 
 ## 8. As built (2026-12-15)
 
-- Passages: `src/03-passages/book5-act1..4/` (117 passages, all spotted with stand-in music in `04-audio-resolver.js`).
+- Passages: `src/03-passages/book5-act1..4/` (117 passages, all spotted in `04-audio-resolver.js`).
 - Book 5 Reconciliation Marks: Ledger-Keeper (`renew`), Ledger-Breaker (`break`), The Last Custodian (`seat`), Margin-Sharer (`merge`). Saved to `ashmere.book5.completion`.
 - Pell's stance is read from Book IV's record (Sworn took the sky, otherwise the ground) and can be amended on the ledger.
 - Blanked districts in play: Old Quarter (Garrick's *force* raid), Docks (Weigh-Engine loss), Chalk-Galleries (*let it burn*). Entry costs are paid once per district per act.
