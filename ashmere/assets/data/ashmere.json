@@ -131,7 +131,15 @@
       ],
       "sprite": "assets/art/ashmere/units/surveyor.webp",
       "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
-      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/surveyor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "ashmere:lantern-jack": {
       "id": "ashmere:lantern-jack",
@@ -171,7 +179,15 @@
       ],
       "sprite": "assets/art/ashmere/units/lantern-jack.webp",
       "attackSprite": "assets/art/ashmere/units/lantern-jack-attack.webp",
-      "castSprite": "assets/art/ashmere/units/lantern-jack-cast.webp"
+      "castSprite": "assets/art/ashmere/units/lantern-jack-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/lantern-jack-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "ashmere:ash-wisp": {
       "id": "ashmere:ash-wisp",
@@ -211,7 +227,15 @@
       ],
       "sprite": "assets/art/ashmere/units/ash-wisp.webp",
       "attackSprite": "assets/art/ashmere/units/ash-wisp-attack.webp",
-      "castSprite": "assets/art/ashmere/units/ash-wisp-cast.webp"
+      "castSprite": "assets/art/ashmere/units/ash-wisp-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/ash-wisp-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.47
+      }
     },
     "ashmere:brine-hound": {
       "id": "ashmere:brine-hound",
@@ -251,7 +275,15 @@
       ],
       "sprite": "assets/art/ashmere/units/brine-hound.webp",
       "attackSprite": "assets/art/ashmere/units/brine-hound-attack.webp",
-      "castSprite": "assets/art/ashmere/units/brine-hound-cast.webp"
+      "castSprite": "assets/art/ashmere/units/brine-hound-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/brine-hound-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.48
+      }
     },
     "ashmere:sluice-crow": {
       "id": "ashmere:sluice-crow",
@@ -291,7 +323,15 @@
       ],
       "sprite": "assets/art/ashmere/units/sluice-crow.webp",
       "attackSprite": "assets/art/ashmere/units/sluice-crow-attack.webp",
-      "castSprite": "assets/art/ashmere/units/sluice-crow-cast.webp"
+      "castSprite": "assets/art/ashmere/units/sluice-crow-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/sluice-crow-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.46
+      }
     },
     "ashmere:nessa-kestrel": {
       "id": "ashmere:nessa-kestrel",
@@ -331,7 +371,15 @@
       ],
       "sprite": "assets/art/ashmere/units/nessa-kestrel.webp",
       "attackSprite": "assets/art/ashmere/units/nessa-kestrel-attack.webp",
-      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp"
+      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/nessa-kestrel-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "ashmere:tallow-moth": {
       "id": "ashmere:tallow-moth",
@@ -371,7 +419,15 @@
       ],
       "sprite": "assets/art/ashmere/units/tallow-moth.webp",
       "attackSprite": "assets/art/ashmere/units/tallow-moth-attack.webp",
-      "castSprite": "assets/art/ashmere/units/tallow-moth-cast.webp"
+      "castSprite": "assets/art/ashmere/units/tallow-moth-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/tallow-moth-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.47
+      }
     },
     "ashmere:pier-mastiff": {
       "id": "ashmere:pier-mastiff",
@@ -451,7 +507,15 @@
       ],
       "sprite": "assets/art/ashmere/units/wyrmling.webp",
       "attackSprite": "assets/art/ashmere/units/wyrmling-attack.webp",
-      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp"
+      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/wyrmling-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "ashmere:cinder-burner": {
       "id": "ashmere:cinder-burner",
@@ -906,7 +970,15 @@
       ],
       "sprite": "assets/art/ashmere/units/vault-legionary.webp",
       "attackSprite": "assets/art/ashmere/units/vault-legionary-attack.webp",
-      "castSprite": "assets/art/ashmere/units/vault-legionary-cast.webp"
+      "castSprite": "assets/art/ashmere/units/vault-legionary-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/vault-legionary-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.47
+      }
     },
     "ashmere:gate-engine": {
       "id": "ashmere:gate-engine",
@@ -948,7 +1020,15 @@
       ],
       "sprite": "assets/art/ashmere/units/stillness-eddy.webp",
       "attackSprite": "assets/art/ashmere/units/stillness-eddy-attack.webp",
-      "castSprite": "assets/art/ashmere/units/stillness-eddy-cast.webp"
+      "castSprite": "assets/art/ashmere/units/stillness-eddy-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/stillness-eddy-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.46
+      }
     },
     "ashmere:ash-revenant": {
       "id": "ashmere:ash-revenant",
@@ -966,7 +1046,15 @@
       ],
       "sprite": "assets/art/ashmere/units/ash-revenant.webp",
       "attackSprite": "assets/art/ashmere/units/ash-revenant-attack.webp",
-      "castSprite": "assets/art/ashmere/units/ash-revenant-cast.webp"
+      "castSprite": "assets/art/ashmere/units/ash-revenant-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/ash-revenant-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.49
+      }
     },
     "ashmere:drowned-auditor": {
       "id": "ashmere:drowned-auditor",
@@ -986,7 +1074,15 @@
       "sprite": "assets/art/ashmere/units/drowned-auditor.webp",
       "scale": 1.45,
       "attackSprite": "assets/art/ashmere/units/drowned-auditor-attack.webp",
-      "castSprite": "assets/art/ashmere/units/drowned-auditor-cast.webp"
+      "castSprite": "assets/art/ashmere/units/drowned-auditor-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/drowned-auditor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.47
+      }
     }
   },
   "encounters": {

@@ -161,7 +161,15 @@
       ],
       "sprite": "assets/art/ashmere/units/surveyor.webp",
       "attackSprite": "assets/art/ashmere/units/surveyor-attack.webp",
-      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp"
+      "castSprite": "assets/art/ashmere/units/surveyor-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/surveyor-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "ashmere:nessa-kestrel": {
       "id": "ashmere:nessa-kestrel",
@@ -221,7 +229,15 @@
       ],
       "sprite": "assets/art/ashmere/units/nessa-kestrel.webp",
       "attackSprite": "assets/art/ashmere/units/nessa-kestrel-attack.webp",
-      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp"
+      "castSprite": "assets/art/ashmere/units/nessa-kestrel-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/nessa-kestrel-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "ashmere:wyrmling": {
       "id": "ashmere:wyrmling",
@@ -281,7 +297,15 @@
       ],
       "sprite": "assets/art/ashmere/units/wyrmling.webp",
       "attackSprite": "assets/art/ashmere/units/wyrmling-attack.webp",
-      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp"
+      "castSprite": "assets/art/ashmere/units/wyrmling-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/ashmere/units/wyrmling-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book2:wren-ashby": {
       "id": "book2:wren-ashby",
@@ -337,7 +361,15 @@
       ],
       "sprite": "assets/art/wyrmtithe/units/wren-ashby.webp",
       "attackSprite": "assets/art/wyrmtithe/units/wren-ashby-attack.webp",
-      "castSprite": "assets/art/wyrmtithe/units/wren-ashby-cast.webp"
+      "castSprite": "assets/art/wyrmtithe/units/wren-ashby-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/wren-ashby-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book2:gilt-hare": {
       "id": "book2:gilt-hare",
@@ -393,7 +425,15 @@
       ],
       "sprite": "assets/art/wyrmtithe/units/gilt-hare.webp",
       "attackSprite": "assets/art/wyrmtithe/units/gilt-hare-attack.webp",
-      "castSprite": "assets/art/wyrmtithe/units/gilt-hare-cast.webp"
+      "castSprite": "assets/art/wyrmtithe/units/gilt-hare-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/wyrmtithe/units/gilt-hare-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book3:seren-frostbell": {
       "id": "book3:seren-frostbell",
@@ -437,7 +477,15 @@
       ],
       "sprite": "assets/art/thornwinter/units/seren-frostbell.webp",
       "attackSprite": "assets/art/thornwinter/units/seren-frostbell-attack.webp",
-      "castSprite": "assets/art/thornwinter/units/seren-frostbell-cast.webp"
+      "castSprite": "assets/art/thornwinter/units/seren-frostbell-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/seren-frostbell-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book3:clockwork-songbird": {
       "id": "book3:clockwork-songbird",
@@ -477,7 +525,15 @@
       ],
       "sprite": "assets/art/thornwinter/units/clockwork-songbird.webp",
       "attackSprite": "assets/art/thornwinter/units/clockwork-songbird-attack.webp",
-      "castSprite": "assets/art/thornwinter/units/clockwork-songbird-cast.webp"
+      "castSprite": "assets/art/thornwinter/units/clockwork-songbird-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/thornwinter/units/clockwork-songbird-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book4:pell-halyard": {
       "id": "book4:pell-halyard",
@@ -521,7 +577,15 @@
       ],
       "sprite": "assets/art/book4/units/pell-halyard.webp",
       "attackSprite": "assets/art/book4/units/pell-halyard-attack.webp",
-      "castSprite": "assets/art/book4/units/pell-halyard-cast.webp"
+      "castSprite": "assets/art/book4/units/pell-halyard-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/book4/units/pell-halyard-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.47
+      }
     },
     "book4:brass-gull": {
       "id": "book4:brass-gull",
@@ -565,7 +629,15 @@
       ],
       "sprite": "assets/art/book4/units/brass-gull.webp",
       "attackSprite": "assets/art/book4/units/brass-gull-attack.webp",
-      "castSprite": "assets/art/book4/units/brass-gull-cast.webp"
+      "castSprite": "assets/art/book4/units/brass-gull-cast.webp",
+      "attackSheet": {
+        "url": "assets/art/book4/units/brass-gull-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book5:assessor": {
       "id": "book5:assessor",
@@ -806,7 +878,15 @@
         "seal_holds"
       ],
       "sprite": "assets/art/book5/units/grey-lead-seal.webp",
-      "scale": 0.8
+      "scale": 0.8,
+      "attackSheet": {
+        "url": "assets/art/book5/units/grey-lead-seal-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     },
     "book5:the-triad": {
       "id": "book5:the-triad",
@@ -868,7 +948,15 @@
           "id": "page_turn",
           "unlockLevel": 5
         }
-      ]
+      ],
+      "attackSheet": {
+        "url": "assets/art/book5/units/ink-moth-attack-sheet.webp",
+        "cols": 4,
+        "rows": 4,
+        "frames": 16,
+        "fps": 16,
+        "scaleMult": 2.45
+      }
     }
   },
   "encounters": {
@@ -950,7 +1038,7 @@
         {
           "unitId": "book5:harbour-weigh-engine",
           "level": 26,
-          "rank": 2.0,
+          "rank": 2,
           "script": [
             {
               "when": {
@@ -1206,7 +1294,7 @@
         {
           "unitId": "book5:sera-lind",
           "level": 28,
-          "rank": 2.0,
+          "rank": 2,
           "script": [
             {
               "when": {
@@ -1287,7 +1375,7 @@
         {
           "unitId": "book5:chalk-echo",
           "level": 28,
-          "rank": 2.0,
+          "rank": 2,
           "aiProfile": "tactical"
         },
         {
@@ -1351,12 +1439,12 @@
         {
           "unitId": "book5:assessor",
           "level": 29,
-          "rank": 2.0
+          "rank": 2
         },
         {
           "unitId": "book5:margin-hound",
           "level": 29,
-          "rank": 2.0
+          "rank": 2
         }
       ]
     },
