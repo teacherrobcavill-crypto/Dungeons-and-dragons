@@ -98,6 +98,28 @@ describe("Sequential TurnEventPlayer", () => {
     return { driver, log, callouts };
   }
 
+  it("shows a burn tick as a status, not as another attack", async () => {
+    const { driver, log, callouts } = createMockDriver();
+    const tick: TurnEvent = {
+      type: "DAMAGE",
+      sourceSide: "enemy",
+      sourceId: "ashmere:cinder-burner",
+      targetSide: "player",
+      targetId: "ashmere:nessa-kestrel",
+      targetName: "Nessa Kestrel",
+      amount: 16,
+      effectiveness: "neutral",
+      sourceKind: "dot",
+      statusId: "burning",
+      targetHpAfter: 80,
+      targetMaxHp: 140
+    };
+    await new TurnEventPlayer(driver).play([tick], { beatMs: 1 });
+    expect(log).toContain("hitFlash:player:dot");
+    expect(log.some((entry) => entry.startsWith("shake") || entry.startsWith("lunge"))).toBe(false);
+    expect(callouts.map((c) => c.text)).toEqual(["BURNING -16"]);
+  });
+
   it("plays TurnEvent[] sequentially in order with ~550ms default beat", async () => {
     expect(DEFAULT_BEAT_MS).toBe(550);
 

@@ -581,7 +581,7 @@ export class StandeeRig {
   }
 
   public triggerHitFlash(kind: "normal" | "strong" | "weak" | "dot" = "normal"): void {
-    this.recoilOffset = this.side === "player" ? -0.42 : 0.42;
+    if (kind !== "dot") this.recoilOffset = this.side === "player" ? -0.42 : 0.42;
     this.flashTimer = 0.28;
     if (kind === "strong") {
       this.flashColor.set(0xffe09e);

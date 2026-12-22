@@ -6,7 +6,7 @@ import { rotateLoadoutTuple } from "../bridge/campaign.js";
 import type { ContentPack } from "../data/types.js";
 import { isDirectDamageAbility } from "../engine/damage.js";
 import type { Effectiveness } from "../engine/families.js";
-import { getActiveUnit, getLegalActions } from "../engine/queries.js";
+import { getActiveUnit, getEffectiveSpeed, getLegalActions } from "../engine/queries.js";
 import { getMasteryRankTier, xpToNextLevel, type XpAwardResult } from "../engine/stats.js";
 import type {
   AbilitySlot,
@@ -378,6 +378,7 @@ export class BattleHud implements BattleHudController {
     }
     this.renderUnitFrame(this.playerFrame, state.player, false);
     this.renderUnitFrame(this.enemyFrame, state.enemy, true, state.bearingDuel);
+    this.markFirstStriker(state);
     this.renderDock(state, inputLocked);
 
     if (state.phase === "AWAITING_FORCED_SWAP" && !inputLocked) {
@@ -1495,6 +1496,25 @@ export class BattleHud implements BattleHudController {
     );
     this.weatherPill.title = wDef?.description ?? displayName;
     this.weatherPill.classList.remove("ab-hidden");
+  }
+
+  /** Tags the faster side, so it is clear beforehand who moves first. */
+  private markFirstStriker(state: BattleState): void {
+    const speedOf = (team: TeamState): number => {
+      const unit = team.units[team.activeIndex];
+      return unit && unit.hp > 0 ? getEffectiveSpeed(unit, state.round, this.pack) : 0;
+    };
+    const mine = speedOf(state.player);
+    const theirs = speedOf(state.enemy);
+    if (mine <= 0 || theirs <= 0) return;
+    const tag = el(
+      "span",
+      "ab-first-tag",
+      mine === theirs ? "⚡ Speed tie" : "⚡ Strikes first"
+    );
+    tag.title = `Speed ${mine} vs ${theirs}. Quick moves and swaps can still jump the queue.`;
+    const frame = mine >= theirs ? this.playerFrame : this.enemyFrame;
+    frame.querySelector(".ab-unit-subrow")?.append(tag);
   }
 
   private renderUnitFrame(

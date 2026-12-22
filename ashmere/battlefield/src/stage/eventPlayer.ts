@@ -16,7 +16,7 @@ export interface StageAnimationDriver {
   lunge(side: Side): void;
   castLift(side: Side): void;
   launchProjectile?(fromSide: Side, family: FamilyId): void;
-  hitFlash(side: Side, kind: "normal" | "strong" | "weak"): void;
+  hitFlash(side: Side, kind: "normal" | "strong" | "weak" | "dot"): void;
   healPulse(side: Side): void;
   dodge(side: Side): void;
   ko(side: Side): void;
@@ -71,8 +71,15 @@ export class TurnEventPlayer {
     const beatMs = context.beatMs ?? DEFAULT_BEAT_MS;
 
     try {
+      let inAftermath = false;
       for (const ev of events) {
         if (this.cancelled) break;
+        // A breath between the last move and end-of-round damage.
+        if (!inAftermath && ev.type === "DAMAGE" && (ev.sourceKind === "dot" || ev.sourceKind === "weather")) {
+          inAftermath = true;
+          await this.sleep(Math.round(beatMs * 0.8));
+          if (this.cancelled) break;
+        }
         this.driver.onEvent?.(ev);
         const waitMs = await this.dispatchEvent(ev, beatMs, context);
         if (this.cancelled) break;
@@ -135,6 +142,18 @@ export class TurnEventPlayer {
         return Math.round(beatMs * 0.75);
 
       case "DAMAGE": {
+        // Burns, bleeds and weather are not a second attack: no slash or shake, and say what they are.
+        if (ev.sourceKind === "dot" || ev.sourceKind === "weather") {
+          const cause = (ev.statusId ?? "weather").replace(/_/g, " ").toUpperCase();
+          this.driver.focusSide(null);
+          this.driver.hitFlash(ev.targetSide, "dot");
+          this.driver.emitCallout({
+            side: ev.targetSide,
+            text: `${cause} -${ev.amount}`,
+            kind: "status"
+          });
+          return Math.round(beatMs * 1.1);
+        }
         const hitKind =
           ev.effectiveness === "strong"
             ? "strong"

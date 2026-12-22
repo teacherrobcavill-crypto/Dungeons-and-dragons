@@ -286,6 +286,9 @@ export async function startBattleSession(
     if (state.phase === "AWAITING_ACTION") {
       const legal = getLegalActions(state, "player", pack);
       if (legal.autoSkip) {
+        // Say why the foe is about to move again before the skipped turn plays out.
+        hud.showCallout({ side: "player", text: "STUNNED · TURN LOST", kind: "status" });
+        await new Promise((resolve) => setTimeout(resolve, (options.beatMs ?? 550) * 2));
         await handlePlayerAction(undefined);
       }
     }

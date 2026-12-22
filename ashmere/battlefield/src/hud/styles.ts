@@ -502,6 +502,13 @@ export const AB_HUD_CSS = /* css */ `
   flex-shrink: 0;
 }
 
+.ab-first-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #f5d488;
+  white-space: nowrap;
+}
+
 .ab-boss-tag {
   display: inline-block;
   padding: 1px 5px;
