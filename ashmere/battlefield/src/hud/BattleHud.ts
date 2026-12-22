@@ -28,6 +28,7 @@ import {
   resolveInitialTeamSelection,
   shouldOpenAllyPicker
 } from "./formatters.js";
+import { BackdropFx } from "./BackdropFx.js";
 import { injectHudStyles } from "./styles.js";
 import type {
   AbilityButtonViewModel,
@@ -80,6 +81,7 @@ export class BattleHud implements BattleHudController {
   private readonly arenaBgImg: HTMLImageElement;
   private readonly arenaBgFade: HTMLImageElement;
   private currentBackdropUrl = "";
+  private readonly backdropFx: BackdropFx;
   private backdropSwapTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly roundBadge: HTMLSpanElement;
   private readonly weatherPill: HTMLDivElement;
@@ -162,7 +164,9 @@ export class BattleHud implements BattleHudController {
     this.arenaBgFade.alt = "";
     this.arenaBgFade.decoding = "async";
     const arenaVignette = el("div", "ab-arena-bg-vignette");
-    arenaBg.append(this.arenaBgImg, this.arenaBgFade, arenaVignette);
+    arenaBg.append(this.arenaBgImg, this.arenaBgFade);
+    this.backdropFx = new BackdropFx(arenaBg);
+    arenaBg.append(arenaVignette);
 
     // ── Unified Top Bar (Nameplates + Wedged Center Crest + Hanging Ribbons) ──
     const topBar = el("header", "ab-top-bar");
@@ -322,6 +326,7 @@ export class BattleHud implements BattleHudController {
 
   public setArenaBackdrop(url: string): void {
     if (this.disposed || !url || url === this.currentBackdropUrl) return;
+    this.backdropFx.setBackdrop(url);
     if (!this.currentBackdropUrl) {
       this.currentBackdropUrl = url;
       this.arenaBgImg.onload = () => {
@@ -359,6 +364,7 @@ export class BattleHud implements BattleHudController {
     if (this.disposed) return;
     const px = Math.max(-18, Math.min(18, -offsetX * 14));
     const transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
+    this.backdropFx.setTransform(transform);
     this.arenaBgImg.style.transform = transform;
     this.arenaBgFade.style.transform = transform;
   }
@@ -367,6 +373,8 @@ export class BattleHud implements BattleHudController {
     if (this.disposed) return;
     this.currentState = state;
     this.inputLocked = inputLocked;
+    // Mid-playback the state already holds next round's weather; live events drive it instead.
+    if (!inputLocked) this.backdropFx.setWeather(state.weather?.id ?? null);
 
     this.roundBadge.textContent = `Rd ${state.round}`;
     this.renderWeatherPill(state);
@@ -429,6 +437,11 @@ export class BattleHud implements BattleHudController {
     const bearingDuel = Boolean(this.currentState?.bearingDuel);
 
     switch (event.type) {
+      case "WEATHER_CHANGED":
+      case "WEATHER_EXPIRED":
+        this.backdropFx.setWeather(event.type === "WEATHER_CHANGED" ? event.weatherId : null);
+        break;
+
       case "ROUND_START":
         this.lastActingSide = null;
         this.settleRibbon("player");
@@ -1451,6 +1464,7 @@ export class BattleHud implements BattleHudController {
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.backdropFx.dispose();
 
     if (this.holdTimer) {
       clearTimeout(this.holdTimer);

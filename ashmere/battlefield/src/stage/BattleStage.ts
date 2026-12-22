@@ -241,8 +241,7 @@ export class BattleStage implements BattleStageController {
       this.scene,
       this.hemiLight,
       this.keyLight,
-      this.rimLight,
-      options.arenaId
+      this.rimLight
     );
 
     this.standees = {
@@ -632,7 +631,7 @@ export class BattleStage implements BattleStageController {
       }
     }
     this.arena.update(dt);
-    this.weather.update(dt, this.elapsedSec);
+    this.weather.update(dt);
     this.applyCameraPosition(dt);
   }
 

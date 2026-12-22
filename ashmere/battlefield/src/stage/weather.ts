@@ -1,12 +1,6 @@
 /**
- * Dual-Layer Atmosphere & Weather Controller for the 2.5D Diorama Stage:
- *
- * 1. Arena Ambient Atmosphere (always active, independent of mechanical weather):
- *    Bespoke per-arena falling snow, rising Hearth-Amber brazier embers, creeping
- *    Rime-Hush motes, sunlit harvest chaff, or coastal estuary drizzle.
- * 2. Mechanical Combat Weather (driven by active battle weather state):
- *    Supports Book 1, Book 2, and Book 3 weather IDs, modulating 3D lighting,
- *    fog density, and weather bursts on top of the arena's natural atmosphere.
+ * Combat weather's mood on the 3D stage: fog and lighting. Its particles are drawn behind
+ * the fighters by the HUD's backdrop layer, using the colours and motion defined here.
  */
 
 import * as THREE from "three";
@@ -334,65 +328,12 @@ export function resolveWeatherPreset(weatherId: string | null | undefined): Weat
   );
 }
 
-interface AmbientParticleLayerSpec {
-  readonly count: number;
-  readonly color: number;
-  readonly opacity: number;
-  readonly size: number;
-  readonly velocity: { x: number; y: number; z: number };
-  readonly swirl: number;
-  readonly additive?: boolean;
-}
-
-function createSoftParticleTexture(): THREE.CanvasTexture | null {
-  if (typeof document === "undefined") return null;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-
-  ctx.clearRect(0, 0, 64, 64);
-  const rad = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-  rad.addColorStop(0, "rgba(255, 255, 255, 1)");
-  rad.addColorStop(0.38, "rgba(255, 255, 255, 0.72)");
-  rad.addColorStop(0.75, "rgba(255, 255, 255, 0.18)");
-  rad.addColorStop(1, "rgba(255, 255, 255, 0)");
-  ctx.fillStyle = rad;
-  ctx.fillRect(0, 0, 64, 64);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-interface AmbientLayerRuntime {
-  spec: AmbientParticleLayerSpec;
-  positions: Float32Array;
-  geometry: THREE.BufferGeometry;
-  material: THREE.PointsMaterial;
-  points: THREE.Points;
-}
-
-const PARTICLE_COUNT = 160;
-const BOUNDS = { x: 7.5, y: 6.5, z: 5.5 };
-
 export class WeatherController {
-  public readonly points: THREE.Points;
-
   private readonly scene: THREE.Scene;
   private readonly fog: THREE.FogExp2;
   private readonly hemiLight: THREE.HemisphereLight;
   private readonly keyLight: THREE.DirectionalLight;
   private readonly rimLight: THREE.DirectionalLight;
-
-  private readonly spriteTexture: THREE.CanvasTexture | null;
-  private readonly positions: Float32Array;
-  private readonly geometry: THREE.BufferGeometry;
-  private readonly material: THREE.PointsMaterial;
-  private readonly ambientLayers: AmbientLayerRuntime[] = [];
 
   private targetPreset: WeatherPreset = WEATHER_PRESETS.clear;
   private readonly tmpColor = new THREE.Color();
@@ -402,8 +343,7 @@ export class WeatherController {
     scene: THREE.Scene,
     hemiLight: THREE.HemisphereLight,
     keyLight: THREE.DirectionalLight,
-    rimLight: THREE.DirectionalLight,
-    arenaId?: string
+    rimLight: THREE.DirectionalLight
   ) {
     this.scene = scene;
     this.hemiLight = hemiLight;
@@ -413,34 +353,6 @@ export class WeatherController {
     this.fog = new THREE.FogExp2(this.targetPreset.fogColor, this.targetPreset.fogDensity);
     this.scene.fog = this.fog;
     this.scene.background = null;
-
-    this.spriteTexture = createSoftParticleTexture();
-
-    this.positions = new Float32Array(PARTICLE_COUNT * 3);
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      // Deterministic golden-ratio spread so particles look evenly distributed immediately
-      this.positions[i * 3] = (((i * 0.6180339) % 1) * 2 - 1) * BOUNDS.x;
-      this.positions[i * 3 + 1] = ((i * 0.381966) % 1) * BOUNDS.y + 0.2;
-      this.positions[i * 3 + 2] = (((i * 0.754877) % 1) * 2 - 1) * BOUNDS.z;
-    }
-
-    this.geometry = new THREE.BufferGeometry();
-    this.geometry.setAttribute("position", new THREE.BufferAttribute(this.positions, 3));
-
-    this.material = new THREE.PointsMaterial({
-      color: this.targetPreset.particleColor,
-      map: this.spriteTexture ?? undefined,
-      size: this.targetPreset.particleSize,
-      transparent: true,
-      opacity: this.targetPreset.particleOpacity,
-      depthWrite: false
-    });
-
-    this.points = new THREE.Points(this.geometry, this.material);
-    this.scene.add(this.points);
-
-    // Ambient backdrop particles intentionally omitted per user preference (keep backdrop clean).
-    void arenaId;
 
     this.applyImmediate(this.targetPreset);
   }
@@ -463,47 +375,9 @@ export class WeatherController {
     this.keyLight.intensity = p.keyIntensity;
     this.rimLight.color.setHex(p.rimColor);
     this.rimLight.intensity = p.rimIntensity;
-    this.material.color.setHex(p.particleColor);
-    this.material.opacity = p.particleOpacity;
-    this.material.size = p.particleSize;
   }
 
-  private stepParticles(
-    positions: Float32Array,
-    geometry: THREE.BufferGeometry,
-    count: number,
-    velocity: { x: number; y: number; z: number },
-    swirl: number,
-    dt: number,
-    elapsedSec: number
-  ): void {
-    const posAttr = geometry.getAttribute("position") as THREE.BufferAttribute;
-    for (let i = 0; i < count; i++) {
-      const idx = i * 3;
-      let x = positions[idx]! + velocity.x * dt;
-      let y = positions[idx + 1]! + velocity.y * dt;
-      let z = positions[idx + 2]! + velocity.z * dt;
-
-      if (swirl > 0) {
-        x += Math.sin(elapsedSec * 1.8 + i) * swirl * dt;
-        z += Math.cos(elapsedSec * 1.5 + i) * swirl * dt;
-      }
-
-      if (x < -BOUNDS.x) x += BOUNDS.x * 2;
-      if (x > BOUNDS.x) x -= BOUNDS.x * 2;
-      if (y < 0.1) y += BOUNDS.y;
-      if (y > BOUNDS.y + 0.2) y -= BOUNDS.y;
-      if (z < -BOUNDS.z) z += BOUNDS.z * 2;
-      if (z > BOUNDS.z) z -= BOUNDS.z * 2;
-
-      positions[idx] = x;
-      positions[idx + 1] = y;
-      positions[idx + 2] = z;
-    }
-    posAttr.needsUpdate = true;
-  }
-
-  public update(dt: number, elapsedSec: number): void {
+  public update(dt: number): void {
     if (this.disposed) return;
 
     const p = this.targetPreset;
@@ -526,47 +400,11 @@ export class WeatherController {
     this.tmpColor.setHex(p.rimColor);
     this.rimLight.color.lerp(this.tmpColor, lerpAlpha);
     this.rimLight.intensity += (p.rimIntensity - this.rimLight.intensity) * lerpAlpha;
-
-    this.tmpColor.setHex(p.particleColor);
-    this.material.color.lerp(this.tmpColor, lerpAlpha);
-    this.material.opacity += (p.particleOpacity - this.material.opacity) * lerpAlpha;
-    this.material.size += (p.particleSize - this.material.size) * lerpAlpha;
-
-    this.stepParticles(
-      this.positions,
-      this.geometry,
-      PARTICLE_COUNT,
-      p.velocity,
-      p.swirl,
-      dt,
-      elapsedSec
-    );
-
-    for (const layer of this.ambientLayers) {
-      this.stepParticles(
-        layer.positions,
-        layer.geometry,
-        layer.spec.count,
-        layer.spec.velocity,
-        layer.spec.swirl,
-        dt,
-        elapsedSec
-      );
-    }
   }
 
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    this.scene.remove(this.points);
-    this.geometry.dispose();
-    this.material.dispose();
-    for (const layer of this.ambientLayers) {
-      this.scene.remove(layer.points);
-      layer.geometry.dispose();
-      layer.material.dispose();
-    }
-    this.ambientLayers.length = 0;
-    this.spriteTexture?.dispose();
+    this.scene.fog = null;
   }
 }
