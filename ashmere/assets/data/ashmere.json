@@ -288,6 +288,7 @@
     "ashmere:sluice-crow": {
       "id": "ashmere:sluice-crow",
       "name": "Sluice-Crow",
+      "scale": 0.72,
       "family": "flying",
       "baseStats": {
         "hp": 6,
@@ -384,6 +385,7 @@
     "ashmere:tallow-moth": {
       "id": "ashmere:tallow-moth",
       "name": "Tallow-Moth",
+      "scale": 0.75,
       "family": "elemental",
       "baseStats": {
         "hp": 6,
@@ -568,6 +570,7 @@
     "ashmere:salt-rat": {
       "id": "ashmere:salt-rat",
       "name": "Salt-Rat",
+      "scale": 0.68,
       "family": "critter",
       "baseStats": {
         "hp": 6,
@@ -907,6 +910,7 @@
     "ashmere:grave-mouse": {
       "id": "ashmere:grave-mouse",
       "name": "Grave-Mouse",
+      "scale": 0.68,
       "family": "critter",
       "baseStats": {
         "hp": 7,

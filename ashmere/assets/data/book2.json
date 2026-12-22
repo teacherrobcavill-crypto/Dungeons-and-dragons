@@ -597,6 +597,7 @@
     "book2:gilt-hare": {
       "id": "book2:gilt-hare",
       "name": "Gilt-hare",
+      "scale": 0.62,
       "family": "beast",
       "baseStats": {
         "hp": 7,

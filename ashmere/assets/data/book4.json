@@ -496,6 +496,7 @@
     "book2:gilt-hare": {
       "id": "book2:gilt-hare",
       "name": "Gilt-hare",
+      "scale": 0.62,
       "family": "beast",
       "baseStats": {
         "hp": 7,
@@ -612,6 +613,7 @@
     "book3:clockwork-songbird": {
       "id": "book3:clockwork-songbird",
       "name": "Clockwork Songbird",
+      "scale": 0.62,
       "family": "court_clockwork",
       "baseStats": {
         "hp": 7,
@@ -700,6 +702,7 @@
     "book3:rime-hare": {
       "id": "book3:rime-hare",
       "name": "Rime-Hare",
+      "scale": 0.62,
       "family": "glass_frozen",
       "baseStats": {
         "hp": 7,
@@ -792,6 +795,7 @@
     "book4:brass-gull": {
       "id": "book4:brass-gull",
       "name": "Brass Gull",
+      "scale": 0.72,
       "family": "brass_automaton",
       "baseStats": {
         "hp": 7,

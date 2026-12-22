@@ -45,10 +45,10 @@ export function computeCameraFraming(width: number, height: number): CameraFrami
     };
   }
 
-  // Portrait / narrow mobile (< 1.15 aspect): pull back smoothly as aspect narrows
-  // so the ~7.2-unit horizontal span (left & right standees) fits inside the viewport.
-  const t = Math.max(0, Math.min(1, (1.15 - aspect) / (1.15 - 0.45)));
-  const z = DESKTOP_CAMERA_POS.z + t * 5.8; // up to ~17.6 on narrow portrait phones
+  // Portrait / narrow mobile (< 1.15 aspect): pull back smoothly as aspect narrows.
+  // The fighters also close in (see computeStageLayout), so the pull-back stays modest.
+  const t = portraitAmount(aspect);
+  const z = DESKTOP_CAMERA_POS.z + t * 3.4; // up to ~15.2 on narrow portrait phones
   const y = DESKTOP_CAMERA_POS.y + t * 1.15; // slightly higher vantage for top/bottom HUD clearance
   const fov = 38 + t * 6; // 38 -> 44 deg
 
@@ -57,10 +57,52 @@ export function computeCameraFraming(width: number, height: number): CameraFrami
     y: Number(y.toFixed(3)),
     z: Number(z.toFixed(3)),
     lookAtX: 0,
-    lookAtY: Number((CAMERA_LOOK_AT.y - t * 1.15).toFixed(3)),
+    lookAtY: Number(lookAtYForFeet(y, z, fov, 0.775 - t * 0.035).toFixed(3)),
     lookAtZ: 0,
     fov: Number(fov.toFixed(2)),
     isPortrait: aspect < 1.0
+  };
+}
+
+/** 0 on landscape screens, rising to 1 on a narrow portrait phone. */
+function portraitAmount(aspect: number): number {
+  return Math.max(0, Math.min(1, (1.15 - aspect) / (1.15 - 0.45)));
+}
+
+/**
+ * Aims the camera so the fighters' feet land at `screenY` (0 top, 1 bottom), which keeps
+ * them on the painted floor when a tall screen crops the backdrop.
+ */
+function lookAtYForFeet(camY: number, camZ: number, fov: number, screenY: number): number {
+  const half = Math.tan((fov * Math.PI) / 360);
+  const pitch = Math.atan(camY / camZ) - Math.atan((2 * screenY - 1) * half);
+  return camY - camZ * Math.tan(pitch);
+}
+
+export interface StageSlot {
+  x: number;
+  z: number;
+  scale: number;
+}
+
+/** Where fighters stand, for one side. `x` is the distance out from centre. */
+export interface StageLayout {
+  lead: StageSlot;
+  reserves: readonly [StageSlot, StageSlot];
+  /** Widest a lead fighter's artwork may be drawn, in world units. */
+  maxLeadWidth: number;
+}
+
+export function computeStageLayout(width: number, height: number): StageLayout {
+  const t = portraitAmount(Math.max(1, width) / Math.max(1, height));
+  const mix = (wide: number, tall: number) => wide + (tall - wide) * t;
+  return {
+    lead: { x: mix(2.15, 1.45), z: 0.15, scale: mix(1.12, 1) },
+    reserves: [
+      { x: mix(4.0, 2.45), z: mix(-1.7, -5), scale: mix(0.6, 0.66) },
+      { x: mix(5.1, 0.8), z: mix(-0.6, -6.4), scale: mix(0.54, 0.66) }
+    ],
+    maxLeadWidth: mix(4.6, 2.65)
   };
 }
 

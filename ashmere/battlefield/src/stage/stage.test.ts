@@ -8,6 +8,8 @@ import {
   TurnEventPlayer,
   WEATHER_PRESETS,
   computeCameraFraming,
+  computeStageLayout,
+  measureAlphaBounds,
   computeCameraOffset,
   resolveWeatherPreset,
   type FloatingCallout,
@@ -27,7 +29,7 @@ describe("Responsive Camera Framing & Camera Modes", () => {
   it("pulls camera back cleanly for iPhone Safari portrait framing", () => {
     const iphone = computeCameraFraming(390, 844);
     expect(iphone.isPortrait).toBe(true);
-    expect(iphone.z).toBeGreaterThan(DESKTOP_CAMERA_POS.z + 4);
+    expect(iphone.z).toBeGreaterThan(DESKTOP_CAMERA_POS.z + 3);
     expect(iphone.y).toBeGreaterThan(DESKTOP_CAMERA_POS.y);
     expect(iphone.fov).toBeGreaterThan(38);
   });
@@ -197,5 +199,27 @@ describe("Sequential TurnEventPlayer", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("Fighter placement", () => {
+  it("closes fighters and reserves in on a narrow phone so they stay on screen", () => {
+    const wide = computeStageLayout(1280, 720);
+    const phone = computeStageLayout(390, 844);
+    expect(phone.lead.x).toBeLessThan(wide.lead.x);
+    expect(phone.maxLeadWidth).toBeLessThan(wide.maxLeadWidth);
+    expect(phone.reserves[0].x).toBeLessThan(wide.reserves[0].x);
+    expect(phone.reserves[0].x).not.toBe(phone.reserves[1].x);
+  });
+
+  it("measures where the figure sits inside a padded action frame", () => {
+    const rgba = new Uint8Array(10 * 10 * 4);
+    for (let y = 5; y < 9; y++) for (let x = 1; x < 4; x++) rgba[(y * 10 + x) * 4 + 3] = 255;
+    expect(measureAlphaBounds(rgba, 10, 10)).toEqual({
+      centerX: 0.25,
+      bottomPad: expect.closeTo(0.1),
+      width: 0.3,
+      height: 0.4
+    });
   });
 });

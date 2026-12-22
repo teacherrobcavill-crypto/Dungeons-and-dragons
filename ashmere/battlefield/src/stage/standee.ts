@@ -16,19 +16,61 @@ export const STANDEE_POSITIONS: Readonly<Record<Side, { x: number; z: number }>>
   enemy: { x: 1.95, z: -0.15 }
 };
 
-export const BACKLINE_POSITIONS: Readonly<
-  Record<Side, readonly [{ x: number; z: number }, { x: number; z: number }]>
-> = {
-  player: [
-    { x: -3.55, z: -0.75 },
-    { x: -4.25, z: -1.55 }
-  ],
-  enemy: [
-    { x: 3.55, z: -1.05 },
-    { x: 4.25, z: -1.75 }
-  ]
-};
+/** Where the painted figure sits inside its image, as fractions of the frame. */
+export interface ArtMetrics {
+  centerX: number;
+  bottomPad: number;
+  width: number;
+  height: number;
+}
 
+const DEFAULT_METRICS: ArtMetrics = { centerX: 0.5, bottomPad: 0.05, width: 0.9, height: 0.92 };
+
+export function measureAlphaBounds(
+  rgba: Uint8ClampedArray | Uint8Array,
+  width: number,
+  height: number
+): ArtMetrics {
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (rgba[(y * width + x) * 4 + 3]! < 96) continue;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  if (maxX < 0) return DEFAULT_METRICS;
+  return {
+    centerX: (minX + maxX + 1) / 2 / width,
+    bottomPad: 1 - (maxY + 1) / height,
+    width: (maxX - minX + 1) / width,
+    height: (maxY - minY + 1) / height
+  };
+}
+
+/** Measures one frame (the first, for spritesheets) of a loaded texture. */
+function measureTexture(tex: THREE.Texture, cols = 1, rows = 1): ArtMetrics {
+  if (typeof document === "undefined") return DEFAULT_METRICS;
+  const image = tex.image as (CanvasImageSource & { width: number; height: number }) | undefined;
+  if (!image?.width) return DEFAULT_METRICS;
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return DEFAULT_METRICS;
+  ctx.drawImage(image, 0, 0, image.width / cols, image.height / rows, 0, 0, size, size);
+  return measureAlphaBounds(ctx.getImageData(0, 0, size, size).data, size, size);
+}
+
+/** Nudges boots just into the ground so they sit mid-ring, not on its far edge. */
+const FOOT_SINK = 0.06;
+const HOVER_HEIGHT = 0.45;
 const PLINTH_HEIGHT = 0.015;
 const PLINTH_RADIUS = 0.92;
 const BASE_STANDEE_HEIGHT = 3.1;
@@ -168,11 +210,17 @@ export class StandeeRig {
   private currentUnitId: string | null = null;
   private loadToken = 0;
   private basePos: { x: number; z: number };
-  private readonly rigScaleMult: number;
   private readonly isReserve: boolean;
   private readonly baseTint: THREE.Color;
   private readonly tmpColor = new THREE.Color();
   private baseScale = 1.0;
+  private layoutScale = 1.0;
+  private maxArtWidth = Number.POSITIVE_INFINITY;
+  private hovers = false;
+  private idleMetrics = DEFAULT_METRICS;
+  private attackMetrics = DEFAULT_METRICS;
+  private castMetrics = DEFAULT_METRICS;
+  private sheetMetrics = DEFAULT_METRICS;
   private isPlaceholder = true;
 
   // Animation state
@@ -195,20 +243,16 @@ export class StandeeRig {
 
   constructor(
     side: Side,
-    options?: { position?: { x: number; z: number }; scaleMult?: number; isReserve?: boolean }
+    options?: { isReserve?: boolean }
   ) {
     this.side = side;
-    this.basePos = options?.position ?? STANDEE_POSITIONS[side];
-    this.rigScaleMult = options?.scaleMult ?? 1.0;
+    this.basePos = STANDEE_POSITIONS[side];
     this.isReserve = Boolean(options?.isReserve);
     this.baseTint = new THREE.Color(this.isReserve ? 0xc8c3bb : 0xffffff);
     this.textureLoader = new THREE.TextureLoader();
 
     this.group = new THREE.Group();
     this.group.position.set(this.basePos.x, 0, this.basePos.z);
-    if (this.rigScaleMult !== 1.0) {
-      this.group.scale.setScalar(this.rigScaleMult);
-    }
 
     // Soft feathered ground contact shadow (no opaque floating hockey puck)
     this.shadowTexture = createUnitShadowTexture();
@@ -248,9 +292,9 @@ export class StandeeRig {
     this.spritePivot.position.y = PLINTH_HEIGHT;
     this.group.add(this.spritePivot);
 
-    // Plane geometry shifted up by +0.5 height so local y=0 is bottom-center right under the boots!
+    // Bottom-centre origin; applyScaleAndMirror sizes and places it from the art's measured bounds
     const planeGeo = new THREE.PlaneGeometry(BASE_STANDEE_HEIGHT, BASE_STANDEE_HEIGHT);
-    planeGeo.translate(0, BASE_STANDEE_HEIGHT / 2 - 0.155, 0);
+    planeGeo.translate(0, BASE_STANDEE_HEIGHT / 2, 0);
 
     // Smooth anti-aliased alpha blending (no binary alphaTest jaggies) + un-fogged vivid inkwork
     this.spriteMaterial = new THREE.MeshBasicMaterial({
@@ -271,6 +315,19 @@ export class StandeeRig {
 
   public getCurrentUnitId(): string | null {
     return this.currentUnitId;
+  }
+
+  public getPosition(): { x: number; z: number } {
+    return this.basePos;
+  }
+
+  /** Re-seats the rig when the viewport shape changes. */
+  public setLayout(x: number, z: number, scale: number, maxArtWidth = Number.POSITIVE_INFINITY): void {
+    this.basePos = { x: this.side === "player" ? -x : x, z };
+    this.layoutScale = scale;
+    this.maxArtWidth = maxArtWidth;
+    this.group.position.set(this.basePos.x, 0, z);
+    this.applyScaleAndMirror();
   }
 
   public setVisible(visible: boolean): void {
@@ -299,6 +356,7 @@ export class StandeeRig {
     this.currentUnitId = unit.unitId;
     this.group.visible = true;
     this.baseScale = unit.scale ?? (unit.isBoss ? 1.35 : 1.0);
+    this.hovers = unit.family === "flying";
     this.stunned = false;
     this.deflecting = false;
     this.immortal = false;
@@ -344,6 +402,7 @@ export class StandeeRig {
           configureCrispTexture(tex);
           this.attackTexture?.dispose();
           this.attackTexture = tex;
+          this.attackMetrics = measureTexture(tex);
         },
         undefined,
         () => {}
@@ -360,6 +419,7 @@ export class StandeeRig {
           configureCrispTexture(tex);
           this.castTexture?.dispose();
           this.castTexture = tex;
+          this.castMetrics = measureTexture(tex);
         },
         undefined,
         () => {}
@@ -384,6 +444,7 @@ export class StandeeRig {
           tex.offset.set(0, 1 - 1 / sheetDef.rows);
           this.attackSheetTexture?.dispose();
           this.attackSheetTexture = tex;
+          this.sheetMetrics = measureTexture(tex, sheetDef.cols, sheetDef.rows);
         },
         undefined,
         () => {}
@@ -428,6 +489,7 @@ export class StandeeRig {
     }
     this.currentTexture = tex;
     this.isPlaceholder = isPlaceholder;
+    this.idleMetrics = isPlaceholder ? DEFAULT_METRICS : measureTexture(tex);
     if (this.activePose === "idle") {
       this.spriteMaterial.map = tex;
       this.spriteMaterial.needsUpdate = true;
@@ -437,12 +499,32 @@ export class StandeeRig {
 
   private applyScaleAndMirror(): void {
     const mirrorSign = this.side === "enemy" && !this.isPlaceholder ? -1 : 1;
-    const poseMult =
-      this.activePose === "sheet" && this.attackSheetDef?.scaleMult
-        ? this.attackSheetDef.scaleMult
-        : 1;
-    const s = this.baseScale * poseMult;
-    this.spriteMesh.scale.set(mirrorSign * s, s, 1);
+    const idle = this.idleMetrics;
+    const idleSize = Math.min(
+      this.baseScale * this.layoutScale,
+      this.maxArtWidth / (idle.width * BASE_STANDEE_HEIGHT)
+    );
+    const art =
+      this.activePose === "sheet"
+        ? this.sheetMetrics
+        : this.activePose === "attack"
+          ? this.attackMetrics
+          : this.activePose === "cast"
+            ? this.castMetrics
+            : idle;
+    // Action frames draw the figure smaller and off-centre to leave room for effects;
+    // match its height and footing to the standing art so it doesn't jump.
+    const size = idleSize * (idle.height / art.height);
+    const planeSize = BASE_STANDEE_HEIGHT * size;
+    this.spriteMesh.scale.set(mirrorSign * size, size, 1);
+    this.spriteMesh.position.set(
+      -mirrorSign * (art.centerX - 0.5) * planeSize,
+      -art.bottomPad * planeSize - FOOT_SINK,
+      0
+    );
+    const footprint = Math.max(0.6, Math.min(1.5, (idle.width * BASE_STANDEE_HEIGHT * idleSize) / 2.2));
+    this.plinthMesh.scale.set(footprint, 1, footprint);
+    this.ringMesh.scale.set(footprint, 1, footprint);
   }
 
   private showIdleTexture(): void {
@@ -610,7 +692,11 @@ export class StandeeRig {
     const stunSway = this.stunned ? Math.sin(elapsedSec * 7.5) * 0.09 : 0;
 
     this.group.position.x = this.basePos.x + dashOffset + this.swapSlideOffset + this.recoilOffset;
-    this.spritePivot.position.y = PLINTH_HEIGHT + Math.max(0, this.hopOffset);
+    const hover =
+      this.hovers && this.targetOpacity > 0.5
+        ? HOVER_HEIGHT + Math.sin(elapsedSec * 1.7 + phaseOffset) * 0.09
+        : 0;
+    this.spritePivot.position.y = PLINTH_HEIGHT + hover + Math.max(0, this.hopOffset);
     this.spritePivot.scale.set(1, breathScaleY, 1);
     this.spritePivot.rotation.z = this.currentTiltZ + dashTilt + stunSway;
 

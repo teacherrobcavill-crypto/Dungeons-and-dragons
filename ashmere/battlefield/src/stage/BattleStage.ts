@@ -13,12 +13,15 @@ import * as THREE from "three";
 import type { FamilyId } from "../data/types.js";
 import type { Side, TurnEvent } from "../engine/types.js";
 import { ArenaDiorama } from "./arena.js";
-import { computeCameraFraming, computeCameraOffset, type CameraFraming } from "./camera.js";
+import {
+  computeCameraFraming,
+  computeCameraOffset,
+  computeStageLayout,
+  type CameraFraming
+} from "./camera.js";
 import { TurnEventPlayer, type StageAnimationDriver } from "./eventPlayer.js";
 import {
-  BACKLINE_POSITIONS,
   FAMILY_COLORS,
-  STANDEE_POSITIONS,
   StandeeRig,
   setStandeeMaxAnisotropy
 } from "./standee.js";
@@ -249,31 +252,10 @@ export class BattleStage implements BattleStageController {
     this.scene.add(this.standees.player.group);
     this.scene.add(this.standees.enemy.group);
 
+    const reserve = (side: Side) => new StandeeRig(side, { isReserve: true });
     this.backlineStandees = {
-      player: [
-        new StandeeRig("player", {
-          position: BACKLINE_POSITIONS.player[0],
-          scaleMult: 0.58,
-          isReserve: true
-        }),
-        new StandeeRig("player", {
-          position: BACKLINE_POSITIONS.player[1],
-          scaleMult: 0.52,
-          isReserve: true
-        })
-      ],
-      enemy: [
-        new StandeeRig("enemy", {
-          position: BACKLINE_POSITIONS.enemy[0],
-          scaleMult: 0.58,
-          isReserve: true
-        }),
-        new StandeeRig("enemy", {
-          position: BACKLINE_POSITIONS.enemy[1],
-          scaleMult: 0.52,
-          isReserve: true
-        })
-      ]
+      player: [reserve("player"), reserve("player")],
+      enemy: [reserve("enemy"), reserve("enemy")]
     };
     for (const side of ["player", "enemy"] as const) {
       for (const rig of this.backlineStandees[side]) {
@@ -281,6 +263,8 @@ export class BattleStage implements BattleStageController {
         this.scene.add(rig.group);
       }
     }
+
+    this.applyLayout(width, height);
 
     // Reusable 3D spell projectile (core orb + soft halo)
     this.projectileGroup = new THREE.Group();
@@ -416,6 +400,20 @@ export class BattleStage implements BattleStageController {
     this.standees.enemy.setUnit(enemy);
   }
 
+  private applyLayout(width: number, height: number): void {
+    const layout = computeStageLayout(width, height);
+    for (const side of ["player", "enemy"] as const) {
+      // The enemy stands a half-step further back for depth
+      const depth = side === "enemy" ? -0.3 : 0;
+      const { lead } = layout;
+      this.standees[side].setLayout(lead.x, lead.z + depth, lead.scale, layout.maxLeadWidth);
+      this.backlineStandees[side].forEach((rig, i) => {
+        const slot = layout.reserves[i]!;
+        rig.setLayout(slot.x, slot.z + depth, slot.scale);
+      });
+    }
+  }
+
   public setReserves(
     playerReserves: readonly StageUnitSpec[],
     enemyReserves: readonly StageUnitSpec[]
@@ -452,7 +450,7 @@ export class BattleStage implements BattleStageController {
 
   public triggerAuraVfx(side: Side, mode: "ward" | "heal"): void {
     if (this.disposed) return;
-    const pos = STANDEE_POSITIONS[side];
+    const pos = this.standees[side].getPosition();
     this.auraMesh.position.set(pos.x, 1.55, pos.z + 0.35);
     this.auraMesh.scale.set(0.55, 0.55, 1);
     this.auraMat.color.setHex(mode === "heal" ? 0x7ef2a6 : 0x9ad8ff);
@@ -466,7 +464,7 @@ export class BattleStage implements BattleStageController {
     kind: "normal" | "strong" | "weak" | "dot" = "normal"
   ): void {
     if (this.disposed || kind === "dot") return;
-    const pos = STANDEE_POSITIONS[targetSide];
+    const pos = this.standees[targetSide].getPosition();
     this.slashMesh.position.set(pos.x, 1.65, pos.z + 0.45);
     const dir = targetSide === "enemy" ? 1 : -1;
     this.slashMesh.scale.set(dir * 0.85, 0.85, 1);
@@ -482,8 +480,8 @@ export class BattleStage implements BattleStageController {
   public launchProjectile(fromSide: Side, family: FamilyId): void {
     if (this.disposed) return;
     const toSide: Side = fromSide === "player" ? "enemy" : "player";
-    const fromPos = STANDEE_POSITIONS[fromSide];
-    const toPos = STANDEE_POSITIONS[toSide];
+    const fromPos = this.standees[fromSide].getPosition();
+    const toPos = this.standees[toSide].getPosition();
     this.projectileFrom.set(fromPos.x, 1.55, fromPos.z);
     this.projectileTo.set(toPos.x, 1.45, toPos.z);
     const colorHex = FAMILY_COLORS[family] ?? "#f5d488";
@@ -551,6 +549,7 @@ export class BattleStage implements BattleStageController {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.applyCameraPosition(0);
+    this.applyLayout(width, height);
   }
 
   public pause(): void {
