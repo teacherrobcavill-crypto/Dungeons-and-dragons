@@ -5,6 +5,7 @@
  * `ashmere/assets/js/ashmere-battlefield.js`.
  */
 
+import { watchSceneArt } from "./hud/sceneArt.js";
 import {
   createContentLoader,
   type ContentLoader,
@@ -209,4 +210,5 @@ declare global {
 
 if (typeof window !== "undefined") {
   window.AshmereBattlefield = AshmereBattlefield;
+  watchSceneArt();
 }

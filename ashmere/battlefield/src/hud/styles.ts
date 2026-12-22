@@ -55,6 +55,25 @@ export const AB_HUD_CSS = /* css */ `
   will-change: transform, opacity;
 }
 
+.ab-arena-bg-soft {
+  position: absolute;
+  top: -4%;
+  left: -5%;
+  width: 110%;
+  height: 108%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 42%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.ab-arena-bg-soft.is-ready {
+  opacity: 1;
+}
+
 .ab-arena-fx {
   position: absolute;
   top: -4%;

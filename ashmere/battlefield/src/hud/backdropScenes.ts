@@ -30,22 +30,22 @@ export interface BackdropScene {
 
 type Point = readonly [number, number];
 
-const fires = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "fire", u, v }));
-const greenFires = (...at: Point[]): BackdropEffect[] =>
+export const fires = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "fire", u, v }));
+export const greenFires = (...at: Point[]): BackdropEffect[] =>
   at.map(([u, v]) => ({ kind: "fire", u, v, green: true }));
-const distantFires = (...at: Point[]): BackdropEffect[] =>
+export const distantFires = (...at: Point[]): BackdropEffect[] =>
   at.map(([u, v]) => ({ kind: "fire", u, v, size: 0.5 }));
-const darkSmoke = (...at: Point[]): BackdropEffect[] =>
+export const darkSmoke = (...at: Point[]): BackdropEffect[] =>
   at.map(([u, v]) => ({ kind: "smoke", u, v, dark: true }));
-const lamps = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "lamp", u, v }));
-const smoke = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "smoke", u, v }));
-const mist = (v: number, alpha = 0.1): BackdropEffect => ({ kind: "mist", v, alpha });
-const fall = (what: "snow" | "rain" | "leaves" | "ash" | "pages", count: number): BackdropEffect => ({
+export const lamps = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "lamp", u, v }));
+export const smoke = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "smoke", u, v }));
+export const mist = (v: number, alpha = 0.1): BackdropEffect => ({ kind: "mist", v, alpha });
+export const fall = (what: "snow" | "rain" | "leaves" | "ash" | "pages", count: number): BackdropEffect => ({
   kind: "fall",
   what,
   count
 });
-const area = (
+export const area = (
   kind: "motes" | "glint" | "drip" | "embers",
   u: number,
   v: number,
@@ -53,7 +53,7 @@ const area = (
   h: number,
   count: number
 ): BackdropEffect => ({ kind, u, v, w, h, count });
-const lightning = (u: number, v: number): BackdropEffect => ({ kind: "lightning", u, v });
+export const lightning = (u: number, v: number): BackdropEffect => ({ kind: "lightning", u, v });
 
 const warp = (kind: WarpZone["kind"]) => (u: number, v: number, ru: number, rv: number): WarpZone => ({
   kind,
@@ -62,12 +62,12 @@ const warp = (kind: WarpZone["kind"]) => (u: number, v: number, ru: number, rv: 
   ru,
   rv
 });
-const leaves = warp("leaves");
-const cloth = warp("cloth");
-const water = warp("water");
-const sky = warp("sky");
+export const leaves = warp("leaves");
+export const cloth = warp("cloth");
+export const water = warp("water");
+export const sky = warp("sky");
 
-const scene = (warps: WarpZone[], ...effects: (BackdropEffect | BackdropEffect[])[]): BackdropScene => ({
+export const scene = (warps: WarpZone[], ...effects: (BackdropEffect | BackdropEffect[])[]): BackdropScene => ({
   warps,
   effects: effects.flat()
 });

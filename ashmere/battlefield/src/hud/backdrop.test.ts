@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { coverRect, sceneForBackdrop } from "./BackdropFx.js";
+import { ART_SCENES } from "./artScenes.js";
+import { coverRect, sceneForArt, sceneForBackdrop } from "./BackdropFx.js";
 import { BACKDROP_SCENES } from "./backdropScenes.js";
 import { HORIZON, Swarm, WEATHER_LOOKS, gustAt } from "./debris.js";
 import { WEATHER_PRESETS, resolveWeatherPreset } from "../stage/weather.js";
@@ -70,5 +71,36 @@ describe("Wind and weather", () => {
       expect(p.x).toBeLessThanOrEqual(view.left + view.width + 70);
       expect(p.y).toBeLessThanOrEqual(HORIZON);
     }
+  });
+});
+
+describe("story illustration scenes", () => {
+  const art = new URL("../../../assets/art/", import.meta.url);
+  const keys = ["", "wyrmtithe/", "thornwinter/", "book4/", "book5/"]
+    .flatMap((book) => [`${book}districts`, `${book}plates`])
+    .flatMap((dir) => fs.readdirSync(new URL(dir, art)).map((file) => `${dir}/${file}`))
+    .filter((file) => file.endsWith(".webp"))
+    .map((file) => file.replace(/\.webp$/, ""));
+
+  it("maps movement for every district and plate, and nothing that is missing", () => {
+    expect(keys.filter((key) => !ART_SCENES[key])).toEqual([]);
+    expect(Object.keys(ART_SCENES).filter((key) => !keys.includes(key))).toEqual([]);
+  });
+
+  it("keeps every scene within the shader's limit and inside the painting", () => {
+    for (const [key, { warps, effects }] of Object.entries(ART_SCENES)) {
+      expect(warps.length, key).toBeLessThanOrEqual(12);
+      for (const item of [...warps, ...effects]) {
+        if ("u" in item) expect(item.u, key).toBeLessThanOrEqual(1);
+        if ("v" in item) expect(item.v, key).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("finds a scene from a picture's address, and none for portraits", () => {
+    expect(sceneForArt("https://host/ashmere/assets/art/book5/plates/ending-break.webp")).toBe(
+      ART_SCENES["book5/plates/ending-break"]
+    );
+    expect(sceneForArt("assets/art/portraits/nessa-kestrel.webp")).toBeUndefined();
   });
 });

@@ -1,36 +1,45 @@
 /**
- * Animation layer that lives between the painted backdrop and the fighters, so nothing
- * here can ever cover the battle.
+ * Animation layer for a painting. In battle it lives between the backdrop and the
+ * fighters, so nothing here can cover the fight; story illustrations use it too.
  *
- * Two canvases: a small WebGL pass that bends parts of the painting (leaves, flags,
- * water, sky) and a 2D pass for flames, mist, falling weather and the like.
+ * Three canvases: the painting with its distance softened, a WebGL pass that bends parts
+ * of it (leaves, flags, water, sky), and a 2D pass for flames, mist, weather and the like.
  */
 
+import { ART_SCENES } from "./artScenes.js";
 import { resolveWeatherPreset } from "../stage/weather.js";
 import { BACKDROP_SCENES, type BackdropEffect, type BackdropScene, type WarpZone } from "./backdropScenes.js";
 import { BREEZE, Swarm, WEATHER_LOOKS, gustAt, type View, type WeatherLook, type Wind } from "./debris.js";
 import { blobSprite, emberSprite, flameSprite, puffSprite, snowSprite, streakSprite } from "./fxSprites.js";
+import { softenDistance } from "./softFocus.js";
 
 const MAX_ZONES = 12;
 const FRAME_MS = 1000 / 30;
 const WARP_MODE: Record<WarpZone["kind"], number> = { leaves: 0, cloth: 1, water: 2, sky: 3 };
 
-/** Where the painting lands on the canvas; mirrors CSS `object-fit: cover` at `center 42%`. */
+/** Where the painting lands on the canvas; mirrors CSS `object-fit: cover` at `center <anchorY>`. */
 export function coverRect(
   canvasW: number,
   canvasH: number,
   imageW: number,
-  imageH: number
+  imageH: number,
+  anchorY = 0.42
 ): { x: number; y: number; w: number; h: number } {
   const scale = Math.max(canvasW / imageW, canvasH / imageH);
   const w = imageW * scale;
   const h = imageH * scale;
-  return { x: (canvasW - w) * 0.5, y: (canvasH - h) * 0.42, w, h };
+  return { x: (canvasW - w) * 0.5, y: (canvasH - h) * anchorY, w, h };
 }
 
 export function sceneForBackdrop(url: string): BackdropScene | undefined {
   const name = url.split("/").pop()?.replace(/\.\w+$/, "") ?? "";
   return BACKDROP_SCENES[name];
+}
+
+/** Story illustrations are keyed by their path under assets/art. */
+export function sceneForArt(url: string): BackdropScene | undefined {
+  const key = /assets\/art\/(.+)\.\w+(?:\?.*)?$/.exec(url)?.[1];
+  return key ? ART_SCENES[key] : undefined;
 }
 
 const VERTEX = `
@@ -126,6 +135,17 @@ export class BackdropFx {
   private program: WebGLProgram | null = null;
 
   private image: HTMLImageElement | null = null;
+  /** What the warp pass bends: the painting as it appears on screen. */
+  private texture: TexImageSource | null = null;
+  private paused = false;
+  /** Vertical `object-position` of the painting underneath. */
+  private readonly anchorY: number;
+  /** A story illustration, shown sharp; battle backdrops have their distance softened. */
+  private readonly art: boolean;
+  /** The image as shown: distance softened. */
+  private painting: HTMLCanvasElement | null = null;
+  private transform = "";
+  private retireTimer: ReturnType<typeof setTimeout> | null = null;
   private air = NEUTRAL_AIR;
   private scene: BackdropScene | null = null;
   private emitters: Emitter[] = [];
@@ -143,11 +163,13 @@ export class BackdropFx {
   private url = "";
   private disposed = false;
 
-  constructor(parent: HTMLElement) {
+  constructor(parent: HTMLElement, options: { art?: boolean } = {}) {
+    this.art = options.art ?? false;
+    this.anchorY = this.art ? 0.5 : 0.42;
     this.warpCanvas = document.createElement("canvas");
     this.fxCanvas = document.createElement("canvas");
-    this.warpCanvas.className = "ab-arena-fx";
-    this.fxCanvas.className = "ab-arena-fx";
+    this.warpCanvas.className = this.art ? "ash-art-fx" : "ab-arena-fx";
+    this.fxCanvas.className = this.warpCanvas.className;
     this.warpCanvas.setAttribute?.("aria-hidden", "true");
     this.fxCanvas.setAttribute?.("aria-hidden", "true");
     parent.append(this.warpCanvas, this.fxCanvas);
@@ -162,7 +184,15 @@ export class BackdropFx {
       if (this.disposed || this.url !== url) return;
       this.image = image;
       this.air = airColour(image);
-      this.scene = sceneForBackdrop(url) ?? null;
+      if (this.art) {
+        this.texture = image;
+        this.scene = sceneForArt(url) ?? null;
+      } else {
+        const painting = softenDistance(image, this.air);
+        this.texture = painting;
+        this.showPainting(painting);
+        this.scene = sceneForBackdrop(url) ?? null;
+      }
       this.emitters = (this.scene?.effects ?? []).map(toEmitter);
       this.initWarp();
       this.start();
@@ -183,8 +213,29 @@ export class BackdropFx {
   }
 
   public setTransform(transform: string): void {
+    this.transform = transform;
+    if (this.painting) this.painting.style.transform = transform;
     this.warpCanvas.style.transform = transform;
     this.fxCanvas.style.transform = transform;
+  }
+
+  /** Lay the canvases over a picture at this spot in their parent. */
+  public place(left: number, top: number, width: number, height: number): void {
+    for (const canvas of [this.warpCanvas, this.fxCanvas]) {
+      Object.assign(canvas.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+    }
+  }
+
+  /** Stop drawing while the painting is scrolled out of sight. */
+  public setPaused(paused: boolean): void {
+    this.paused = paused;
+    if (paused) {
+      if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+      this.lastFrame = 0;
+    } else if (this.image) {
+      this.start();
+    }
   }
 
   public dispose(): void {
@@ -195,14 +246,35 @@ export class BackdropFx {
     // iOS caps live WebGL contexts, so hand this one back now rather than at GC.
     this.gl?.getExtension("WEBGL_lose_context")?.loseContext();
     this.gl = null;
+    if (this.retireTimer !== null) clearTimeout(this.retireTimer);
+    this.painting?.remove?.();
     this.warpCanvas.remove?.();
     this.fxCanvas.remove?.();
+  }
+
+  /** Fade the new painting in over the last one, as the plain backdrop does. */
+  private showPainting(painting: HTMLCanvasElement): void {
+    const previous = this.painting;
+    this.painting = painting;
+    painting.className = "ab-arena-bg-soft";
+    painting.setAttribute("aria-hidden", "true");
+    painting.style.transform = this.transform;
+    this.warpCanvas.parentElement?.insertBefore(painting, this.warpCanvas);
+    // The first one appears at once; later ones (a phase or weather change) cross-fade.
+    if (previous) requestAnimationFrame(() => painting.classList.add("is-ready"));
+    else painting.classList.add("is-ready");
+    if (this.retireTimer !== null) clearTimeout(this.retireTimer);
+    this.retireTimer = setTimeout(() => {
+      this.warpCanvas.parentElement
+        ?.querySelectorAll(".ab-arena-bg-soft")
+        .forEach((old) => old !== this.painting && old.remove());
+    }, 600);
   }
 
   private initWarp(): void {
     const zones = this.scene?.warps ?? [];
     this.warpCanvas.style.display = zones.length ? "" : "none";
-    if (!zones.length || !this.image) return;
+    if (!zones.length || !this.texture) return;
 
     this.gl ??= this.warpCanvas.getContext?.("webgl") ?? null;
     const gl = this.gl;
@@ -239,7 +311,13 @@ export class BackdropFx {
       this.program = program;
     }
 
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.image);
+    try {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.texture);
+    } catch {
+      // A page opened straight from disk cannot read its pixels: no warping there.
+      this.warpCanvas.style.display = "none";
+      return;
+    }
     const rects = new Float32Array(MAX_ZONES * 4);
     const modes = new Float32Array(MAX_ZONES);
     zones.slice(0, MAX_ZONES).forEach((z, i) => {
@@ -251,7 +329,7 @@ export class BackdropFx {
   }
 
   private start(): void {
-    if (this.rafId !== null || typeof requestAnimationFrame === "undefined") return;
+    if (this.rafId !== null || this.paused || typeof requestAnimationFrame === "undefined") return;
     const tick = (now: number) => {
       if (this.disposed) return;
       this.rafId = requestAnimationFrame(tick);
@@ -296,7 +374,7 @@ export class BackdropFx {
     if (gl && this.program && this.scene?.warps.length) {
       const w = this.warpCanvas.width;
       const h = this.warpCanvas.height;
-      const rect = coverRect(w, h, iw, ih);
+      const rect = coverRect(w, h, iw, ih, this.anchorY);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(gl.getUniformLocation(this.program, "size"), w, h);
       gl.uniform4f(gl.getUniformLocation(this.program, "rect"), rect.x, rect.y, rect.w, rect.h);
@@ -309,7 +387,7 @@ export class BackdropFx {
     if (!ctx) return;
     const w = this.fxCanvas.width;
     const h = this.fxCanvas.height;
-    const rect = coverRect(w, h, iw, ih);
+    const rect = coverRect(w, h, iw, ih, this.anchorY);
     ctx.clearRect(0, 0, w, h);
 
     // The slice of the painting actually on screen, so falling weather stays dense on phones.

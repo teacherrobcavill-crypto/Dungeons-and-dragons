@@ -68,11 +68,11 @@ function measureTexture(tex: THREE.Texture, cols = 1, rows = 1): ArtMetrics {
   return measureAlphaBounds(ctx.getImageData(0, 0, size, size).data, size, size);
 }
 
-/** Nudges boots just into the ground so they sit mid-ring, not on its far edge. */
+/** Nudges boots just into the ground so they look planted on it. */
 const FOOT_SINK = 0.06;
 const HOVER_HEIGHT = 0.45;
-const PLINTH_HEIGHT = 0.015;
-const PLINTH_RADIUS = 0.92;
+/** Keeps the art a hair above the floor so the two never flicker against each other. */
+const GROUND_OFFSET = 0.015;
 const BASE_STANDEE_HEIGHT = 3.1;
 
 let maxTextureAnisotropy = 8;
@@ -87,30 +87,6 @@ function configureCrispTexture(tex: THREE.Texture): THREE.Texture {
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
   tex.anisotropy = maxTextureAnisotropy;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function createUnitShadowTexture(): THREE.CanvasTexture | null {
-  if (typeof document === "undefined") return null;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 128;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-
-  ctx.clearRect(0, 0, 128, 128);
-  const rad = ctx.createRadialGradient(64, 64, 4, 64, 64, 60);
-  rad.addColorStop(0, "rgba(4, 6, 10, 0.82)");
-  rad.addColorStop(0.48, "rgba(4, 6, 10, 0.45)");
-  rad.addColorStop(0.78, "rgba(4, 6, 10, 0.14)");
-  rad.addColorStop(1, "rgba(4, 6, 10, 0)");
-  ctx.fillStyle = rad;
-  ctx.fillRect(0, 0, 128, 128);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
 }
@@ -190,9 +166,6 @@ export class StandeeRig {
   public readonly side: Side;
   public readonly group: THREE.Group;
 
-  private readonly plinthMesh: THREE.Mesh;
-  private readonly shadowTexture: THREE.CanvasTexture | null;
-  private readonly ringMesh: THREE.Mesh;
   private readonly spritePivot: THREE.Group;
   private readonly spriteMesh: THREE.Mesh;
   private readonly spriteMaterial: THREE.MeshBasicMaterial;
@@ -254,42 +227,9 @@ export class StandeeRig {
     this.group = new THREE.Group();
     this.group.position.set(this.basePos.x, 0, this.basePos.z);
 
-    // Soft feathered ground contact shadow (no opaque floating hockey puck)
-    this.shadowTexture = createUnitShadowTexture();
-    const plinthGeo = new THREE.CircleGeometry(PLINTH_RADIUS * 1.18, 32);
-    plinthGeo.rotateX(-Math.PI / 2);
-    const plinthMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      map: this.shadowTexture ?? undefined,
-      transparent: true,
-      opacity: this.isReserve ? 0.72 : 0.94,
-      depthWrite: false,
-      fog: false
-    });
-    this.plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
-    this.plinthMesh.position.y = 0.01;
-    this.plinthMesh.renderOrder = 1;
-    this.group.add(this.plinthMesh);
-
-    // Subtle, tight family ground ring tucked close under the fighter's boots
-    const ringGeo = new THREE.RingGeometry(PLINTH_RADIUS * 0.68, PLINTH_RADIUS * 0.75, 32);
-    ringGeo.rotateX(-Math.PI / 2);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xd4a65a,
-      transparent: true,
-      opacity: this.isReserve ? 0.22 : 0.38,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-      fog: false
-    });
-    this.ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    this.ringMesh.position.y = 0.014;
-    this.ringMesh.renderOrder = 2;
-    this.group.add(this.ringMesh);
-
     // Bottom-center pivot for the standee cutout
     this.spritePivot = new THREE.Group();
-    this.spritePivot.position.y = PLINTH_HEIGHT;
+    this.spritePivot.position.y = GROUND_OFFSET;
     this.group.add(this.spritePivot);
 
     // Bottom-centre origin; applyScaleAndMirror sizes and places it from the art's measured bounds
@@ -365,9 +305,6 @@ export class StandeeRig {
     this.targetTiltZ = unit.hp > 0 ? 0 : this.side === "player" ? 0.55 : -0.55;
     this.currentTiltZ = this.targetTiltZ;
     this.clearActionTextures();
-
-    const ringMat = this.ringMesh.material as THREE.MeshBasicMaterial;
-    ringMat.color.set(FAMILY_COLORS[unit.family] ?? "#d4a65a");
 
     this.applyPlaceholder(unit.name, unit.family);
 
@@ -522,9 +459,6 @@ export class StandeeRig {
       -art.bottomPad * planeSize - FOOT_SINK,
       0
     );
-    const footprint = Math.max(0.6, Math.min(1.5, (idle.width * BASE_STANDEE_HEIGHT * idleSize) / 2.2));
-    this.plinthMesh.scale.set(footprint, 1, footprint);
-    this.ringMesh.scale.set(footprint, 1, footprint);
   }
 
   private showIdleTexture(): void {
@@ -696,7 +630,7 @@ export class StandeeRig {
       this.hovers && this.targetOpacity > 0.5
         ? HOVER_HEIGHT + Math.sin(elapsedSec * 1.7 + phaseOffset) * 0.09
         : 0;
-    this.spritePivot.position.y = PLINTH_HEIGHT + hover + Math.max(0, this.hopOffset);
+    this.spritePivot.position.y = GROUND_OFFSET + hover + Math.max(0, this.hopOffset);
     this.spritePivot.scale.set(1, breathScaleY, 1);
     this.spritePivot.rotation.z = this.currentTiltZ + dashTilt + stunSway;
 
@@ -726,11 +660,6 @@ export class StandeeRig {
       this.currentTexture = null;
     }
     this.clearActionTextures();
-    this.shadowTexture?.dispose();
-    this.plinthMesh.geometry.dispose();
-    (this.plinthMesh.material as THREE.Material).dispose();
-    this.ringMesh.geometry.dispose();
-    (this.ringMesh.material as THREE.Material).dispose();
     this.spriteMesh.geometry.dispose();
     this.spriteMaterial.dispose();
   }

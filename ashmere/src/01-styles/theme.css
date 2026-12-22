@@ -513,16 +513,32 @@ body {
 }
 
 /* Dynamic Ward Lantern CSS Mood Filters (1 Lit image -> 3 states) */
-.art-district-banner.ward-rationed img {
+/* Moving effects laid over story illustrations (battlefield/src/hud/sceneArt.ts) */
+.art-plate,
+.art-lightbox-inner {
+  position: relative;
+}
+
+.ash-art-fx {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+
+.art-district-banner.ward-rationed img,
+.art-district-banner.ward-rationed .ash-art-fx {
   filter: saturate(0.55) brightness(0.76) contrast(1.04);
 }
 
-.art-district-banner.ward-dark img {
+.art-district-banner.ward-dark img,
+.art-district-banner.ward-dark .ash-art-fx {
   filter: grayscale(0.92) brightness(0.58) contrast(1.08);
 }
 
 /* Book 3 State-Reactive Art already has frost/hush painted in */
-.art-district-banner.is-state-art img {
+.art-district-banner.is-state-art img,
+.art-district-banner.is-state-art .ash-art-fx {
   filter: none;
 }
 
