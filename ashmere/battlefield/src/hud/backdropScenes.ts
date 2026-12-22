@@ -92,7 +92,7 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
     [sky(0.39, 0.07, 0.12, 0.09), sky(0.66, 0.05, 0.07, 0.06)],
     lamps([0.242, 0.344], [0.759, 0.344], [0.075, 0.42], [0.923, 0.42], [0.37, 0.46], [0.63, 0.46]),
     mist(0.54, 0.14),
-    fall("rain", 70)
+    fall("rain", 45)
   ),
   "high-terrace-battle": scene(
     [water(0.5, 0.495, 0.14, 0.045), sky(0.63, 0.1, 0.15, 0.13)],
@@ -111,7 +111,7 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
   "cloister-of-ash-battle": scene(
     [sky(0.45, 0.1, 0.12, 0.1)],
     fires([0.203, 0.475], [0.797, 0.475]),
-    fall("ash", 60),
+    fall("ash", 22),
     mist(0.52, 0.11)
   ),
   "drowned-vaults-battle": scene(
@@ -132,22 +132,22 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
       leaves(0.5, 0.04, 0.14, 0.08)
     ],
     lamps([0.153, 0.344], [0.31, 0.378], [0.695, 0.39], [0.847, 0.344]),
-    fall("leaves", 22),
+    fall("leaves", 11),
     mist(0.5, 0.07),
-    area("motes", 0.3, 0.2, 0.4, 0.4, 16)
+    area("motes", 0.3, 0.2, 0.4, 0.37, 16)
   ),
   "old-harrow-manor-battle": scene(
     [leaves(0.09, 0.06, 0.13, 0.13), leaves(0.91, 0.06, 0.13, 0.13), sky(0.44, 0.05, 0.14, 0.06)],
     fires([0.2, 0.47], [0.8, 0.47]),
     lamps([0.15, 0.375], [0.85, 0.375]),
-    fall("leaves", 16),
+    fall("leaves", 9),
     mist(0.51, 0.1)
   ),
   "granary-mill-battle": scene(
     [leaves(0.395, 0.47, 0.08, 0.05), sky(0.4, 0.1, 0.11, 0.1), water(0.695, 0.45, 0.03, 0.07)],
     lamps([0.158, 0.34], [0.842, 0.34]),
     area("drip", 0.685, 0.4, 0.02, 0.1, 9),
-    area("motes", 0.25, 0.3, 0.5, 0.4, 34)
+    area("motes", 0.25, 0.3, 0.5, 0.27, 34)
   ),
   "tourney-ground-battle": scene(
     [
@@ -163,12 +163,12 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
       sky(0.5, 0.13, 0.22, 0.15)
     ],
     fires([0.063, 0.49], [0.94, 0.49], [0.33, 0.455], [0.67, 0.455]),
-    area("motes", 0.25, 0.4, 0.5, 0.25, 22)
+    area("motes", 0.25, 0.32, 0.5, 0.25, 22)
   ),
   "gaunts-keep-battle": scene(
     [sky(0.63, 0.09, 0.16, 0.11), sky(0.22, 0.06, 0.08, 0.07)],
     fires([0.203, 0.475], [0.797, 0.475]),
-    fall("rain", 130),
+    fall("rain", 75),
     lightning(0.42, 0.1),
     mist(0.5, 0.11)
   ),
@@ -177,14 +177,14 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
     fires([0.2, 0.47], [0.8, 0.47]),
     distantFires([0.336, 0.366], [0.657, 0.366], [0.968, 0.385], [0.03, 0.44]),
     darkSmoke([0.36, 0.33], [0.675, 0.33], [0.455, 0.39]),
-    area("embers", 0.05, 0.3, 0.9, 0.4, 40),
-    fall("ash", 24)
+    area("embers", 0.05, 0.3, 0.9, 0.27, 16),
+    fall("ash", 12)
   ),
   "inside-the-hill-battle": scene(
     [],
     fires([0.2, 0.47], [0.8, 0.47]),
     lamps([0.36, 0.35], [0.64, 0.35]),
-    area("motes", 0.25, 0.15, 0.5, 0.45, 30),
+    area("motes", 0.25, 0.15, 0.5, 0.42, 30),
     mist(0.53, 0.11)
   ),
   "living-hoard-battle": scene(
@@ -194,20 +194,20 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
     area("glint", 0.02, 0.55, 0.28, 0.2, 14),
     area("glint", 0.7, 0.55, 0.28, 0.2, 14),
     area("glint", 0.34, 0.45, 0.32, 0.12, 12),
-    area("motes", 0.3, 0.2, 0.4, 0.4, 26)
+    area("motes", 0.3, 0.2, 0.4, 0.37, 26)
   ),
   // Book 3
   "solstice-concourse": scene(
     [],
     fires([0.106, 0.51], [0.216, 0.69], [0.32, 0.625], [0.62, 0.725], [0.81, 0.625]),
     area("glint", 0.12, 0.05, 0.76, 0.17, 20),
-    fall("snow", 70)
+    fall("snow", 30)
   ),
   "crystal-palace": scene(
     [],
     lamps([0.219, 0.547], [0.78, 0.547], [0.32, 0.59], [0.68, 0.59], [0.5, 0.355]),
     area("glint", 0.2, 0.1, 0.6, 0.55, 26),
-    area("motes", 0.3, 0.2, 0.4, 0.5, 18)
+    area("motes", 0.3, 0.2, 0.4, 0.37, 18)
   ),
   "thaw-border-camp-battle": scene(
     [
@@ -221,36 +221,36 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
     ],
     fires([0.06, 0.43], [0.198, 0.375], [0.945, 0.43], [0.8, 0.375], [0.356, 0.33], [0.65, 0.35]),
     smoke([0.62, 0.11], [0.42, 0.12]),
-    fall("snow", 40)
+    fall("snow", 20)
   ),
   alderwick: scene(
     [],
     smoke([0.117, 0.47], [0.28, 0.4], [0.555, 0.41], [0.685, 0.385]),
     lamps([0.36, 0.56], [0.45, 0.55], [0.6, 0.66], [0.3, 0.7]),
-    fall("snow", 80)
+    fall("snow", 34)
   ),
   "season-gates-battle": scene(
     [sky(0.5, 0.45, 0.06, 0.08)],
     fires([0.203, 0.475], [0.797, 0.475]),
-    fall("snow", 70),
+    fall("snow", 30),
     mist(0.51, 0.13)
   ),
   "season-gates-cracked-battle": scene(
     [sky(0.5, 0.45, 0.06, 0.08)],
     fires([0.2, 0.47], [0.8, 0.47]),
     lamps([0.4, 0.135], [0.6, 0.135], [0.42, 0.33], [0.58, 0.33], [0.48, 0.82], [0.56, 0.88]),
-    area("embers", 0.25, 0.5, 0.5, 0.45, 30),
-    fall("snow", 60)
+    area("embers", 0.25, 0.3, 0.5, 0.27, 12),
+    fall("snow", 26)
   ),
   "unnamed-hamlet-battle": scene(
     [leaves(0.06, 0.07, 0.08, 0.1), leaves(0.86, 0.06, 0.08, 0.08), leaves(0.33, 0.24, 0.05, 0.09)],
-    fall("snow", 90),
+    fall("snow", 36),
     mist(0.49, 0.14)
   ),
   "bell-vault": scene(
     [],
     lamps([0.58, 0.625]),
-    area("motes", 0.3, 0.2, 0.45, 0.55, 30),
+    area("motes", 0.3, 0.2, 0.45, 0.37, 30),
     area("glint", 0.08, 0.36, 0.25, 0.45, 10),
     area("glint", 0.62, 0.45, 0.2, 0.25, 6)
   ),
@@ -258,7 +258,7 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
     [],
     lamps([0.152, 0.478], [0.41, 0.49], [0.59, 0.49], [0.72, 0.478], [0.85, 0.478]),
     area("glint", 0.2, 0.04, 0.6, 0.24, 18),
-    fall("snow", 45),
+    fall("snow", 22),
     mist(0.56, 0.11)
   ),
   // Book 4
@@ -282,14 +282,14 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
   "admiralty-yards-battle": scene(
     [sky(0.5, 0.18, 0.2, 0.17), sky(0.5, 0.45, 0.15, 0.11), cloth(0.33, 0.18, 0.08, 0.1), cloth(0.67, 0.09, 0.08, 0.05)],
     lamps([0.18, 0.31], [0.847, 0.294], [0.62, 0.275], [0.69, 0.41]),
-    fall("rain", 140),
+    fall("rain", 80),
     lightning(0.52, 0.2),
     mist(0.55, 0.09)
   ),
   "ballast-exchange-vaults-battle": scene(
     [],
     lamps([0.225, 0.48], [0.9, 0.5]),
-    area("motes", 0.45, 0.2, 0.22, 0.4, 40),
+    area("motes", 0.45, 0.2, 0.22, 0.37, 40),
     area("glint", 0.18, 0.5, 0.08, 0.24, 7),
     area("glint", 0.85, 0.5, 0.11, 0.24, 7)
   ),
@@ -301,21 +301,21 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
   "long-reckoning-battle": scene(
     [sky(0.5, 0.2, 0.22, 0.17), cloth(0.265, 0.165, 0.07, 0.07), cloth(0.735, 0.23, 0.07, 0.07)],
     lamps([0.3, 0.38], [0.7, 0.38]),
-    fall("rain", 150),
+    fall("rain", 85),
     lightning(0.34, 0.18),
     lightning(0.66, 0.2)
   ),
   "undercloud-chain-battle": scene(
     [sky(0.33, 0.2, 0.11, 0.17), sky(0.67, 0.2, 0.11, 0.17)],
     lamps([0.217, 0.367], [0.78, 0.367]),
-    fall("rain", 120),
+    fall("rain", 70),
     area("drip", 0.45, 0.25, 0.1, 0.35, 18),
     mist(0.62, 0.16)
   ),
   "salvage-nets-battle": scene(
     [cloth(0.31, 0.19, 0.1, 0.15), cloth(0.67, 0.19, 0.1, 0.15)],
     lamps([0.2, 0.29], [0.8, 0.29]),
-    fall("rain", 90),
+    fall("rain", 55),
     mist(0.52, 0.12)
   ),
   "master-anchor-battle": scene(
@@ -329,13 +329,13 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
     [water(0.06, 0.515, 0.07, 0.045), water(0.94, 0.515, 0.07, 0.045), water(0.5, 0.38, 0.11, 0.04), sky(0.5, 0.05, 0.2, 0.06)],
     lamps([0.286, 0.267], [0.71, 0.267]),
     mist(0.43, 0.16),
-    area("motes", 0.25, 0.5, 0.5, 0.35, 26)
+    area("motes", 0.25, 0.32, 0.5, 0.25, 26)
   ),
   "lantern-ward-battle": scene(
     [],
     lamps([0.053, 0.43], [0.316, 0.497], [0.8, 0.48], [0.39, 0.5]),
     mist(0.54, 0.14),
-    fall("rain", 60)
+    fall("rain", 38)
   ),
   "sluice-vault-battle": scene(
     [water(0.5, 0.4, 0.055, 0.2), water(0.24, 0.58, 0.06, 0.05), water(0.76, 0.58, 0.06, 0.05)],
@@ -347,19 +347,19 @@ export const BACKDROP_SCENES: Readonly<Record<string, BackdropScene>> = {
   "chalk-galleries-battle": scene(
     [],
     lamps([0.055, 0.56], [0.216, 0.556], [0.31, 0.57], [0.69, 0.57], [0.78, 0.56], [0.945, 0.56]),
-    area("motes", 0.3, 0.1, 0.4, 0.55, 36),
+    area("motes", 0.3, 0.1, 0.4, 0.47, 36),
     mist(0.6, 0.07)
   ),
   "surety-vaults-battle": scene(
     [],
     lamps([0.25, 0.2], [0.75, 0.2], [0.35, 0.32], [0.65, 0.32]),
-    area("motes", 0.3, 0.15, 0.4, 0.5, 30),
+    area("motes", 0.3, 0.15, 0.4, 0.42, 30),
     mist(0.56, 0.11)
   ),
   "unwritten-margin-battle": scene(
     [cloth(0.38, 0.36, 0.13, 0.17), cloth(0.6, 0.32, 0.13, 0.17), sky(0.5, 0.52, 0.2, 0.1)],
     lamps([0.28, 0.186], [0.74, 0.186]),
-    fall("pages", 16),
+    fall("pages", 7),
     mist(0.52, 0.13)
   ),
   "seat-of-the-ledger-battle": scene(

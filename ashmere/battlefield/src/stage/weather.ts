@@ -139,6 +139,27 @@ export const WEATHER_PRESETS: Readonly<Record<WeatherPresetId, WeatherPreset>> =
 // Book 2 & Book 3 mechanical weather visual aliases
 const EXTRA_WEATHER_VISUALS: Readonly<Record<string, WeatherPreset>> = {
   star_clear: WEATHER_PRESETS.clear,
+  gilded_noon: {
+    ...WEATHER_PRESETS.clear,
+    fogColor: 0xc9a45a,
+    keyColor: 0xffe2a0
+  },
+  chaff_gale: {
+    ...WEATHER_PRESETS.sandstorm,
+    fogColor: 0x6b5526
+  },
+  summer_thunder: {
+    ...WEATHER_PRESETS.cleansing_rain,
+    fogColor: 0x121726,
+    fogDensity: 0.04,
+    keyColor: 0xaebbe0,
+    rimColor: 0x7d8fd0
+  },
+  scorch_smoke: {
+    ...WEATHER_PRESETS.scorched_earth,
+    fogColor: 0x241c18,
+    fogDensity: 0.046
+  },
   glass_sleet: {
     ...WEATHER_PRESETS.cleansing_rain,
     fogColor: 0x121d2b,

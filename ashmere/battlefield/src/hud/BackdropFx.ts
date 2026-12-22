@@ -6,8 +6,10 @@
  * water, sky) and a 2D pass for flames, mist, falling weather and the like.
  */
 
-import { WEATHER_PRESETS, resolveWeatherPreset, type WeatherPreset } from "../stage/weather.js";
+import { resolveWeatherPreset } from "../stage/weather.js";
 import { BACKDROP_SCENES, type BackdropEffect, type BackdropScene, type WarpZone } from "./backdropScenes.js";
+import { BREEZE, Swarm, WEATHER_LOOKS, gustAt, type View, type WeatherLook, type Wind } from "./debris.js";
+import { blobSprite, emberSprite, flameSprite, puffSprite, snowSprite, streakSprite } from "./fxSprites.js";
 
 const MAX_ZONES = 12;
 const FRAME_MS = 1000 / 30;
@@ -46,6 +48,7 @@ precision highp float;
 varying vec2 uv;
 uniform sampler2D img;
 uniform float t;
+uniform float force;
 uniform vec4 zone[${MAX_ZONES}];
 uniform float mode[${MAX_ZONES}];
 
@@ -70,10 +73,10 @@ void main() {
     if (mode[i] < 0.5) {
       float gust = 0.7 + 0.3 * sin(t * 0.7 + z.x * 9.0);
       d = vec2(noise(uv * 46.0 + vec2(t * 2.1, 0.0)), noise(uv * 46.0 + vec2(7.3, t * 1.7)))
-        * 0.0095 * gust + vec2(sin(t * 1.3 + uv.y * 14.0) * 0.0022 * gust, 0.0);
+        * 0.0095 * gust * force + vec2(sin(t * 1.3 + uv.y * 14.0) * 0.0022 * gust * force, 0.0);
     } else if (mode[i] < 1.5) {
       float wave = sin(uv.x * 70.0 + uv.y * 34.0 - t * 3.2 + z.x * 20.0);
-      d = vec2(wave * 0.0026, wave * 0.0034);
+      d = vec2(wave * 0.0026, wave * 0.0034) * force;
     } else if (mode[i] < 2.5) {
       // Mostly vertical, so piers and pillars standing in the water stay straight.
       d = vec2(sin(uv.y * 160.0 - t * 2.2) * 0.0005,
@@ -102,6 +105,8 @@ interface Particle {
 interface Emitter {
   effect: BackdropEffect;
   particles: Particle[];
+  /** Falling things move with the wind instead of on a fixed path. */
+  swarm?: Swarm;
 }
 
 interface Box {
@@ -119,13 +124,19 @@ export class BackdropFx {
   private readonly ctx: CanvasRenderingContext2D | null;
   private gl: WebGLRenderingContext | null = null;
   private program: WebGLProgram | null = null;
-  private readonly sprites = new Map<string, HTMLCanvasElement>();
 
   private image: HTMLImageElement | null = null;
+  private air = NEUTRAL_AIR;
   private scene: BackdropScene | null = null;
   private emitters: Emitter[] = [];
-  private weather: WeatherPreset | null = null;
-  private weatherParticles: Particle[] = [];
+  private weatherId = "";
+  private weather: WeatherLook | null = null;
+  private weatherSwarm: Swarm | null = null;
+  private weatherBolts: Emitter[] = [];
+  private windBase = BREEZE;
+  private wind: Wind = { speed: BREEZE, gust: 0 };
+  /** Runs faster in strong wind, so the painting's leaves and cloth thrash rather than sway. */
+  private swayTime = 0;
   private rafId: number | null = null;
   private lastFrame = 0;
   private time = 0;
@@ -150,11 +161,9 @@ export class BackdropFx {
     image.onload = () => {
       if (this.disposed || this.url !== url) return;
       this.image = image;
+      this.air = airColour(image);
       this.scene = sceneForBackdrop(url) ?? null;
-      this.emitters = (this.scene?.effects ?? []).map((effect) => ({
-        effect,
-        particles: seedParticles(effect)
-      }));
+      this.emitters = (this.scene?.effects ?? []).map(toEmitter);
       this.initWarp();
       this.start();
     };
@@ -163,17 +172,13 @@ export class BackdropFx {
 
   /** Active battle weather, drawn behind the fighters. */
   public setWeather(weatherId: string | null): void {
-    const preset = weatherId ? resolveWeatherPreset(weatherId) : null;
-    const next = preset && preset !== WEATHER_PRESETS.clear ? preset : null;
-    if (next === this.weather) return;
-    this.weather = next;
-    this.weatherParticles = next
-      ? Array.from({ length: Math.round(60 + next.particleOpacity * 90) }, () => ({
-          x: rand(),
-          y: rand(),
-          r: rand(),
-          age: rand()
-        }))
+    const id = weatherId ?? "";
+    if (id === this.weatherId) return;
+    this.weatherId = id;
+    this.weather = WEATHER_LOOKS[id] ?? null;
+    this.weatherSwarm = this.weather ? new Swarm(this.weather.what, this.weather.count) : null;
+    this.weatherBolts = this.weather?.lightning
+      ? ([[0.36, 0.1], [0.66, 0.14]] as const).map(([u, v]) => toEmitter({ kind: "lightning", u, v }))
       : [];
   }
 
@@ -265,28 +270,46 @@ export class BackdropFx {
     const cssH = this.fxCanvas.clientHeight;
     if (!image || !cssW || !cssH) return;
 
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = Math.round(cssW * ratio);
-    const h = Math.round(cssH * ratio);
-    for (const canvas of [this.warpCanvas, this.fxCanvas]) {
+    // Debris gets full phone sharpness; the bent painting has no detail to gain past 1.5.
+    const dpr = window.devicePixelRatio || 1;
+    const resize = (canvas: HTMLCanvasElement, ratio: number) => {
+      const w = Math.round(cssW * ratio);
+      const h = Math.round(cssH * ratio);
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
-    }
-    const rect = coverRect(w, h, image.naturalWidth || 1280, image.naturalHeight || 720);
+    };
+    resize(this.warpCanvas, Math.min(dpr, 1.5));
+    resize(this.fxCanvas, Math.min(dpr, 2));
+    const iw = image.naturalWidth || 1280;
+    const ih = image.naturalHeight || 720;
+
+    // Ease into a new wind rather than snapping when the weather turns.
+    this.windBase += ((this.weather?.wind ?? BREEZE) - this.windBase) * Math.min(1, dt * 1.2);
+    const gust = gustAt(this.time);
+    this.wind = { speed: this.windBase * (0.65 + gust * 1.2), gust };
+    const force = 0.75 + Math.min(1.4, Math.abs(this.wind.speed) / 260);
+    this.swayTime += dt * (0.5 + force * 0.5);
 
     const gl = this.gl;
     if (gl && this.program && this.scene?.warps.length) {
+      const w = this.warpCanvas.width;
+      const h = this.warpCanvas.height;
+      const rect = coverRect(w, h, iw, ih);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(gl.getUniformLocation(this.program, "size"), w, h);
       gl.uniform4f(gl.getUniformLocation(this.program, "rect"), rect.x, rect.y, rect.w, rect.h);
-      gl.uniform1f(gl.getUniformLocation(this.program, "t"), this.time % 600);
+      gl.uniform1f(gl.getUniformLocation(this.program, "t"), this.swayTime % 600);
+      gl.uniform1f(gl.getUniformLocation(this.program, "force"), force);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
     const ctx = this.ctx;
     if (!ctx) return;
+    const w = this.fxCanvas.width;
+    const h = this.fxCanvas.height;
+    const rect = coverRect(w, h, iw, ih);
     ctx.clearRect(0, 0, w, h);
 
     // The slice of the painting actually on screen, so falling weather stays dense on phones.
@@ -295,30 +318,16 @@ export class BackdropFx {
     const py = (v: number) => rect.y + v * rect.h;
     const unit = rect.h / 720;
 
-    if (this.weather) this.drawWeather(ctx, this.weather, dt, w, h, unit);
+    if (this.weather) this.drawHaze(ctx, this.weatherId, w, h);
     for (const emitter of this.emitters) {
       this.drawEffect(ctx, emitter, dt, view, px, py, unit);
     }
+    if (this.weatherSwarm) this.drawSwarm(ctx, this.weatherSwarm, dt, view, px, py, unit);
+    for (const bolt of this.weatherBolts) {
+      this.drawEffect(ctx, bolt, dt, view, px, py, unit);
+    }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-  }
-
-  /** A soft round blob of one colour, cached. `rgb` is "r,g,b". */
-  private blob(rgb: string): HTMLCanvasElement {
-    let sprite = this.sprites.get(rgb);
-    if (!sprite) {
-      sprite = document.createElement("canvas");
-      sprite.width = sprite.height = 64;
-      const ctx = sprite.getContext("2d")!;
-      const fill = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      fill.addColorStop(0, `rgba(${rgb},1)`);
-      fill.addColorStop(0.45, `rgba(${rgb},0.5)`);
-      fill.addColorStop(1, `rgba(${rgb},0)`);
-      ctx.fillStyle = fill;
-      ctx.fillRect(0, 0, 64, 64);
-      this.sprites.set(rgb, sprite);
-    }
-    return sprite;
   }
 
   private dot(
@@ -330,47 +339,58 @@ export class BackdropFx {
     ry: number,
     alpha: number
   ): void {
-    if (alpha <= 0) return;
-    ctx.globalAlpha = Math.min(1, alpha);
-    ctx.drawImage(this.blob(rgb), x - rx, y - ry, rx * 2, ry * 2);
+    this.stamp(ctx, blobSprite(rgb), x, y, rx * 2, ry * 2, alpha);
   }
 
-  private drawWeather(
+  private stamp(
     ctx: CanvasRenderingContext2D,
-    weather: WeatherPreset,
-    dt: number,
+    image: HTMLCanvasElement,
+    x: number,
+    y: number,
     w: number,
     h: number,
-    unit: number
+    alpha: number,
+    angle = 0
   ): void {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    if (!angle) {
+      ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
+      return;
+    }
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.drawImage(image, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+
+  /** A wash of the weather's colour over the painting. */
+  private drawHaze(ctx: CanvasRenderingContext2D, weatherId: string, w: number, h: number): void {
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 0.16;
-    ctx.fillStyle = cssHex(weather.fogColor);
+    ctx.fillStyle = cssHex(resolveWeatherPreset(weatherId).fogColor);
     ctx.fillRect(0, 0, w, h);
+  }
 
-    const vx = weather.velocity.x / 14;
-    const vy = -weather.velocity.y / 9;
-    const rgb = rgbHex(weather.particleColor);
-    const streaks = weather.velocity.y < -3;
-    const radius = weather.particleSize * 22 * unit;
-    ctx.strokeStyle = cssHex(weather.particleColor);
-    ctx.lineWidth = Math.max(1, 1.6 * unit);
-    for (const p of this.weatherParticles) {
-      p.x = wrap(p.x + (vx + Math.sin(this.time * 1.8 + p.r * 40) * weather.swirl * 0.04) * dt * (0.7 + p.r * 0.6));
-      p.y = wrap(p.y + (vy || 0.01) * dt * (0.7 + p.r * 0.6));
-      const x = p.x * w;
-      const y = p.y * h;
-      if (streaks) {
-        line(ctx, x, y, x - vx * w * 0.035, y - vy * h * 0.035, weather.particleOpacity * 0.6);
-      } else {
-        this.dot(ctx, rgb, x, y, radius * (0.6 + p.r), radius * (0.6 + p.r), weather.particleOpacity * 0.75);
-      }
-    }
+  private drawSwarm(
+    ctx: CanvasRenderingContext2D,
+    swarm: Swarm,
+    dt: number,
+    view: Box,
+    px: (u: number) => number,
+    py: (v: number) => number,
+    unit: number
+  ): void {
+    const span: View = { left: view.u * 1280, width: view.w * 1280 };
+    ctx.globalCompositeOperation = "source-over";
+    swarm.update(this.time, dt, this.wind, span);
+    swarm.draw(ctx, this.time, span, (x) => px(x / 1280), (y) => py(y / 720), unit, this.air);
   }
 
   private drawEffect(
     ctx: CanvasRenderingContext2D,
-    { effect, particles }: Emitter,
+    { effect, particles, swarm }: Emitter,
     dt: number,
     view: Box,
     px: (u: number) => number,
@@ -396,31 +416,39 @@ export class BackdropFx {
           break;
         }
         const core = effect.green ? "120,255,170" : "255,178,74";
-        const hot = effect.green ? "210,255,225" : "255,235,160";
-        const glow = 70 * size * unit * (0.9 + flicker * 0.15);
-        this.dot(ctx, core, x, y, glow, glow, 0.3 * flicker);
         const scale = unit * size;
+        const lean = Math.max(-0.5, Math.min(0.5, this.wind.speed / 600));
+        this.dot(ctx, core, x, y, 70 * scale * (0.9 + flicker * 0.15), 70 * scale * (0.9 + flicker * 0.15), 0.3 * flicker);
+        const flame = flameSprite(Boolean(effect.green));
         for (const p of particles) {
-          p.age += dt * (1.2 + p.r);
+          p.age += dt * (1.1 + p.r);
           if (p.age >= 1) p.age -= 1;
-          const spark = p.r > 0.7;
-          const sway = Math.sin(t * 5 + p.r * 30) * (spark ? 14 : 5) * scale * p.age;
-          const bx = x + (p.x - 0.5) * 22 * scale + sway;
-          const by = y + 6 * scale - p.age * (spark ? 95 : 34) * scale;
-          const r = (spark ? 2.6 : 11 * (1 - p.age * 0.6)) * scale;
-          const colour = !spark && p.r > 0.35 ? hot : core;
-          this.dot(ctx, colour, bx, by, r, r * (spark ? 1 : 1.5), (1 - p.age) * (spark ? 0.9 : 0.55));
+          const rise = p.age;
+          if (p.r > 0.68) {
+            const sway = Math.sin(t * 5 + p.r * 30) * 14 * scale * rise + lean * 70 * scale * rise;
+            const r = (7 - rise * 3) * scale;
+            const spark = effect.green ? blobSprite(core) : emberSprite();
+            this.stamp(ctx, spark, x + (p.x - 0.5) * 24 * scale + sway, y - rise * 100 * scale, r, r * 1.5, 1 - rise, lean);
+            continue;
+          }
+          const tall = (34 - rise * 16) * (0.8 + p.r * 0.5) * scale;
+          const tip = x + (p.x - 0.5) * 20 * scale * (1 - rise * 0.5) + lean * 30 * scale * rise;
+          const tilt = lean * 0.8 + Math.sin(t * 7 + p.r * 40) * 0.18;
+          this.stamp(ctx, flame, tip, y + 8 * scale - rise * 26 * scale - tall * 0.28, tall * 0.7, tall, Math.sin(rise * Math.PI) * 0.62, tilt);
         }
         break;
       }
       case "smoke": {
+        const dark = effect.dark ? "62,52,48" : "196,200,208";
+        const push = this.wind.speed * 0.35;
         for (const p of particles) {
-          p.age += dt * 0.16;
+          p.age += dt * 0.14;
           if (p.age >= 1) p.age -= 1;
-          const x = px(effect.u) + (p.age * 46 + Math.sin(t * 0.9 + p.r * 20) * 7) * unit;
-          const y = py(effect.v) - p.age * 96 * unit;
-          const r = (9 + p.age * 30) * unit;
-          this.dot(ctx, effect.dark ? "62,52,48" : "196,200,208", x, y, r, r, Math.sin(p.age * Math.PI) * (effect.dark ? 0.55 : 0.3));
+          const x = px(effect.u) + (p.age * push + Math.sin(t * 0.9 + p.r * 20) * 7) * unit;
+          const y = py(effect.v) - p.age * 110 * unit;
+          const r = (20 + p.age * 74) * unit;
+          const alpha = Math.sin(p.age * Math.PI) * (effect.dark ? 0.9 : 0.6);
+          this.stamp(ctx, puffSprite(dark, Math.floor(p.r * 3)), x, y, r, r, alpha, p.r * 6 + t * (p.r - 0.5) * 0.5);
         }
         break;
       }
@@ -429,12 +457,13 @@ export class BackdropFx {
           p.x = wrap(p.x + (0.012 + p.r * 0.018) * dt);
           const u = view.u - 0.15 + p.x * (view.w + 0.3);
           const v = effect.v + (p.y - 0.5) * 0.07 + Math.sin(t * 0.3 + p.r * 25) * 0.008;
-          this.dot(ctx, "206,214,224", px(u), py(v), (110 + p.r * 90) * unit, (24 + p.r * 22) * unit, effect.alpha * Math.sin(p.x * Math.PI) * 1.4);
+          const puff = puffSprite("206,214,224", Math.floor(p.r * 3));
+          this.stamp(ctx, puff, px(u), py(v), (300 + p.r * 240) * unit, (66 + p.r * 56) * unit, effect.alpha * Math.sin(p.x * Math.PI) * 2.2);
         }
         break;
       }
       case "fall": {
-        this.drawFall(ctx, effect.what, particles, dt, view, px, py, unit);
+        if (swarm) this.drawSwarm(ctx, swarm, dt, view, px, py, unit);
         break;
       }
       case "motes": {
@@ -442,8 +471,8 @@ export class BackdropFx {
         for (const p of particles) {
           p.x = wrap(p.x + Math.sin(t * 0.4 + p.r * 30) * 0.03 * dt + 0.008 * dt);
           p.y = wrap(p.y - (0.01 + p.r * 0.02) * dt);
-          const r = (2 + p.r * 2.5) * unit;
-          this.dot(ctx, "255,230,170", px(effect.u + p.x * effect.w), py(effect.v + p.y * effect.h), r, r, 0.55 * Math.sin(p.y * Math.PI) * (0.6 + 0.4 * Math.sin(t * 2 + p.r * 50)));
+          const r = (1.4 + p.r * 1.6) * unit;
+          this.dot(ctx, "255,230,170", px(effect.u + p.x * effect.w), py(effect.v + p.y * effect.h), r, r, 0.4 * Math.sin(p.y * Math.PI) * (0.6 + 0.4 * Math.sin(t * 2 + p.r * 50)));
         }
         break;
       }
@@ -452,8 +481,10 @@ export class BackdropFx {
         for (const p of particles) {
           p.y = wrap(p.y - (0.08 + p.r * 0.16) * dt);
           p.x = wrap(p.x + Math.sin(t * 1.6 + p.r * 30) * 0.02 * dt);
-          const r = (2 + p.r * 2.6) * unit;
-          this.dot(ctx, "255,142,54", px(effect.u + p.x * effect.w), py(effect.v + p.y * effect.h), r, r, Math.sin(p.y * Math.PI) * 0.9);
+          const r = (4 + p.r * 5) * unit;
+          const x = px(effect.u + p.x * effect.w);
+          const y = py(effect.v + p.y * effect.h);
+          this.stamp(ctx, emberSprite(), x, y, r, r * 1.5, Math.sin(p.y * Math.PI) * 0.75, this.wind.speed / 500);
         }
         break;
       }
@@ -476,13 +507,14 @@ export class BackdropFx {
         break;
       }
       case "drip": {
-        ctx.strokeStyle = "rgb(186,224,232)";
-        ctx.lineWidth = Math.max(1, 1.8 * unit);
+        const streak = streakSprite("186,224,232");
         for (const p of particles) {
           p.y = wrap(p.y + (0.8 + p.r * 0.6) * dt);
           const x = px(effect.u + p.x * effect.w);
           const y = py(effect.v + p.y * effect.h);
-          line(ctx, x, y, x, y - (10 + p.r * 14) * unit, 0.5 * Math.sin(p.y * Math.PI));
+          const long = (14 + p.r * 18) * unit;
+          this.stamp(ctx, streak, x, y - long / 2, 3.4 * unit, long, 0.7 * Math.sin(p.y * Math.PI));
+          if (p.r > 0.6) this.stamp(ctx, snowSprite(0), x, y, 4.5 * unit, 4.5 * unit, 0.45 * Math.sin(p.y * Math.PI));
         }
         break;
       }
@@ -505,50 +537,31 @@ export class BackdropFx {
       }
     }
   }
+}
 
-  private drawFall(
-    ctx: CanvasRenderingContext2D,
-    what: "snow" | "rain" | "leaves" | "ash" | "pages",
-    particles: Particle[],
-    dt: number,
-    view: Box,
-    px: (u: number) => number,
-    py: (v: number) => number,
-    unit: number
-  ): void {
-    const t = this.time;
-    const speed = { snow: 0.055, rain: 1.1, leaves: 0.07, ash: 0.035, pages: 0.045 }[what];
-    const drift = { snow: 0.012, rain: -0.14, leaves: 0.035, ash: 0.01, pages: 0.03 }[what];
-    ctx.strokeStyle = "rgb(190,208,226)";
-    ctx.lineWidth = Math.max(1, 1.1 * unit);
-    for (const p of particles) {
-      p.y = wrap(p.y + speed * (0.6 + p.r * 0.8) * dt);
-      p.x = wrap(p.x + (drift + Math.sin(t * 1.3 + p.r * 40) * (what === "rain" ? 0 : 0.03)) * dt);
-      // Weather stops short of the foreground floor, staying visibly behind the fighting.
-      const x = px(view.u + p.x * view.w);
-      const y = py(p.y * 0.92);
-      const fade = Math.min(1, (1 - p.y) * 5, p.y * 8);
-      if (what === "rain") {
-        line(ctx, x, y, x + 3.4 * unit, y - (20 + p.r * 16) * unit, 0.34 * fade);
-      } else if (what === "snow" || what === "ash") {
-        const r = (what === "snow" ? 2.4 + p.r * 3 : 1.8 + p.r * 2.6) * unit;
-        this.dot(ctx, what === "snow" ? "244,249,255" : "186,180,172", x, y, r, r, 0.85 * fade);
-      } else {
-        const long = (what === "leaves" ? 6 + p.r * 4 : 9 + p.r * 6) * unit;
-        const flip = Math.abs(Math.sin(t * 2 + p.r * 30));
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(Math.sin(t * 0.9 + p.r * 20) * 1.2 + p.r * 6);
-        ctx.globalAlpha = 0.85 * fade;
-        ctx.fillStyle = what === "pages" ? "#d9cfb6" : p.r > 0.5 ? "#c8752a" : "#a9501f";
-        ctx.beginPath();
-        if (what === "pages") ctx.rect(-long / 2, (-long * flip) / 3, long, long * 0.7 * flip + unit);
-        else ctx.ellipse(0, 0, long, long * 0.45 * flip + unit, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
+const NEUTRAL_AIR = "120,120,128";
+
+/** Average colour of the middle distance, where the drifting things are. */
+function airColour(image: HTMLImageElement): string {
+  try {
+    const probe = document.createElement("canvas");
+    probe.width = probe.height = 1;
+    const ctx = probe.getContext("2d")!;
+    const h = image.naturalHeight;
+    ctx.drawImage(image, 0, h * 0.18, image.naturalWidth, h * 0.36, 0, 0, 1, 1);
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    // Rounded, so near-identical paintings share their tinted textures.
+    return [r!, g!, b!].map((c) => Math.round(c / 16) * 16).join(",");
+  } catch {
+    return NEUTRAL_AIR; // a page opened straight from disk cannot read its pixels
   }
+}
+
+function toEmitter(effect: BackdropEffect): Emitter {
+  if (effect.kind === "fall") {
+    return { effect, particles: [], swarm: new Swarm(effect.what, effect.count) };
+  }
+  return { effect, particles: seedParticles(effect) };
 }
 
 function seedParticles(effect: BackdropEffect): Particle[] {
@@ -576,18 +589,6 @@ function wrap(value: number): number {
   return value - Math.floor(value);
 }
 
-function line(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, alpha: number): void {
-  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.stroke();
-}
-
 function cssHex(hex: number): string {
   return `#${hex.toString(16).padStart(6, "0")}`;
-}
-
-function rgbHex(hex: number): string {
-  return `${(hex >> 16) & 255},${(hex >> 8) & 255},${hex & 255}`;
 }

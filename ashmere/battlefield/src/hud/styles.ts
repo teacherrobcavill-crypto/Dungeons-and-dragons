@@ -61,6 +61,9 @@ export const AB_HUD_CSS = /* css */ `
   left: -5%;
   width: 110%;
   height: 108%;
+  /* The page caps canvases at 100%, which would slide this off the painting. */
+  max-width: none;
+  max-height: none;
   pointer-events: none;
 }
 
