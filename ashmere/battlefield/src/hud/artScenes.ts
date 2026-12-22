@@ -25,6 +25,9 @@ import {
 
 type Point = readonly [number, number];
 
+/** Thin smoke that stays close to a house chimney. */
+const chimneys = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "smoke", u, v, size: 0.45 }));
+
 /** Small or far-off lanterns, candles and braziers. */
 const glows = (...at: Point[]): BackdropEffect[] => at.map(([u, v]) => ({ kind: "lamp", u, v, size: 0.55 }));
 
@@ -188,7 +191,8 @@ export const ART_SCENES: Readonly<Record<string, BackdropScene>> = {
   ),
   "wyrmtithe/districts/wyrmsfoot": scene(
     [sky(0.17, 0.14, 0.12, 0.07), sky(0.72, 0.11, 0.13, 0.07)],
-    smoke([0.497, 0.14], [0.22, 0.58], [0.78, 0.6]),
+    smoke([0.497, 0.14]),
+    chimneys([0.279, 0.525], [0.771, 0.525]),
     area("motes", 0.1, 0.55, 0.8, 0.4, 14)
   ),
   "wyrmtithe/plates/title-wyrmtithe": scene(

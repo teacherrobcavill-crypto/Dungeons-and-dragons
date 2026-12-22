@@ -523,12 +523,13 @@ export class BackdropFx {
       case "smoke": {
         const dark = effect.dark ? "62,52,48" : "196,200,208";
         const push = this.wind.speed * 0.35;
+        const size = (effect.size ?? 1) * unit;
         for (const p of particles) {
           p.age += dt * 0.14;
           if (p.age >= 1) p.age -= 1;
-          const x = px(effect.u) + (p.age * push + Math.sin(t * 0.9 + p.r * 20) * 7) * unit;
-          const y = py(effect.v) - p.age * 110 * unit;
-          const r = (20 + p.age * 74) * unit;
+          const x = px(effect.u) + (p.age * push + Math.sin(t * 0.9 + p.r * 20) * 7) * size;
+          const y = py(effect.v) - p.age * 110 * size;
+          const r = (20 + p.age * 74) * size;
           const alpha = Math.sin(p.age * Math.PI) * (effect.dark ? 0.9 : 0.6);
           this.stamp(ctx, puffSprite(dark, Math.floor(p.r * 3)), x, y, r, r, alpha, p.r * 6 + t * (p.r - 0.5) * 0.5);
         }

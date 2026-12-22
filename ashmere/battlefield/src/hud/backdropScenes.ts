@@ -17,7 +17,7 @@ export interface WarpZone {
 export type BackdropEffect =
   | { kind: "fire"; u: number; v: number; green?: boolean; size?: number }
   | { kind: "lamp"; u: number; v: number; size?: number }
-  | { kind: "smoke"; u: number; v: number; dark?: boolean }
+  | { kind: "smoke"; u: number; v: number; dark?: boolean; size?: number }
   | { kind: "mist"; v: number; alpha: number }
   | { kind: "fall"; what: "snow" | "rain" | "leaves" | "ash" | "pages"; count: number }
   | { kind: "motes" | "glint" | "drip" | "embers"; u: number; v: number; w: number; h: number; count: number }
