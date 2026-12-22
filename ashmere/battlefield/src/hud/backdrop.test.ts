@@ -97,6 +97,12 @@ describe("story illustration scenes", () => {
     }
   });
 
+  // Flags and sails hang from masts and poles, which visibly wobble when bent along with them.
+  it("never bends flags or sails in a sharp story picture", () => {
+    const bent = Object.entries(ART_SCENES).filter(([, { warps }]) => warps.some((z) => z.kind === "cloth"));
+    expect(bent.map(([key]) => key)).toEqual([]);
+  });
+
   it("finds a scene from a picture's address, and none for portraits", () => {
     expect(sceneForArt("https://host/ashmere/assets/art/book5/plates/ending-break.webp")).toBe(
       ART_SCENES["book5/plates/ending-break"]

@@ -15,6 +15,7 @@ import { softenDistance } from "./softFocus.js";
 
 const MAX_ZONES = 12;
 const FRAME_MS = 1000 / 30;
+const ART_BEND = 0.65;
 const WARP_MODE: Record<WarpZone["kind"], number> = { leaves: 0, cloth: 1, water: 2, sky: 3 };
 
 /** Where the painting lands on the canvas; mirrors CSS `object-fit: cover` at `center <anchorY>`. */
@@ -58,6 +59,7 @@ varying vec2 uv;
 uniform sampler2D img;
 uniform float t;
 uniform float force;
+uniform float amount;
 uniform vec4 zone[${MAX_ZONES}];
 uniform float mode[${MAX_ZONES}];
 
@@ -94,7 +96,7 @@ void main() {
       d = vec2(noise(uv * 9.0 + vec2(t * 0.22, 0.0)), noise(uv * 9.0 + vec2(3.1, t * 0.17)))
         * vec2(0.01, 0.006);
     }
-    shift += d * m;
+    shift += d * m * amount;
     cover = max(cover, m);
   }
   if (cover <= 0.0 || uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
@@ -326,6 +328,8 @@ export class BackdropFx {
     });
     gl.uniform4fv(gl.getUniformLocation(this.program, "zone"), rects);
     gl.uniform1fv(gl.getUniformLocation(this.program, "mode"), modes);
+    // Story pictures are sharp and read up close, so they bend less than a softened backdrop.
+    gl.uniform1f(gl.getUniformLocation(this.program, "amount"), this.art ? ART_BEND : 1);
   }
 
   private start(): void {
